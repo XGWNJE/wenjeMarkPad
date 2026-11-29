@@ -9,7 +9,7 @@
 
 [预览](#界面预览) · [功能](#功能) · [兼容性](#浏览器兼容性) · [安装](#安装) · [使用](#使用) · [快捷键](#快捷键) · [路线规划](#路线规划) · [项目结构](#项目结构) · [验证](#验证) · [权限与数据](#权限与数据)
 
-[![版本：0.6.2](https://img.shields.io/badge/version-0.6.2-2da44e)](manifest.json) [![平台：桌面版 Chrome](https://img.shields.io/badge/platform-Chrome-0969da)](#安装) [![扩展格式：Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df)](manifest.json) [![CI](https://github.com/XGWNJE/MarkPad/actions/workflows/ci.yml/badge.svg)](https://github.com/XGWNJE/MarkPad/actions/workflows/ci.yml)
+[![版本：0.6.2](https://img.shields.io/badge/version-0.6.2-2da44e)](manifest.json) [![平台：桌面版 Chrome](https://img.shields.io/badge/platform-Chrome-0969da)](#安装) [![扩展格式：Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df)](manifest.json) [![CI](https://github.com/XGWNJE/wenjeMarkPad/actions/workflows/ci.yml/badge.svg)](https://github.com/XGWNJE/wenjeMarkPad/actions/workflows/ci.yml)
 
 </div>
 
@@ -52,7 +52,7 @@
 
 需要桌面版 Chrome 和本仓库文件。扩展可直接加载，无需安装 Node.js、安装依赖或构建。
 
-1. 下载并解压本仓库，或运行 `git clone https://github.com/XGWNJE/MarkPad.git`。
+1. 下载并解压本仓库，或运行 `git clone https://github.com/XGWNJE/wenjeMarkPad.git`。
 2. 在 Chrome 地址栏打开 `chrome://extensions/`，开启「开发者模式」。
 3. 点击「加载已解压的扩展程序」，选择包含 `manifest.json` 的 MarkPad 根目录。
 4. 打开新标签页，即可看到书签栏中的卡片；空文件夹也保留顶部新建入口。
