@@ -1,0 +1,99 @@
+<div align="center">
+
+<img src="icons/icon.svg" alt="MarkPad app icon" height="72">
+
+# MarkPad
+
+Turn your Chrome bookmarks bar into a clean, touch-friendly card pad on every new tab.
+
+[![Version: 0.6.2](https://img.shields.io/badge/version-0.6.2-2da44e)](manifest.json)
+[![Platform: Desktop Chrome](https://img.shields.io/badge/platform-Chrome-2563eb?style=flat-square)](#quick-start)
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df?style=flat-square)](manifest.json)
+[![CI](https://github.com/XGWNJE/wenjeMarkPad/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[![简体中文](https://img.shields.io/badge/lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-2563eb?style=flat-square)](README.md)
+
+[Preview](#preview) · [Quick Start](#quick-start) · [Shortcuts](#keyboard-shortcuts) · [Learn More](#learn-more)
+
+</div>
+
+![MarkPad dark mode: brand clay icons, continuous rounded corners, persistent labels, and fixed toolbar](assets/readme/markpad-dark-preview.png)
+
+> Dark mode · Brand Clay icons (default 32% continuous corners, persistent labels, and fixed toolbar). Captured from the live UI using public sample bookmarks; theme and icon styles can be switched independently.
+
+<details>
+<summary>View light mode and Icon Studio previews</summary>
+
+![MarkPad light mode: colorful flat icons and continuous rounded corners](assets/readme/markpad-light-preview.png)
+
+![Icon Studio: selecting the GitHub clay icon and previewing corner radius and scale](assets/readme/markpad-icon-studio.png)
+
+</details>
+
+## Why MarkPad
+
+Once your Chrome bookmarks bar fills up, links spill into nested menus that break your flow—while the default new tab page sits mostly empty or cluttered with feeds you never asked for.
+
+MarkPad replaces the new tab page with a grid of square cards backed directly by your native Chrome bookmarks. **There is no separate bookmark database and nothing to import or sync**—creating, renaming, moving, and deleting cards updates Chrome's own bookmarks in real time.
+
+## Features
+
+- **Single-tap open, built for mouse and touch**: Click or tap once to open a site (in the current tab or a background tab) or enter a folder. Short titles stay visible under every icon so you never have to guess.
+- **Drag-and-drop and batch organizing**: Cards shift smoothly as you drag; hover over a folder center for 350ms to drop inside, or drag toward the left/right edges to open the move panel and delete zone. The fixed toolbar also supports multi-select moves, in-folder reordering, and confirmed deletion.
+- **One-click toolbar bookmarking**: Click the MarkPad icon in Chrome's toolbar to save the active web or local file page straight to your bookmarks bar, with full-URL deduplication and instant badge feedback (`✓`, `=`, `!`, `?`).
+- **Dual built-in icon sets & Icon Studio**: Includes 88 website identities and 3 folder styles in both Brand Clay (default) and Colorful Flat. Unmatched sites fetch and cache icon bytes locally in the background, or you can upload PNG/APNG/GIF/JPG/WebP/SVG files and tune background fill and scale.
+- **Light/dark themes & flexible layout**: Switch between light and dark themes and fine-tune card size, squircle corner percentage, spacing, font family, and header opacity.
+
+## Quick Start
+
+### Install the Extension
+
+MarkPad uses native ES modules and CSS—**no Node.js, no build step, and no runtime dependencies** are required to run the extension:
+
+1. Download and extract this repository, or run `git clone https://github.com/XGWNJE/wenjeMarkPad.git`.
+2. Open `chrome://extensions/` in desktop Chrome and enable **Developer mode**.
+3. Click **Load unpacked** and select the repository root containing [manifest.json](manifest.json).
+4. Open a new tab to start using MarkPad. Pin it from Chrome's Extensions menu if you want quick toolbar bookmarking.
+
+> **Browser Compatibility**: Built for modern desktop Chrome and tested on Ego Lite (Chromium 154). Edge, Brave, and Vivaldi are expected to work; Opera, Firefox, and Safari are not currently supported. See [Browser Compatibility](docs/browser-compatibility.md) for details.
+
+### Run Tests
+
+Current version: `0.6.2` (defined in [manifest.json](manifest.json)). To run the automated behavior test suite locally (requires Node.js):
+
+```bash
+npm test
+```
+
+The [CI workflow](.github/workflows/ci.yml) runs the same command on Node 24 for every push and pull request.
+
+## Keyboard Shortcuts
+
+Available on the new tab page (disabled while typing inside input fields):
+
+| Key | Action |
+| --- | --- |
+| `N` / `Shift+N` | Create a new bookmark / folder in the current directory |
+| `Backspace` / `Alt+←` | Go back to the parent folder |
+| Arrow keys / `Enter` / `Space` | Move focus; open card or toggle selection in organize mode |
+| `F2` / `Delete` | Rename focused card; delete focused or selected items (with confirmation) |
+| Context Menu / `Shift+F10` | Open the action menu for the focused card |
+| `Ctrl+Click` / `⌘+Click` | Toggle multi-selection (`Ctrl+A` / `⌘A` selects all in organize mode) |
+| `=` / `+` / `-` | Zoom cards in / out |
+| `Escape` / `?` | Close overlays or exit organize mode; open [Help](help.html) |
+
+## Permissions and Data
+
+| Permission | Purpose |
+| --- | --- |
+| `bookmarks` | Read, create, edit, move, and delete native Chrome bookmarks. |
+| `storage` | Store custom icons, cached site icon bytes, and display preferences locally. |
+| `tabs` | Open bookmarks in the current or background tab; read the active tab's title and URL when clicking the toolbar icon. |
+| `<all_urls>` | Fetch site icon declarations and image bytes in the background for HTTP(S) bookmarks on demand. |
+
+All preferences and icon caches stay on your device. Website icons are cached as local image bytes after the first fetch, so normal browsing makes no external network requests.
+
+## Learn More
+
+- **Guides** *(in Chinese)*: [Touch & Icon Guide](docs/touch-icon-guide.md) · [Brand & Visual Guide](docs/markpad-brand-visual-guide.md) · [Engineering Guide](docs/engineering-guide.md) · [Browser Compatibility](docs/browser-compatibility.md)
+- **In-app Help**: [help.html](help.html)
+- **Project Layout**: Entry [index.html](index.html) / [main.js](main.js) · Background worker [background.js](background.js) · Core modules [core/](core/) · UI components [components/](components/) · Tests [tests/](tests/) · Agent rules [AGENTS.md](AGENTS.md)
