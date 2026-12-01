@@ -12,7 +12,7 @@ Turn your Chrome bookmarks bar into a clean, touch-friendly card pad on every ne
 [![CI](https://github.com/XGWNJE/wenjeMarkPad/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![简体中文](https://img.shields.io/badge/lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-2563eb?style=flat-square)](README.md)
 
-[Preview](#preview) · [Quick Start](#quick-start) · [Shortcuts](#keyboard-shortcuts) · [Learn More](#learn-more)
+[Why MarkPad](#why-markpad) · [Features](#features) · [Quick Start](#quick-start) · [Shortcuts](#keyboard-shortcuts) · [Learn More](#learn-more)
 
 </div>
 
@@ -37,10 +37,11 @@ MarkPad replaces the new tab page with a grid of square cards. It supports **Chr
 
 ## Features
 
+- **Dual-mode storage & overwrite protection**: In the default **Chrome Sync** mode, a sync guard distinguishes your edits from external Chrome sync changes and freezes the baseline with a one-click restore banner if a batch overwrite occurs. Or switch to **Independent** mode to isolate bookmarks from Chrome sync, backed by rolling internal snapshots, local-folder auto-backup, JSON import/export, and optional WebDAV / private GitHub Gist sync.
 - **Single-tap open, built for mouse and touch**: Click or tap once to open a site (in the current tab or a background tab) or enter a folder. Short titles stay visible under every icon so you never have to guess.
 - **Drag-and-drop and batch organizing**: Cards shift smoothly as you drag; hover over a folder center for 350ms to drop inside, or drag toward the left/right edges to open the move panel and delete zone. The fixed toolbar also supports multi-select moves, in-folder reordering, and confirmed deletion.
-- **One-click toolbar bookmarking**: Click the MarkPad icon in Chrome's toolbar to save the active web or local file page straight to your bookmarks bar, with full-URL deduplication and instant badge feedback (`✓`, `=`, `!`, `?`).
-- **Dual built-in icon sets & Icon Studio**: Includes 88 website identities and 3 folder styles in both Brand Clay (default) and Colorful Flat. Unmatched sites fetch and cache icon bytes locally in the background, or you can upload PNG/APNG/GIF/JPG/WebP/SVG files and tune background fill and scale.
+- **One-click toolbar bookmarking**: Click the MarkPad icon in Chrome's toolbar to save the active web or local file page straight to the bookmarks bar of your active mode, with full-URL deduplication and instant badge feedback (`✓`, `=`, `!`, `?`).
+- **Dual built-in icon sets & Icon Studio**: Includes 88 website identities and 3 folder styles in both Brand Clay (default) and Colorful Flat. Unmatched sites fetch and cache icon bytes locally in the background, or you can upload PNG/APNG/GIF/JPG/WebP/SVG files and tune background fill and scale—kept intact across sync via URL/path fingerprints.
 - **Light/dark themes & flexible layout**: Switch between light and dark themes and fine-tune card size, squircle corner percentage, spacing, font family, and header opacity.
 
 ## Quick Start
@@ -58,7 +59,7 @@ MarkPad uses native ES modules and CSS—**no Node.js, no build step, and no run
 
 ### Run Tests
 
-Current version: `0.6.2` (defined in [manifest.json](manifest.json)). To run the automated behavior test suite locally (requires Node.js):
+Current version: `0.7.0` (defined in [manifest.json](manifest.json)). To run the automated behavior test suite locally (requires Node.js):
 
 ```bash
 npm test
@@ -90,7 +91,7 @@ Available on the new tab page (disabled while typing inside input fields):
 | `tabs` | Open bookmarks in the current or background tab; read the active tab's title and URL when clicking the toolbar icon. |
 | `<all_urls>` | Fetch site icon declarations and image bytes in the background for HTTP(S) bookmarks on demand. |
 
-All preferences and icon caches stay on your device. Website icons are cached as local image bytes after the first fetch, so normal browsing makes no external network requests.
+All preferences, internal snapshots, and icon caches stay on your device by default (site icons are cached as local image bytes after the first fetch, so normal browsing makes no external network requests). Remote connections happen only if you explicitly configure WebDAV or private GitHub Gist sync, and all backups and snapshots strip auth passwords and tokens automatically.
 
 ## Learn More
 
