@@ -16,6 +16,19 @@ function formatTime(iso) {
   }
 }
 
+const SNAPSHOT_REASON_LABELS = {
+  'before-mode-switch': '切换模式前',
+  'before-restore': '恢复快照前',
+  'before-chrome-restore': '还原到 Chrome 前',
+  'before-external-change': '外部变更前',
+  'before-pull-chrome': '拉取 Chrome 前',
+  'before-push-chrome': '推送 Chrome 前',
+  'before-import': '导入备份前',
+  'before-remote-pull': '拉取远程前',
+  manual: '手动快照',
+  init: '初始化'
+};
+
 export default class SyncUI {
   constructor() {
     this.trigger = document.getElementById('sync-trigger');
@@ -339,7 +352,8 @@ export default class SyncUI {
       const row = document.createElement('div');
       row.className = 'sync-snapshot-row';
       const label = document.createElement('span');
-      label.textContent = `${formatTime(snap.createdAt)} · ${snap.reason}`;
+      const reasonText = SNAPSHOT_REASON_LABELS[snap.reason] || snap.reason;
+      label.textContent = `${formatTime(snap.createdAt)} · ${reasonText}`;
       const btn = this._makeBtn('恢复', 'btn btn-secondary btn-sm', () => {
         this.openRestoreSelectionDialog(snap.payload, `恢复快照（${formatTime(snap.createdAt)}）`);
       });
