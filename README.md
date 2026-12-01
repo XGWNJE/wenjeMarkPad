@@ -6,7 +6,7 @@
 
 把 Chrome 书签栏变成顺手的方形卡片面板，鼠标和触控都能直接打开与整理。
 
-[![版本：0.6.2](https://img.shields.io/badge/version-0.6.2-2da44e)](manifest.json)
+[![版本：0.7.0](https://img.shields.io/badge/version-0.7.0-2da44e)](manifest.json)
 [![平台：桌面版 Chrome](https://img.shields.io/badge/platform-Chrome-2563eb?style=flat-square)](#快速开始)
 [![扩展格式：Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df?style=flat-square)](manifest.json)
 [![CI](https://github.com/XGWNJE/wenjeMarkPad/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
@@ -33,7 +33,7 @@
 
 平时攒了一堆常用网站，Chrome 顶部书签栏一长就折叠，层层点菜单又打断节奏；而每次新建标签页，往往只看到一片空白或无关推荐。
 
-MarkPad 直接接管新标签页，把你的原生书签铺成大卡片。**不另建独立书签库，也不用导入导出**——新建、重命名、移动和删除都会实时写回 Chrome 书签；换回原标签页时，你的书签依然完好无损。
+MarkPad 直接接管新标签页，把你的书签铺成大卡片。支持**跟 Chrome 同步**（带外部同步覆盖防护与历史快照）和**独立书签模式**（彻底隔离 Chrome 同步干扰），并支持本机备份文件夹自动落盘与 WebDAV / GitHub 私有 Gist 远程同步。
 
 ## 核心体验
 
@@ -58,7 +58,7 @@ MarkPad 采用原生 JavaScript 模块与 CSS，**无需 Node.js、无需构建�
 
 ### 运行测试
 
-当前版本：`0.6.2`，以 [manifest.json](manifest.json) 为准。如需运行本地自动化行为测试（需 Node.js）：
+当前版本：`0.7.0`，以 [manifest.json](manifest.json) 为准。如需运行本地自动化行为测试（需 Node.js）：
 
 ```bash
 npm test

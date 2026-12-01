@@ -14,6 +14,8 @@ import BookmarkStore from './core/BookmarkStore.js';
 import SettingsPanel from './components/SettingsPanel.js';
 import Toolbar from './components/Toolbar.js';
 import DeleteDialog from './components/DeleteDialog.js';
+import SyncManager from './core/sync/SyncManager.js';
+import SyncUI from './components/SyncUI.js';
 import { closeMenus } from './core/MenuInteraction.js';
 
 class App {
@@ -27,6 +29,7 @@ class App {
 
   async init() {
     await BookmarkStore.initStorage();
+    await SyncManager.init();
 
     // Chrome 账号书签模式下根文件夹 ID 动态分配，先解析再初始化导航
     const { bookmarkBar } = await BookmarkStore.getRootFolderIds();
@@ -45,6 +48,7 @@ class App {
     // 外观偏好直接映射到主题与卡片令牌。
     new SettingsPanel();
     new Toolbar(this.grid);
+    this.syncUI = new SyncUI();
     this.deleteDialog = new DeleteDialog(this.grid);
     this.hideDeleteConfirmation = () => this.deleteDialog.hide();
     renderIcons(document);
@@ -76,6 +80,7 @@ class App {
           else if (openDialog.id === 'move-dialog') this.moveDialog.hide();
           else if (openDialog.id === 'icon-studio') this.iconStudio.hide();
           else if (openDialog.id === 'delete-confirm-dialog') this.hideDeleteConfirmation?.();
+          else if (openDialog.id === 'sync-dialog') this.syncUI?.hideDialog();
           else if (openDialog.id === 'menu-panel') this.setMenuVisible(false);
           return;
         }
@@ -201,7 +206,7 @@ class App {
     for (const name of [
       'toolbar:newBookmark', 'toolbar:newFolder', 'card:editTitle', 'card:move',
       'iconStudio:open', 'iconStudio:openSiteBackground', 'card:requestDelete',
-      'card:dragstart', 'navigate', 'settings:open'
+      'card:dragstart', 'navigate', 'settings:open', 'sync:openDialog', 'sync:popoverOpen'
     ]) EventBus.on(name, () => closeMenus());
   }
 

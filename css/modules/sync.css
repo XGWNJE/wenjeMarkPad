@@ -1,0 +1,200 @@
+/* 同步状态按钮、快捷浮层、警示条与数据同步设置样式 */
+
+.sync-trigger-btn {
+  position: relative;
+}
+
+.sync-status-dot {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-success);
+  border: 1.5px solid var(--color-surface);
+  pointer-events: none;
+}
+
+.sync-status-dot[data-health="pending"] {
+  background: var(--color-info);
+}
+
+.sync-status-dot[data-health="warning"] {
+  background: var(--color-warning);
+}
+
+.sync-status-dot[data-health="danger"] {
+  background: var(--color-danger);
+}
+
+.sync-status-dot[data-health="offline"] {
+  background: var(--color-text-faint);
+}
+
+.sync-alert-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  margin: 0 var(--page-inset) var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-warning);
+  box-shadow: var(--shadow-popover);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.sync-alert-banner[hidden] {
+  display: none;
+}
+
+.sync-alert-icon {
+  display: inline-flex;
+  color: var(--color-warning);
+  flex-shrink: 0;
+}
+
+.sync-alert-text {
+  flex: 1 1 220px;
+}
+
+.sync-alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sync-popover {
+  position: fixed;
+  top: calc(var(--toolbar-row-height) - 6px);
+  right: var(--page-inset);
+  width: min(320px, calc(100vw - 24px));
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-popover);
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sync-popover.hidden,
+.sync-popover[hidden] {
+  display: none;
+}
+
+.sync-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.sync-badge {
+  font-size: var(--font-size-xs);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-soft);
+  color: var(--text-secondary);
+}
+
+.sync-badge[data-health="danger"] {
+  color: var(--color-danger);
+}
+
+.sync-badge[data-health="warning"] {
+  color: var(--color-warning);
+}
+
+.sync-popover-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.sync-popover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sync-hint,
+.sync-status-line {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.sync-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.sync-remote-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.sync-remote-fields[hidden] {
+  display: none;
+}
+
+.sync-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.sync-snapshots-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.sync-snapshot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.sync-empty {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.sync-restore-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sync-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: var(--font-size-xs);
+}

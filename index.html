@@ -41,6 +41,18 @@
               <span data-icon="square-check"></span>
             </button>
             <button
+              id="sync-trigger"
+              type="button"
+              class="toolbar-btn toolbar-icon-btn sync-trigger-btn"
+              aria-label="同步与备份状态"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              title="同步与备份状态"
+            >
+              <span id="sync-trigger-icon" data-icon="cloud"></span>
+              <span id="sync-status-dot" class="sync-status-dot" aria-hidden="true"></span>
+            </button>
+            <button
               id="more-trigger"
               type="button"
               class="toolbar-btn toolbar-icon-btn"
@@ -107,6 +119,11 @@
           <button id="organize-done" type="button" class="text-button">
             完成
           </button>
+        </div>
+        <div id="sync-alert-banner" class="sync-alert-banner" role="alert" hidden>
+          <span class="sync-alert-icon" data-icon="shield-alert"></span>
+          <span id="sync-alert-text" class="sync-alert-text"></span>
+          <div id="sync-alert-actions" class="sync-alert-actions"></div>
         </div>
       </header>
       <main class="content">
@@ -200,6 +217,17 @@
               tabindex="-1"
             >
               操作
+            </button>
+            <button
+              type="button"
+              class="menu-tab"
+              role="tab"
+              id="settings-tab-sync"
+              aria-selected="false"
+              aria-controls="settings-pane-sync"
+              tabindex="-1"
+            >
+              数据与同步
             </button>
           </div>
           <div class="menu-panel-content" id="settings-content">
@@ -398,6 +426,91 @@
                 <span data-icon="chevron-right"></span>
               </a>
             </div>
+            <div
+              id="settings-pane-sync"
+              class="menu-tab-panel"
+              role="tabpanel"
+              aria-labelledby="settings-tab-sync"
+              hidden
+            >
+              <div class="menu-section">
+                <div class="menu-section-label">书签存储模式</div>
+                <div class="menu-toggle-group" id="sync-mode-group">
+                  <button class="menu-toggle-btn" type="button" id="sync-mode-chrome" data-value="chrome">
+                    跟 Chrome 同步
+                  </button>
+                  <button class="menu-toggle-btn" type="button" id="sync-mode-independent" data-value="independent">
+                    独立模式
+                  </button>
+                </div>
+                <p class="sync-hint" id="sync-mode-hint">跟 Chrome 同步时受防覆盖护盾保护；独立模式完全隔离 Chrome 同步。</p>
+                <div class="sync-action-row" id="sync-chrome-manual-actions" hidden>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-pull-chrome">从 Chrome 拉取</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-push-chrome">推送到 Chrome</button>
+                </div>
+              </div>
+              <div class="menu-section">
+                <div class="menu-section-label">本机备份文件夹（防误卸载）</div>
+                <div class="sync-status-line" id="sync-local-folder-status">未绑定本机备份文件夹</div>
+                <div class="sync-action-row">
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-bind-folder">选择文件夹</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-reauth-folder" hidden>重新授权</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-backup-folder-now" hidden>立即备份</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-restore-folder" hidden>从文件夹恢复</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-unbind-folder" hidden>解绑</button>
+                </div>
+                <div class="sync-action-row">
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-export-json">导出备份文件</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-import-json">导入备份文件</button>
+                  <input type="file" id="sync-import-file" accept=".json,application/json" hidden />
+                </div>
+              </div>
+              <div class="menu-section">
+                <div class="menu-section-label">远程同步（WebDAV / GitHub Gist）</div>
+                <label class="menu-select-control">
+                  <span>同步方式</span>
+                  <select id="sync-remote-provider">
+                    <option value="none">不启用</option>
+                    <option value="webdav">WebDAV</option>
+                    <option value="gist">GitHub 私有 Gist</option>
+                  </select>
+                </label>
+                <div id="sync-webdav-fields" class="sync-remote-fields" hidden>
+                  <label class="sync-field">
+                    <span>WebDAV 地址</span>
+                    <input type="url" id="sync-webdav-url" class="form-input" placeholder="https://dav.example.com/markpad/" autocomplete="off" />
+                  </label>
+                  <label class="sync-field">
+                    <span>用户名</span>
+                    <input type="text" id="sync-webdav-user" class="form-input" autocomplete="off" />
+                  </label>
+                  <label class="sync-field">
+                    <span>密码 / 应用授权码</span>
+                    <input type="password" id="sync-webdav-pass" class="form-input" placeholder="输入密码" autocomplete="off" />
+                  </label>
+                </div>
+                <div id="sync-gist-fields" class="sync-remote-fields" hidden>
+                  <label class="sync-field">
+                    <span>GitHub Token（需 gist 权限）</span>
+                    <input type="password" id="sync-gist-token" class="form-input" placeholder="ghp_..." autocomplete="off" />
+                  </label>
+                  <label class="sync-field">
+                    <span>Gist ID（留空则自动创建私有 Gist）</span>
+                    <input type="text" id="sync-gist-id" class="form-input" placeholder="留空自动创建" autocomplete="off" />
+                  </label>
+                </div>
+                <div class="sync-action-row" id="sync-remote-actions" hidden>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-save">保存并测试</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-push">立即推送</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-pull">从远端拉取</button>
+                </div>
+                <div class="sync-status-line" id="sync-remote-status"></div>
+              </div>
+              <div class="menu-section">
+                <div class="menu-section-label">历史快照与外部变更</div>
+                <div id="sync-snapshots-list" class="sync-snapshots-list"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -506,6 +619,44 @@
               移动
             </button>
           </div>
+        </div>
+      </div>
+      <div
+        id="sync-popover"
+        class="sync-popover hidden"
+        role="dialog"
+        aria-label="同步与备份状态"
+        hidden
+      >
+        <div class="sync-popover-header">
+          <strong id="sync-popover-title">同步状态</strong>
+          <span id="sync-popover-badge" class="sync-badge">正常</span>
+        </div>
+        <div id="sync-popover-body" class="sync-popover-body"></div>
+        <div id="sync-popover-actions" class="sync-popover-actions"></div>
+      </div>
+      <div
+        id="sync-dialog"
+        class="dialog hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sync-dialog-title"
+      >
+        <div class="dialog-overlay"></div>
+        <div class="dialog-content">
+          <div class="dialog-header">
+            <h3 id="sync-dialog-title">同步确认</h3>
+            <button
+              class="dialog-close"
+              type="button"
+              id="sync-dialog-close"
+              aria-label="关闭"
+            >
+              <span data-icon="x"></span>
+            </button>
+          </div>
+          <div class="dialog-body" id="sync-dialog-body"></div>
+          <div class="dialog-footer" id="sync-dialog-footer"></div>
         </div>
       </div>
       <div

@@ -6,7 +6,7 @@
 
 Turn your Chrome bookmarks bar into a clean, touch-friendly card pad on every new tab.
 
-[![Version: 0.6.2](https://img.shields.io/badge/version-0.6.2-2da44e)](manifest.json)
+[![Version: 0.7.0](https://img.shields.io/badge/version-0.7.0-2da44e)](manifest.json)
 [![Platform: Desktop Chrome](https://img.shields.io/badge/platform-Chrome-2563eb?style=flat-square)](#quick-start)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df?style=flat-square)](manifest.json)
 [![CI](https://github.com/XGWNJE/wenjeMarkPad/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
@@ -33,7 +33,7 @@ Turn your Chrome bookmarks bar into a clean, touch-friendly card pad on every ne
 
 Once your Chrome bookmarks bar fills up, links spill into nested menus that break your flow—while the default new tab page sits mostly empty or cluttered with feeds you never asked for.
 
-MarkPad replaces the new tab page with a grid of square cards backed directly by your native Chrome bookmarks. **There is no separate bookmark database and nothing to import or sync**—creating, renaming, moving, and deleting cards updates Chrome's own bookmarks in real time.
+MarkPad replaces the new tab page with a grid of square cards. It supports **Chrome Sync mode** (with external overwrite protection and snapshots) as well as **Independent mode** (isolated from Chrome sync), plus automatic local-folder backup and WebDAV / private GitHub Gist remote sync.
 
 ## Features
 

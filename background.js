@@ -1,5 +1,6 @@
 import { discoverSiteIcons, fetchSiteIconData } from './core/icons/SiteIconDiscovery.js';
 import { createQuickBookmarkAction } from './core/QuickBookmark.js';
+import { createRemoteSyncAdapter } from './core/sync/RemoteSyncAdapter.js';
 
 /** Only our packaged new-tab document may talk to the website-icon endpoints. */
 function isOwnNewTab(runtime, sender) {
@@ -44,6 +45,40 @@ export function createSiteIconMessageHandler(runtime, discover = discoverSiteIco
 }
 
 chrome.runtime.onMessage.addListener(createSiteIconMessageHandler(chrome.runtime));
+
+const remoteSync = createRemoteSyncAdapter();
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  const type = message?.type;
+  if (!type || !type.startsWith('sync:remote-')) return false;
+  if (!isOwnNewTab(chrome.runtime, sender)) return false;
+
+  (async () => {
+    const stored = (await chrome.storage?.local?.get?.(['markpad_sync_config_v1', 'markpad_sync_secrets_v1'])) || {};
+    const config = message.config || stored.markpad_sync_config_v1 || {};
+    const secrets = message.secrets || stored.markpad_sync_secrets_v1 || {};
+
+    if (type === 'sync:remote-test') {
+      return await remoteSync.test(config, secrets);
+    }
+    if (type === 'sync:remote-check') {
+      return await remoteSync.check(config, secrets);
+    }
+    if (type === 'sync:remote-pull') {
+      return await remoteSync.pull(config, secrets);
+    }
+    if (type === 'sync:remote-push') {
+      return await remoteSync.push(config, secrets, {
+        payload: message.payload,
+        expectedRev: message.expectedRev || null,
+        force: Boolean(message.force)
+      });
+    }
+    return { ok: false, error: '未知远程同步指令' };
+  })()
+    .then(result => sendResponse(result))
+    .catch(err => sendResponse({ ok: false, error: err?.message || '远程同步失败' }));
+  return true;
+});
 
 const quickBookmark = createQuickBookmarkAction(chrome);
 chrome.action.onClicked.addListener(quickBookmark.handleClick);

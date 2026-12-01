@@ -73,6 +73,25 @@ class SettingsPanel {
     this.bindTransparencyControls();
     this.bindCardControls();
     this.applyCardPreferences();
+    EventBus.on('preferences:reloaded', () => this.reloadFromStorage());
+  }
+
+  reloadFromStorage() {
+    this.currentTheme = this.readChoice(this.themeKey, this.currentTheme, { light: true, dark: true });
+    this.currentHeaderOpacity = this.readPercent(this.headerOpacityKey, 94, 55, 100);
+    this.currentCardSize = this.readNumber(this.cardSizeKey, 88, this.cardSizeMin, this.cardSizeMax);
+    this.currentCardRadiusPercent = this.readCardRadiusPercent();
+    this.currentCardFontFamily = this.readChoice(this.cardFontFamilyKey, 'system', CARD_FONT_FAMILIES);
+    this.currentCardTitleSize = this.readNumber(this.cardTitleSizeKey, 14, 14, 20);
+    this.currentCardTitleTracking = this.readNumber(this.cardTitleTrackingKey, 0, -2, 8);
+    this.currentCardGap = this.readNumber(this.cardGapKey, 28, 8, 64);
+    this.currentOpenMode = this.readChoice(this.openModeKey, 'current', { new: true, current: true });
+    this.applyTheme(this.currentTheme);
+    this.applyTransparency();
+    this.applyOpenMode(this.currentOpenMode);
+    this.applyCardPreferences();
+    this.bindIconStyleControls();
+    EventBus.emit('icons:styleChanged');
   }
 
   readPercent(key, fallback, min, max) {
@@ -94,6 +113,7 @@ class SettingsPanel {
       if (!button || !group.contains(button) || !setIconStyle(button.dataset.value)) return;
       sync();
       EventBus.emit('icons:styleChanged');
+      EventBus.emit('preferences:changed', 'bookmarkIconStyle', button.dataset.value);
     });
     sync();
   }
@@ -192,6 +212,7 @@ class SettingsPanel {
     this.currentTheme = mode;
     localStorage.setItem(this.themeKey, mode);
     this.applyTheme(mode);
+    EventBus.emit('preferences:changed', this.themeKey, mode);
   }
 
   applyTheme(mode) {
@@ -214,6 +235,7 @@ class SettingsPanel {
       this.currentOpenMode = mode;
       localStorage.setItem(this.openModeKey, mode);
       this.applyOpenMode(mode);
+      EventBus.emit('preferences:changed', this.openModeKey, mode);
     });
   }
 
@@ -261,6 +283,7 @@ class SettingsPanel {
       localStorage.setItem(storageKey, String(next));
       sync(next);
       apply();
+      EventBus.emit('preferences:changed', storageKey, String(next));
     });
   }
 
@@ -313,6 +336,7 @@ class SettingsPanel {
         this.currentCardFontFamily = Object.hasOwn(CARD_FONT_FAMILIES, family.value) ? family.value : 'system';
         localStorage.setItem(this.cardFontFamilyKey, this.currentCardFontFamily);
         this.applyCardTypography();
+        EventBus.emit('preferences:changed', this.cardFontFamilyKey, this.currentCardFontFamily);
       });
     }
     this.bindTypographyRange({ input: size, value: sizeValue, current: () => this.currentCardTitleSize, set: next => { this.currentCardTitleSize = next; }, storageKey: this.cardTitleSizeKey, format: next => `${next}px` });
@@ -329,6 +353,7 @@ class SettingsPanel {
       localStorage.setItem(storageKey, String(next));
       sync(next);
       this.applyCardTypography();
+      EventBus.emit('preferences:changed', storageKey, String(next));
     });
   }
 
@@ -338,6 +363,7 @@ class SettingsPanel {
     document.documentElement.style.setProperty('--card-size', `${this.currentCardSize}px`);
     const value = document.getElementById('card-size-value');
     if (value) value.textContent = `${this.currentCardSize}px`;
+    EventBus.emit('preferences:changed', this.cardSizeKey, String(this.currentCardSize));
   }
 
   setCardRadius(percent) {
@@ -348,6 +374,7 @@ class SettingsPanel {
     if (input) input.value = String(this.currentCardRadiusPercent);
     if (value) value.textContent = `${this.currentCardRadiusPercent}%`;
     this.applyCardRadius();
+    EventBus.emit('preferences:changed', this.cardRadiusKey, String(this.currentCardRadiusPercent));
   }
 
   setCardGap(gap) {
@@ -356,6 +383,7 @@ class SettingsPanel {
     document.documentElement.style.setProperty('--card-gap', `${this.currentCardGap}px`);
     const value = document.getElementById('card-gap-value');
     if (value) value.textContent = `${this.currentCardGap}px`;
+    EventBus.emit('preferences:changed', this.cardGapKey, String(this.currentCardGap));
   }
 
   applyCardRadius() {

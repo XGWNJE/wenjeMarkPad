@@ -7,7 +7,7 @@ import { Element } from './helpers/grid-harness.mjs';
 import { getIconStyle, setIconStyle } from '../core/icons/IconStyle.js';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const pages = ['appearance', 'text', 'behavior'];
+const pages = ['appearance', 'text', 'behavior', 'sync'];
 
 class SettingsElement extends Element {
   get hidden() { return this.attributes.has('hidden'); }
@@ -166,9 +166,9 @@ test('icon style defaults to clay and switches without changing the color theme 
   assert.deepEqual(events, ['changed']);
 });
 
-test('settings group all existing controls into three linked panes while keeping header and tabs outside the scroll region', async () => {
+test('settings group all existing controls into four linked panes while keeping header and tabs outside the scroll region', async () => {
   const h = await setupSettings();
-  assert.deepEqual(pages.map(page => h.tab(page).textContent), ['外观', '文字', '操作']);
+  assert.deepEqual(pages.map(page => h.tab(page).textContent), ['外观', '文字', '操作', '数据与同步']);
   assert.equal(h.menu.getAttribute('role'), 'dialog');
   assert.equal(h.menu.getAttribute('aria-labelledby'), h.ids.get('settings-title').getAttribute('id'));
   assert.equal(h.menu.getAttribute('aria-modal'), 'true');
@@ -215,8 +215,8 @@ test('left/right arrows wrap and Home/End switch tabs with one focusable tab', a
   const h = await setupSettings();
   let current = 'appearance';
   for (const [key, expected] of [
-    ['ArrowRight', 'text'], ['ArrowRight', 'behavior'], ['ArrowRight', 'appearance'],
-    ['ArrowLeft', 'behavior'], ['Home', 'appearance'], ['End', 'behavior']
+    ['ArrowRight', 'text'], ['ArrowRight', 'behavior'], ['ArrowRight', 'sync'], ['ArrowRight', 'appearance'],
+    ['ArrowLeft', 'sync'], ['Home', 'appearance'], ['End', 'sync']
   ]) {
     const event = h.dispatch(h.tab(current), 'keydown', { key });
     assert.equal(event.defaultPrevented, true);

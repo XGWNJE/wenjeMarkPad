@@ -1,3 +1,6 @@
+import { appendQuickBookmarkToTree } from './sync/BookmarkTreeModel.js';
+import { INDEPENDENT_TREE_STORAGE_KEY } from './sync/IndependentBookmarkStore.js';
+
 export const QUICK_BOOKMARK_TITLE = 'MarkPad：点击添加当前页面到书签栏';
 
 const FEEDBACK = {
@@ -30,11 +33,26 @@ export function createQuickBookmarkAction(api) {
   }
 
   async function save(url, title) {
+    if (api.storage?.local) {
+      try {
+        const stored = await api.storage.local.get(['markpad_sync_config_v1', INDEPENDENT_TREE_STORAGE_KEY]);
+        if (stored?.markpad_sync_config_v1?.mode === 'independent') {
+          const result = appendQuickBookmarkToTree(stored[INDEPENDENT_TREE_STORAGE_KEY], title, url);
+          if (result.status === 'exists') return 'exists';
+          await api.storage.local.set({ [INDEPENDENT_TREE_STORAGE_KEY]: result.tree });
+          return 'created';
+        }
+      } catch {}
+    }
+
     const matches = await api.bookmarks.search({ url });
     if (matches.some(node => node.url === url)) return 'exists';
     const bar = findBookmarkBar(await api.bookmarks.getTree());
     if (!bar) throw new Error('No writable bookmark bar');
     await api.bookmarks.create({ parentId: bar.id, title, url });
+    if (api.storage?.local) {
+      api.storage.local.set({ markpad_last_quick_write_at: Date.now() }).catch?.(() => {});
+    }
     return 'created';
   }
 

@@ -6,10 +6,12 @@ import { resolveSiteIcon as resolveSiteIconResource } from './icons/SiteIconReso
 import { normalizeIconBackground } from './icons/IconBackground.js';
 
 const CUSTOM_ICON_STORAGE_KEY = 'custom_icon_cache';
+const CUSTOM_ICON_FINGERPRINT_KEY = 'custom_icon_fingerprints_v1';
 // v3 把网站图标的字节直接存成本地 data URL；v2 只存第三方 URL，每次渲染都要重新联网。
 const SITE_ICON_STORAGE_KEY = 'site_icon_cache_v3';
 const LEGACY_SITE_ICON_STORAGE_KEYS = ['site_icon_cache_v2'];
 const SITE_ICON_BACKGROUND_STORAGE_KEY = 'site_icon_background_cache_v1';
+const SITE_ICON_BG_FINGERPRINT_KEY = 'site_icon_background_fingerprints_v1';
 // 取不到图标时按失败原因退避重试：网络抖动只影响很短时间，站点图标本身不可用才拉长间隔。
 const SITE_ICON_RETRY_DELAYS = { unreachable: 2 * 60 * 1000, unreadable: 2 * 60 * 1000, unusable: 6 * 60 * 60 * 1000 };
 const SITE_ICON_FAILURE_KINDS = Object.freeze(Object.keys(SITE_ICON_RETRY_DELAYS));
@@ -35,7 +37,12 @@ class BookmarkStore {
     this.siteIconBackgroundStorageKey = SITE_ICON_BACKGROUND_STORAGE_KEY;
     // 用户自定义图标缓存
     this.customIconStorageKey = CUSTOM_ICON_STORAGE_KEY;
+    this.customIconFingerprintKey = CUSTOM_ICON_FINGERPRINT_KEY;
+    this.siteIconBgFingerprintKey = SITE_ICON_BG_FINGERPRINT_KEY;
     this.customIcons = null; // 延迟加载
+    this.customIconFingerprints = null;
+    this.siteIconBackgroundFingerprints = null;
+    this.syncBridge = null;
     this.storageInitialized = false;
     this.siteIconPending = new Map();
     this.siteIconEpochs = new Map();
@@ -47,13 +54,50 @@ class BookmarkStore {
     this.setupListeners();
   }
 
+  setSyncBridge(bridge) {
+    this.syncBridge = bridge || null;
+    this.invalidateCache();
+  }
+
+  _computeFingerprint(bookmark) {
+    if (!bookmark) return null;
+    if (bookmark.url) {
+      try {
+        const parsed = new URL(String(bookmark.url).trim());
+        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+          parsed.hash = '';
+          return `url:${parsed.href}`;
+        }
+        return `url:${parsed.href}`;
+      } catch {
+        const raw = String(bookmark.url).trim();
+        return raw ? `url:${raw}` : null;
+      }
+    }
+    const title = String(bookmark.title ?? '').trim().toLowerCase();
+    return title ? `folder:${title}` : null;
+  }
+
   async initStorage() {
     if (this.storageInitialized) return;
     await this._dropLegacySiteIcons();
     this.siteIcons = await this._loadSiteIconsFromStorage();
     this.siteIconBackgrounds = await this._loadMapFromStorage(this.siteIconBackgroundStorageKey);
     this.customIcons = await this._loadMapFromStorage(this.customIconStorageKey);
+    this.customIconFingerprints = await this._loadMapFromStorage(this.customIconFingerprintKey);
+    this.siteIconBackgroundFingerprints = await this._loadMapFromStorage(this.siteIconBgFingerprintKey);
     this.storageInitialized = true;
+
+    try {
+      chrome.storage?.onChanged?.addListener?.((changes, areaName) => {
+        if (areaName !== 'local') return;
+        if (changes?.markpad_independent_tree_v1 && this.syncBridge?.isIndependentMode?.()) {
+          this.syncBridge.independentStore?.invalidateCache?.();
+          this.invalidateCache();
+          EventBus.emit('created', { fromStorage: true });
+        }
+      });
+    } catch {}
   }
 
   /**
@@ -148,28 +192,38 @@ class BookmarkStore {
 
   setupListeners() {
     chrome.bookmarks.onCreated.addListener((_id, bookmark) => {
+      if (this.syncBridge?.isIndependentMode?.()) return;
       this.invalidateCache();
       EventBus.emit('created', bookmark);
+      this.syncBridge?.onChromeBookmarkEvent?.('created', bookmark);
     });
 
     chrome.bookmarks.onRemoved.addListener((id, removeInfo) => {
+      if (this.syncBridge?.isIndependentMode?.()) return;
       this.invalidateCache();
       EventBus.emit('removed', { id, ...removeInfo });
+      this.syncBridge?.onChromeBookmarkEvent?.('removed', { id, ...removeInfo });
     });
 
     chrome.bookmarks.onChanged.addListener((id, changeInfo) => {
+      if (this.syncBridge?.isIndependentMode?.()) return;
       this.invalidateCache();
       EventBus.emit('changed', { id, ...changeInfo });
+      this.syncBridge?.onChromeBookmarkEvent?.('changed', { id, ...changeInfo });
     });
 
     chrome.bookmarks.onMoved.addListener((id, moveInfo) => {
+      if (this.syncBridge?.isIndependentMode?.()) return;
       this.invalidateCache();
       EventBus.emit('moved', { id, ...moveInfo });
+      this.syncBridge?.onChromeBookmarkEvent?.('moved', { id, ...moveInfo });
     });
 
     chrome.bookmarks.onChildrenReordered.addListener((id, reorderInfo) => {
+      if (this.syncBridge?.isIndependentMode?.()) return;
       this.invalidateCache();
       EventBus.emit('childrenReordered', { id, ...reorderInfo });
+      this.syncBridge?.onChromeBookmarkEvent?.('childrenReordered', { id, ...reorderInfo });
     });
   }
 
@@ -185,6 +239,9 @@ class BookmarkStore {
    * 获取书签树
    */
   async getTree() {
+    if (this.syncBridge?.isIndependentMode?.()) {
+      return await this.syncBridge.independentStore.getTree();
+    }
     if (!this.tree) {
       const generation = this.cacheGeneration;
       const tree = await chrome.bookmarks.getTree();
@@ -219,6 +276,9 @@ class BookmarkStore {
    * Chrome 账号书签模式下永久文件夹 ID 不再固定为 1/2/3，必须从树动态解析
    */
   async getRootFolderIds() {
+    if (this.syncBridge?.isIndependentMode?.()) {
+      return await this.syncBridge.independentStore.getRootFolderIds();
+    }
     const tree = await this.getTree();
     const roots = tree[0]?.children || [];
     return {
@@ -232,6 +292,9 @@ class BookmarkStore {
    * @param {string} parentId - 父节点 ID
    */
   async getChildren(parentId) {
+    if (this.syncBridge?.isIndependentMode?.()) {
+      return await this.syncBridge.independentStore.getChildren(parentId);
+    }
     const cacheKey = `children:${parentId}`;
     if (this.cache.has(cacheKey)) {
       return this.cache.get(cacheKey);
@@ -285,24 +348,39 @@ class BookmarkStore {
    * @param {string} bookmarkId - 书签 ID
    * @param {string|object} iconData - 原始 SVG/图片，或包含纯色背景的图标记录
    */
-  setCustomIcon(bookmarkId, iconData) {
+  setCustomIcon(bookmarkId, iconData, bookmark = null) {
     this._loadCustomIcons();
     this.customIcons.set(bookmarkId, iconData);
     const obj = Object.fromEntries(this.customIcons);
     this._writeChromeStorageObject(this.customIconStorageKey, obj);
     this._writeLocalStorageObject(this.customIconStorageKey, obj);
+
+    const fp = this._computeFingerprint(bookmark);
+    if (fp) {
+      if (!this.customIconFingerprints) this.customIconFingerprints = new Map();
+      this.customIconFingerprints.set(fp, iconData);
+      this._writeChromeStorageObject(this.customIconFingerprintKey, Object.fromEntries(this.customIconFingerprints));
+    }
+    EventBus.emit('store:dataChanged', { kind: 'customIcon' });
   }
 
   /**
    * 移除书签自定义图标
    * @param {string} bookmarkId - 书签 ID
    */
-  removeCustomIcon(bookmarkId) {
+  removeCustomIcon(bookmarkId, bookmark = null) {
     this._loadCustomIcons();
     this.customIcons.delete(bookmarkId);
     const obj = Object.fromEntries(this.customIcons);
     this._writeChromeStorageObject(this.customIconStorageKey, obj);
     this._writeLocalStorageObject(this.customIconStorageKey, obj);
+
+    const fp = this._computeFingerprint(bookmark);
+    if (fp && this.customIconFingerprints) {
+      this.customIconFingerprints.delete(fp);
+      this._writeChromeStorageObject(this.customIconFingerprintKey, Object.fromEntries(this.customIconFingerprints));
+    }
+    EventBus.emit('store:dataChanged', { kind: 'customIcon' });
   }
 
   /**
@@ -310,9 +388,20 @@ class BookmarkStore {
    * @param {string} bookmarkId - 书签 ID
    * @returns {string|null} data URL 或 null
    */
-  getCustomIcon(bookmarkId) {
+  getCustomIcon(bookmarkId, bookmark = null) {
     this._loadCustomIcons();
-    return this.customIcons.get(bookmarkId) || null;
+    const direct = this.customIcons.get(bookmarkId);
+    if (direct) return direct;
+    const fp = this._computeFingerprint(bookmark);
+    if (fp && this.customIconFingerprints?.has(fp)) {
+      const recovered = this.customIconFingerprints.get(fp);
+      this.customIcons.set(bookmarkId, recovered);
+      const obj = Object.fromEntries(this.customIcons);
+      this._writeChromeStorageObject(this.customIconStorageKey, obj);
+      this._writeLocalStorageObject(this.customIconStorageKey, obj);
+      return recovered;
+    }
+    return null;
   }
 
   // ========== 网站声明图标缓存 ==========
@@ -456,16 +545,99 @@ class BookmarkStore {
     return normalizeIconBackground(this.siteIconBackgrounds.get(bookmarkId));
   }
 
-  setSiteIconBackground(bookmarkId, background) {
+  setSiteIconBackground(bookmarkId, background, bookmark = null) {
     if (!bookmarkId) return;
     this._loadSiteIconBackgrounds();
     const normalized = normalizeIconBackground(background);
+    const fp = this._computeFingerprint(bookmark);
     if (normalized.mode === 'raw' && normalized.scale === undefined) {
       this.siteIconBackgrounds.delete(bookmarkId);
+      if (fp && this.siteIconBackgroundFingerprints) {
+        this.siteIconBackgroundFingerprints.delete(fp);
+        this._writeChromeStorageObject(this.siteIconBgFingerprintKey, Object.fromEntries(this.siteIconBackgroundFingerprints));
+      }
     } else {
       this.siteIconBackgrounds.set(bookmarkId, normalized);
+      if (fp) {
+        if (!this.siteIconBackgroundFingerprints) this.siteIconBackgroundFingerprints = new Map();
+        this.siteIconBackgroundFingerprints.set(fp, normalized);
+        this._writeChromeStorageObject(this.siteIconBgFingerprintKey, Object.fromEntries(this.siteIconBackgroundFingerprints));
+      }
     }
     this._saveSiteIconBackgrounds();
+    EventBus.emit('store:dataChanged', { kind: 'siteIconBackground' });
+  }
+
+  reconcileIconsWithTree(rootNode) {
+    if (!rootNode) return;
+    this._loadCustomIcons();
+    this._loadSiteIconBackgrounds();
+    let customChanged = false;
+    let bgChanged = false;
+
+    const walk = (node) => {
+      if (!node) return;
+      if (node.id && node.id !== 'mp-root' && node.id !== '0') {
+        const fp = this._computeFingerprint(node);
+        if (fp) {
+          if (!this.customIcons.has(node.id) && this.customIconFingerprints?.has(fp)) {
+            this.customIcons.set(node.id, this.customIconFingerprints.get(fp));
+            customChanged = true;
+          }
+          if (!this.siteIconBackgrounds.has(node.id) && this.siteIconBackgroundFingerprints?.has(fp)) {
+            this.siteIconBackgrounds.set(node.id, this.siteIconBackgroundFingerprints.get(fp));
+            bgChanged = true;
+          }
+        }
+      }
+      if (Array.isArray(node.children)) node.children.forEach(walk);
+    };
+    walk(rootNode);
+
+    if (customChanged) {
+      const obj = Object.fromEntries(this.customIcons);
+      this._writeChromeStorageObject(this.customIconStorageKey, obj);
+      this._writeLocalStorageObject(this.customIconStorageKey, obj);
+    }
+    if (bgChanged) this._saveSiteIconBackgrounds();
+  }
+
+  exportIconData() {
+    this._loadCustomIcons();
+    this._loadSiteIcons();
+    this._loadSiteIconBackgrounds();
+    return {
+      customIcons: Object.fromEntries(this.customIcons || []),
+      customIconFingerprints: Object.fromEntries(this.customIconFingerprints || []),
+      siteIconBackgrounds: Object.fromEntries(this.siteIconBackgrounds || []),
+      siteIconBackgroundFingerprints: Object.fromEntries(this.siteIconBackgroundFingerprints || []),
+      siteIcons: Object.fromEntries(this.siteIcons || [])
+    };
+  }
+
+  importIconData(icons = {}) {
+    this._loadCustomIcons();
+    this._loadSiteIcons();
+    this._loadSiteIconBackgrounds();
+
+    this.customIcons = new Map(Object.entries(icons.customIcons || {}));
+    this.customIconFingerprints = new Map(Object.entries(icons.customIconFingerprints || {}));
+    this.siteIconBackgrounds = new Map(Object.entries(icons.siteIconBackgrounds || {}));
+    this.siteIconBackgroundFingerprints = new Map(Object.entries(icons.siteIconBackgroundFingerprints || {}));
+
+    const customObj = Object.fromEntries(this.customIcons);
+    this._writeChromeStorageObject(this.customIconStorageKey, customObj);
+    this._writeLocalStorageObject(this.customIconStorageKey, customObj);
+    this._writeChromeStorageObject(this.customIconFingerprintKey, Object.fromEntries(this.customIconFingerprints));
+    this._saveSiteIconBackgrounds();
+    this._writeChromeStorageObject(this.siteIconBgFingerprintKey, Object.fromEntries(this.siteIconBackgroundFingerprints));
+
+    if (icons.siteIcons && Object.keys(icons.siteIcons).length) {
+      for (const [k, v] of Object.entries(icons.siteIcons)) {
+        if (v?.model?.value) this.siteIcons.set(k, v);
+      }
+      this._flushSiteIcons();
+    }
   }
 
   clearSiteIcon(url) {
@@ -508,6 +680,14 @@ class BookmarkStore {
    * @param {string} [url] - 网址（无则为文件夹）
    */
   async create(parentId, title, url) {
+    if (this.syncBridge?.isIndependentMode?.()) {
+      const bookmark = await this.syncBridge.independentStore.create(parentId, title, url);
+      this.invalidateCache();
+      EventBus.emit('created', bookmark);
+      EventBus.emit('store:dataChanged', { kind: 'bookmark' });
+      return bookmark;
+    }
+    this.syncBridge?.beginLocalWrite?.();
     try {
       const bookmark = await chrome.bookmarks.create({
         parentId,
@@ -515,8 +695,10 @@ class BookmarkStore {
         ...(url && { url })
       });
       this.invalidateCache();
+      this.syncBridge?.endLocalWrite?.({ action: 'create', title, url, fingerprint: this._computeFingerprint({ title, url }) });
       return bookmark;
     } catch (err) {
+      this.syncBridge?.endLocalWrite?.(null);
       console.error('Create failed:', err);
       throw err;
     }
@@ -529,13 +711,23 @@ class BookmarkStore {
    * @param {string} [url] - 新网址
    */
   async update(id, title, url) {
+    if (this.syncBridge?.isIndependentMode?.()) {
+      const bookmark = await this.syncBridge.independentStore.update(id, title, url);
+      this.invalidateCache();
+      EventBus.emit('changed', { id, title, url });
+      EventBus.emit('store:dataChanged', { kind: 'bookmark' });
+      return bookmark;
+    }
+    this.syncBridge?.beginLocalWrite?.();
     try {
       const updateInfo = { title };
       if (url !== undefined) updateInfo.url = url;
       const bookmark = await chrome.bookmarks.update(id, updateInfo);
       this.invalidateCache();
+      this.syncBridge?.endLocalWrite?.({ action: 'update', title, url, fingerprint: this._computeFingerprint({ title, url }) });
       return bookmark;
     } catch (err) {
+      this.syncBridge?.endLocalWrite?.(null);
       console.error('Update failed:', err);
       throw err;
     }
@@ -548,13 +740,23 @@ class BookmarkStore {
    * @param {number} [index] - 新位置
    */
   async move(id, parentId, index) {
+    if (this.syncBridge?.isIndependentMode?.()) {
+      const { node, moveInfo } = await this.syncBridge.independentStore.move(id, parentId, index);
+      this.invalidateCache();
+      EventBus.emit('moved', { id, ...moveInfo });
+      EventBus.emit('store:dataChanged', { kind: 'bookmark' });
+      return node;
+    }
+    this.syncBridge?.beginLocalWrite?.();
     try {
       const moveInfo = { parentId };
       if (index !== undefined) moveInfo.index = index;
       const bookmark = await chrome.bookmarks.move(id, moveInfo);
       this.invalidateCache();
+      this.syncBridge?.endLocalWrite?.({ action: 'move', title: bookmark?.title, url: bookmark?.url });
       return bookmark;
     } catch (err) {
+      this.syncBridge?.endLocalWrite?.(null);
       console.error('Move failed:', err);
       throw err;
     }
@@ -566,6 +768,14 @@ class BookmarkStore {
    * @param {boolean} isFolder - 是否为文件夹
    */
   async remove(id, isFolder) {
+    if (this.syncBridge?.isIndependentMode?.()) {
+      const removeInfo = await this.syncBridge.independentStore.remove(id);
+      this.invalidateCache();
+      EventBus.emit('removed', { id, ...removeInfo });
+      EventBus.emit('store:dataChanged', { kind: 'bookmark' });
+      return;
+    }
+    this.syncBridge?.beginLocalWrite?.();
     try {
       if (isFolder) {
         await chrome.bookmarks.removeTree(id);
@@ -573,7 +783,9 @@ class BookmarkStore {
         await chrome.bookmarks.remove(id);
       }
       this.invalidateCache();
+      this.syncBridge?.endLocalWrite?.({ action: 'remove', id });
     } catch (err) {
+      this.syncBridge?.endLocalWrite?.(null);
       console.error('Remove failed:', err);
       throw err;
     }
@@ -584,6 +796,9 @@ class BookmarkStore {
    * @param {string} excludeId - 排除的节点 ID（不能移动到自身或子节点）
    */
   async getFolderTree(excludeId = null) {
+    if (this.syncBridge?.isIndependentMode?.()) {
+      return await this.syncBridge.independentStore.getFolderTree(excludeId);
+    }
     const tree = await this.getTree();
     const { other: otherBookmarksId } = await this.getRootFolderIds();
     const result = [];
