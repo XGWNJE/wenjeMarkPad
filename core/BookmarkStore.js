@@ -260,6 +260,31 @@ class BookmarkStore {
     return this.findNode(tree, nodeId);
   }
 
+  /**
+   * 批量获取节点（对齐 chrome.bookmarks.get 语义，补充独立模式下的 parentId 与 index）
+   * @param {string | string[]} idOrIds
+   */
+  async get(idOrIds) {
+    const ids = Array.isArray(idOrIds) ? idOrIds : [idOrIds];
+    if (!this.syncBridge?.isIndependentMode?.()) {
+      return await chrome.bookmarks.get(ids);
+    }
+    const tree = await this.getTree();
+    const byId = new Map();
+    const walk = (nodes, parentId = undefined) => {
+      nodes.forEach((node, index) => {
+        byId.set(String(node.id), {
+          ...node,
+          parentId: node.parentId ?? parentId,
+          index: node.index ?? index
+        });
+        if (node.children) walk(node.children, String(node.id));
+      });
+    };
+    walk(tree);
+    return ids.map(id => byId.get(String(id))).filter(Boolean);
+  }
+
   findNode(nodes, id) {
     for (const node of nodes) {
       if (node.id === id) return node;

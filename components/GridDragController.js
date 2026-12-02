@@ -155,7 +155,7 @@ export default class GridDragController {
         card.element.classList.add('drop-into');
         this.setLabel(card.element.getBoundingClientRect(), '移入文件夹');
         this.schedulePreview();
-      }, 350);
+      }, 180);
     } else {
       this.label?.remove();
     }

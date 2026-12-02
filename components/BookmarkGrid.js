@@ -208,7 +208,9 @@ class BookmarkGrid {
     const previousFolderId = this.currentFolderId;
     const previousOrder = [...this.cards.keys()];
     try {
-      const nodes = await chrome.bookmarks.get([draggedId, targetId]);
+      const nodes = typeof BookmarkStore.get === 'function'
+        ? await BookmarkStore.get([draggedId, targetId])
+        : await chrome.bookmarks.get([draggedId, targetId]);
       const source = nodes.find(node => node.id === draggedId);
       const target = nodes.find(node => node.id === targetId);
       const destination = getMoveDestination(source, target, action);

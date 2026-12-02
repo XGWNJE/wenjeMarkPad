@@ -4,7 +4,8 @@ import {
   appendQuickBookmarkToTree,
   diffBookmarkTrees,
   extractChromeBookmarkBarTree,
-  hashBookmarkTree
+  hashBookmarkTree,
+  moveInTree
 } from '../core/sync/BookmarkTreeModel.js';
 import { computeBookmarkFingerprint } from '../core/sync/BookmarkFingerprint.js';
 
@@ -64,4 +65,25 @@ test('appendQuickBookmarkToTree deduplicates by normalized URL', () => {
 test('computeBookmarkFingerprint normalizes URLs and folder paths', () => {
   assert.equal(computeBookmarkFingerprint({ title: 'Site', url: 'https://example.com/a#hash' }), 'url:https://example.com/a');
   assert.equal(computeBookmarkFingerprint({ title: 'Work' }, ['Root']), 'folder:root/work');
+});
+
+test('moveInTree compensates forward same-folder index and rejects moving folder into itself or descendant', () => {
+  const tree = {
+    id: 'mp-root',
+    title: '书签栏',
+    children: [
+      { id: 'f1', title: 'A', children: [{ id: 'f1-sub', title: 'Sub', children: [] }] },
+      { id: 'b1', title: 'B', url: 'https://b.example/' },
+      { id: 'f2', title: 'C', children: [] }
+    ]
+  };
+  const forward = moveInTree(tree, 'f1', 'mp-root', 2);
+  assert.deepEqual(forward.tree.children.map(c => c.id), ['b1', 'f1', 'f2']);
+
+  const intoFolder = moveInTree(forward.tree, 'f1', 'f2', undefined);
+  assert.deepEqual(intoFolder.tree.children.map(c => c.id), ['b1', 'f2']);
+  assert.deepEqual(intoFolder.tree.children[1].children.map(c => c.id), ['f1']);
+
+  assert.throws(() => moveInTree(tree, 'f1', 'f1', undefined), /自身或子文件夹/);
+  assert.throws(() => moveInTree(tree, 'f1', 'f1-sub', undefined), /自身或子文件夹/);
 });

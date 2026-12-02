@@ -74,8 +74,8 @@ test('folder hit testing uses horizontal edges and a bounded central entry zone'
   folder.rect.right = 100;
   const slots = [slot('A', -140, 0), folder, slot('B', 140, 0)];
   for (const [x, action, central] of [
-    [27.9, 'before', false], [28, 'before', true], [50, 'after', true],
-    [72, 'after', true], [72.1, 'after', false]
+    [17.9, 'before', false], [18, 'before', true], [50, 'after', true],
+    [82, 'after', true], [82.1, 'after', false]
   ]) {
     assert.deepEqual(hitTestSlots(slots, 'A', x, 60), { targetId: 'F', action, central });
   }

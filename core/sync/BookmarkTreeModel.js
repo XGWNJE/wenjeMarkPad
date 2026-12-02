@@ -356,14 +356,21 @@ export function moveInTree(tree, id, parentId, index) {
   if (!source) throw new Error('要移动的节点不存在');
   const targetParent = findNodeInTree(next, parentId);
   if (!targetParent || targetParent.url) throw new Error('目标文件夹不存在');
+  if (String(source.node.id) === String(targetParent.id) || findNodeInTree(source.node, targetParent.id)) {
+    throw new Error('不能将文件夹移动到自身或子文件夹中');
+  }
 
   const oldParentId = String(source.parent.id);
   const oldIndex = source.index;
+  let targetIndex = index === undefined ? undefined : Number(index);
+  if (targetIndex !== undefined && oldParentId === String(targetParent.id) && oldIndex < targetIndex) {
+    targetIndex -= 1;
+  }
   source.parent.children.splice(oldIndex, 1);
 
-  const boundedIndex = index === undefined
+  const boundedIndex = targetIndex === undefined
     ? targetParent.children.length
-    : Math.max(0, Math.min(targetParent.children.length, Number(index)));
+    : Math.max(0, Math.min(targetParent.children.length, targetIndex));
   targetParent.children.splice(boundedIndex, 0, source.node);
 
   return {

@@ -178,11 +178,11 @@ test('fixed slots keep the target stable while neighbors preview a new order and
   h.assertIdle();
 });
 
-test('folder center needs a continuous 350 ms dwell before into becomes available', async () => {
+test('folder center needs a continuous 180 ms dwell before into becomes available', async () => {
   const h = await setup();
   h.begin();
   await h.document.fire('dragover', h.event('F'));
-  await h.advance(349);
+  await h.advance(179);
   assert.equal(h.cards.get('F').element.classList.contains('drop-pending'), true);
   assert.notEqual(h.controller.session.candidate.action, 'into');
   assert.equal(h.overlays('.grid-drop-placeholder').length, 0);
@@ -225,7 +225,7 @@ test('dropping in a folder center before its dwell finishes cancels without a mo
   const h = await setup();
   h.begin();
   await h.document.fire('dragover', h.event('F'));
-  await h.advance(349);
+  await h.advance(179);
   await h.document.fire('drop', h.event('F'));
   await h.advance(1000);
   assert.equal(h.moves.length, 0);
@@ -236,9 +236,9 @@ test('crossing a folder center then leaving revokes its dwell and restores the i
   const h = await setup();
   h.begin();
   await h.document.fire('dragover', h.event('F'));
-  await h.advance(200);
+  await h.advance(100);
   await h.document.fire('dragover', h.event('F', 0.9));
-  await h.advance(200);
+  await h.advance(100);
   assert.equal(h.cards.get('F').element.classList.contains('drop-pending'), false);
   assert.equal(h.cards.get('F').element.classList.contains('drop-into'), false);
   assert.equal(h.overlays('.grid-drop-label').length, 0);
@@ -254,12 +254,12 @@ test('leaving a ready folder center clears into and requires a fresh full dwell 
   const h = await setup();
   h.begin();
   await h.document.fire('dragover', h.event('F'));
-  await h.advance(350);
+  await h.advance(180);
   await h.document.fire('dragover', h.event('F', 0.05));
   await h.advance(16);
   assert.equal(h.cards.get('F').element.classList.contains('drop-into'), false);
   await h.document.fire('dragover', h.event('F'));
-  await h.advance(349);
+  await h.advance(179);
   assert.notEqual(h.controller.session.candidate.action, 'into');
   await h.document.fire('drop', h.event('F'));
   await h.advance(500);

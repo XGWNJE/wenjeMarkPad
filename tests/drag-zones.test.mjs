@@ -170,7 +170,7 @@ test('the delete zone appears on the first edge dragover while the folder panel 
   assert.equal(h.remove.classList.contains('visible'), true);
   assert.equal(h.move.classList.contains('visible'), false);
   h.document.fire('dragover', h.event(h.document, 10, 436));
-  h.advance(179);
+  h.advance(69);
   assert.equal(h.move.classList.contains('visible'), false);
   assert.equal(h.remove.classList.contains('visible'), false);
   h.advance(1);

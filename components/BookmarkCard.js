@@ -351,6 +351,10 @@ class BookmarkCard {
       this.cancelLongPress();
       this.closeContextMenu();
       this.element.classList.add('is-dragging');
+      try {
+        e.dataTransfer.clearData('text/uri-list');
+        e.dataTransfer.clearData('text/html');
+      } catch {}
       e.dataTransfer.setData('text/plain', this.data.id);
       e.dataTransfer.effectAllowed = 'move';
       EventBus.emit('card:dragstart', { id: this.data.id, isFolder: this.isFolder });

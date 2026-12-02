@@ -36,6 +36,6 @@ export function hitTestSlots(slots, sourceId, x, y) {
   const { rect } = nearest;
   if (nearest.id === sourceId) return null;
   const ratio = (x - rect.left) / rect.width;
-  const central = nearest.isFolder && ratio >= 0.28 && ratio <= 0.72 && y >= rect.top && y <= rect.bottom;
+  const central = nearest.isFolder && ratio >= 0.18 && ratio <= 0.82 && y >= rect.top && y <= rect.bottom;
   return { targetId: nearest.id, action: ratio < 0.5 ? 'before' : 'after', central };
 }

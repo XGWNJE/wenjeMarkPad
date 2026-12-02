@@ -239,9 +239,9 @@ class App {
     let activeDragIsFolder = false;
 
     // 触发区宽度阈值（占视口百分比）
-    const EDGE_RATIO = 0.12;
-    const EDGE_DELAY = 180;
-    const EXIT_MARGIN = 24;
+    const EDGE_RATIO = 0.18;
+    const EDGE_DELAY = 70;
+    const EXIT_MARGIN = 36;
     let edgeTimer = null;
     let pendingEdge = null;
     // 本次拖拽是否被主动取消（Escape、失焦、切换页面）：取消后松手不再补投放。
@@ -304,6 +304,11 @@ class App {
     // ── 全局 dragover：检测是否进入边缘区域 ──
     document.addEventListener('dragover', (e) => {
       if (!activeDragId) return;
+      // 内部卡片拖拽全程阻止浏览器默认投放，防止拖到窗口左右边缘触发浏览器拆屏/打开链接
+      e.preventDefault();
+      if (e.dataTransfer && !movePanel.contains(e.target) && !deleteZone.contains(e.target)) {
+        e.dataTransfer.dropEffect = 'move';
+      }
       const x = e.clientX;
       const w = window.innerWidth;
 
@@ -338,6 +343,11 @@ class App {
         if (activeDragId !== requestedId) return;
         this._showMovePanel(movePanel, folderTree, requestedId);
       }, EDGE_DELAY);
+    });
+
+    // 冒泡兜底：防止落到非目标空白边缘时浏览器接管链接拆屏或跳转
+    document.addEventListener('drop', (e) => {
+      if (activeDragId) e.preventDefault();
     });
 
     // ── 右侧删除区域 dragover/dragleave/drop ──
