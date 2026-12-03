@@ -31,7 +31,7 @@ const examples = [
 ];
 
 function installFixture(examples) {
-  const defaults = { themeMode: 'dark', bookmarkIconStyle: 'clay', cardSize: '88', cardGap: '28', cardRadiusPercent: '32', cardFontFamily: 'system', cardTitleSize: '14', cardTitleTracking: '0', headerOpacity: '94' };
+  const defaults = { themeMode: 'dark', useBuiltinIcons: 'on', cardTransparent: 'off', cardSize: '88', cardGap: '28', cardRadiusPercent: '32', cardFontFamily: 'system', cardTitleSize: '14', cardTitleTracking: '0', headerOpacity: '94' };
   for (const [key, value] of Object.entries(defaults)) localStorage.setItem(key, value);
   // Reset icon overrides on this local sample origin so screenshots use the bundled assets.
   for (const key of ['custom_icon_cache', 'site_icon_background_cache_v1']) localStorage.setItem(key, '{}');
