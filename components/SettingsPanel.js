@@ -1,5 +1,5 @@
 import EventBus from '../core/EventBus.js';
-import { getIconStyle, setIconStyle } from '../core/icons/IconStyle.js';
+import { BUILTIN_ICON_MATCHING_KEY, isBuiltinIconMatchingEnabled, setBuiltinIconMatchingEnabled } from '../core/icons/IconStyle.js';
 
 const CARD_FONT_FAMILIES = Object.freeze({
   system: '"Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif',
@@ -68,7 +68,7 @@ class SettingsPanel {
     this.applyTransparency();
     this.bindPanelControls();
     this.bindThemeControls(themeGroup);
-    this.bindIconStyleControls();
+    this.bindBuiltinIconControls();
     this.bindOpenModeControls();
     this.bindTransparencyControls();
     this.bindCardControls();
@@ -90,7 +90,7 @@ class SettingsPanel {
     this.applyTransparency();
     this.applyOpenMode(this.currentOpenMode);
     this.applyCardPreferences();
-    this.bindIconStyleControls();
+    this.syncBuiltinIconControls();
     EventBus.emit('icons:styleChanged');
   }
 
@@ -100,22 +100,29 @@ class SettingsPanel {
     return Math.min(max, Math.max(min, value));
   }
 
-  bindIconStyleControls() {
-    const group = document.getElementById('icon-style-group');
+  syncBuiltinIconControls() {
+    const group = document.getElementById('builtin-icons-group');
     if (!group) return;
-    const sync = () => group.querySelectorAll('[data-value]').forEach(button => {
-      const active = button.dataset.value === getIconStyle();
+    const current = isBuiltinIconMatchingEnabled() ? 'on' : 'off';
+    group.querySelectorAll('[data-value]').forEach(button => {
+      const active = button.dataset.value === current;
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
     });
+  }
+
+  bindBuiltinIconControls() {
+    const group = document.getElementById('builtin-icons-group');
+    if (!group) return;
     group.addEventListener('click', event => {
       const button = event.target.closest('[data-value]');
-      if (!button || !group.contains(button) || !setIconStyle(button.dataset.value)) return;
-      sync();
+      const value = button?.dataset.value;
+      if (!button || !group.contains(button) || !setBuiltinIconMatchingEnabled(value)) return;
+      this.syncBuiltinIconControls();
       EventBus.emit('icons:styleChanged');
-      EventBus.emit('preferences:changed', 'bookmarkIconStyle', button.dataset.value);
+      EventBus.emit('preferences:changed', BUILTIN_ICON_MATCHING_KEY, value);
     });
-    sync();
+    this.syncBuiltinIconControls();
   }
 
   readNumber(key, fallback, min, max) {

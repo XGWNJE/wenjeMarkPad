@@ -6,7 +6,7 @@
 
 把 Chrome 书签栏变成顺手的方形卡片面板，鼠标和触控都能直接打开与整理。
 
-[![版本：0.7.2](https://img.shields.io/badge/version-0.7.2-2da44e)](manifest.json)
+[![版本：0.8.0](https://img.shields.io/badge/version-0.8.0-2da44e)](manifest.json)
 [![平台：桌面版 Chrome](https://img.shields.io/badge/platform-Chrome-2563eb?style=flat-square)](#快速开始)
 [![扩展格式：Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df?style=flat-square)](manifest.json)
 [![CI](https://github.com/XGWNJE/wenjeMarkPad/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
@@ -41,7 +41,7 @@ MarkPad 直接接管新标签页，把你的书签铺成大卡片。支持**跟 
 - **即点即开，鼠标触控都顺手**：普通模式点击或轻触一次直接打开（支持当前页或后台新标签页），整理模式切换选中；卡片下方始终显示短标题，无需悬停盲猜。
 - **拖拽与批量整理**：鼠标拖动时邻卡自动让位，停在文件夹中央 180ms 即可松手移入；拖向左右两侧边缘呼出移动面板和确认删除区。顶部固定入口也支持多选移动、同目录排序与确认删除。
 - **工具栏一键收藏**：点击 Chrome 工具栏上的 MarkPad 图标，直接把当前网页或本地文件页添加到当前模式对应的书签栏；按完整 URL 查重，并用 `✓` / `=` / `!` / `?` 徽标给出即时反馈。
-- **双套内置图标与图标工坊**：内置 88 类网站与 3 类文件夹图标（默认「品牌软陶」，可一键切换「彩色扁平」），名称未命中时后台按需抓取网站图标并把字节缓存在本地；也支持上传 PNG/APNG/GIF/JPG/WebP/SVG 或复制提示词生成后自定义背景与缩放，图标配置随 URL / 路径双重指纹保留。
+- **内置扁平图标与图标工坊**：内置 88 类网站与 3 类文件夹彩色扁平 SVG 图标，支持在设置中切换「优先内置」或「仅网站图标」（关闭自动匹配时保留已手动挑选的图标）；未命中时后台按需抓取网站图标并把字节缓存在本地；也支持上传 PNG/APNG/GIF/JPG/WebP/SVG 或复制提示词生成后自定义背景与缩放，图标配置随 URL / 路径双重指纹保留。
 - **浅深主题与精细排版**：提供浅色／深色双主题，可无级调节卡片尺寸、连续圆角比例、间距、字体与顶部栏透明度，在窄窗和触屏下自动适应。
 
 ## 快速开始
@@ -59,7 +59,7 @@ MarkPad 采用原生 JavaScript 模块与 CSS，**无需 Node.js、无需构建�
 
 ### 运行测试
 
-当前版本：`0.7.2`，以 [manifest.json](manifest.json) 为准。如需运行本地自动化行为测试（需 Node.js）：
+当前版本：`0.8.0`，以 [manifest.json](manifest.json) 为准。如需运行本地自动化行为测试（需 Node.js）：
 
 ```bash
 npm test

@@ -6,7 +6,7 @@
 
 Turn your Chrome bookmarks bar into a clean, touch-friendly card pad on every new tab.
 
-[![Version: 0.7.2](https://img.shields.io/badge/version-0.7.2-2da44e)](manifest.json)
+[![Version: 0.8.0](https://img.shields.io/badge/version-0.8.0-2da44e)](manifest.json)
 [![Platform: Desktop Chrome](https://img.shields.io/badge/platform-Chrome-2563eb?style=flat-square)](#quick-start)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df?style=flat-square)](manifest.json)
 [![CI](https://github.com/XGWNJE/wenjeMarkPad/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
@@ -41,7 +41,7 @@ MarkPad replaces the new tab page with a grid of square cards. It supports **Chr
 - **Single-tap open, built for mouse and touch**: Click or tap once to open a site (in the current tab or a background tab) or enter a folder. Short titles stay visible under every icon so you never have to guess.
 - **Drag-and-drop and batch organizing**: Cards shift smoothly as you drag; hover over a folder center for 180ms to drop inside, or drag toward the left/right edges to open the move panel and delete zone. The fixed toolbar also supports multi-select moves, in-folder reordering, and confirmed deletion.
 - **One-click toolbar bookmarking**: Click the MarkPad icon in Chrome's toolbar to save the active web or local file page straight to the bookmarks bar of your active mode, with full-URL deduplication and instant badge feedback (`✓`, `=`, `!`, `?`).
-- **Dual built-in icon sets & Icon Studio**: Includes 88 website identities and 3 folder styles in both Brand Clay (default) and Colorful Flat. Unmatched sites fetch and cache icon bytes locally in the background, or you can upload PNG/APNG/GIF/JPG/WebP/SVG files and tune background fill and scale—kept intact across sync via URL/path fingerprints.
+- **Built-in flat icons & Icon Studio**: Includes 88 website identities and 3 folder icons as clean colorful flat SVGs, with a Settings toggle to switch between **Built-in First** and **Site Icons Only** (disabling auto-matching while keeping manually chosen icons). Unmatched sites fetch and cache icon bytes locally in the background, or you can upload PNG/APNG/GIF/JPG/WebP/SVG files and tune background fill and scale—kept intact across sync via URL/path fingerprints.
 - **Light/dark themes & flexible layout**: Switch between light and dark themes and fine-tune card size, squircle corner percentage, spacing, font family, and header opacity.
 
 ## Quick Start
@@ -59,7 +59,7 @@ MarkPad uses native ES modules and CSS—**no Node.js, no build step, and no run
 
 ### Run Tests
 
-Current version: `0.7.2` (defined in [manifest.json](manifest.json)). To run the automated behavior test suite locally (requires Node.js):
+Current version: `0.8.0` (defined in [manifest.json](manifest.json)). To run the automated behavior test suite locally (requires Node.js):
 
 ```bash
 npm test

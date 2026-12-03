@@ -11,18 +11,17 @@ import {
   searchLibraryIcons
 } from '../core/icons/IconLibraryProvider.js';
 
-test('both icon styles cover the reviewed website and folder catalog', () => {
+test('flat icon library covers the reviewed website and folder catalog', () => {
   assert.equal(CURATED_ICONS.length, 91);
   assert.equal(iconLibraryStats.count, 91);
   assert.equal(new Set(CURATED_ICONS.map(icon => icon.id)).size, 91);
   assert.equal(CURATED_ICONS.filter(icon => icon.kind === 'website').length, 88);
   for (const item of CURATED_ICONS) {
-    const clay = getLibraryIconById(item.id, { style: 'clay' });
-    const flat = getLibraryIconById(item.id, { style: 'flat' });
-    assert.equal(clay.type, 'image');
-    assert.ok(clay.value.endsWith(`/clay/${item.id}.png`));
+    const flat = getLibraryIconById(item.id);
+    assert.equal(flat.type, 'image');
+    assert.equal(flat.style, 'flat');
     assert.ok(flat.value.endsWith(`/flat/${item.id}.svg`));
-    assert.equal(clay.fallbackValue, flat.value);
+    assert.equal(flat.fallbackValue, undefined);
   }
   assert.equal(searchLibraryIcons('github')[0].id, 'github');
 });

@@ -1,5 +1,4 @@
 import { BUILTIN_ICON_CATALOG } from './BuiltinIconCatalog.js';
-import { getIconStyle } from './IconStyle.js';
 
 export const CURATED_ICONS = BUILTIN_ICON_CATALOG;
 export const ICON_MATCHER_VERSION = '2026-10-20-curated-title-only-v2';
@@ -29,8 +28,7 @@ function matchingIcons(icons, title) {
     .sort((a, b) => normalizedTitle.indexOf(normalize(a.term)) - normalizedTitle.indexOf(normalize(b.term)) || normalize(b.term).length - normalize(a.term).length);
 }
 
-function toCandidate(icon, matchedTerm, style = getIconStyle()) {
-  const selectedStyle = style === 'flat' ? 'flat' : 'clay';
+function toCandidate(icon, matchedTerm) {
   const flatValue = new URL(`../../assets/bookmark-icons/flat/${icon.id}.svg`, import.meta.url).href;
   return {
     id: icon.id,
@@ -38,9 +36,8 @@ function toCandidate(icon, matchedTerm, style = getIconStyle()) {
     title: icon.title,
     type: icon.svg ? 'svg' : 'image',
     svg: icon.svg,
-    value: icon.svg || (selectedStyle === 'flat' ? flatValue : new URL(`../../assets/bookmark-icons/clay/${icon.id}.png`, import.meta.url).href),
-    fallbackValue: !icon.svg && selectedStyle === 'clay' ? flatValue : undefined,
-    style: selectedStyle,
+    value: icon.svg || flatValue,
+    style: 'flat',
     kind: icon.kind,
     initialOnly: Boolean(icon.initialOnly),
     source: 'curated-library',

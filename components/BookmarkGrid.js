@@ -77,7 +77,15 @@ class BookmarkGrid {
     EventBus.on('icons:styleChanged', () => {
       for (const card of this.cards.values()) {
         const local = resolveBookmarkIcon(card.data, { storage: BookmarkStore });
-        if (local) card.updateIcon(local);
+        if (local) {
+          card.updateIcon(local);
+        } else if (card.data.url) {
+          const siteIcon = BookmarkStore.getSiteIcon?.(card.data.url) ?? null;
+          card.updateIcon(siteIcon);
+          if (!siteIcon) card.resolveSiteIconWhenVisible?.();
+        } else {
+          card.updateIcon(null);
+        }
       }
     });
 

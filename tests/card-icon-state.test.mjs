@@ -134,10 +134,10 @@ test('late errors from a replaced icon never clear the icon that is displayed no
   assert.deepEqual(demoted, []);
 });
 
-test('a bundled clay PNG loading failure falls back to the same flat icon', () => {
+test('a built-in flat SVG loading failure falls back to explicit fallbackValue if provided', () => {
   const { icon, classes, card } = prepare();
-  const value = 'https://extension.test/clay/github.png';
-  const fallbackValue = 'https://extension.test/flat/github.svg';
+  const value = 'https://extension.test/flat/github.svg';
+  const fallbackValue = 'https://extension.test/flat/fallback.svg';
   card.updateIcon({ type: 'image', value, fallbackValue, source: 'curated-library' });
   assert.equal(icon.style.background, 'var(--color-builtin-icon-bg)');
   icon.image.dispatch('error');
@@ -145,12 +145,12 @@ test('a bundled clay PNG loading failure falls back to the same flat icon', () =
   assert.equal(classes.has('iconless'), false);
 });
 
-test('removing a folder override restores its named built-in rather than the generic folder', () => {
+test('removing a folder override restores its named built-in flat icon rather than the generic folder', () => {
   const { icon, classes, card } = prepare();
   card.isFolder = true;
   card.data = { id: 'folder-1', title: '长期留存' };
   card.updateIcon(null);
-  assert.ok(icon.image.src.endsWith('/clay/archive.png'));
+  assert.ok(icon.image.src.endsWith('/flat/archive.svg'));
   assert.equal(classes.has('icon:folder-default'), false);
 });
 
@@ -159,7 +159,7 @@ test('renaming a named folder immediately updates its built-in identity', async 
   card.isFolder = true;
   card.data = { id: 'folder-1', title: '长期留存' };
   await card.update({ title: '分享', childCount: 0 });
-  assert.ok(icon.image.src.endsWith('/clay/share.png'));
+  assert.ok(icon.image.src.endsWith('/flat/share.svg'));
 });
 
 test('renaming a named folder to an ordinary name restores the default theme background', async () => {

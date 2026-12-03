@@ -181,7 +181,7 @@ class IconStudio {
   }
 
   updatePrompt() {
-    this.dialog.querySelector('.icon-prompt-text').value = buildIconPrompt(this.selectedIcon?.title || this.bookmark.title, undefined, this.bookmark.url ? 'website' : 'folder');
+    this.dialog.querySelector('.icon-prompt-text').value = buildIconPrompt(this.selectedIcon?.title || this.bookmark.title, this.bookmark.url ? 'website' : 'folder');
   }
 
   async handleUpload(event) {

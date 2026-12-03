@@ -1,4 +1,5 @@
 import { findLibraryIcon, getLibraryIconById, ICON_MATCHER_VERSION } from './IconLibraryProvider.js';
+import { isBuiltinIconMatchingEnabled } from './IconStyle.js';
 import { isSvgRaw } from './IconSanitizer.js';
 import { normalizeIconBackground } from './IconBackground.js';
 import { normalizeIconScale } from './IconUploadProcessor.js';
@@ -53,6 +54,9 @@ export function resolveBookmarkIcon(bookmark, options = {}) {
     const customIcon = customIconToModel(record);
     if (customIcon) return customIcon;
   }
+
+  const allowAutoMatch = options.useBuiltinIcons ?? isBuiltinIconMatchingEnabled(options.preferenceStorage);
+  if (!allowAutoMatch) return null;
 
   const libraryIcon = libraryLookup(bookmark, { ...options, kind: bookmark?.url ? 'website' : 'folder' });
   return libraryIcon ? libraryIconToModel(libraryIcon) : null;

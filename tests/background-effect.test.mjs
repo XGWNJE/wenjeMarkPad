@@ -60,6 +60,9 @@ async function setupSettings(legacy = {}, { reducedMotion = false } = {}) {
   const context = vm.createContext({
     window, document, localStorage, console, requestAnimationFrame, cancelAnimationFrame,
     ResizeObserver: Observer, IntersectionObserver: Observer,
+    BUILTIN_ICON_MATCHING_KEY: 'useBuiltinIcons',
+    isBuiltinIconMatchingEnabled: () => stored.get('useBuiltinIcons') !== 'off',
+    setBuiltinIconMatchingEnabled: value => { stored.set('useBuiltinIcons', String(value)); return true; },
     setTimeout() { activity.timers++; return 1; }, clearTimeout() {}
   });
   vm.runInContext(`globalThis.EventBus = (() => { ${busSource.replace('export default new EventBus();', 'return new EventBus();')} })()`, context);
