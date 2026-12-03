@@ -6,7 +6,7 @@
 
 Turn your Chrome bookmarks bar into a clean, touch-friendly card pad on every new tab.
 
-[![Version: 0.11.0](https://img.shields.io/badge/version-0.11.0-2da44e)](manifest.json)
+[![Version: 0.11.0](https://img.shields.io/badge/version-0.11.0-2da44e?style=flat-square)](manifest.json)
 [![Platform: Desktop Chrome](https://img.shields.io/badge/platform-Chrome-2563eb?style=flat-square)](#quick-start)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df?style=flat-square)](manifest.json)
 [![CI](https://github.com/XGWNJE/wenjeMarkPad/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
@@ -15,36 +15,6 @@ Turn your Chrome bookmarks bar into a clean, touch-friendly card pad on every ne
 [Why MarkPad](#why-markpad) · [Features](#features) · [Quick Start](#quick-start) · [Shortcuts](#keyboard-shortcuts) · [Learn More](#learn-more)
 
 </div>
-
-![MarkPad dark mode: colorful flat icons, continuous rounded corners, persistent labels, and bottom Dock](assets/readme/markpad-dark-preview.png)
-
-> Dark mode · Colorful flat icons (default 32% continuous corners, persistent labels, and bottom-centered frosted-glass Dock). Captured from the live UI using public sample bookmarks; theme, transparent card background, and icon matching can be switched independently.
-
-<details>
-<summary>View light mode and Icon Studio previews</summary>
-
-![MarkPad light mode: colorful flat icons and continuous rounded corners](assets/readme/markpad-light-preview.png)
-
-![Icon Studio: editing an icon and previewing background fill and scale](assets/readme/markpad-icon-studio.png)
-
-</details>
-
-## Why MarkPad
-
-Once your Chrome bookmarks bar fills up, links spill into nested menus that break your flow—while the default new tab page sits mostly empty or cluttered with feeds you never asked for.
-
-MarkPad replaces the new tab page with a grid of square cards. It supports **Chrome Sync mode** (with external overwrite protection and snapshots) as well as **Independent mode** (automatically enabled when a browser cannot access or align native bookmarks). With the lightweight Native Messaging host, multiple browsers on the same machine automatically share one unified config at `~/.markpad/markpad-config.json` without manual folder picking, alongside WebDAV / private GitHub Gist remote sync.
-
-## Features
-
-- **Dual-mode storage & unified local config**: In **Chrome Sync** mode, a sync guard distinguishes your edits from external Chrome sync changes and freezes the baseline with a one-click restore banner on batch overwrites. On browsers where native bookmarks cannot be accessed or aligned, MarkPad automatically disables bookmark sync and switches to **Independent** mode. After a one-time host registration, all browsers automatically create and reuse the unified config under `~/.markpad/` (no per-user profiles), backed by rolling snapshots, JSON import/export, and optional WebDAV / private GitHub Gist sync.
-- **Single-tap open, built for mouse and touch**: Click or tap once to open a site (in the current tab or a background tab) or enter a folder. Short titles stay visible under every icon so you never have to guess.
-- **Drag-and-drop and batch organizing**: Cards shift smoothly as you drag; hover over a folder center for 180ms to drop inside, or drag toward the left/right edges to open the move panel and delete zone. The bottom-centered frosted-glass Dock also lets you toggle organize mode for multi-select moves, in-folder reordering, and confirmed deletion.
-- **One-click toolbar bookmarking**: Click the MarkPad icon in Chrome's toolbar to save the active web or local file page straight to the bookmarks bar of your active mode, with full-URL deduplication and instant badge feedback (`✓`, `=`, `!`, `?`).
-- **Built-in flat icons & Icon Studio**: Includes 88 website identities and 3 folder icons as clean colorful flat SVGs, with a Settings toggle to switch between **Built-in First** and **Site Icons Only** (disabling auto-matching while keeping manually chosen icons). Unmatched sites fetch and cache icon bytes locally in the background, or you can upload PNG/APNG/GIF/JPG/WebP/SVG files and tune background fill and scale—kept intact across sync via URL/path fingerprints.
-- **Light/dark themes & flexible layout**: Switch between light and dark themes or toggle transparent card backgrounds, and fine-tune card size, squircle corner percentage, spacing, font family, and Dock background opacity.
-
-### Live Previews
 
 <table>
   <tr>
@@ -68,6 +38,21 @@ MarkPad replaces the new tab page with a grid of square cards. It supports **Chr
     </td>
   </tr>
 </table>
+
+## Why MarkPad
+
+Once your Chrome bookmarks bar fills up, links spill into nested menus that break your flow—while the default new tab page sits mostly empty or cluttered with feeds you never asked for.
+
+MarkPad replaces the new tab page with a grid of square cards. It supports **Chrome Sync mode** (with external overwrite protection and snapshots) as well as **Independent mode** (automatically enabled when a browser cannot access or align native bookmarks). With the lightweight Native Messaging host, multiple browsers on the same machine automatically share one unified config at `~/.markpad/markpad-config.json` without manual folder picking, alongside WebDAV / private GitHub Gist remote sync.
+
+## Features
+
+- **Dual-mode storage & unified local config**: In **Chrome Sync** mode, a sync guard distinguishes your edits from external Chrome sync changes and freezes the baseline with a one-click restore banner on batch overwrites. On browsers where native bookmarks cannot be accessed or aligned, MarkPad automatically disables bookmark sync and switches to **Independent** mode. After a one-time host registration, all browsers automatically create and reuse the unified config under `~/.markpad/` (no per-user profiles), backed by rolling snapshots, JSON import/export, and optional WebDAV / private GitHub Gist sync.
+- **Single-tap open, built for mouse and touch**: Click or tap once to open a site (in the current tab or a background tab) or enter a folder. Short titles stay visible under every icon so you never have to guess.
+- **Drag-and-drop and batch organizing**: Cards shift smoothly as you drag; hover over a folder center for 180ms to drop inside, or drag toward the left/right edges to open the move panel and delete zone. The bottom-centered frosted-glass Dock also lets you toggle organize mode for multi-select moves, in-folder reordering, and confirmed deletion.
+- **One-click toolbar bookmarking**: Click the MarkPad icon in Chrome's toolbar to save the active web or local file page straight to the bookmarks bar of your active mode, with full-URL deduplication and instant badge feedback (`✓`, `=`, `!`, `?`).
+- **Built-in flat icons & Icon Studio**: Includes 88 website identities and 3 folder icons as clean colorful flat SVGs, with a Settings toggle to switch between **Built-in First** and **Site Icons Only** (disabling auto-matching while keeping manually chosen icons). Unmatched sites fetch and cache icon bytes locally in the background, or you can upload PNG/APNG/GIF/JPG/WebP/SVG files and tune background fill and scale—kept intact across sync via URL/path fingerprints.
+- **Light/dark themes & flexible layout**: Switch between light and dark themes or toggle transparent card backgrounds, and fine-tune card size, squircle corner percentage, spacing, font family, and Dock background opacity.
 
 ## Quick Start
 
@@ -124,3 +109,8 @@ All preferences, internal snapshots, and icon caches stay on your device by defa
 
 - **Guides** *(in Chinese)*: [Touch & Icon Guide](docs/touch-icon-guide.md) · [Brand & Visual Guide](docs/markpad-brand-visual-guide.md) · [Engineering Guide](docs/engineering-guide.md) · [Browser Compatibility](docs/browser-compatibility.md)
 - **Project Layout**: Entry [index.html](index.html) / [main.js](main.js) · Background worker [background.js](background.js) · Core modules [core/](core/) · UI components [components/](components/) · Tests [tests/](tests/) · Agent rules [AGENTS.md](AGENTS.md)
+
+## Acknowledgments & References
+
+- [GSAP](https://gsap.com/): powers card hover, drag-reorder, and settle animations.
+- [Lucide Icons](https://lucide.dev/): provides the UI line SVG icons (including icons derived from Feather Icons; see [vendor/lucide-LICENSE.txt](vendor/lucide-LICENSE.txt)).

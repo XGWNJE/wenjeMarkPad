@@ -18,7 +18,7 @@ test('version metadata is documented from the manifest version', async () => {
   assert.match(version, /^\d+\.\d+\.\d+$/);
   assert.ok(readme.includes(`当前版本：\`${version}\``));
   // 徽章底色可自由调整，但标签必须带上 manifest 版本并链接 manifest.json
-  assert.match(readme, new RegExp(`\\[!\\[版本：${escaped(version)}\\]\\(https://img\\.shields\\.io/badge/version-${escaped(version)}-[0-9a-f]{6}\\)\\]\\(manifest\\.json\\)`));
+  assert.match(readme, new RegExp(`\\[!\\[版本：${escaped(version)}\\]\\(https://img\\.shields\\.io/badge/version-${escaped(version)}-[0-9a-f]{6}(?:\\?style=flat-square)?\\)\\]\\(manifest\\.json\\)`));
   assert.match(readme, /actions\/workflows\/ci\.yml\/badge\.svg/);
   assert.match(readme, /\[manifest\.json\]\(manifest\.json\)/);
   assert.match(agents, /manifest\.json` 的 `version` 是安装版本号来源/);
