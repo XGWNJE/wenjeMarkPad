@@ -16,16 +16,16 @@ Turn your Chrome bookmarks bar into a clean, touch-friendly card pad on every ne
 
 </div>
 
-![MarkPad dark mode: brand clay icons, continuous rounded corners, persistent labels, and fixed toolbar](assets/readme/markpad-dark-preview.png)
+![MarkPad dark mode: colorful flat icons, continuous rounded corners, persistent labels, and bottom Dock](assets/readme/markpad-dark-preview.png)
 
-> Dark mode · Brand Clay icons (default 32% continuous corners, persistent labels, and fixed toolbar). Captured from the live UI using public sample bookmarks; theme and icon styles can be switched independently.
+> Dark mode · Colorful flat icons (default 32% continuous corners, persistent labels, and bottom-centered frosted-glass Dock). Captured from the live UI using public sample bookmarks; theme, transparent card background, and icon matching can be switched independently.
 
 <details>
 <summary>View light mode and Icon Studio previews</summary>
 
 ![MarkPad light mode: colorful flat icons and continuous rounded corners](assets/readme/markpad-light-preview.png)
 
-![Icon Studio: selecting the GitHub clay icon and previewing corner radius and scale](assets/readme/markpad-icon-studio.png)
+![Icon Studio: editing an icon and previewing background fill and scale](assets/readme/markpad-icon-studio.png)
 
 </details>
 
@@ -39,10 +39,10 @@ MarkPad replaces the new tab page with a grid of square cards. It supports **Chr
 
 - **Dual-mode storage & unified local config**: In **Chrome Sync** mode, a sync guard distinguishes your edits from external Chrome sync changes and freezes the baseline with a one-click restore banner on batch overwrites. On browsers where native bookmarks cannot be accessed or aligned, MarkPad automatically disables bookmark sync and switches to **Independent** mode. After a one-time host registration, all browsers automatically create and reuse the unified config under `~/.markpad/` (no per-user profiles), backed by rolling snapshots, JSON import/export, and optional WebDAV / private GitHub Gist sync.
 - **Single-tap open, built for mouse and touch**: Click or tap once to open a site (in the current tab or a background tab) or enter a folder. Short titles stay visible under every icon so you never have to guess.
-- **Drag-and-drop and batch organizing**: Cards shift smoothly as you drag; hover over a folder center for 180ms to drop inside, or drag toward the left/right edges to open the move panel and delete zone. The fixed toolbar also supports multi-select moves, in-folder reordering, and confirmed deletion.
+- **Drag-and-drop and batch organizing**: Cards shift smoothly as you drag; hover over a folder center for 180ms to drop inside, or drag toward the left/right edges to open the move panel and delete zone. The bottom-centered frosted-glass Dock also lets you toggle organize mode for multi-select moves, in-folder reordering, and confirmed deletion.
 - **One-click toolbar bookmarking**: Click the MarkPad icon in Chrome's toolbar to save the active web or local file page straight to the bookmarks bar of your active mode, with full-URL deduplication and instant badge feedback (`✓`, `=`, `!`, `?`).
 - **Built-in flat icons & Icon Studio**: Includes 88 website identities and 3 folder icons as clean colorful flat SVGs, with a Settings toggle to switch between **Built-in First** and **Site Icons Only** (disabling auto-matching while keeping manually chosen icons). Unmatched sites fetch and cache icon bytes locally in the background, or you can upload PNG/APNG/GIF/JPG/WebP/SVG files and tune background fill and scale—kept intact across sync via URL/path fingerprints.
-- **Light/dark themes & flexible layout**: Switch between light and dark themes and fine-tune card size, squircle corner percentage, spacing, font family, and header opacity.
+- **Light/dark themes & flexible layout**: Switch between light and dark themes or toggle transparent card backgrounds, and fine-tune card size, squircle corner percentage, spacing, font family, and Dock background opacity.
 
 ### Live Previews
 

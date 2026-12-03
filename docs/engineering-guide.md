@@ -11,7 +11,7 @@
 | `core/BookmarkStore.js` | Chrome 书签读写、树与子项查询、图标数据和缓存 |
 | `core/sync/*` | 双模式书签树、书签能力探测、防覆盖护盾、预设路径统一配置、WebDAV/Gist 远程同步与 `SyncManager` |
 | `native-host/*` | 零依赖 Node Native Messaging 宿主（`com.wenje.markpad`）与一次性注册脚本 |
-| `components/SyncUI.js` | 顶部同步状态按钮、快捷浮层、警示条与「数据与同步」设置页签 |
+| `components/SyncUI.js` | 底栏同步状态按钮、快捷浮层、警示条与「数据与同步」设置页签 |
 | `core/QuickBookmark.js` / `background.js` | Chrome 工具栏点击收藏、按地址去重与标签页结果反馈 |
 | `core/Router.js` / `core/EventBus.js` | 文件夹导航与浏览器历史、组件间事件通信 |
 | `core/IconLibrary.js` | 应用 UI 的线性 SVG 图标，包括默认文件夹图标 |
@@ -20,7 +20,7 @@
 | `components/GridDragController.js` / `core/DragOrder.js` | 原生拖拽会话、固定插槽命中、让位动画及 Chrome 插入索引 |
 | `core/DropTargetGeometry.js` | 拖拽侧栏当前可见矩形与圆角命中 |
 | `core/MenuInteraction.js` | 临时菜单登记、关闭与键盘焦点；`ActionMenu.js` 提供共用动作菜单 |
-| `components/Toolbar.js` / `Breadcrumb.js` | 固定入口、整理工具栏、按内容折叠的操作与目录路径 |
+| `components/Toolbar.js` / `Breadcrumb.js` | 底部居中毛玻璃 Dock 栏、整理操作条、按内容折叠的操作与目录路径 |
 | `components/EditDialog.js` / `MoveDialog.js` / `DeleteDialog.js` | 新建与重命名、批量移动和排序、确认删除与失败重试 |
 | `components/IconStudio.js` / `SettingsPanel.js` | 图标工坊、主题与外观偏好 |
 | `components/CardEffects.js` | 卡片指针动画与句柄清理 |
@@ -35,8 +35,8 @@
 - 工具栏快速收藏由后台顶层同步注册的 `chrome.action.onClicked` 触发，不设置 popup。使用点击事件携带的标题与完整 URL，支持 HTTP(S) 和本地文件页面，跳转中的页面提示等待；不查询或切换其他标签页。
 - `QuickBookmark` 使用实时书签树中第一个可写的 `bookmarks-bar` 根文件夹，旧版 Chrome 缺少 `folderType` 时按根目录顺序兼容，不猜固定 ID。完整 URL（包括查询与片段）在所有目录中查重，并按 URL 合并并发写入；已有书签只提示，不修改名称或位置。
 - 收藏结果以当前标签页的徽标与悬停标题显示：`✓` 已添加、`=` 已存在、`!` 失败、`?` 不支持或正在跳转。导航清除结果，迟到完成不覆盖新页面；提示失败不重试书签写入。后台快速收藏直接调用 `chrome.bookmarks`，页面通过既有书签事件更新网格。
-- 组件业务动作通过 `EventBus` 通信。顶部新建菜单和快捷键发出 `toolbar:newBookmark` / `toolbar:newFolder`，`EditDialog` 在当前文件夹创建；网格监听 `navigate` 更新内容。
-- 普通模式点击／轻触卡片直接打开；整理模式切换选择。固定工具栏提供新建、整理和更多，低频说明归入帮助；整理动作与面包屑按实际可用宽度折叠，不按固定视口断点切换。
+- 组件业务动作通过 `EventBus` 通信。底栏新建菜单和快捷键发出 `toolbar:newBookmark` / `toolbar:newFolder`，`EditDialog` 在当前文件夹创建；网格监听 `navigate` 更新内容。
+- 普通模式点击／轻触卡片直接打开；整理模式切换选择。底部居中毛玻璃 Dock 栏提供面包屑路径与新建、整理、同步、设置平铺入口；整理动作与面包屑按实际可用宽度折叠，不按固定视口断点切换。
 - `card:requestDelete` 由 `DeleteDialog` 确认后调用网格删除；文件夹信息读取成功后才能确认，并展示当前名称与子项数量。批量删除、移动逐项等待，失败只保留未完成项目供重试。移动面板可选当前目录，并指定最前、最后或某项之前。
 - 名称保存和移动提交期间禁用重复确认，状态与错误显示在弹窗固定底部；失败保留当前输入或目标，可直接重试。
 - 网格只包含书签；空目录显示状态，读取失败清空旧卡片并提供重试。进入整理会结束残留落位动画，卡片随即可以选择。
@@ -95,7 +95,7 @@
 - `CardNavigation` 打开网页不播放卡片或页面转场，也不等待视觉计时器。后台新标签页立即提交且保留 `active:false`，当前页取得来源标签 ID 后立即更新该标签；API 等待期间防止重复打开，失败、销毁和页面恢复会清理忙状态。文件夹打开反馈使用 `.card-surface`，不修改根卡片位移；内容入场仅在新数据提交且目录改变时播放，失焦、隐藏和减少动效会跳过视觉等待。
 - `GridDragController` 独占根卡片位移，拖动与落位期间暂停悬停。拖动使用开始时的固定插槽，只在目标变化时按帧更新邻卡让位和一个占位框，松手才写入 Chrome；原生拖拽源在松手前保留原 DOM 位置。落位先批量读取位置，再执行可取消的动画；系统减少动效时直接落位。
 - 文件夹左右边缘与普通卡片采用相同插入规则，中央停留 180ms 后显示「移入文件夹」。取消、松手、失焦和页面隐藏统一结束会话并清理侧栏、占位与临时高亮。
-- 移动与删除侧栏沿窗口边缘居中悬浮，与顶部栏和窗口保持留白；目录随内容收缩，超高时内部滚动。面板显示的留存缓冲仅用于保持展开，实际松手必须命中当前可见矩形与圆角；删除侧栏进入确认弹窗后才删除。
+- 移动与删除侧栏沿窗口边缘居中悬浮，与底栏和窗口保持留白；目录随内容收缩，超高时内部滚动。面板显示的留存缓冲仅用于保持展开，实际松手必须命中当前可见矩形与圆角；删除侧栏进入确认弹窗后才删除。
 - 设置为居中模态弹窗，隐藏时使用 `inert` 与 `aria-hidden`，同步入口的 `aria-expanded`；分类页签通过 `hidden` 隔离非当前内容。主题与打开方式同步按钮 `aria-pressed`。卡片操作菜单使用单一可 Tab 聚焦项，方向键、Home 与 End 在菜单内导航，Escape 返回源卡焦点，Tab 关闭菜单并继续页面导航。
 - `MenuInteraction` 统一登记当前临时菜单并释放外部监听。设置和卡片菜单互斥，弹窗、导航、拖拽、外部滚动及页面失焦会关闭菜单；内部滚动不会关闭，外部操作保留原生点击和焦点。模态弹窗优先接管键盘，使用 `role="dialog"` 与 `aria-modal` 表明状态。
 - 页面通过 `body` 的 `--color-bg` 使用静态主题底色，不创建背景 Canvas、WebGL 上下文或持续背景渲染循环。`SettingsPanel` 仅同步主题与外观偏好；卡片悬停与拖拽动画按交互触发。
@@ -106,7 +106,7 @@
 
 | 范围 | 命令 |
 | --- | --- |
-| 顶部与卡片菜单 | `node --test tests/toolbar-menu.test.mjs tests/context-menu.test.mjs` |
+| 底栏与卡片菜单 | `node --test tests/toolbar-menu.test.mjs tests/context-menu.test.mjs` |
 | 设置分页与菜单协调 | `node --test tests/settings-tabs.test.mjs tests/menu-interaction.test.mjs tests/interaction-binding.test.mjs` |
 | 新建、编辑、批量移动和删除 | `node --test tests/grid-create-actions.test.mjs tests/edit-title-dialog.test.mjs tests/move-dialog-state.test.mjs tests/delete-dialog-state.test.mjs` |
 | 工具栏快速收藏与后台通信 | `node --test tests/quick-bookmark.test.mjs tests/site-icon-background.test.mjs` |
