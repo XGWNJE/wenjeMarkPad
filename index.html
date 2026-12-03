@@ -17,53 +17,10 @@
   <body>
     <div id="app" class="page-enter-pending">
       <header class="toolbar visible" id="toolbar">
-        <div class="toolbar-row">
-          <nav id="breadcrumb" class="breadcrumb" aria-label="文件夹路径"></nav>
-          <div class="toolbar-section toolbar-utility-actions">
-            <button
-              id="new-trigger"
-              type="button"
-              class="toolbar-btn toolbar-icon-btn"
-              aria-label="新建"
-              aria-haspopup="menu"
-              aria-expanded="false"
-              title="新建"
-            >
-              <span data-icon="plus"></span>
-            </button>
-            <button
-              id="organize-trigger"
-              type="button"
-              class="toolbar-btn toolbar-icon-btn"
-              aria-label="整理书签"
-              title="整理书签"
-            >
-              <span data-icon="square-check"></span>
-            </button>
-            <button
-              id="sync-trigger"
-              type="button"
-              class="toolbar-btn toolbar-icon-btn sync-trigger-btn"
-              aria-label="同步与备份状态"
-              aria-haspopup="dialog"
-              aria-expanded="false"
-              title="同步与备份状态"
-            >
-              <span id="sync-trigger-icon" data-icon="cloud"></span>
-              <span id="sync-status-dot" class="sync-status-dot" aria-hidden="true"></span>
-            </button>
-            <button
-              id="more-trigger"
-              type="button"
-              class="toolbar-btn toolbar-icon-btn"
-              aria-label="更多"
-              aria-haspopup="menu"
-              aria-expanded="false"
-              title="更多"
-            >
-              <span data-icon="ellipsis"></span>
-            </button>
-          </div>
+        <div id="sync-alert-banner" class="sync-alert-banner" role="alert" hidden>
+          <span class="sync-alert-icon" data-icon="shield-alert"></span>
+          <span id="sync-alert-text" class="sync-alert-text"></span>
+          <div id="sync-alert-actions" class="sync-alert-actions"></div>
         </div>
         <div id="selection-bar" class="selection-bar" hidden>
           <span id="selection-count">已选 0 项</span>
@@ -120,10 +77,62 @@
             完成
           </button>
         </div>
-        <div id="sync-alert-banner" class="sync-alert-banner" role="alert" hidden>
-          <span class="sync-alert-icon" data-icon="shield-alert"></span>
-          <span id="sync-alert-text" class="sync-alert-text"></span>
-          <div id="sync-alert-actions" class="sync-alert-actions"></div>
+        <div class="toolbar-row">
+          <nav id="breadcrumb" class="breadcrumb" aria-label="文件夹路径"></nav>
+          <div class="toolbar-section toolbar-utility-actions">
+            <button
+              id="new-trigger"
+              type="button"
+              class="toolbar-btn toolbar-icon-btn"
+              aria-label="新建"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              title="新建"
+            >
+              <span data-icon="plus"></span>
+            </button>
+            <button
+              id="organize-trigger"
+              type="button"
+              class="toolbar-btn toolbar-icon-btn"
+              aria-label="整理书签"
+              title="整理书签"
+            >
+              <span data-icon="square-check"></span>
+            </button>
+            <button
+              id="sync-trigger"
+              type="button"
+              class="toolbar-btn toolbar-icon-btn sync-trigger-btn"
+              aria-label="同步与备份状态"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              title="同步与备份状态"
+            >
+              <span id="sync-trigger-icon" data-icon="cloud"></span>
+              <span id="sync-status-dot" class="sync-status-dot" aria-hidden="true"></span>
+            </button>
+            <button
+              id="settings-trigger"
+              type="button"
+              class="toolbar-btn toolbar-icon-btn"
+              aria-label="设置"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              title="设置"
+            >
+              <span data-icon="settings"></span>
+            </button>
+            <button
+              id="help-trigger"
+              type="button"
+              class="toolbar-btn toolbar-icon-btn"
+              aria-label="帮助"
+              title="帮助"
+            >
+              <span data-icon="circle-question-mark"></span>
+            </button>
+          </div>
         </div>
       </header>
       <main class="content">

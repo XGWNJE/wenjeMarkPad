@@ -18,7 +18,7 @@
   overflow-x: hidden;
   min-height: 0;
   box-sizing: border-box;
-  padding: 46px clamp(16px, 3vw, 32px) 80px;
+  padding: 36px clamp(16px, 3vw, 32px) 112px;
 }
 
 .grid-scroll-inner {
@@ -91,7 +91,7 @@
 }
 
 .grid-operation-status {
-  bottom: var(--space-6);
+  bottom: calc(var(--toolbar-height, 76px) + 28px);
   left: 50%;
   transform: translateX(-50%);
 }

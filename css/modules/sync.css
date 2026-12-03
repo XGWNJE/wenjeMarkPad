@@ -38,7 +38,8 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-2) var(--space-4);
-  margin: 0 var(--page-inset) var(--space-2);
+  margin: 0;
+  max-width: min(680px, calc(100vw - 24px));
   border-radius: var(--radius-md);
   background: var(--color-surface);
   border: 1px solid var(--color-warning);
@@ -77,8 +78,11 @@
 
 .sync-popover {
   position: fixed;
-  top: calc(var(--toolbar-row-height) - 6px);
-  right: var(--page-inset);
+  top: auto;
+  right: auto;
+  left: 50%;
+  bottom: calc(var(--toolbar-height, 76px) + 28px);
+  transform: translateX(-50%);
   width: min(328px, calc(100vw - 24px));
   padding: var(--space-4);
   border-radius: var(--radius-lg);

@@ -329,7 +329,7 @@ class IconStudio {
     if (this.returnFocus?.isConnected && !this.returnFocus.disabled && this.returnFocus.tabIndex !== -1 && !this.returnFocus.closest?.('[inert], [hidden], .hidden')) {
       this.returnFocus.focus();
     } else {
-      document.getElementById('more-trigger')?.focus();
+      document.getElementById('settings-trigger')?.focus();
     }
     this.returnFocus = null;
   }

@@ -101,7 +101,7 @@ async function setupSettings(overrides = {}) {
     setItem(key, value) { writes.push(key); stored.set(key, String(value)); },
     removeItem(key) { stored.delete(key); }
   };
-  const trigger = ids.get('more-trigger');
+  const trigger = ids.get('settings-trigger');
   document.activeElement = trigger;
   const context = vm.createContext({
     document,
@@ -184,7 +184,7 @@ test('settings group all existing controls into four linked panes while keeping 
   assert.equal(h.menu.getAttribute('aria-labelledby'), h.ids.get('settings-title').getAttribute('id'));
   assert.equal(h.menu.getAttribute('aria-modal'), 'true');
   assert.equal(h.menu.classList.contains('dialog'), true);
-  assert.equal(h.trigger.getAttribute('aria-label'), '更多');
+  assert.equal(h.trigger.getAttribute('aria-label'), '设置');
   assert.equal(h.ids.get('settings-tabs').getAttribute('role'), 'tablist');
   for (const page of pages) {
     assert.equal(h.tab(page).getAttribute('role'), 'tab');

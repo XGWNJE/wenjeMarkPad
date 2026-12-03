@@ -219,7 +219,7 @@ class App {
       panel.inert = !visible;
       panel.setAttribute('aria-hidden', String(!visible));
       if (visible) (panel.querySelector('[role="tab"][aria-selected="true"]') || panel.querySelector('button'))?.focus();
-      else if (wasOpen) (this.settingsReturnFocus?.isConnected ? this.settingsReturnFocus : document.getElementById('more-trigger'))?.focus();
+      else if (wasOpen) (this.settingsReturnFocus?.isConnected ? this.settingsReturnFocus : document.getElementById('settings-trigger'))?.focus();
     };
     this.setMenuVisible(false);
     EventBus.on('settings:open', () => this.setMenuVisible(true));

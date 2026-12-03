@@ -41,7 +41,10 @@ export function showActionMenu(trigger, rows, heading = '') {
   trigger.setAttribute('aria-expanded', 'true');
   const source = trigger.getBoundingClientRect(),
     rect = menu.getBoundingClientRect();
-  menu.style.left = `${Math.max(8, Math.min(source.right - rect.width, innerWidth - rect.width - 8))}px`;
-  menu.style.top = `${Math.max(8, Math.min(source.bottom + 8, innerHeight - rect.height - 8))}px`;
+  const preferLeft = source.left + (source.width - rect.width) / 2;
+  const openUpward = source.bottom + 8 + rect.height > innerHeight - 8 && source.top - rect.height - 8 >= 8;
+  const preferTop = openUpward ? source.top - rect.height - 8 : source.bottom + 8;
+  menu.style.left = `${Math.max(8, Math.min(preferLeft, innerWidth - rect.width - 8))}px`;
+  menu.style.top = `${Math.max(8, Math.min(preferTop, innerHeight - rect.height - 8))}px`;
   unbind = bindMenuKeyboard(menu, close);
 }

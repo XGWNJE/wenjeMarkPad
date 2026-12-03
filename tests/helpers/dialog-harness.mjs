@@ -95,7 +95,7 @@ export async function setupDialog(name, storeOverrides = {}, dependencyOverrides
     getElementById(id) { return body.querySelector(`#${id}`); },
     addEventListener() {}
   };
-  const trigger = document.createElement('button'); trigger.id = 'more-trigger'; body.appendChild(trigger); trigger.focus();
+  const trigger = document.createElement('button'); trigger.id = 'settings-trigger'; body.appendChild(trigger); trigger.focus();
   if (name !== 'IconStudio') {
     const dialog = document.createElement('div'); dialog.className = 'dialog hidden'; dialog.id = name === 'EditDialog' ? 'edit-dialog' : 'move-dialog';
     dialog.innerHTML = `<div class="dialog-overlay"></div><div class="dialog-content"><div class="dialog-header"><h3 id="edit-dialog-title"></h3><button data-action="close"></button></div><div class="dialog-body">${name === 'EditDialog' ? '<div><input id="edit-title"></div><div><input id="edit-url"></div>' : '<div id="move-dialog-tree"></div><select id="move-position"><option value="last">最后</option></select>'}</div><div class="dialog-footer"><button data-action="cancel">取消</button><button id="${name === 'EditDialog' ? 'edit-dialog-confirm' : 'move-dialog-confirm'}">确认</button></div></div>`;

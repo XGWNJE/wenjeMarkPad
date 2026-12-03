@@ -3,7 +3,7 @@
   align-items: center;
   gap: 3px;
   min-width: 0;
-  flex: 1;
+  flex: 0 1 auto;
 }
 
 .breadcrumb-item {

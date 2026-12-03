@@ -24,17 +24,10 @@ export default class Toolbar {
       grid.setOrganizing(false);
       byId('organize-trigger').focus();
     };
-    byId('more-trigger').onclick = (event) =>
-      showActionMenu(event.currentTarget, [
-        { icon: 'settings', label: '设置', action: () => EventBus.emit('settings:open') },
-        {
-          icon: 'circle-question-mark',
-          label: '帮助',
-          action: () => {
-            location.href = 'help.html';
-          }
-        }
-      ]);
+    byId('settings-trigger').onclick = () => EventBus.emit('settings:open');
+    byId('help-trigger').onclick = () => {
+      location.href = 'help.html';
+    };
     const selected = () =>
       [...grid.cards.values()].filter((card) => grid.selectedCards.has(card.data.id));
     byId('action-rename').onclick = () => selected()[0]?.startEdit();

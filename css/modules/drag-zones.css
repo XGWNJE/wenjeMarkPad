@@ -1,7 +1,7 @@
 .drag-move-panel,
 .drag-delete-zone {
   position: fixed;
-  top: calc(var(--toolbar-height) + (100dvh - var(--toolbar-height)) / 2);
+  top: calc((100dvh - var(--toolbar-height)) / 2);
   max-width: calc(100vw - var(--drag-panel-inset) * 2);
   max-height: var(--drag-panel-room);
   display: flex;
