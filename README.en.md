@@ -6,7 +6,7 @@
 
 Turn your Chrome bookmarks bar into a clean, touch-friendly card pad on every new tab.
 
-[![Version: 0.9.0](https://img.shields.io/badge/version-0.9.0-2da44e)](manifest.json)
+[![Version: 0.10.0](https://img.shields.io/badge/version-0.10.0-2da44e)](manifest.json)
 [![Platform: Desktop Chrome](https://img.shields.io/badge/platform-Chrome-2563eb?style=flat-square)](#quick-start)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df?style=flat-square)](manifest.json)
 [![CI](https://github.com/XGWNJE/wenjeMarkPad/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
@@ -60,7 +60,7 @@ MarkPad uses native ES modules and CSS—**no Node.js, no build step, and no run
 
 ### Run Tests
 
-Current version: `0.9.0` (defined in [manifest.json](manifest.json)). To run the automated behavior test suite locally (requires Node.js):
+Current version: `0.10.0` (defined in [manifest.json](manifest.json)). To run the automated behavior test suite locally (requires Node.js):
 
 ```bash
 npm test

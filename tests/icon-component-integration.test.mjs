@@ -103,7 +103,7 @@ test('BookmarkGrid starts website-icon visibility observation only after each ca
 
 test('website icon cache keeps downloaded bytes permanently and retries failures on a schedule', async () => {
   const store = await read('core/BookmarkStore.js');
-  const card = await read('components/BookmarkCard.js');
+  const studio = await read('components/IconStudio.js');
 
   const cacheBlock = store.match(/getSiteIconEntry\(url\) \{[\s\S]*?\n  \}/)?.[0] || '';
   assert.match(cacheBlock, /entry\.lastUsedAt = Date\.now\(\);/);
@@ -111,8 +111,8 @@ test('website icon cache keeps downloaded bytes permanently and retries failures
   assert.match(cacheBlock, /return \(entry\.retryAt \|\| 0\) > Date\.now\(\) \? entry : null;/);
   assert.match(store, /SITE_ICON_RETRY_DELAYS = \{ unreachable:/);
   assert.match(store, /SITE_ICON_CACHE_MAX_CHARS/);
-  assert.match(card, /label: '重新获取网站图标'/);
-  assert.match(card, /BookmarkStore\.clearSiteIcon\(this\.data\.url\)/);
+  assert.match(studio, /重新获取网站图标/);
+  assert.match(studio, /BookmarkStore\.clearSiteIcon\?\.\(this\.bookmark\.url\)/);
 });
 
 test('a website icon that cannot be displayed keeps its title and is not re-downloaded', async () => {

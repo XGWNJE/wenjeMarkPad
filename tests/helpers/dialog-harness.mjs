@@ -111,6 +111,9 @@ export async function setupDialog(name, storeOverrides = {}, dependencyOverrides
     async getNode(id) { return { id, title: id, parentId: 'root' }; },
     getCustomIcon() { return null; }, getSiteIcon() { return { kind: 'image', value: 'https://site.test/icon.png' }; }, getSiteIconBackground() { return { mode: 'raw' }; },
     setCustomIcon(...args) { writes.push(['custom', ...args]); }, setSiteIconBackground(...args) { writes.push(['background', ...args]); },
+    removeCustomIcon(...args) { writes.push(['removeCustom', ...args]); },
+    clearSiteIcon(...args) { writes.push(['clearSite', ...args]); },
+    async resolveSiteIcon(url) { writes.push(['resolveSite', url]); return { kind: 'image', value: 'https://site.test/refreshed.png' }; },
     ...storeOverrides
   };
   const context = vm.createContext({

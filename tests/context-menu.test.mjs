@@ -44,11 +44,11 @@ async function setup({ url = 'https://example.com', custom = false, site = false
   return { card, menu, items, labels, choose, emitted, actions, registry, document };
 }
 
-test('card menu names its target and separates rename, move, icon and delete actions', async () => {
+test('card menu names its target and separates rename, move, unified edit-icon and delete actions', async () => {
   const h = await setup();
   assert.equal(h.menu.children[0].textContent, '测试目标');
   assert.equal(h.menu.getAttribute('aria-label'), '测试目标的操作');
-  assert.deepEqual(h.labels(), ['重命名…', '移动与排序…', '选择或上传图标…', '重新获取网站图标', '删除']);
+  assert.deepEqual(h.labels(), ['重命名…', '移动与排序…', '编辑图标…', '删除']);
   assert.equal(h.items[0].getAttribute('aria-keyshortcuts'), 'F2');
   assert.equal(h.items.at(-1).classList.contains('danger'), true);
   assert.equal(h.menu.querySelectorAll('.context-menu-separator').length, 2);
@@ -60,37 +60,13 @@ test('card menu names its target and separates rename, move, icon and delete act
   assert.equal(h.registry.released[0], h.menu);
 });
 
-test('a custom folder restores the default folder icon without website actions', async () => {
-  const h = await setup({ url: null, custom: true });
-  assert.deepEqual(h.labels(), ['重命名…', '移动与排序…', '编辑图标…', '恢复默认文件夹图标', '删除']);
-  h.choose('恢复默认文件夹图标');
-  assert.deepEqual(h.actions, ['restore']);
-  assert.deepEqual(h.emitted, []);
-});
-
-test('a custom bookmark edits its icon or restores the normal icon resolution', async () => {
-  const h = await setup({ custom: true });
-  assert.deepEqual(h.labels(), ['重命名…', '移动与排序…', '编辑图标…', '恢复默认图标', '删除']);
-  h.choose('编辑图标…');
-  assert.equal(h.emitted[0][0], 'iconStudio:open');
-  assert.equal(h.emitted[0][1].bookmark, h.card.data);
-  assert.equal(h.emitted[0][1].returnFocus, h.card.element);
-});
-
-test('website appearance is offered only for an available website icon', async () => {
-  const h = await setup({ site: true });
-  assert.deepEqual(h.labels(), ['重命名…', '移动与排序…', '选择或上传图标…', '调整网站图标…', '重新获取网站图标', '删除']);
-  h.choose('调整网站图标…');
-  assert.equal(h.emitted[0][0], 'iconStudio:openSiteBackground');
-});
-
-test('unsupported addresses and plain folders never advertise a website refresh', async () => {
-  for (const url of ['chrome://bookmarks', 'file:///test.html', null]) {
-    const h = await setup({ url });
-    assert.equal(h.labels().includes('重新获取网站图标'), false);
-    assert.equal(h.labels().includes('调整网站图标…'), false);
+test('folder, custom bookmark, and site-icon cards all open the unified icon studio entry', async () => {
+  for (const opts of [{ url: null, custom: true }, { custom: true }, { site: true }, { url: 'chrome://bookmarks' }]) {
+    const h = await setup(opts);
+    assert.deepEqual(h.labels(), ['重命名…', '移动与排序…', '编辑图标…', '删除']);
+    h.choose('编辑图标…');
+    assert.equal(h.emitted[0][0], 'iconStudio:open');
+    assert.equal(h.emitted[0][1].bookmark, h.card.data);
+    assert.equal(h.emitted[0][1].returnFocus, h.card.element);
   }
-  const h = await setup();
-  h.choose('重新获取网站图标');
-  assert.deepEqual(h.actions, ['refresh']);
 });

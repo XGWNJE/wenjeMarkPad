@@ -57,3 +57,19 @@ test('no local match returns the documented empty state instead of an initial', 
 
   assert.equal(model, null);
 });
+
+test('builtin custom selection preserves custom background and scale', () => {
+  const model = resolveBookmarkIcon({ id: '1', title: 'GitHub', url: 'https://github.com' }, {
+    storage: storage({
+      version: 4,
+      kind: 'builtin',
+      iconId: 'github',
+      background: { mode: 'solid', color: '#111111' },
+      scale: 1.4
+    })
+  });
+
+  assert.equal(model.iconId, 'github');
+  assert.deepEqual(model.background, { mode: 'solid', color: '#111111' });
+  assert.equal(model.scale, 1.4);
+});

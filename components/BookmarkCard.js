@@ -73,7 +73,9 @@ function applyIconModelToElement(el, model, options = {}) {
   } else {
     clearIconElement(el);
   }
-  const cssBackground = model.source === 'curated-library' ? 'var(--color-builtin-icon-bg)' : backgroundCssValue(background);
+  const cssBackground = model.source === 'curated-library' && background.mode === 'raw'
+    ? 'var(--color-builtin-icon-bg)'
+    : backgroundCssValue(background);
   el.style.background = cssBackground;
   el.style.setProperty('--icon-content-scale', String(scale));
 }
@@ -569,9 +571,6 @@ class BookmarkCard {
     heading.setAttribute('aria-hidden', 'true');
     menu.appendChild(heading);
 
-    const hasCustomIcon = BookmarkStore.getCustomIcon(this.data.id);
-    const canFetchWebsiteIcon = /^https?:\/\//i.test(this.data.url || '');
-
     const items = [
       {
         label: '重命名…',
@@ -586,39 +585,13 @@ class BookmarkCard {
       },
       { type: 'separator' },
       {
-        label: hasCustomIcon ? '编辑图标…' : '选择或上传图标…',
+        label: '编辑图标…',
         icon: 'image',
         action: () => EventBus.emit('iconStudio:open', {
           bookmark: this.data,
           returnFocus: this.element
         })
       },
-    ];
-
-    if (hasCustomIcon) {
-      items.push({
-        label: this.isFolder ? '恢复默认文件夹图标' : '恢复默认图标',
-        icon: 'rotate-ccw',
-        action: () => this.removeCustomIcon()
-      });
-    } else if (!this.isFolder) {
-      if (this.siteIconModel) {
-        items.push({
-          label: '调整网站图标…',
-          icon: 'sliders-horizontal',
-          action: () => EventBus.emit('iconStudio:openSiteBackground', { bookmark: this.data, returnFocus: this.element })
-        });
-      }
-      if (canFetchWebsiteIcon) {
-        items.push({
-          label: '重新获取网站图标',
-          icon: 'refresh-cw',
-          action: () => this.refreshWebsiteIcon()
-        });
-      }
-    }
-
-    items.push(
       { type: 'separator' },
       {
         label: '删除',
@@ -631,7 +604,7 @@ class BookmarkCard {
           returnFocus: this.element
         })
       }
-    );
+    ];
 
     items.forEach(item => {
       if (item.type === 'separator') {

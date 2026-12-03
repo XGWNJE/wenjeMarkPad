@@ -64,7 +64,7 @@ export default class Toolbar {
       const overflow = [
         ['action-rename', 'pencil', '重命名…', Boolean(one)],
         ['action-move', 'folder-input', '移动与排序…', grid.selectedCards.size > 0],
-        ['action-icon', 'image', '图标工坊…', Boolean(one)],
+        ['action-icon', 'image', '编辑图标…', Boolean(one)],
         ['action-delete', 'trash', '删除…', grid.selectedCards.size > 0]
       ];
       for (const [id, icon, label, enabled] of overflow)
@@ -73,32 +73,6 @@ export default class Toolbar {
       rows.push({ icon: 'square-check', label: '全选', action: () => grid.selectAll() });
       if (grid.selectedCards.size)
         rows.push({ icon: 'square-check', label: '取消选择', action: () => grid.clearSelection() });
-      if (one && BookmarkStore.getCustomIcon(one.data.id))
-        rows.push({
-          icon: 'rotate-ccw',
-          label: '恢复默认图标',
-          action: () => one.removeCustomIcon()
-        });
-      if (one?.siteIconModel && !BookmarkStore.getCustomIcon(one.data.id))
-        rows.push({
-          icon: 'sliders-horizontal',
-          label: '调整网站图标',
-          action: () =>
-            EventBus.emit('iconStudio:openSiteBackground', {
-              bookmark: one.data,
-              returnFocus: byId('action-more')
-            })
-        });
-      if (
-        one &&
-        /^https?:\/\//i.test(one.data.url || '') &&
-        !BookmarkStore.getCustomIcon(one.data.id)
-      )
-        rows.push({
-          icon: 'refresh-cw',
-          label: '重新获取网站图标',
-          action: () => one.refreshWebsiteIcon()
-        });
       showActionMenu(event.currentTarget, rows);
     };
     EventBus.on('selection:changed', () => this.update());

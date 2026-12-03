@@ -49,7 +49,13 @@ export function resolveBookmarkIcon(bookmark, options = {}) {
     const record = storage.getCustomIcon(bookmarkId, bookmark);
     if (record?.kind === 'builtin') {
       const selected = getLibraryIconById(record.iconId, options);
-      if (selected) return { ...libraryIconToModel(selected), scale: normalizeIconScale(record.scale) };
+      if (selected) {
+        return {
+          ...libraryIconToModel(selected),
+          background: normalizeIconBackground(record.background),
+          scale: normalizeIconScale(record.scale)
+        };
+      }
     }
     const customIcon = customIconToModel(record);
     if (customIcon) return customIcon;

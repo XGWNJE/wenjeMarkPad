@@ -125,3 +125,53 @@ test('reopening a built-in selection restores its preview, scale and generation 
   instance.applySelectedIcon();
   assert.equal(writes[0][2].iconId, 'github');
 });
+
+test('switching between builtin, site, and upload tabs preserves each draft and supports scale reset', async () => {
+  const { instance, find, writes } = await setupDialog('IconStudio', {}, {
+    readIconUpload: async () => ({ ok: true, kind: 'svg', data: '<svg id="up"></svg>' })
+  });
+  instance.show({ ...bookmark, title: 'GitHub' });
+  find('#icon-library-search').value = 'GitHub';
+  instance.renderLibraryCandidates();
+  find('.icon-studio-local-tile').click();
+  assert.equal(instance.activeTab, 'builtin');
+  assert.equal(instance.selectedIcon.id, 'github');
+
+  await instance.handleUpload(uploadEvent('up.svg'));
+  assert.equal(instance.activeTab, 'upload');
+  assert.equal(instance.upload.data, '<svg id="up"></svg>');
+
+  // Switch to site tab and back to builtin without losing upload or builtin selection
+  instance.setActiveTab('site');
+  assert.equal(instance.activeTab, 'site');
+  assert.equal(instance.currentIcon().value, 'https://site.test/icon.png');
+
+  instance.setActiveTab('builtin');
+  assert.equal(instance.selectedIcon.id, 'github');
+  instance.setBackgroundMode('black');
+  instance.setIconScale(1.8);
+  find('[data-action="reset-scale"]').click();
+  assert.equal(instance.iconScale, 1);
+
+  instance.applySelectedIcon();
+  assert.equal(writes[0][2].kind, 'builtin');
+  assert.deepEqual(writes[0][2].background, { mode: 'solid', color: '#111111' });
+});
+
+test('studio can refresh website icon in place and restore default icon', async () => {
+  const { instance, find, writes, events } = await setupDialog('IconStudio', {
+    getCustomIcon: () => ({ kind: 'builtin', iconId: 'github', scale: 1.2 })
+  });
+  instance.show(bookmark);
+  assert.equal(find('[data-action="restore-default"]').classList.contains('hidden'), false);
+
+  await instance.refreshSiteIcon();
+  assert.equal(instance.activeTab, 'site');
+  assert.equal(instance.siteIcon.value, 'https://site.test/refreshed.png');
+  assert.equal(writes.some(([op]) => op === 'clearSite'), true);
+  assert.equal(writes.some(([op]) => op === 'resolveSite'), true);
+
+  find('[data-action="restore-default"]').click();
+  assert.equal(writes.some(([op]) => op === 'removeCustom'), true);
+  assert.equal(events.some(([ev, p]) => ev === 'icon:applied' && p.iconData === null), true);
+});
