@@ -39,8 +39,11 @@ const DEFAULT_CONFIG = {
   lastRemoteSyncAt: null,
   lastRemoteCheckAt: 0,
   lastLocalBackupAt: null,
+  lastLocalFolderRev: null,
+  lastLocalFolderHash: null,
   lastDiskSnapshotDay: null,
-  localDirty: false
+  localDirty: false,
+  localFolderDirty: false
 };
 
 export class SyncManager {
@@ -57,6 +60,10 @@ export class SyncManager {
     this.remotePushTimer = null;
     this.localFolderState = 'unbound'; // 'unbound' | 'granted' | 'needs-permission'
     this.localFolderName = '';
+    this.localFolderSyncState = 'idle'; // 'idle' | 'update-available' | 'conflict' | 'error'
+    this.localFolderError = '';
+    this.pendingLocalPayload = null;
+    this._lastLocalCheckAt = 0;
     this.remoteState = 'idle'; // 'idle' | 'syncing' | 'offline' | 'error' | 'update-available' | 'conflict'
     this.remoteError = '';
     this.pendingRemoteCheck = null;
@@ -113,6 +120,9 @@ export class SyncManager {
     }
 
     await this.refreshLocalFolderStatus();
+    if (this.localFolderState === 'granted') {
+      await this.checkLocalFolderNow({ silent: true }).catch(() => {});
+    }
     this._bindEvents();
     this.initialized = true;
     this._emitStatus();
@@ -149,6 +159,14 @@ export class SyncManager {
         this._emitStatus();
       });
     }
+    if (typeof globalThis.document?.addEventListener === 'function') {
+      globalThis.document.addEventListener('visibilitychange', () => {
+        if (globalThis.document.visibilityState !== 'visible') return;
+        if (this.localFolderState !== 'granted') return;
+        if (Date.now() - this._lastLocalCheckAt < 3000) return;
+        this.checkLocalFolderNow({ silent: true }).catch(() => {});
+      });
+    }
   }
 
   async _saveConfig() {
@@ -178,6 +196,7 @@ export class SyncManager {
 
   onLocalMutation() {
     this.config.localDirty = true;
+    this.config.localFolderDirty = true;
     this._saveConfig();
     this.scheduleLocalFolderBackup();
     if (this.config.provider !== 'none' && this.config.autoRemoteSync) {
@@ -385,30 +404,66 @@ export class SyncManager {
     const { name } = await this.localFolder.bindDirectory();
     this.localFolderName = name;
     this.localFolderState = 'granted';
-    await this.backupToLocalFolderNow({ createDiskSnapshot: true });
-    this._emitStatus();
-    return { name };
+    this.localFolderSyncState = 'idle';
+    this.localFolderError = '';
+    this.pendingLocalPayload = null;
+
+    const peek = await this.localFolder.peekLatestBackup();
+    if (peek.exists && !peek.corrupted && peek.payload) {
+      const currentPayload = await this.buildCurrentPayload(true);
+      if (currentPayload.contentHash === peek.payload.contentHash) {
+        this.config.lastLocalFolderRev = peek.payload.revisionId;
+        this.config.lastLocalFolderHash = peek.payload.contentHash;
+        this.config.lastLocalBackupAt = peek.payload.exportedAt || new Date().toISOString();
+        this.config.localFolderDirty = false;
+        await this._saveConfig();
+        this._emitStatus();
+        return { name, aligned: true };
+      }
+      const diff = diffBookmarkTrees(currentPayload.bookmarks, peek.payload.bookmarks);
+      this.pendingLocalPayload = peek.payload;
+      this._emitStatus();
+      return { name, hasExisting: true, existingPayload: peek.payload, diff };
+    }
+
+    await this.backupToLocalFolderNow({ createDiskSnapshot: true, force: true });
+    return { name, created: true };
   }
 
   async reauthorizeLocalFolder() {
     const granted = await this.localFolder.requestPermission();
     this.localFolderState = granted ? 'granted' : 'needs-permission';
     if (granted) {
-      await this.backupToLocalFolderNow();
+      const check = await this.checkLocalFolderNow({ silent: true });
+      if (this.localFolderSyncState === 'idle' && (this.config.localFolderDirty || !check?.exists)) {
+        await this.backupToLocalFolderNow();
+      }
     }
     this._emitStatus();
     return granted;
   }
 
   async unbindLocalFolder() {
+    if (this.localBackupTimer) {
+      clearTimeout(this.localBackupTimer);
+      this.localBackupTimer = null;
+    }
     await this.localFolder.unbindDirectory();
     this.localFolderState = 'unbound';
     this.localFolderName = '';
+    this.localFolderSyncState = 'idle';
+    this.localFolderError = '';
+    this.pendingLocalPayload = null;
+    this.config.lastLocalFolderRev = null;
+    this.config.lastLocalFolderHash = null;
+    this.config.localFolderDirty = false;
+    await this._saveConfig();
     this._emitStatus();
   }
 
   scheduleLocalFolderBackup() {
     if (this.localFolderState !== 'granted') return;
+    if (this.localFolderSyncState === 'conflict' || this.localFolderSyncState === 'update-available') return;
     if (this.localBackupTimer) clearTimeout(this.localBackupTimer);
     this.localBackupTimer = setTimeout(() => {
       this.localBackupTimer = null;
@@ -416,20 +471,131 @@ export class SyncManager {
     }, LOCAL_BACKUP_DEBOUNCE_MS);
   }
 
-  async backupToLocalFolderNow({ createDiskSnapshot = false } = {}) {
+  async checkLocalFolderNow({ silent = false } = {}) {
+    if (this.localFolderState !== 'granted') return { ok: false };
+    this._lastLocalCheckAt = Date.now();
+    try {
+      const peek = await this.localFolder.peekLatestBackup();
+      if (!peek.exists) {
+        if (peek.reason === 'needs-permission') {
+          this.localFolderState = 'needs-permission';
+          this._emitStatus();
+        }
+        return { ok: true, exists: false };
+      }
+      if (peek.corrupted) {
+        this.localFolderSyncState = 'error';
+        this.localFolderError = peek.error?.message || '本机备份文件格式异常';
+        this._emitStatus();
+        return { ok: false, corrupted: true };
+      }
+
+      if (peek.payload.revisionId !== this.config.lastLocalFolderRev) {
+        const currentPayload = await this.buildCurrentPayload(true);
+        if (currentPayload.contentHash === peek.payload.contentHash) {
+          this.config.lastLocalFolderRev = peek.payload.revisionId;
+          this.config.lastLocalFolderHash = peek.payload.contentHash;
+          this.config.lastLocalBackupAt = peek.payload.exportedAt || this.config.lastLocalBackupAt;
+          this.config.localFolderDirty = false;
+          this.localFolderSyncState = 'idle';
+          this.localFolderError = '';
+          this.pendingLocalPayload = null;
+          await this._saveConfig();
+          this._emitStatus();
+          return { ok: true, exists: true, status: 'up-to-date' };
+        }
+
+        this.pendingLocalPayload = peek.payload;
+        const hasLocalChanges = Boolean(
+          this.config.localFolderDirty &&
+          this.config.lastLocalFolderHash &&
+          currentPayload.contentHash !== this.config.lastLocalFolderHash
+        );
+        this.localFolderSyncState = hasLocalChanges ? 'conflict' : 'update-available';
+        this.localFolderError = '';
+        this._emitStatus();
+        return { ok: true, exists: true, status: this.localFolderSyncState, payload: peek.payload };
+      }
+
+      if (!silent || this.localFolderSyncState !== 'idle') {
+        this.localFolderSyncState = 'idle';
+        this.localFolderError = '';
+        this.pendingLocalPayload = null;
+        this._emitStatus();
+      }
+      return { ok: true, exists: true, status: 'up-to-date' };
+    } catch (err) {
+      if (!silent) {
+        this.localFolderSyncState = 'error';
+        this.localFolderError = err?.message || '检查本机备份文件夹失败';
+        this._emitStatus();
+      }
+      throw err;
+    }
+  }
+
+  async backupToLocalFolderNow({ createDiskSnapshot = false, force = false } = {}) {
+    if (this.localFolderState !== 'granted') {
+      return { ok: false, reason: this.localFolderState };
+    }
     const payload = await this.buildCurrentPayload(true);
+    if (!force) {
+      const peek = await this.localFolder.peekLatestBackup();
+      if (peek.exists && !peek.corrupted && peek.payload) {
+        if (
+          this.config.lastLocalFolderRev &&
+          peek.payload.revisionId !== this.config.lastLocalFolderRev &&
+          peek.payload.contentHash !== payload.contentHash
+        ) {
+          this.pendingLocalPayload = peek.payload;
+          this.localFolderSyncState = 'conflict';
+          this.localFolderError = '';
+          this._emitStatus();
+          return { ok: false, conflict: true, existingPayload: peek.payload };
+        }
+      }
+    }
+
     const today = new Date().toISOString().slice(0, 10);
     const shouldSnapshot = createDiskSnapshot || this.config.lastDiskSnapshotDay !== today;
-    const res = await this.localFolder.writeBackup(payload, { createDiskSnapshot: shouldSnapshot });
-    if (res.ok) {
-      this.config.lastLocalBackupAt = new Date().toISOString();
-      if (shouldSnapshot) this.config.lastDiskSnapshotDay = today;
-      await this._saveConfig();
-    } else if (res.reason === 'needs-permission') {
-      this.localFolderState = 'needs-permission';
+    try {
+      const res = await this.localFolder.writeBackup(payload, { createDiskSnapshot: shouldSnapshot });
+      if (res.ok) {
+        this.config.lastLocalBackupAt = new Date().toISOString();
+        this.config.lastLocalFolderRev = payload.revisionId;
+        this.config.lastLocalFolderHash = payload.contentHash;
+        this.config.localFolderDirty = false;
+        if (shouldSnapshot) this.config.lastDiskSnapshotDay = today;
+        this.localFolderSyncState = 'idle';
+        this.localFolderError = '';
+        this.pendingLocalPayload = null;
+        await this._saveConfig();
+      } else if (res.reason === 'needs-permission') {
+        this.localFolderState = 'needs-permission';
+      }
+      this._emitStatus();
+      return res;
+    } catch (err) {
+      this.localFolderSyncState = 'error';
+      this.localFolderError = err?.message || '写入本机备份失败';
+      this._emitStatus();
+      throw err;
     }
+  }
+
+  async pullLocalFolderNow(selection = { bookmarks: true, preferences: true, icons: true }) {
+    const payload = this.pendingLocalPayload || await this.localFolder.readLatestBackup();
+    await this.restoreFromPayload(payload, selection);
+    this.config.lastLocalFolderRev = payload.revisionId;
+    this.config.lastLocalFolderHash = payload.contentHash;
+    this.config.localFolderDirty = false;
+    this.config.lastLocalBackupAt = payload.exportedAt || new Date().toISOString();
+    this.localFolderSyncState = 'idle';
+    this.localFolderError = '';
+    this.pendingLocalPayload = null;
+    await this._saveConfig();
     this._emitStatus();
-    return res;
+    return { ok: true, payload };
   }
 
   async exportManualBackup() {
@@ -602,12 +768,23 @@ export class SyncManager {
   getStatus() {
     const alert = this.guard.state.activeAlert;
     const hasAutoBackupTarget = this.config.provider !== 'none' || this.localFolderState === 'granted';
+    const hasPendingRemote = this.config.provider !== 'none' && this.config.localDirty;
+    const hasPendingLocal = this.localFolderState === 'granted' && this.config.localFolderDirty;
     let health = 'ok';
     if (alert) health = 'danger';
-    else if (this.remoteState === 'conflict' || this.remoteState === 'error') health = 'danger';
-    else if (this.remoteState === 'update-available' || this.localFolderState === 'needs-permission') health = 'warning';
+    else if (
+      this.remoteState === 'conflict' ||
+      this.remoteState === 'error' ||
+      this.localFolderSyncState === 'conflict' ||
+      this.localFolderSyncState === 'error'
+    ) health = 'danger';
+    else if (
+      this.remoteState === 'update-available' ||
+      this.localFolderState === 'needs-permission' ||
+      this.localFolderSyncState === 'update-available'
+    ) health = 'warning';
     else if (!this.online) health = 'offline';
-    else if (hasAutoBackupTarget && this.config.localDirty) health = 'pending';
+    else if (hasPendingRemote || hasPendingLocal) health = 'pending';
 
     return {
       mode: this.config.mode,
@@ -624,6 +801,8 @@ export class SyncManager {
       lastLocalBackupAt: this.config.lastLocalBackupAt,
       localFolderState: this.localFolderState,
       localFolderName: this.localFolderName,
+      localFolderSyncState: this.localFolderSyncState,
+      localFolderError: this.localFolderError,
       hasPassword: Boolean(this.secrets.password),
       hasToken: Boolean(this.secrets.token),
       config: this.config

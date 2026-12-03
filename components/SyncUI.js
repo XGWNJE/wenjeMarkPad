@@ -196,6 +196,30 @@ export default class SyncUI {
       return;
     }
 
+    if (status.localFolderSyncState === 'conflict') {
+      setBanner(
+        'danger',
+        '本机备份文件夹与当前浏览器均有新改动，请选择保留哪一方。',
+        [
+          this._makeActionBtn('拉取文件夹覆盖本地', 'btn btn-secondary btn-sm', null, () => SyncManager.pullLocalFolderNow()),
+          this._makeActionBtn('推送本地覆盖文件夹', 'btn btn-primary btn-sm', null, () => SyncManager.backupToLocalFolderNow({ createDiskSnapshot: true, force: true }))
+        ]
+      );
+      return;
+    }
+
+    if (status.localFolderSyncState === 'update-available') {
+      setBanner(
+        'warning',
+        '本机备份文件夹有来自其他浏览器的更新版本。',
+        [
+          this._makeActionBtn('拉取更新', 'btn btn-primary btn-sm', null, () => SyncManager.pullLocalFolderNow()),
+          this._makeActionBtn('保留本地并覆盖文件夹', 'btn btn-secondary btn-sm', null, () => SyncManager.backupToLocalFolderNow({ createDiskSnapshot: true, force: true }))
+        ]
+      );
+      return;
+    }
+
     if (status.localFolderState === 'needs-permission') {
       setBanner(
         'warning',
@@ -227,11 +251,15 @@ export default class SyncUI {
 
     const modeValue = status.mode === 'independent' ? '独立保存' : '跟 Chrome 同步';
     const remoteValue = this._formatRemoteShort(status);
-    const localValue = status.localFolderState === 'granted'
-      ? `${status.localFolderName} · ${formatTime(status.lastLocalBackupAt)}`
-      : status.localFolderState === 'needs-permission'
-        ? '需重新授权'
-        : '未开启';
+    let localValue = '未开启';
+    if (status.localFolderState === 'needs-permission') {
+      localValue = '需重新授权';
+    } else if (status.localFolderState === 'granted') {
+      if (status.localFolderSyncState === 'conflict') localValue = `${status.localFolderName} · 有冲突`;
+      else if (status.localFolderSyncState === 'update-available') localValue = `${status.localFolderName} · 有更新`;
+      else if (status.localFolderSyncState === 'error') localValue = `${status.localFolderName} · 写入失败`;
+      else localValue = `${status.localFolderName} · ${formatTime(status.lastLocalBackupAt)}`;
+    }
 
     const rows = [
       { icon: 'bookmark', label: '书签保存', value: modeValue },
@@ -268,6 +296,8 @@ export default class SyncUI {
     }
     if (status.localFolderState === 'needs-permission') {
       actions.appendChild(this._makeActionBtn('重新授权', 'btn btn-secondary btn-sm', feedback, () => SyncManager.reauthorizeLocalFolder(), '已恢复备份权限'));
+    } else if (status.localFolderState === 'granted' && status.localFolderSyncState === 'update-available') {
+      actions.appendChild(this._makeActionBtn('拉取本机更新', 'btn btn-secondary btn-sm', feedback, () => SyncManager.pullLocalFolderNow(), '已从本机备份文件夹更新'));
     }
 
     const openSettingsBtn = this._makeBtn('数据与同步设置', 'btn btn-primary btn-sm sync-popover-settings-btn', () => {
@@ -310,18 +340,48 @@ export default class SyncUI {
 
     const bindFolderBtn = document.getElementById('sync-bind-folder');
     bindFolderBtn?.addEventListener('click', () => {
-      this._runAction(bindFolderBtn, localFeedback, '正在选择并备份…', () => SyncManager.bindLocalFolder(), '已绑定并完成首次备份');
+      this._runAction(bindFolderBtn, localFeedback, '正在选择并检查文件夹…', async () => {
+        const res = await SyncManager.bindLocalFolder();
+        if (res?.hasExisting) {
+          this.openBindExistingFolderDialog(res, localFeedback);
+          return '检测到该文件夹已有备份，请选择处理方式';
+        }
+        if (res?.aligned) return '已绑定并与文件夹现有备份保持一致';
+        return '已绑定并完成首次备份';
+      });
     });
     const reauthBtn = document.getElementById('sync-reauth-folder');
     reauthBtn?.addEventListener('click', () => {
       this._runAction(reauthBtn, localFeedback, '正在请求授权…', async () => {
         const ok = await SyncManager.reauthorizeLocalFolder();
         if (!ok) throw new Error('未获得文件夹写入权限');
-      }, '已重新授权并完成备份');
+        if (this.lastStatus?.localFolderSyncState === 'update-available' || this.lastStatus?.localFolderSyncState === 'conflict') {
+          return '已恢复权限，检测到文件夹有新改动，请在上方选择处理方式';
+        }
+        return '已重新授权并完成检查';
+      });
+    });
+    const pullFolderBtn = document.getElementById('sync-pull-folder');
+    pullFolderBtn?.addEventListener('click', () => {
+      this._runAction(pullFolderBtn, localFeedback, '正在从文件夹拉取…', () => SyncManager.pullLocalFolderNow(), '已从本机备份文件夹更新');
     });
     const backupNowBtn = document.getElementById('sync-backup-folder-now');
     backupNowBtn?.addEventListener('click', () => {
-      this._runAction(backupNowBtn, localFeedback, '正在备份…', () => SyncManager.backupToLocalFolderNow({ createDiskSnapshot: true }), '已备份到本机文件夹');
+      this._runAction(backupNowBtn, localFeedback, '正在备份…', async () => {
+        const res = await SyncManager.backupToLocalFolderNow({ createDiskSnapshot: true });
+        if (res?.conflict) return '本机备份文件夹已有其他浏览器的新改动，请先在上方选择处理方式';
+        return '已备份到本机文件夹';
+      });
+    });
+    const checkFolderBtn = document.getElementById('sync-check-folder');
+    checkFolderBtn?.addEventListener('click', () => {
+      this._runAction(checkFolderBtn, localFeedback, '正在检查文件夹…', async () => {
+        const res = await SyncManager.checkLocalFolderNow();
+        if (!res?.exists) return '文件夹内暂无备份，可点击「立即备份」';
+        if (res.status === 'conflict') return '本机备份文件夹与本地均有改动，请在上方选择保留哪一方';
+        if (res.status === 'update-available') return '发现来自其他浏览器的更新，可点击「拉取更新」';
+        return '与本机备份文件夹一致';
+      });
     });
     const restoreFolderBtn = document.getElementById('sync-restore-folder');
     restoreFolderBtn?.addEventListener('click', () => {
@@ -484,35 +544,57 @@ export default class SyncUI {
     // 本机备份卡片
     const localBadge = document.getElementById('sync-local-badge');
     if (localBadge) {
-      if (status.localFolderState === 'granted') {
-        localBadge.textContent = '自动备份';
-        localBadge.dataset.tone = 'ok';
+      if (status.localFolderState === 'unbound') {
+        localBadge.textContent = '未开启';
+        localBadge.dataset.tone = 'neutral';
       } else if (status.localFolderState === 'needs-permission') {
         localBadge.textContent = '需重新授权';
         localBadge.dataset.tone = 'warning';
+      } else if (status.localFolderSyncState === 'conflict') {
+        localBadge.textContent = '有冲突';
+        localBadge.dataset.tone = 'danger';
+      } else if (status.localFolderSyncState === 'error') {
+        localBadge.textContent = '写入失败';
+        localBadge.dataset.tone = 'danger';
+      } else if (status.localFolderSyncState === 'update-available') {
+        localBadge.textContent = '有更新';
+        localBadge.dataset.tone = 'warning';
       } else {
-        localBadge.textContent = '未开启';
-        localBadge.dataset.tone = 'neutral';
+        localBadge.textContent = '自动备份';
+        localBadge.dataset.tone = 'ok';
       }
     }
 
     const folderStatus = document.getElementById('sync-local-folder-status');
     if (folderStatus) {
-      folderStatus.textContent = status.localFolderState === 'granted'
-        ? `已绑定「${status.localFolderName}」· 上次备份：${formatTime(status.lastLocalBackupAt)}`
-        : status.localFolderState === 'needs-permission'
-          ? `已绑定「${status.localFolderName}」，需要重新授权写入权限才能继续自动备份。`
-          : '选择本机文件夹后，书签改动会自动保存副本，卸载扩展也不丢失。';
+      if (status.localFolderState === 'unbound') {
+        folderStatus.textContent = '选择本机文件夹后，书签改动会自动保存副本，卸载扩展也不丢失。';
+      } else if (status.localFolderState === 'needs-permission') {
+        folderStatus.textContent = `已绑定「${status.localFolderName}」，需要重新授权写入权限才能继续自动备份。`;
+      } else if (status.localFolderSyncState === 'conflict') {
+        folderStatus.textContent = `已绑定「${status.localFolderName}」，检测到另一个浏览器也修改了备份，请选择保留哪一方。`;
+      } else if (status.localFolderSyncState === 'update-available') {
+        folderStatus.textContent = `已绑定「${status.localFolderName}」，检测到来自其他浏览器的更新版本。`;
+      } else if (status.localFolderSyncState === 'error') {
+        folderStatus.textContent = `已绑定「${status.localFolderName}」· ${status.localFolderError || '读写失败'}`;
+      } else {
+        folderStatus.textContent = `已绑定「${status.localFolderName}」· 上次备份：${formatTime(status.lastLocalBackupAt)}`;
+      }
     }
 
     const bindFolderBtn = document.getElementById('sync-bind-folder');
     if (bindFolderBtn) {
       bindFolderBtn.textContent = status.localFolderState === 'granted' ? '更换文件夹' : '选择备份文件夹';
     }
+    const showPullFolder = status.localFolderState === 'granted' && (
+      status.localFolderSyncState === 'update-available' || status.localFolderSyncState === 'conflict'
+    );
     const toggle = (id, show) => { const el = document.getElementById(id); if (el) el.hidden = !show; };
     toggle('sync-bind-folder', status.localFolderState !== 'needs-permission');
     toggle('sync-reauth-folder', status.localFolderState === 'needs-permission');
+    toggle('sync-pull-folder', showPullFolder);
     toggle('sync-backup-folder-now', status.localFolderState === 'granted');
+    toggle('sync-check-folder', status.localFolderState === 'granted');
     toggle('sync-restore-folder', status.localFolderState === 'granted');
     toggle('sync-unbind-folder', status.localFolderState !== 'unbound');
 
@@ -664,6 +746,48 @@ export default class SyncUI {
     });
   }
 
+  openBindExistingFolderDialog({ name, existingPayload, diff }, feedbackEl) {
+    const wrap = document.createElement('div');
+    wrap.className = 'sync-dialog-copy';
+    const main = document.createElement('p');
+    main.textContent = `文件夹「${name}」中已有一份 MarkPad 备份（${formatTime(existingPayload?.exportedAt)}），与当前浏览器存在 ${diff?.totalChanges ?? 0} 处差异（新增 ${diff?.added?.length ?? 0} · 删除 ${diff?.removed?.length ?? 0} · 修改 ${diff?.modified?.length ?? 0}）。`;
+    const note = document.createElement('p');
+    note.className = 'sync-dialog-note';
+    note.textContent = '如果这是另一个浏览器同步过来的文件夹，建议选择「使用文件夹中的备份」，以免覆盖已有数据。';
+    wrap.append(main, note);
+
+    this.showDialog({
+      title: '检测到文件夹内已有备份',
+      bodyEl: wrap,
+      actions: [
+        {
+          label: '取消绑定',
+          className: 'btn btn-secondary',
+          onClick: async () => {
+            await SyncManager.unbindLocalFolder();
+            this._setFeedback(feedbackEl, '已取消绑定', 'info');
+          }
+        },
+        {
+          label: '用当前浏览器覆盖',
+          className: 'btn btn-secondary',
+          onClick: async () => {
+            await SyncManager.backupToLocalFolderNow({ createDiskSnapshot: true, force: true });
+            this._setFeedback(feedbackEl, '已用当前浏览器覆盖文件夹备份', 'ok');
+          }
+        },
+        {
+          label: '使用文件夹中的备份',
+          className: 'btn btn-primary',
+          onClick: async () => {
+            await SyncManager.pullLocalFolderNow();
+            this._setFeedback(feedbackEl, '已恢复文件夹中的备份并建立同步基线', 'ok');
+          }
+        }
+      ]
+    });
+  }
+
   _confirmUnbindFolder(feedbackEl) {
     const wrap = document.createElement('div');
     wrap.className = 'sync-dialog-copy';
@@ -764,8 +888,11 @@ export default class SyncUI {
   _getOverallBadge(status) {
     if (status.chromeAlert) return { label: '外部变更待处理', tone: 'danger' };
     if (status.remoteState === 'conflict') return { label: '云端冲突', tone: 'danger' };
+    if (status.localFolderSyncState === 'conflict') return { label: '本机备份冲突', tone: 'danger' };
     if (status.remoteState === 'error') return { label: '同步失败', tone: 'danger' };
+    if (status.localFolderSyncState === 'error') return { label: '本机备份失败', tone: 'danger' };
     if (status.remoteState === 'update-available') return { label: '云端有更新', tone: 'warning' };
+    if (status.localFolderSyncState === 'update-available') return { label: '本机备份有更新', tone: 'warning' };
     if (status.localFolderState === 'needs-permission') return { label: '备份需授权', tone: 'warning' };
     if (!status.online) return { label: '离线', tone: 'neutral' };
     if (status.health === 'pending') return { label: '待同步', tone: 'info' };
@@ -787,8 +914,11 @@ export default class SyncUI {
   _getPopoverAlertText(status) {
     if (status.chromeAlert) return '检测到 Chrome 外部同步改动，请确认保留本地还是接受 Chrome。';
     if (status.remoteState === 'conflict') return '云端备份与本地均有新改动，请在上方警示条或设置中解决冲突。';
+    if (status.localFolderSyncState === 'conflict') return '本机备份文件夹与当前浏览器均有新改动，请在上方警示条或设置中解决冲突。';
     if (status.remoteState === 'update-available') return '云端有更新的备份版本，可点击下方「拉取更新」。';
+    if (status.localFolderSyncState === 'update-available') return '本机备份文件夹有来自其他浏览器的更新，可点击下方「拉取本机更新」。';
     if (status.localFolderState === 'needs-permission') return '本机备份文件夹需要重新授权写入权限。';
+    if (status.localFolderError) return `本机备份错误：${status.localFolderError}`;
     if (status.remoteError) return `云端错误：${status.remoteError}`;
     return '';
   }

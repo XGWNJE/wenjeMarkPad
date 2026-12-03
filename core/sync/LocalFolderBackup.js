@@ -15,6 +15,14 @@ function formatSnapshotTimestamp(date = new Date()) {
   return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}-${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
 }
 
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function isTransientLockError(err) {
+  return err?.name === 'NoModificationAllowedError' || err?.name === 'InvalidStateError';
+}
+
 export class LocalFolderBackup {
   constructor() {
     this.dirHandle = null;
@@ -107,6 +115,56 @@ export class LocalFolderBackup {
     }
   }
 
+  async _writeTextFile(fileHandle, text, maxAttempts = 3) {
+    const backoffs = [200, 500];
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      try {
+        const writable = await fileHandle.createWritable();
+        await writable.write(text);
+        await writable.close();
+        return;
+      } catch (err) {
+        if (!isTransientLockError(err)) throw err;
+        if (attempt === maxAttempts - 1) {
+          throw new Error('本机备份文件正被另一个浏览器占用，请稍后重试');
+        }
+        await sleep(backoffs[attempt] ?? 500);
+      }
+    }
+  }
+
+  async peekLatestBackup() {
+    const handle = await this.loadHandle();
+    if (!handle) return { exists: false, reason: 'unbound' };
+    const perm = await this.checkPermission();
+    if (perm !== 'granted') return { exists: false, reason: 'needs-permission' };
+
+    let fileHandle;
+    try {
+      fileHandle = await handle.getFileHandle(LATEST_FILENAME);
+    } catch (err) {
+      if (err?.name === 'NotFoundError') {
+        return { exists: false, reason: 'not-found' };
+      }
+      throw err;
+    }
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const file = await fileHandle.getFile();
+        const payload = validateBackupPayload(await file.text());
+        return { exists: true, payload };
+      } catch (err) {
+        if (attempt === 0) {
+          await sleep(150);
+          continue;
+        }
+        return { exists: true, corrupted: true, error: err };
+      }
+    }
+    return { exists: false, reason: 'not-found' };
+  }
+
   async writeBackup(payload, { createDiskSnapshot = false, maxSnapshots = 10 } = {}) {
     const handle = await this.loadHandle();
     if (!handle) return { ok: false, reason: 'unbound' };
@@ -115,17 +173,13 @@ export class LocalFolderBackup {
 
     const jsonText = JSON.stringify(payload, null, 2);
     const latestFile = await handle.getFileHandle(LATEST_FILENAME, { create: true });
-    const writable = await latestFile.createWritable();
-    await writable.write(jsonText);
-    await writable.close();
+    await this._writeTextFile(latestFile, jsonText);
 
     if (createDiskSnapshot) {
       const snapDir = await handle.getDirectoryHandle(SNAPSHOTS_DIR, { create: true });
-      const snapName = `markpad-${formatSnapshotTimestamp()}.json`;
+      const snapName = `markpad-${formatSnapshotTimestamp()}-${Math.random().toString(36).slice(2, 6)}.json`;
       const snapFile = await snapDir.getFileHandle(snapName, { create: true });
-      const snapWritable = await snapFile.createWritable();
-      await snapWritable.write(jsonText);
-      await snapWritable.close();
+      await this._writeTextFile(snapFile, jsonText);
 
       // 滚动清理超出 maxSnapshots 的旧快照
       const names = [];
