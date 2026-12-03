@@ -185,3 +185,17 @@ test('position reads cannot overwrite a newer target and selected folders exclud
   assert.equal(find('[data-id="F"]'), null);
   assert.equal(find('[data-id="G"]'), null);
 });
+
+test('move dialog updates subtitle and syncs quick position buttons', async () => {
+  const { instance, find } = await setupDialog('MoveDialog');
+  await instance.show('A');
+  assert.equal(find('#move-dialog-subtitle').textContent, 'A');
+  assert.equal(find('[data-position="last"]').getAttribute('aria-pressed'), 'true');
+  find('[data-position="first"]').click();
+  assert.equal(find('#move-position').value, 'first');
+  assert.equal(find('[data-position="first"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(find('[data-position="last"]').getAttribute('aria-pressed'), 'false');
+
+  await instance.show(['A', 'B']);
+  assert.equal(find('#move-dialog-subtitle').textContent, '已选 2 项');
+});

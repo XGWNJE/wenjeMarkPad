@@ -190,11 +190,11 @@ test('settings group all existing controls into four linked panes while keeping 
     assert.equal(h.tab(page).getAttribute('role'), 'tab');
     assert.equal(h.pane(page).getAttribute('role'), 'tabpanel');
   }
-  for (const id of ['theme-group', 'card-size', 'card-radius', 'card-gap', 'header-opacity']) assert.ok(h.pane('appearance').contains(h.ids.get(id)));
-  assert.doesNotMatch(h.html, /grid-page-margin/);
+  for (const id of ['theme-group', 'card-transparent-group', 'card-size', 'card-radius', 'card-gap', 'header-opacity']) assert.ok(h.pane('appearance').contains(h.ids.get(id)));
+  assert.doesNotMatch(h.html, /grid-page-margin|more-appearance|help\.html/);
   for (const id of ['card-font-family', 'card-title-size', 'card-title-tracking']) assert.ok(h.pane('text').contains(h.ids.get(id)));
   assert.ok(h.pane('behavior').contains(h.ids.get('open-mode-group')));
-  assert.ok(h.pane('behavior').querySelector('a'));
+  assert.equal(h.pane('behavior').querySelector('a'), null);
   assert.equal(h.pane('behavior').querySelector('.shortcuts-list'), null);
   const content = h.ids.get('settings-content');
   assert.equal(content.contains(h.ids.get('settings-tabs')), false);
@@ -271,6 +271,15 @@ test('appearance and text values survive repeated page switches and update the s
   assert.equal(h.stored.get('backgroundEffectStrength'), '85');
   assert.equal(h.stored.get('custom_icon_cache'), '{"keep":"custom"}');
   assert.equal(h.document.documentElement.style.getPropertyValue('--card-title-size'), '18px');
+});
+
+test('card transparent toggle persists and updates dataset attribute', async () => {
+  const h = await setupSettings();
+  h.dispatch(h.ids.get('card-transparent-on'), 'click');
+  assert.equal(h.stored.get('cardTransparent'), 'on');
+  assert.equal(h.document.documentElement.dataset.cardTransparent, 'on');
+  assert.equal(h.ids.get('card-transparent-on').getAttribute('aria-pressed'), 'true');
+  assert.equal(h.ids.get('card-transparent-off').getAttribute('aria-pressed'), 'false');
 });
 
 test('card radius is a percentage of the card side and survives card size changes', async () => {

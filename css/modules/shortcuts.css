@@ -120,35 +120,6 @@
   color: var(--text-primary);
 }
 
-.more-appearance summary {
-  min-height: 44px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.more-appearance summary .app-icon {
-  width: 16px;
-  height: 16px;
-}
-
-.more-appearance[open] summary .app-icon {
-  transform: rotate(90deg);
-}
-
-.help-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  margin-top: 22px;
-  color: inherit;
-  text-decoration: none;
-  font-size: 14px;
-}
-
 kbd {
   display: inline-flex;
   padding: 3px 7px;

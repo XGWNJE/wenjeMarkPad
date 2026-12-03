@@ -6,7 +6,7 @@
 
 Turn your Chrome bookmarks bar into a clean, touch-friendly card pad on every new tab.
 
-[![Version: 0.10.1](https://img.shields.io/badge/version-0.10.1-2da44e)](manifest.json)
+[![Version: 0.11.0](https://img.shields.io/badge/version-0.11.0-2da44e)](manifest.json)
 [![Platform: Desktop Chrome](https://img.shields.io/badge/platform-Chrome-2563eb?style=flat-square)](#quick-start)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df?style=flat-square)](manifest.json)
 [![CI](https://github.com/XGWNJE/wenjeMarkPad/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
@@ -60,7 +60,7 @@ MarkPad uses native ES modules and CSS—**no Node.js, no build step, and no run
 
 ### Run Tests
 
-Current version: `0.10.1` (defined in [manifest.json](manifest.json)). To run the automated behavior test suite locally (requires Node.js):
+Current version: `0.11.0` (defined in [manifest.json](manifest.json)). To run the automated behavior test suite locally (requires Node.js):
 
 ```bash
 npm test
@@ -81,7 +81,7 @@ Available on the new tab page (disabled while typing inside input fields):
 | Context Menu / `Shift+F10` | Open the action menu for the focused card |
 | `Ctrl+Click` / `⌘+Click` | Toggle multi-selection (`Ctrl+A` / `⌘A` selects all in organize mode) |
 | `=` / `+` / `-` | Zoom cards in / out |
-| `Escape` / `?` | Close overlays or exit organize mode; open [Help](help.html) |
+| `Escape` | Close overlays or exit organize mode |
 
 ## Permissions and Data
 
@@ -98,5 +98,4 @@ All preferences, internal snapshots, and icon caches stay on your device by defa
 ## Learn More
 
 - **Guides** *(in Chinese)*: [Touch & Icon Guide](docs/touch-icon-guide.md) · [Brand & Visual Guide](docs/markpad-brand-visual-guide.md) · [Engineering Guide](docs/engineering-guide.md) · [Browser Compatibility](docs/browser-compatibility.md)
-- **In-app Help**: [help.html](help.html)
 - **Project Layout**: Entry [index.html](index.html) / [main.js](main.js) · Background worker [background.js](background.js) · Core modules [core/](core/) · UI components [components/](components/) · Tests [tests/](tests/) · Agent rules [AGENTS.md](AGENTS.md)

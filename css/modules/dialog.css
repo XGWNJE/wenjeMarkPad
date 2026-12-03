@@ -343,5 +343,28 @@ textarea.form-input {
 .folder-tree {
   max-height: 240px;
   overflow: auto;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+}
+
+.move-dialog-subtitle {
+  margin-top: 4px;
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.move-section-label {
+  margin-bottom: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 560;
+}
+
+.move-quick-positions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
 }

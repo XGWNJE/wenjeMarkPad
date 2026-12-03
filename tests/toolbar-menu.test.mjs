@@ -13,12 +13,11 @@ test('three fixed controls expose create, organize and more without duplicate gr
   const html = await read('index.html'),
     toolbar = await read('components/Toolbar.js'),
     css = await read('css/modules/toolbar.css');
-  for (const id of ['new-trigger', 'organize-trigger', 'settings-trigger', 'help-trigger'])
+  for (const id of ['new-trigger', 'organize-trigger', 'settings-trigger'])
     assert.match(html, new RegExp('id="' + id + '"'));
   assert.match(toolbar, /toolbar:newBookmark/);
   assert.match(toolbar, /toolbar:newFolder/);
   assert.match(toolbar, /settings:open/);
-  assert.match(toolbar, /help.html/);
-  assert.doesNotMatch(html, /grid-create-card|menu-trigger/);
+  assert.doesNotMatch(html, /grid-create-card|menu-trigger|help-trigger|help\.html/);
   assert.doesNotMatch(css, /@media[^{}]*max-width/);
 });

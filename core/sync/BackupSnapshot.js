@@ -10,6 +10,7 @@ export const PREFERENCES_STORAGE_KEY = 'markpad_preferences_v1';
 export const PREFERENCE_KEYS = Object.freeze([
   'themeMode',
   'useBuiltinIcons',
+  'cardTransparent',
   'cardSize',
   'cardRadiusPercent',
   'cardGap',

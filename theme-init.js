@@ -24,4 +24,12 @@
     : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
   document.documentElement.dataset.theme = mode;
+
+  var transparent = null;
+  try {
+    transparent = window.localStorage.getItem('cardTransparent');
+  } catch {
+    transparent = null;
+  }
+  document.documentElement.dataset.cardTransparent = transparent === 'on' ? 'on' : 'off';
 })();

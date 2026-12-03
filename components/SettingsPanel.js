@@ -33,6 +33,7 @@ function toCardRadiusPercent(value) {
 class SettingsPanel {
   constructor() {
     this.themeKey = 'themeMode';
+    this.cardTransparentKey = 'cardTransparent';
     this.headerOpacityKey = 'headerOpacity';
     this.cardSizeKey = 'cardSize';
     this.cardRadiusKey = 'cardRadiusPercent';
@@ -48,6 +49,7 @@ class SettingsPanel {
 
     // theme-init.js 已在首次绘制前写好 data-theme，这里只同步界面状态
     this.currentTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    this.currentCardTransparent = this.readChoice(this.cardTransparentKey, 'off', { off: true, on: true });
     this.currentHeaderOpacity = this.readPercent(this.headerOpacityKey, 94, 55, 100);
     this.currentCardSize = this.readNumber(this.cardSizeKey, 88, this.cardSizeMin, this.cardSizeMax);
     this.currentCardRadiusPercent = this.readCardRadiusPercent();
@@ -65,10 +67,12 @@ class SettingsPanel {
     if (!themeGroup) return;
 
     this.applyTheme(this.currentTheme);
+    this.applyCardTransparent(this.currentCardTransparent);
     this.applyTransparency();
     this.bindPanelControls();
     this.bindThemeControls(themeGroup);
     this.bindBuiltinIconControls();
+    this.bindCardTransparentControls();
     this.bindOpenModeControls();
     this.bindTransparencyControls();
     this.bindCardControls();
@@ -78,6 +82,7 @@ class SettingsPanel {
 
   reloadFromStorage() {
     this.currentTheme = this.readChoice(this.themeKey, this.currentTheme, { light: true, dark: true });
+    this.currentCardTransparent = this.readChoice(this.cardTransparentKey, 'off', { off: true, on: true });
     this.currentHeaderOpacity = this.readPercent(this.headerOpacityKey, 94, 55, 100);
     this.currentCardSize = this.readNumber(this.cardSizeKey, 88, this.cardSizeMin, this.cardSizeMax);
     this.currentCardRadiusPercent = this.readCardRadiusPercent();
@@ -87,6 +92,7 @@ class SettingsPanel {
     this.currentCardGap = this.readNumber(this.cardGapKey, 28, 8, 64);
     this.currentOpenMode = this.readChoice(this.openModeKey, 'current', { new: true, current: true });
     this.applyTheme(this.currentTheme);
+    this.applyCardTransparent(this.currentCardTransparent);
     this.applyTransparency();
     this.applyOpenMode(this.currentOpenMode);
     this.applyCardPreferences();
@@ -254,7 +260,32 @@ class SettingsPanel {
     }
   }
 
-  // ========== 顶部栏与卡片 ==========
+  // ========== 底栏与卡片 ==========
+
+  bindCardTransparentControls() {
+    const group = document.getElementById('card-transparent-group');
+    if (!group) return;
+    group.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-value]');
+      const mode = button?.dataset.value;
+      if (!button || !group.contains(button) || (mode !== 'off' && mode !== 'on')) return;
+      this.currentCardTransparent = mode;
+      localStorage.setItem(this.cardTransparentKey, mode);
+      this.applyCardTransparent(mode);
+      EventBus.emit('preferences:changed', this.cardTransparentKey, mode);
+    });
+    this.applyCardTransparent(this.currentCardTransparent);
+  }
+
+  applyCardTransparent(mode) {
+    const normalized = mode === 'on' ? 'on' : 'off';
+    document.documentElement.dataset.cardTransparent = normalized;
+    for (const value of ['off', 'on']) {
+      const button = document.getElementById(`card-transparent-${value}`);
+      button?.classList.toggle('active', normalized === value);
+      button?.setAttribute('aria-pressed', String(normalized === value));
+    }
+  }
 
   applyTransparency() {
     document.documentElement.style.setProperty('--toolbar-opacity', `${this.currentHeaderOpacity}%`);

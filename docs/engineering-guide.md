@@ -22,7 +22,6 @@
 | `core/MenuInteraction.js` | 临时菜单登记、关闭与键盘焦点；`ActionMenu.js` 提供共用动作菜单 |
 | `components/Toolbar.js` / `Breadcrumb.js` | 固定入口、整理工具栏、按内容折叠的操作与目录路径 |
 | `components/EditDialog.js` / `MoveDialog.js` / `DeleteDialog.js` | 新建与重命名、批量移动和排序、确认删除与失败重试 |
-| `help.html` / `help.js` | 独立用户帮助，首屏更多菜单可达 |
 | `components/IconStudio.js` / `SettingsPanel.js` | 图标工坊、主题与外观偏好 |
 | `components/CardEffects.js` | 卡片指针动画与句柄清理 |
 | `components/CardNavigation.js` | 网页直接打开、重复操作防护与文件夹动效清理 |
@@ -66,11 +65,12 @@
 | --- | --- |
 | `themeMode` | `light` / `dark` |
 | `useBuiltinIcons` | `on` / `off`，默认 `on`（优先内置图标匹配） |
+| `cardTransparent` | `off` / `on`，默认 `off`（无底色透明卡片样式） |
 | `cardSize` / `cardRadiusPercent` | 卡片尺寸（无级）；圆角为卡片边长的百分比，改尺寸不改圆角 |
 | `cardGap` | 卡片间距；页面四周留白由 `--grid-page-margin` 令牌固定 |
 | `cardFontFamily` | 全局字体选择 |
 | `cardTitleSize` / `cardTitleTracking` | 卡片标题字号与字距 |
-| `headerOpacity` | 顶部栏背景强度 |
+| `headerOpacity` | 底栏背景强度 |
 | `openMode` | `new` / `current`，默认在当前页打开 |
 
 页面背景直接使用主题底色。已有 `backgroundEffect` / `backgroundEffectStrength` / `gridPageMargin` 值保留在本地，不再读取或写入；其他外观与图标偏好继续使用原键。

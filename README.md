@@ -6,7 +6,7 @@
 
 把 Chrome 书签栏变成顺手的方形卡片面板，鼠标和触控都能直接打开与整理。
 
-[![版本：0.10.1](https://img.shields.io/badge/version-0.10.1-2da44e)](manifest.json)
+[![版本：0.11.0](https://img.shields.io/badge/version-0.11.0-2da44e)](manifest.json)
 [![平台：桌面版 Chrome](https://img.shields.io/badge/platform-Chrome-2563eb?style=flat-square)](#快速开始)
 [![扩展格式：Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df?style=flat-square)](manifest.json)
 [![CI](https://github.com/XGWNJE/wenjeMarkPad/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
@@ -60,7 +60,7 @@ MarkPad 采用原生 JavaScript 模块与 CSS，**无需 Node.js、无需构建�
 
 ### 运行测试
 
-当前版本：`0.10.1`，以 [manifest.json](manifest.json) 为准。如需运行本地自动化行为测试（需 Node.js）：
+当前版本：`0.11.0`，以 [manifest.json](manifest.json) 为准。如需运行本地自动化行为测试（需 Node.js）：
 
 ```bash
 npm test
@@ -81,7 +81,7 @@ npm test
 | 菜单键 / `Shift+F10` | 打开聚焦卡片的操作菜单 |
 | `Ctrl+点击` / `⌘+点击` | 切换卡片选中状态以多选（整理时 `Ctrl+A` / `⌘A` 全选） |
 | `=` / `+` / `-` | 放大／缩小卡片 |
-| `Escape` / `?` | 关闭弹层或退出整理；打开[帮助页](help.html) |
+| `Escape` | 关闭弹层或退出整理 |
 
 ## 权限与数据
 
@@ -98,5 +98,4 @@ npm test
 ## 了解更多
 
 - **专题文档**：[触控与图标说明](docs/touch-icon-guide.md) · [品牌与视觉规范](docs/markpad-brand-visual-guide.md) · [工程指南](docs/engineering-guide.md) · [浏览器兼容性](docs/browser-compatibility.md)
-- **页面内帮助**：[help.html](help.html)
 - **仓库结构**：页面入口 [index.html](index.html) / [main.js](main.js) · 后台入口 [background.js](background.js) · 核心逻辑 [core/](core/) · 界面组件 [components/](components/) · 测试套件 [tests/](tests/) · 协作规范 [AGENTS.md](AGENTS.md)

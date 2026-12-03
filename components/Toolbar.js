@@ -25,9 +25,6 @@ export default class Toolbar {
       byId('organize-trigger').focus();
     };
     byId('settings-trigger').onclick = () => EventBus.emit('settings:open');
-    byId('help-trigger').onclick = () => {
-      location.href = 'help.html';
-    };
     const selected = () =>
       [...grid.cards.values()].filter((card) => grid.selectedCards.has(card.data.id));
     byId('action-rename').onclick = () => selected()[0]?.startEdit();

@@ -111,7 +111,6 @@ class App {
       }
       if (e.target.closest?.('#menu-panel')) return;
 
-      if (key === '?') { e.preventDefault(); location.href = 'help.html'; return; }
       const ctrl = e.ctrlKey || e.metaKey;
       if (ctrl && key === 'a' && this.grid.organizing) { e.preventDefault(); this.grid.selectAll(); return; }
       if (key === 'delete' && this.grid.organizing && this.grid.selectedCards.size) {

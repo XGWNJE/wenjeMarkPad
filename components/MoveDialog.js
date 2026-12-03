@@ -8,9 +8,11 @@ import { iconSvg } from '../core/IconLibrary.js';
 class MoveDialog {
   constructor() {
     this.dialog = document.getElementById('move-dialog');
+    this.subtitle = document.getElementById('move-dialog-subtitle');
     this.treeContainer = document.getElementById('move-dialog-tree');
     this.confirmBtn = document.getElementById('move-dialog-confirm');
     this.position = document.getElementById('move-position');
+    this.quickPositions = document.getElementById('move-quick-positions');
     this.positionRequest = 0;
     this.currentId = null;
     this.selectedTargetId = null;
@@ -45,12 +47,41 @@ class MoveDialog {
     // 确认
     this.confirmBtn.addEventListener('click', () => this.confirm());
 
+    this.quickPositions?.querySelectorAll('[data-position]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pos = btn.dataset.position;
+        if (this.isSaving || !pos) return;
+        this.position.value = pos;
+        this.syncQuickPositions();
+      });
+    });
+
+    this.position?.addEventListener('change', () => this.syncQuickPositions());
+
     // 键盘
     document.addEventListener('keydown', (e) => {
       if (!this.dialog.classList.contains('hidden') && this.dialog.contains(e.target)) {
         if (e.key === 'Escape') {
           e.preventDefault();
           this.hide();
+          return;
+        }
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          const items = [...this.treeContainer.querySelectorAll('.folder-tree-item')].filter(el => !el.disabled);
+          if (items.length) {
+            e.preventDefault();
+            const currentIdx = items.findIndex(el => el.classList.contains('selected'));
+            const nextIdx = e.key === 'ArrowDown'
+              ? Math.min(items.length - 1, currentIdx + 1)
+              : Math.max(0, currentIdx - 1);
+            items[nextIdx]?.click();
+            items[nextIdx]?.focus?.();
+          }
+          return;
+        }
+        if (e.key === 'Enter' && !e.target.closest?.('[data-action="cancel"], [data-action="close"], [data-position]')) {
+          e.preventDefault();
+          void this.confirm();
         }
       }
     });
@@ -68,6 +99,9 @@ class MoveDialog {
     this.currentParentId = null;
     this.setBusy(false);
     this.confirmBtn.disabled = true;
+    if (this.subtitle) {
+      this.subtitle.textContent = this.currentIds.length > 1 ? `已选 ${this.currentIds.length} 项` : '';
+    }
     this.treeContainer.textContent = '';
     this.treeContainer.setAttribute('aria-busy', 'true');
     this.setStatus('正在读取文件夹…');
@@ -81,6 +115,9 @@ class MoveDialog {
       ]);
       if (request !== this.showRequest) return;
       if (!source) throw new Error('Bookmark no longer exists');
+      if (this.subtitle && this.currentIds.length === 1) {
+        this.subtitle.textContent = source.title || '未命名项目';
+      }
       this.currentParentId = source.parentId;
       this.selectedTargetId = this.currentParentId;
 
@@ -142,6 +179,12 @@ class MoveDialog {
         void this.loadPositions();
       });
 
+      item.addEventListener('dblclick', () => {
+        if (this.isSaving) return;
+        this.selectedTargetId = folder.id;
+        void this.confirm();
+      });
+
       container.appendChild(item);
 
       if (folder.children && folder.children.length > 0) {
@@ -161,10 +204,24 @@ class MoveDialog {
       for (const [value, title] of [['last','放在最后'],['first','放在最前'], ...children.filter(node => !this.currentIds.includes(node.id)).map(node => [node.id, `${node.title} 之前`])]) {
         const option = document.createElement('option'); option.value=value; option.textContent=title; this.position.appendChild(option);
       }
-      this.position.value='last'; this.position.disabled=false; this.confirmBtn.disabled=false; this.setStatus('');
+      this.position.value = 'last';
+      this.syncQuickPositions();
+      this.position.disabled = false;
+      this.confirmBtn.disabled = false;
+      this.setStatus('');
     } catch {
       if (request === this.positionRequest && session === this.showRequest) this.setStatus('读取放置位置失败，请重新选择目录重试。', true);
     }
+  }
+
+  syncQuickPositions() {
+    if (!this.quickPositions || !this.position) return;
+    const val = this.position.value;
+    this.quickPositions.querySelectorAll('[data-position]').forEach(btn => {
+      const active = btn.dataset.position === val;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
   }
 
   async confirm() {
@@ -205,6 +262,9 @@ class MoveDialog {
       item.disabled = busy;
     });
     this.position.disabled = busy;
+    this.quickPositions?.querySelectorAll('[data-position]').forEach(btn => {
+      btn.disabled = busy;
+    });
   }
 
   setStatus(message, isError = false) {

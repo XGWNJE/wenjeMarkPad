@@ -123,15 +123,6 @@
             >
               <span data-icon="settings"></span>
             </button>
-            <button
-              id="help-trigger"
-              type="button"
-              class="toolbar-btn toolbar-icon-btn"
-              aria-label="帮助"
-              title="帮助"
-            >
-              <span data-icon="circle-question-mark"></span>
-            </button>
           </div>
         </div>
       </header>
@@ -289,6 +280,27 @@
                 </div>
               </div>
               <div class="menu-section">
+                <div class="menu-section-label">卡片底色</div>
+                <div class="menu-toggle-group" id="card-transparent-group">
+                  <button
+                    class="menu-toggle-btn"
+                    type="button"
+                    id="card-transparent-off"
+                    data-value="off"
+                  >
+                    默认底色
+                  </button>
+                  <button
+                    class="menu-toggle-btn"
+                    type="button"
+                    id="card-transparent-on"
+                    data-value="on"
+                  >
+                    无底色透明
+                  </button>
+                </div>
+              </div>
+              <div class="menu-section">
                 <label class="menu-range-control">
                   <span>
                     卡片尺寸
@@ -331,15 +343,9 @@
                     value="28"
                   />
                 </label>
-              </div>
-              <details class="menu-section more-appearance">
-                <summary>
-                  更多外观
-                  <span data-icon="chevron-right"></span>
-                </summary>
                 <label class="menu-range-control">
                   <span>
-                    顶部栏背景
+                    底栏背景
                     <strong id="header-opacity-value">94%</strong>
                   </span>
                   <input
@@ -351,7 +357,7 @@
                     value="94"
                   />
                 </label>
-              </details>
+              </div>
             </div>
             <div
               id="settings-pane-text"
@@ -429,11 +435,6 @@
                   </button>
                 </div>
               </div>
-              <a class="help-link" href="help.html#shortcuts">
-                <span data-icon="circle-question-mark"></span>
-                查看快捷键
-                <span data-icon="chevron-right"></span>
-              </a>
             </div>
             <div
               id="settings-pane-sync"
@@ -646,7 +647,10 @@
         <div class="dialog-overlay"></div>
         <div class="dialog-content">
           <div class="dialog-header">
-            <h3 id="move-dialog-title">移动与排序</h3>
+            <div>
+              <h3 id="move-dialog-title">移动与排序</h3>
+              <div id="move-dialog-subtitle" class="move-dialog-subtitle"></div>
+            </div>
             <button
               class="dialog-close"
               type="button"
@@ -657,14 +661,19 @@
             </button>
           </div>
           <div class="dialog-body">
+            <div class="move-section-label">目标文件夹</div>
             <div id="move-dialog-tree" class="folder-tree"></div>
-            <label class="form-group">
-              <span>放置位置</span>
+            <div class="form-group">
+              <label for="move-position">放置位置</label>
+              <div id="move-quick-positions" class="move-quick-positions" role="group" aria-label="快捷位置">
+                <button type="button" class="menu-toggle-btn" data-position="first">放在最前</button>
+                <button type="button" class="menu-toggle-btn active" data-position="last">放在最后</button>
+              </div>
               <select id="move-position" class="form-input">
                 <option value="last">放在最后</option>
                 <option value="first">放在最前</option>
               </select>
-            </label>
+            </div>
           </div>
           <div class="dialog-footer">
             <button

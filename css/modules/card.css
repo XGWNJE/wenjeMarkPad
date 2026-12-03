@@ -81,6 +81,15 @@
   stroke-width: 1.6;
 }
 
+:root[data-card-transparent='on'] {
+  --color-builtin-icon-bg: transparent;
+}
+
+:root[data-card-transparent='on'] .card-surface,
+:root[data-card-transparent='on'] .card-icon.folder-default {
+  background: transparent;
+}
+
 .card-info {
   width: 100%;
   min-width: 0;
