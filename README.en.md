@@ -44,6 +44,31 @@ MarkPad replaces the new tab page with a grid of square cards. It supports **Chr
 - **Built-in flat icons & Icon Studio**: Includes 88 website identities and 3 folder icons as clean colorful flat SVGs, with a Settings toggle to switch between **Built-in First** and **Site Icons Only** (disabling auto-matching while keeping manually chosen icons). Unmatched sites fetch and cache icon bytes locally in the background, or you can upload PNG/APNG/GIF/JPG/WebP/SVG files and tune background fill and scale—kept intact across sync via URL/path fingerprints.
 - **Light/dark themes & flexible layout**: Switch between light and dark themes and fine-tune card size, squircle corner percentage, spacing, font family, and header opacity.
 
+### Live Previews
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/readme/demo-card-grid.gif" alt="Card grid and hover tilt glow" width="100%" /><br />
+      <sub><b>Card Grid & Hover Glow</b> · 32% squircle corners with tilt feedback</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/readme/demo-drag-organize.gif" alt="Drag reorder and folder drop" width="100%" /><br />
+      <sub><b>Precision Drag & Drop</b> · Smooth neighbor shift, folder drop & move panel</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/readme/demo-icon-studio.gif" alt="Icon Studio background and scale" width="100%" /><br />
+      <sub><b>Icon Studio</b> · 88+ built-in flat SVGs, background fill & fluid scale</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/readme/demo-theme-layout.gif" alt="Light/dark themes and squircle layout" width="100%" /><br />
+      <sub><b>Dual Themes & Layout</b> · Light/dark switch with live corner & size tuning</sub>
+    </td>
+  </tr>
+</table>
+
 ## Quick Start
 
 ### Install the Extension

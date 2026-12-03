@@ -44,6 +44,31 @@ MarkPad 直接接管新标签页，把你的书签铺成大卡片。支持**跟 
 - **内置扁平图标与图标工坊**：内置 88 类网站与 3 类文件夹彩色扁平 SVG 图标，支持在设置中切换「优先内置」或「仅网站图标」（关闭自动匹配时保留已手动挑选的图标）；未命中时后台按需抓取网站图标并把字节缓存在本地；也支持上传 PNG/APNG/GIF/JPG/WebP/SVG 或复制提示词生成后自定义背景与缩放，图标配置随 URL / 路径双重指纹保留。
 - **浅深主题与精细排版**：提供浅色／深色双主题，可无级调节卡片尺寸、连续圆角比例、间距、字体与顶部栏透明度，在窄窗和触屏下自动适应。
 
+### 动态演示
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/readme/demo-card-grid.gif" alt="卡片网格与悬停微倾光晕" width="100%" /><br />
+      <sub><b>卡片网格与悬停光晕</b> · 32% 连续圆角与微倾反馈</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/readme/demo-drag-organize.gif" alt="拖拽让位与移入文件夹" width="100%" /><br />
+      <sub><b>精细拖拽整理</b> · 邻卡让位、移入文件夹与移动面板</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/readme/demo-icon-studio.gif" alt="图标工坊与背景融合" width="100%" /><br />
+      <sub><b>图标工坊</b> · 88+ 内置扁平图标、背景填充与无级缩放</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/readme/demo-theme-layout.gif" alt="浅深主题切换与排版调节" width="100%" /><br />
+      <sub><b>浅深双主题与排版</b> · 温白/深灰切换与圆角尺寸调节</sub>
+    </td>
+  </tr>
+</table>
+
 ## 快速开始
 
 ### 安装扩展
