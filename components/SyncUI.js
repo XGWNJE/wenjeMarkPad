@@ -2,8 +2,8 @@
  * SyncUI - 顶部同步状态按钮、快捷浮层、警示条、设置「数据与同步」页签及对比确认弹窗
  */
 import EventBus from '../core/EventBus.js';
-import { setIcon } from '../core/IconLibrary.js';
-import { activateMenu, releaseMenu } from '../core/MenuInteraction.js';
+import { iconSvg, setIcon } from '../core/IconLibrary.js';
+import { activateMenu } from '../core/MenuInteraction.js';
 import SyncManager from '../core/sync/SyncManager.js';
 
 function formatTime(iso) {
@@ -21,11 +21,11 @@ const SNAPSHOT_REASON_LABELS = {
   'before-restore': '恢复快照前',
   'before-chrome-restore': '还原到 Chrome 前',
   'before-external-change': '外部变更前',
-  'before-pull-chrome': '拉取 Chrome 前',
-  'before-push-chrome': '推送 Chrome 前',
+  'before-pull-chrome': '从 Chrome 复制前',
+  'before-push-chrome': '覆盖到 Chrome 前',
   'before-import': '导入备份前',
-  'before-remote-pull': '拉取远程前',
-  manual: '手动快照',
+  'before-remote-pull': '拉取云端前',
+  manual: '手动存档',
   init: '初始化'
 };
 
@@ -40,6 +40,8 @@ export default class SyncUI {
     this.popoverOpen = false;
     this.releasePopover = null;
     this.dialogReturnFocus = null;
+    this.editingRemote = false;
+    this.lastStatus = null;
 
     if (!this.trigger) return;
     this.bindTrigger();
@@ -64,6 +66,7 @@ export default class SyncUI {
     this.trigger.setAttribute('aria-expanded', String(this.popoverOpen));
     if (this.popoverOpen) {
       EventBus.emit('sync:popoverOpen');
+      this._setFeedback(document.getElementById('sync-popover-feedback'), '');
       this.renderPopover(SyncManager.getStatus());
       this.releasePopover = activateMenu(this.popover, () => this.setPopoverVisible(false));
     } else if (this.releasePopover) {
@@ -98,11 +101,13 @@ export default class SyncUI {
       btn.textContent = act.label;
       btn.addEventListener('click', async () => {
         btn.disabled = true;
+        btn.setAttribute('aria-busy', 'true');
         try {
           await act.onClick?.();
           if (act.closeAfter !== false) this.hideDialog();
         } finally {
           btn.disabled = false;
+          btn.removeAttribute('aria-busy');
         }
       });
       footer.appendChild(btn);
@@ -122,6 +127,7 @@ export default class SyncUI {
   }
 
   render(status) {
+    this.lastStatus = status;
     this.renderTrigger(status);
     this.renderAlertBanner(status);
     this.renderSettingsPane(status);
@@ -137,8 +143,8 @@ export default class SyncUI {
     setIcon(this.triggerIcon, iconName);
 
     this.statusDot.dataset.health = status.health || 'ok';
-    const modeLabel = status.mode === 'independent' ? '独立模式' : '跟 Chrome 同步';
-    this.trigger.title = `MarkPad ${modeLabel}`;
+    const modeLabel = status.mode === 'independent' ? '独立保存' : '跟 Chrome 同步';
+    this.trigger.title = `数据与同步 · ${modeLabel}`;
   }
 
   renderAlertBanner(status) {
@@ -147,100 +153,191 @@ export default class SyncUI {
     const actionsEl = document.getElementById('sync-alert-actions');
     actionsEl.innerHTML = '';
 
+    const setBanner = (level, message, buttons) => {
+      this.alertBanner.dataset.level = level;
+      textEl.textContent = message;
+      for (const btn of buttons) actionsEl.appendChild(btn);
+      this.alertBanner.hidden = false;
+    };
+
     if (status.chromeAlert) {
       const diff = status.chromeAlert.diff;
-      textEl.textContent = `检测到 Chrome 外部同步改动（新增 ${diff.added.length}、删除 ${diff.removed.length}、修改 ${diff.modified.length}），已保留本地基准快照。`;
-      actionsEl.appendChild(this._makeBtn('一键还原本地', 'btn btn-primary btn-sm', () => SyncManager.resolveChromeOverwrite('restore-local')));
-      actionsEl.appendChild(this._makeBtn('接受 Chrome', 'btn btn-secondary btn-sm', () => SyncManager.resolveChromeOverwrite('accept-chrome')));
-      this.alertBanner.hidden = false;
+      setBanner(
+        'danger',
+        `检测到 Chrome 外部同步改动（新增 ${diff.added.length}、删除 ${diff.removed.length}、修改 ${diff.modified.length}），已保留本地基准快照。`,
+        [
+          this._makeActionBtn('一键还原本地', 'btn btn-primary btn-sm', null, () => SyncManager.resolveChromeOverwrite('restore-local')),
+          this._makeActionBtn('接受 Chrome', 'btn btn-secondary btn-sm', null, () => SyncManager.resolveChromeOverwrite('accept-chrome'))
+        ]
+      );
       return;
     }
 
     if (status.remoteState === 'conflict') {
-      textEl.textContent = '远程备份与本地均有新改动，请选择保留哪一方。';
-      actionsEl.appendChild(this._makeBtn('拉取远端覆盖本地', 'btn btn-secondary btn-sm', () => SyncManager.pullRemoteNow()));
-      actionsEl.appendChild(this._makeBtn('强制推送本地覆盖远端', 'btn btn-primary btn-sm', () => SyncManager.pushRemoteNow({ force: true })));
-      this.alertBanner.hidden = false;
+      setBanner(
+        'danger',
+        '云端备份与本地均有新改动，请选择保留哪一方。',
+        [
+          this._makeActionBtn('拉取云端覆盖本地', 'btn btn-secondary btn-sm', null, () => SyncManager.pullRemoteNow()),
+          this._makeActionBtn('推送本地覆盖云端', 'btn btn-primary btn-sm', null, () => SyncManager.pushRemoteNow({ force: true }))
+        ]
+      );
       return;
     }
 
     if (status.remoteState === 'update-available') {
-      textEl.textContent = '检测到远程有更新的备份版本。';
-      actionsEl.appendChild(this._makeBtn('拉取更新', 'btn btn-primary btn-sm', () => SyncManager.pullRemoteNow()));
-      this.alertBanner.hidden = false;
+      setBanner(
+        'warning',
+        '检测到云端有更新的备份版本。',
+        [
+          this._makeActionBtn('拉取更新', 'btn btn-primary btn-sm', null, () => SyncManager.pullRemoteNow())
+        ]
+      );
       return;
     }
 
     if (status.localFolderState === 'needs-permission') {
-      textEl.textContent = `本机备份文件夹「${status.localFolderName || '已绑定目录'}」需要重新授权写入权限。`;
-      actionsEl.appendChild(this._makeBtn('重新授权', 'btn btn-primary btn-sm', () => SyncManager.reauthorizeLocalFolder()));
-      this.alertBanner.hidden = false;
+      setBanner(
+        'warning',
+        `本机备份文件夹「${status.localFolderName || '已绑定目录'}」需要重新授权写入权限。`,
+        [
+          this._makeActionBtn('重新授权', 'btn btn-primary btn-sm', null, () => SyncManager.reauthorizeLocalFolder())
+        ]
+      );
       return;
     }
 
     this.alertBanner.hidden = true;
+    delete this.alertBanner.dataset.level;
   }
 
   renderPopover(status) {
     const title = document.getElementById('sync-popover-title');
     const badge = document.getElementById('sync-popover-badge');
     const body = document.getElementById('sync-popover-body');
+    const alertBox = document.getElementById('sync-popover-alert');
+    const feedback = document.getElementById('sync-popover-feedback');
     const actions = document.getElementById('sync-popover-actions');
     if (!title || !body || !actions) return;
 
-    title.textContent = status.mode === 'independent' ? '独立书签模式' : '跟 Chrome 同步';
-    const healthMap = { ok: '已保护', pending: '待同步', warning: '需注意', danger: '有告警', offline: '离线' };
-    badge.textContent = healthMap[status.health] || '正常';
-    badge.dataset.health = status.health;
+    title.textContent = '数据与同步';
+    const badgeMeta = this._getOverallBadge(status);
+    badge.textContent = badgeMeta.label;
+    badge.dataset.tone = badgeMeta.tone;
 
-    const lines = [
-      `本机备份：${status.localFolderState === 'granted' ? `${status.localFolderName}（${formatTime(status.lastLocalBackupAt)}）` : status.localFolderState === 'needs-permission' ? '待重新授权' : '未绑定'}`,
-      `远程同步：${status.provider === 'none' ? '未启用' : `${status.provider.toUpperCase()}（${formatTime(status.lastRemoteSyncAt)}）`}`
+    const modeValue = status.mode === 'independent' ? '独立保存' : '跟 Chrome 同步';
+    const remoteValue = this._formatRemoteShort(status);
+    const localValue = status.localFolderState === 'granted'
+      ? `${status.localFolderName} · ${formatTime(status.lastLocalBackupAt)}`
+      : status.localFolderState === 'needs-permission'
+        ? '需重新授权'
+        : '未开启';
+
+    const rows = [
+      { icon: 'bookmark', label: '书签保存', value: modeValue },
+      { icon: status.online ? 'cloud' : 'cloud-off', label: '云端同步', value: remoteValue },
+      { icon: status.localFolderState === 'unbound' ? 'hard-drive' : 'folder-open', label: '本机备份', value: localValue }
     ];
-    if (status.remoteError) lines.push(`错误：${status.remoteError}`);
-    body.innerHTML = lines.map(l => `<div class="sync-popover-line">${this._escape(l)}</div>`).join('');
+    body.innerHTML = rows.map(row => `
+      <div class="sync-popover-row">
+        <span class="sync-popover-row-label">${iconSvg(row.icon)}<span>${this._escape(row.label)}</span></span>
+        <span class="sync-popover-row-value">${this._escape(row.value)}</span>
+      </div>
+    `).join('');
+
+    if (alertBox) {
+      const alertText = this._getPopoverAlertText(status);
+      if (alertText) {
+        alertBox.textContent = alertText;
+        alertBox.dataset.tone = status.health === 'danger' ? 'danger' : 'warning';
+        alertBox.hidden = false;
+      } else {
+        alertBox.textContent = '';
+        alertBox.hidden = true;
+      }
+    }
 
     actions.innerHTML = '';
     if (status.provider !== 'none') {
-      actions.appendChild(this._makeBtn('立即推送', 'btn btn-secondary btn-sm', () => SyncManager.pushRemoteNow()));
-      actions.appendChild(this._makeBtn('检查远端', 'btn btn-secondary btn-sm', () => SyncManager.checkRemoteNow()));
+      if (status.remoteState === 'update-available') {
+        actions.appendChild(this._makeActionBtn('拉取更新', 'btn btn-secondary btn-sm', feedback, () => SyncManager.pullRemoteNow(), '已拉取云端更新'));
+      } else {
+        actions.appendChild(this._makeActionBtn('立即推送', 'btn btn-secondary btn-sm', feedback, () => SyncManager.pushRemoteNow(), '已推送到云端'));
+      }
+      actions.appendChild(this._makeActionBtn('检查更新', 'btn btn-secondary btn-sm', feedback, () => this._checkRemoteWithMessage(), null));
     }
-    actions.appendChild(this._makeBtn('打开数据与同步设置', 'btn btn-primary btn-sm', () => {
+    if (status.localFolderState === 'needs-permission') {
+      actions.appendChild(this._makeActionBtn('重新授权', 'btn btn-secondary btn-sm', feedback, () => SyncManager.reauthorizeLocalFolder(), '已恢复备份权限'));
+    }
+
+    const openSettingsBtn = this._makeBtn('数据与同步设置', 'btn btn-primary btn-sm sync-popover-settings-btn', () => {
       this.setPopoverVisible(false);
       EventBus.emit('settings:open');
       document.getElementById('settings-tab-sync')?.click();
-    }));
+    });
+    actions.appendChild(openSettingsBtn);
   }
 
   bindSettingsPane() {
+    const modeFeedback = document.getElementById('sync-mode-feedback');
+    const localFeedback = document.getElementById('sync-local-feedback');
+    const remoteFeedback = document.getElementById('sync-remote-status');
+
     const modeGroup = document.getElementById('sync-mode-group');
     modeGroup?.addEventListener('click', async (e) => {
       const btn = e.target.closest('[data-value]');
       if (!btn) return;
       const nextMode = btn.dataset.value;
-      const res = await SyncManager.switchMode(nextMode);
-      if (res?.needsDecision) {
-        this.openModeSwitchDialog(res);
+      this._setFeedback(modeFeedback, '');
+      try {
+        const res = await SyncManager.switchMode(nextMode);
+        if (res?.needsDecision) {
+          this.openModeSwitchDialog(res);
+        } else if (res?.ok) {
+          this._setFeedback(modeFeedback, nextMode === 'independent' ? '已切换到独立保存模式' : '已切换到跟 Chrome 同步', 'ok');
+        }
+      } catch (err) {
+        this._setFeedback(modeFeedback, err?.message || '切换模式失败', 'error');
       }
     });
 
-    document.getElementById('sync-pull-chrome')?.addEventListener('click', () => SyncManager.pullFromChromeToIndependent());
-    document.getElementById('sync-push-chrome')?.addEventListener('click', () => SyncManager.pushIndependentToChrome());
+    document.getElementById('sync-pull-chrome')?.addEventListener('click', () => {
+      this._confirmChromeSync('pull', modeFeedback);
+    });
+    document.getElementById('sync-push-chrome')?.addEventListener('click', () => {
+      this._confirmChromeSync('push', modeFeedback);
+    });
 
-    document.getElementById('sync-bind-folder')?.addEventListener('click', () => SyncManager.bindLocalFolder().catch(err => alert(err.message)));
-    document.getElementById('sync-reauth-folder')?.addEventListener('click', () => SyncManager.reauthorizeLocalFolder());
-    document.getElementById('sync-backup-folder-now')?.addEventListener('click', () => SyncManager.backupToLocalFolderNow({ createDiskSnapshot: true }));
-    document.getElementById('sync-restore-folder')?.addEventListener('click', async () => {
-      try {
+    const bindFolderBtn = document.getElementById('sync-bind-folder');
+    bindFolderBtn?.addEventListener('click', () => {
+      this._runAction(bindFolderBtn, localFeedback, '正在选择并备份…', () => SyncManager.bindLocalFolder(), '已绑定并完成首次备份');
+    });
+    const reauthBtn = document.getElementById('sync-reauth-folder');
+    reauthBtn?.addEventListener('click', () => {
+      this._runAction(reauthBtn, localFeedback, '正在请求授权…', async () => {
+        const ok = await SyncManager.reauthorizeLocalFolder();
+        if (!ok) throw new Error('未获得文件夹写入权限');
+      }, '已重新授权并完成备份');
+    });
+    const backupNowBtn = document.getElementById('sync-backup-folder-now');
+    backupNowBtn?.addEventListener('click', () => {
+      this._runAction(backupNowBtn, localFeedback, '正在备份…', () => SyncManager.backupToLocalFolderNow({ createDiskSnapshot: true }), '已备份到本机文件夹');
+    });
+    const restoreFolderBtn = document.getElementById('sync-restore-folder');
+    restoreFolderBtn?.addEventListener('click', () => {
+      this._runAction(restoreFolderBtn, localFeedback, '正在读取备份…', async () => {
         const payload = await SyncManager.localFolder.readLatestBackup();
         this.openRestoreSelectionDialog(payload, '从本机备份文件夹恢复');
-      } catch (err) {
-        alert(err.message);
-      }
+      }, '');
     });
-    document.getElementById('sync-unbind-folder')?.addEventListener('click', () => SyncManager.unbindLocalFolder());
+    document.getElementById('sync-unbind-folder')?.addEventListener('click', () => {
+      this._confirmUnbindFolder(localFeedback);
+    });
 
-    document.getElementById('sync-export-json')?.addEventListener('click', () => SyncManager.exportManualBackup());
+    const exportBtn = document.getElementById('sync-export-json');
+    exportBtn?.addEventListener('click', () => {
+      this._runAction(exportBtn, localFeedback, '正在导出…', () => SyncManager.exportManualBackup(), '已导出 JSON 备份文件');
+    });
     const fileInput = document.getElementById('sync-import-file');
     document.getElementById('sync-import-json')?.addEventListener('click', () => fileInput?.click());
     fileInput?.addEventListener('change', async () => {
@@ -249,49 +346,113 @@ export default class SyncUI {
       if (!file) return;
       try {
         const payload = await SyncManager.importManualBackup(file);
+        this._setFeedback(localFeedback, '');
         this.openRestoreSelectionDialog(payload, '导入备份文件');
       } catch (err) {
-        alert(err.message);
+        this._setFeedback(localFeedback, err?.message || '读取备份文件失败', 'error');
       }
     });
 
     const providerSelect = document.getElementById('sync-remote-provider');
     providerSelect?.addEventListener('change', () => {
-      this._toggleRemoteFields(providerSelect.value);
+      this._setFeedback(remoteFeedback, '');
+      this._syncRemoteFormControls(providerSelect.value, this.lastStatus);
     });
 
-    document.getElementById('sync-remote-save')?.addEventListener('click', async () => {
-      const provider = providerSelect.value;
-      const statusEl = document.getElementById('sync-remote-status');
-      statusEl.textContent = '正在保存并测试连接…';
-      try {
+    document.getElementById('sync-remote-edit')?.addEventListener('click', () => {
+      this.editingRemote = true;
+      this._setFeedback(remoteFeedback, '');
+      this.renderSettingsPane(this.lastStatus || SyncManager.getStatus());
+    });
+
+    document.getElementById('sync-remote-cancel-edit')?.addEventListener('click', () => {
+      this.editingRemote = false;
+      this._setFeedback(remoteFeedback, '');
+      if (providerSelect && this.lastStatus) {
+        providerSelect.value = this.lastStatus.provider || 'none';
+      }
+      this.renderSettingsPane(this.lastStatus || SyncManager.getStatus());
+    });
+
+    const disableBtn = document.getElementById('sync-remote-disable');
+    disableBtn?.addEventListener('click', () => {
+      this._runAction(disableBtn, remoteFeedback, '正在停用…', async () => {
+        await SyncManager.saveRemoteConfig({ provider: 'none' });
+        this.editingRemote = false;
+      }, '已停用云端同步');
+    });
+
+    const saveBtn = document.getElementById('sync-remote-save');
+    saveBtn?.addEventListener('click', () => {
+      const provider = providerSelect?.value || 'none';
+      if (provider === 'none') {
+        this._runAction(saveBtn, remoteFeedback, '正在保存…', async () => {
+          await SyncManager.saveRemoteConfig({ provider: 'none' });
+          this.editingRemote = false;
+        }, '已停用云端同步');
+        return;
+      }
+
+      const passInput = document.getElementById('sync-webdav-pass');
+      const tokenInput = document.getElementById('sync-gist-token');
+      this._runAction(saveBtn, remoteFeedback, '正在保存并测试连接…', async () => {
         await SyncManager.saveRemoteConfig({
           provider,
           webdavUrl: document.getElementById('sync-webdav-url')?.value.trim() || '',
           webdavUsername: document.getElementById('sync-webdav-user')?.value.trim() || '',
           gistId: document.getElementById('sync-gist-id')?.value.trim() || ''
         }, {
-          password: document.getElementById('sync-webdav-pass')?.value || '',
-          token: document.getElementById('sync-gist-token')?.value || ''
+          password: passInput?.value || '',
+          token: tokenInput?.value || ''
         });
         await SyncManager.testRemoteConnection();
-        statusEl.textContent = '连接测试成功';
-      } catch (err) {
-        statusEl.textContent = `测试失败：${err.message}`;
-      }
+        if (passInput) passInput.value = '';
+        if (tokenInput) tokenInput.value = '';
+        this.editingRemote = false;
+      }, '连接测试成功，已保存配置');
     });
 
-    document.getElementById('sync-remote-push')?.addEventListener('click', () => SyncManager.pushRemoteNow().catch(err => alert(err.message)));
-    document.getElementById('sync-remote-pull')?.addEventListener('click', () => SyncManager.pullRemoteNow().catch(err => alert(err.message)));
+    const pushBtn = document.getElementById('sync-remote-push');
+    pushBtn?.addEventListener('click', () => {
+      this._runAction(pushBtn, remoteFeedback, '正在推送到云端…', async () => {
+        const res = await SyncManager.pushRemoteNow();
+        if (res?.conflict) return '云端有新改动，请先处理冲突';
+        if (res?.offline) throw new Error('当前处于离线状态');
+        return '已推送到云端';
+      });
+    });
+
+    const checkBtn = document.getElementById('sync-remote-check');
+    checkBtn?.addEventListener('click', () => {
+      this._runAction(checkBtn, remoteFeedback, '正在检查云端版本…', () => this._checkRemoteWithMessage());
+    });
+
+    const pullBtn = document.getElementById('sync-remote-pull');
+    pullBtn?.addEventListener('click', () => {
+      this._runAction(pullBtn, remoteFeedback, '正在从云端拉取…', () => SyncManager.pullRemoteNow(), '已从云端拉取并恢复');
+    });
+
+    const snapBtn = document.getElementById('sync-create-snapshot');
+    snapBtn?.addEventListener('click', () => {
+      this._runAction(snapBtn, null, null, () => SyncManager.saveInternalSnapshot(null, 'manual'));
+    });
   }
 
-  _toggleRemoteFields(provider) {
+  _syncRemoteFormControls(selectedProvider, status) {
     const webdav = document.getElementById('sync-webdav-fields');
     const gist = document.getElementById('sync-gist-fields');
-    const actions = document.getElementById('sync-remote-actions');
-    if (webdav) webdav.hidden = provider !== 'webdav';
-    if (gist) gist.hidden = provider !== 'gist';
-    if (actions) actions.hidden = provider === 'none';
+    const actions = document.getElementById('sync-remote-form-actions');
+    const saveBtn = document.getElementById('sync-remote-save');
+    const disableBtn = document.getElementById('sync-remote-disable');
+    const cancelBtn = document.getElementById('sync-remote-cancel-edit');
+
+    const hasSavedProvider = Boolean(status && status.provider !== 'none');
+    if (webdav) webdav.hidden = selectedProvider !== 'webdav';
+    if (gist) gist.hidden = selectedProvider !== 'gist';
+    if (saveBtn) saveBtn.hidden = selectedProvider === 'none';
+    if (disableBtn) disableBtn.hidden = !hasSavedProvider;
+    if (cancelBtn) cancelBtn.hidden = !hasSavedProvider;
+    if (actions) actions.hidden = selectedProvider === 'none' && !hasSavedProvider;
   }
 
   renderSettingsPane(status) {
@@ -303,28 +464,98 @@ export default class SyncUI {
         btn.setAttribute('aria-pressed', String(active));
       }
     }
+
+    const modeBadge = document.getElementById('sync-mode-badge');
+    if (modeBadge) {
+      modeBadge.textContent = status.mode === 'independent' ? '独立保存' : '同步 Chrome';
+      modeBadge.dataset.tone = status.chromeAlert ? 'danger' : 'neutral';
+    }
+
+    const modeHint = document.getElementById('sync-mode-hint');
+    if (modeHint) {
+      modeHint.textContent = status.mode === 'independent'
+        ? '书签仅保存在 MarkPad 扩展内，不受 Chrome 账户同步覆盖影响。'
+        : '直接使用 Chrome 书签栏，遇到外部同步批量改删时自动保护并提示还原。';
+    }
+
     const manualChrome = document.getElementById('sync-chrome-manual-actions');
     if (manualChrome) manualChrome.hidden = status.mode !== 'independent';
+
+    // 本机备份卡片
+    const localBadge = document.getElementById('sync-local-badge');
+    if (localBadge) {
+      if (status.localFolderState === 'granted') {
+        localBadge.textContent = '自动备份';
+        localBadge.dataset.tone = 'ok';
+      } else if (status.localFolderState === 'needs-permission') {
+        localBadge.textContent = '需重新授权';
+        localBadge.dataset.tone = 'warning';
+      } else {
+        localBadge.textContent = '未开启';
+        localBadge.dataset.tone = 'neutral';
+      }
+    }
 
     const folderStatus = document.getElementById('sync-local-folder-status');
     if (folderStatus) {
       folderStatus.textContent = status.localFolderState === 'granted'
-        ? `已绑定：${status.localFolderName}（上次备份：${formatTime(status.lastLocalBackupAt)}）`
+        ? `已绑定「${status.localFolderName}」· 上次备份：${formatTime(status.lastLocalBackupAt)}`
         : status.localFolderState === 'needs-permission'
-          ? `已绑定「${status.localFolderName}」，等待重新授权`
-          : '未绑定本机备份文件夹';
+          ? `已绑定「${status.localFolderName}」，需要重新授权写入权限才能继续自动备份。`
+          : '选择本机文件夹后，书签改动会自动保存副本，卸载扩展也不丢失。';
+    }
+
+    const bindFolderBtn = document.getElementById('sync-bind-folder');
+    if (bindFolderBtn) {
+      bindFolderBtn.textContent = status.localFolderState === 'granted' ? '更换文件夹' : '选择备份文件夹';
     }
     const toggle = (id, show) => { const el = document.getElementById(id); if (el) el.hidden = !show; };
+    toggle('sync-bind-folder', status.localFolderState !== 'needs-permission');
     toggle('sync-reauth-folder', status.localFolderState === 'needs-permission');
     toggle('sync-backup-folder-now', status.localFolderState === 'granted');
     toggle('sync-restore-folder', status.localFolderState === 'granted');
     toggle('sync-unbind-folder', status.localFolderState !== 'unbound');
 
+    // 云端同步卡片
+    const remoteBadge = document.getElementById('sync-remote-badge');
+    if (remoteBadge) {
+      const remoteMeta = this._getRemoteBadge(status);
+      remoteBadge.textContent = remoteMeta.label;
+      remoteBadge.dataset.tone = remoteMeta.tone;
+    }
+
+    const isConfigured = status.provider !== 'none';
+    if (!isConfigured) this.editingRemote = false;
+    const showSummary = isConfigured && !this.editingRemote;
+
+    const summaryEl = document.getElementById('sync-remote-summary');
+    const formEl = document.getElementById('sync-remote-form');
+    if (summaryEl) summaryEl.hidden = !showSummary;
+    if (formEl) formEl.hidden = showSummary;
+
+    const summaryText = document.getElementById('sync-remote-summary-text');
+    if (summaryText && isConfigured) {
+      summaryText.textContent = `${this._formatRemoteEndpoint(status)} · 上次同步：${formatTime(status.lastRemoteSyncAt)}`;
+    }
+
+    const pushBtn = document.getElementById('sync-remote-push');
+    const pullBtn = document.getElementById('sync-remote-pull');
+    if (pushBtn && pullBtn) {
+      const preferPull = status.remoteState === 'update-available' || status.remoteState === 'conflict';
+      pushBtn.classList.toggle('btn-primary', !preferPull);
+      pushBtn.classList.toggle('btn-secondary', preferPull);
+      pullBtn.classList.toggle('btn-primary', preferPull);
+      pullBtn.classList.toggle('btn-secondary', !preferPull);
+    }
+
     const providerSelect = document.getElementById('sync-remote-provider');
     if (providerSelect && document.activeElement !== providerSelect) {
       providerSelect.value = status.provider || 'none';
-      this._toggleRemoteFields(providerSelect.value);
+      this._syncRemoteFormControls(providerSelect.value, status);
+    } else if (providerSelect) {
+      this._syncRemoteFormControls(providerSelect.value, status);
     }
+
     const urlInput = document.getElementById('sync-webdav-url');
     if (urlInput && !urlInput.value && status.config.webdavUrl) urlInput.value = status.config.webdavUrl;
     const userInput = document.getElementById('sync-webdav-user');
@@ -341,10 +572,14 @@ export default class SyncUI {
 
   renderSnapshotsList() {
     const list = document.getElementById('sync-snapshots-list');
-    if (!list) return;
+    const countBadge = document.getElementById('sync-snapshots-count');
     const snaps = SyncManager.getSnapshots();
+    if (countBadge) {
+      countBadge.textContent = `${snaps.length} 份`;
+    }
+    if (!list) return;
     if (!snaps.length) {
-      list.innerHTML = '<div class="sync-empty">暂无历史快照</div>';
+      list.innerHTML = '<div class="sync-empty">暂无历史快照，切换模式或恢复前会自动存档。</div>';
       return;
     }
     list.innerHTML = '';
@@ -364,19 +599,93 @@ export default class SyncUI {
 
   openModeSwitchDialog({ diff, nextMode }) {
     const wrap = document.createElement('div');
-    wrap.innerHTML = `<p>独立书签库与 Chrome 书签栏存在 ${diff.totalChanges} 处差异，请选择切换方式：</p>`;
+    wrap.className = 'sync-dialog-copy';
+    const summary = document.createElement('p');
+    summary.textContent = `当前独立书签库与 Chrome 书签栏存在 ${diff.totalChanges} 处差异（新增 ${diff.added.length} · 删除 ${diff.removed.length} · 修改 ${diff.modified.length}）。`;
+    const tip = document.createElement('p');
+    tip.className = 'sync-dialog-note';
+    tip.textContent = nextMode === 'independent'
+      ? '切换前会自动保存一份历史快照，之后你可以随时改回。'
+      : '切回跟 Chrome 同步前会自动保存一份历史快照。';
+    wrap.append(summary, tip);
+
     const actions = nextMode === 'independent'
       ? [
           { label: '取消', className: 'btn btn-secondary' },
-          { label: '保留独立库现状', className: 'btn btn-secondary', onClick: () => SyncManager.switchMode('independent', 'keep-independent') },
+          { label: '保留上次独立库', className: 'btn btn-secondary', onClick: () => SyncManager.switchMode('independent', 'keep-independent') },
           { label: '从 Chrome 复制过来', className: 'btn btn-primary', onClick: () => SyncManager.switchMode('independent', 'use-chrome') }
         ]
       : [
           { label: '取消', className: 'btn btn-secondary' },
-          { label: '使用 Chrome 书签', className: 'btn btn-secondary', onClick: () => SyncManager.switchMode('chrome', 'use-chrome') },
+          { label: '直接使用 Chrome 书签', className: 'btn btn-secondary', onClick: () => SyncManager.switchMode('chrome', 'use-chrome') },
           { label: '用独立库覆盖 Chrome', className: 'btn btn-primary', onClick: () => SyncManager.switchMode('chrome', 'push-independent-to-chrome') }
         ];
-    this.showDialog({ title: '切换书签模式', bodyEl: wrap, actions });
+    this.showDialog({ title: '切换书签保存方式', bodyEl: wrap, actions });
+  }
+
+  _confirmChromeSync(direction, feedbackEl) {
+    const isPull = direction === 'pull';
+    const wrap = document.createElement('div');
+    wrap.className = 'sync-dialog-copy';
+    const main = document.createElement('p');
+    main.textContent = isPull
+      ? '确定要用 Chrome 书签栏覆盖当前独立书签库吗？'
+      : '确定要用当前独立书签库覆盖 Chrome 书签栏吗？';
+    const note = document.createElement('p');
+    note.className = 'sync-dialog-note';
+    note.textContent = isPull
+      ? '操作前会自动保存一份历史快照，方便随时恢复。'
+      : '此操作会直接修改你的 Chrome 书签栏，请确认无误后再继续。';
+    wrap.append(main, note);
+
+    this.showDialog({
+      title: isPull ? '从 Chrome 复制进来' : '覆盖到 Chrome 书签栏',
+      bodyEl: wrap,
+      actions: [
+        { label: '取消', className: 'btn btn-secondary' },
+        {
+          label: isPull ? '确认复制覆盖' : '确认覆盖 Chrome',
+          className: 'btn btn-primary',
+          onClick: async () => {
+            try {
+              if (isPull) {
+                await SyncManager.pullFromChromeToIndependent();
+                this._setFeedback(feedbackEl, '已从 Chrome 复制到独立书签库', 'ok');
+              } else {
+                await SyncManager.pushIndependentToChrome();
+                this._setFeedback(feedbackEl, '已同步覆盖到 Chrome 书签栏', 'ok');
+              }
+            } catch (err) {
+              this._setFeedback(feedbackEl, err?.message || '同步失败', 'error');
+            }
+          }
+        }
+      ]
+    });
+  }
+
+  _confirmUnbindFolder(feedbackEl) {
+    const wrap = document.createElement('div');
+    wrap.className = 'sync-dialog-copy';
+    const p = document.createElement('p');
+    p.textContent = '解绑后将停止向该本机文件夹自动写入备份，文件夹内已保存的备份文件不会被删除。';
+    wrap.appendChild(p);
+
+    this.showDialog({
+      title: '解绑本机备份文件夹',
+      bodyEl: wrap,
+      actions: [
+        { label: '取消', className: 'btn btn-secondary' },
+        {
+          label: '确认解绑',
+          className: 'btn btn-danger',
+          onClick: async () => {
+            await SyncManager.unbindLocalFolder();
+            this._setFeedback(feedbackEl, '已解绑本机备份文件夹', 'info');
+          }
+        }
+      ]
+    });
   }
 
   openRestoreSelectionDialog(payload, title) {
@@ -406,12 +715,124 @@ export default class SyncUI {
     });
   }
 
+  async _checkRemoteWithMessage() {
+    const res = await SyncManager.checkRemoteNow();
+    if (!res?.exists) return '云端暂无备份';
+    if (this.lastStatus?.remoteState === 'conflict') return '云端与本地均有改动，请先处理冲突';
+    if (this.lastStatus?.remoteState === 'update-available') return '发现云端有更新版本，可点击「拉取更新」';
+    return '云端已是最新版本';
+  }
+
+  async _runAction(btn, feedbackEl, busyText, fn, successText = '') {
+    if (!btn || btn.disabled) return;
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    if (feedbackEl && busyText) {
+      this._setFeedback(feedbackEl, busyText, 'info');
+    }
+    try {
+      const result = await fn();
+      const message = typeof result === 'string' && result ? result : successText;
+      if (feedbackEl) {
+        this._setFeedback(feedbackEl, message || '', message ? 'ok' : '');
+      }
+    } catch (err) {
+      if (err?.name === 'AbortError') {
+        if (feedbackEl && busyText) this._setFeedback(feedbackEl, '');
+        return;
+      }
+      if (feedbackEl) {
+        this._setFeedback(feedbackEl, err?.message || '操作失败', 'error');
+      }
+    } finally {
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+    }
+  }
+
+  _setFeedback(el, message, tone = 'info') {
+    if (!el) return;
+    if (!message) {
+      el.textContent = '';
+      delete el.dataset.tone;
+      return;
+    }
+    el.dataset.tone = tone;
+    el.textContent = message;
+  }
+
+  _getOverallBadge(status) {
+    if (status.chromeAlert) return { label: '外部变更待处理', tone: 'danger' };
+    if (status.remoteState === 'conflict') return { label: '云端冲突', tone: 'danger' };
+    if (status.remoteState === 'error') return { label: '同步失败', tone: 'danger' };
+    if (status.remoteState === 'update-available') return { label: '云端有更新', tone: 'warning' };
+    if (status.localFolderState === 'needs-permission') return { label: '备份需授权', tone: 'warning' };
+    if (!status.online) return { label: '离线', tone: 'neutral' };
+    if (status.health === 'pending') return { label: '待同步', tone: 'info' };
+    if (status.hasBackupProtection === false) return { label: '仅本地', tone: 'neutral' };
+    return { label: '正常', tone: 'ok' };
+  }
+
+  _getRemoteBadge(status) {
+    if (status.provider === 'none') return { label: '未开启', tone: 'neutral' };
+    if (!status.online) return { label: '离线', tone: 'neutral' };
+    if (status.remoteState === 'syncing') return { label: '同步中', tone: 'info' };
+    if (status.remoteState === 'conflict') return { label: '有冲突', tone: 'danger' };
+    if (status.remoteState === 'error') return { label: '连接失败', tone: 'danger' };
+    if (status.remoteState === 'update-available') return { label: '有更新', tone: 'warning' };
+    if (status.localDirty) return { label: '待推送', tone: 'info' };
+    return { label: '已连接', tone: 'ok' };
+  }
+
+  _getPopoverAlertText(status) {
+    if (status.chromeAlert) return '检测到 Chrome 外部同步改动，请确认保留本地还是接受 Chrome。';
+    if (status.remoteState === 'conflict') return '云端备份与本地均有新改动，请在上方警示条或设置中解决冲突。';
+    if (status.remoteState === 'update-available') return '云端有更新的备份版本，可点击下方「拉取更新」。';
+    if (status.localFolderState === 'needs-permission') return '本机备份文件夹需要重新授权写入权限。';
+    if (status.remoteError) return `云端错误：${status.remoteError}`;
+    return '';
+  }
+
+  _formatRemoteEndpoint(status) {
+    if (status.provider === 'webdav') {
+      try {
+        return `WebDAV · ${new URL(status.config.webdavUrl).host}`;
+      } catch {
+        return 'WebDAV';
+      }
+    }
+    if (status.provider === 'gist') {
+      const id = status.config.gistId;
+      return id ? `GitHub 私有 Gist · #${id.slice(0, 7)}` : 'GitHub 私有 Gist';
+    }
+    return '未开启';
+  }
+
+  _formatRemoteShort(status) {
+    if (status.provider === 'none') return '未开启';
+    const name = status.provider === 'webdav' ? 'WebDAV' : 'Gist';
+    if (status.remoteState === 'syncing') return `${name} · 同步中`;
+    if (status.remoteState === 'conflict') return `${name} · 有冲突`;
+    if (status.remoteState === 'update-available') return `${name} · 有更新`;
+    if (status.remoteState === 'error') return `${name} · 失败`;
+    return `${name} · ${formatTime(status.lastRemoteSyncAt)}`;
+  }
+
   _makeBtn(label, className, onClick) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = className;
     btn.textContent = label;
     btn.addEventListener('click', onClick);
+    return btn;
+  }
+
+  _makeActionBtn(label, className, feedbackEl, fn, successText = '') {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = className;
+    btn.textContent = label;
+    btn.addEventListener('click', () => this._runAction(btn, feedbackEl, null, fn, successText));
     return btn;
   }
 

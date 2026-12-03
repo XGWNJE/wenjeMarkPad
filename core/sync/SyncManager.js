@@ -236,6 +236,7 @@ export class SyncManager {
         await storage.set({ [SNAPSHOTS_STORAGE_KEY]: this.snapshots });
       } catch {}
     }
+    this._emitStatus();
     return entry;
   }
 
@@ -445,6 +446,14 @@ export class SyncManager {
 
   async saveRemoteConfig(partialConfig, newSecrets = null) {
     this.config = { ...this.config, ...partialConfig };
+    if (this.config.provider === 'none') {
+      this.remoteState = 'idle';
+      this.remoteError = '';
+      if (this.remotePushTimer) {
+        clearTimeout(this.remotePushTimer);
+        this.remotePushTimer = null;
+      }
+    }
     await this._saveConfig();
     if (newSecrets && typeof newSecrets === 'object') {
       if (newSecrets.password !== undefined && newSecrets.password !== '') {
@@ -592,18 +601,21 @@ export class SyncManager {
 
   getStatus() {
     const alert = this.guard.state.activeAlert;
+    const hasAutoBackupTarget = this.config.provider !== 'none' || this.localFolderState === 'granted';
     let health = 'ok';
     if (alert) health = 'danger';
     else if (this.remoteState === 'conflict' || this.remoteState === 'error') health = 'danger';
     else if (this.remoteState === 'update-available' || this.localFolderState === 'needs-permission') health = 'warning';
     else if (!this.online) health = 'offline';
-    else if (this.config.localDirty) health = 'pending';
+    else if (hasAutoBackupTarget && this.config.localDirty) health = 'pending';
 
     return {
       mode: this.config.mode,
       provider: this.config.provider,
       online: this.online,
       health,
+      hasBackupProtection: this.config.mode === 'chrome' || hasAutoBackupTarget,
+      snapshotCount: this.snapshots.length,
       chromeAlert: alert,
       remoteState: this.remoteState,
       remoteError: this.remoteError,
