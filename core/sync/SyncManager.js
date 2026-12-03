@@ -13,18 +13,18 @@ import {
   applyTreeToChromeBookmarkBar,
   diffBookmarkTrees,
   extractChromeBookmarkBarTree,
-  hashBookmarkTree,
   normalizePortableTree
 } from './BookmarkTreeModel.js';
+import { detectChromeBookmarksCapability } from './ChromeBookmarkCapability.js';
 import { ChromeSyncGuard } from './ChromeSyncGuard.js';
 import { IndependentBookmarkStore } from './IndependentBookmarkStore.js';
-import { LocalFolderBackup } from './LocalFolderBackup.js';
+import { NativeConfigStore } from './NativeConfigStore.js';
 
 export const SYNC_CONFIG_KEY = 'markpad_sync_config_v1';
 export const SYNC_SECRETS_KEY = 'markpad_sync_secrets_v1';
 export const SNAPSHOTS_STORAGE_KEY = 'markpad_snapshots_v1';
 const MAX_INTERNAL_SNAPSHOTS = 20;
-const LOCAL_BACKUP_DEBOUNCE_MS = 2500;
+const SHARED_SYNC_DEBOUNCE_MS = 2500;
 const REMOTE_PUSH_DEBOUNCE_MS = 5000;
 const REMOTE_CHECK_COOLDOWN_MS = 5 * 60 * 1000;
 
@@ -38,12 +38,12 @@ const DEFAULT_CONFIG = {
   lastRemoteRev: null,
   lastRemoteSyncAt: null,
   lastRemoteCheckAt: 0,
-  lastLocalBackupAt: null,
-  lastLocalFolderRev: null,
-  lastLocalFolderHash: null,
+  lastSharedConfigSyncAt: null,
+  lastSharedConfigRev: null,
+  lastSharedConfigHash: null,
   lastDiskSnapshotDay: null,
   localDirty: false,
-  localFolderDirty: false
+  sharedConfigDirty: false
 };
 
 export class SyncManager {
@@ -53,20 +53,24 @@ export class SyncManager {
     this.snapshots = [];
     this.independentStore = new IndependentBookmarkStore();
     this.guard = new ChromeSyncGuard();
-    this.localFolder = new LocalFolderBackup();
+    this.sharedConfig = new NativeConfigStore();
 
     this.initialized = false;
-    this.localBackupTimer = null;
+    this.sharedSyncTimer = null;
     this.remotePushTimer = null;
-    this.localFolderState = 'unbound'; // 'unbound' | 'granted' | 'needs-permission'
-    this.localFolderName = '';
-    this.localFolderSyncState = 'idle'; // 'idle' | 'update-available' | 'conflict' | 'error'
-    this.localFolderError = '';
-    this.pendingLocalPayload = null;
-    this._lastLocalCheckAt = 0;
+
+    this.chromeBookmarksSupported = true;
+    this.chromeBookmarksUnsupportedReason = '';
+
+    this.sharedConfigState = 'unavailable'; // 'unavailable' | 'connected'
+    this.sharedConfigPath = '';
+    this.sharedConfigSyncState = 'idle'; // 'idle' | 'update-available' | 'conflict' | 'error'
+    this.sharedConfigError = '';
+    this.pendingSharedPayload = null;
+    this._lastSharedCheckAt = 0;
+
     this.remoteState = 'idle'; // 'idle' | 'syncing' | 'offline' | 'error' | 'update-available' | 'conflict'
     this.remoteError = '';
-    this.pendingRemoteCheck = null;
     this.online = typeof navigator !== 'undefined' ? navigator.onLine !== false : true;
   }
 
@@ -75,7 +79,7 @@ export class SyncManager {
   }
 
   isIndependentMode() {
-    return this.config.mode === 'independent';
+    return !this.chromeBookmarksSupported || this.config.mode === 'independent';
   }
 
   async init() {
@@ -84,7 +88,17 @@ export class SyncManager {
     if (storage) {
       try {
         const res = await storage.get([SYNC_CONFIG_KEY, SYNC_SECRETS_KEY, SNAPSHOTS_STORAGE_KEY]);
-        if (res?.[SYNC_CONFIG_KEY]) this.config = { ...DEFAULT_CONFIG, ...res[SYNC_CONFIG_KEY] };
+        if (res?.[SYNC_CONFIG_KEY]) {
+          const loaded = res[SYNC_CONFIG_KEY];
+          this.config = {
+            ...DEFAULT_CONFIG,
+            ...loaded,
+            lastSharedConfigSyncAt: loaded.lastSharedConfigSyncAt ?? loaded.lastLocalBackupAt ?? null,
+            lastSharedConfigRev: loaded.lastSharedConfigRev ?? loaded.lastLocalFolderRev ?? null,
+            lastSharedConfigHash: loaded.lastSharedConfigHash ?? loaded.lastLocalFolderHash ?? null,
+            sharedConfigDirty: loaded.sharedConfigDirty ?? loaded.localFolderDirty ?? false
+          };
+        }
         if (res?.[SYNC_SECRETS_KEY]) this.secrets = { password: '', token: '', ...res[SYNC_SECRETS_KEY] };
         if (Array.isArray(res?.[SNAPSHOTS_STORAGE_KEY])) this.snapshots = res[SNAPSHOTS_STORAGE_KEY];
       } catch {}
@@ -92,6 +106,15 @@ export class SyncManager {
 
     await syncPreferencesWithChromeStorage(storage, globalThis.localStorage);
     await this.guard.load();
+
+    const capability = await detectChromeBookmarksCapability(globalThis.chrome);
+    this.chromeBookmarksSupported = capability.available;
+    this.chromeBookmarksUnsupportedReason = capability.available ? '' : (capability.reason || 'unsupported');
+    if (!this.chromeBookmarksSupported && this.config.mode !== 'independent') {
+      this.config.mode = 'independent';
+      this.guard.clearAlert();
+      await this._saveConfig();
+    }
 
     BookmarkStore.setSyncBridge({
       isIndependentMode: () => this.isIndependentMode(),
@@ -119,10 +142,7 @@ export class SyncManager {
       } catch {}
     }
 
-    await this.refreshLocalFolderStatus();
-    if (this.localFolderState === 'granted') {
-      await this.checkLocalFolderNow({ silent: true }).catch(() => {});
-    }
+    await this.connectSharedConfig({ autoAdopt: true }).catch(() => {});
     this._bindEvents();
     this.initialized = true;
     this._emitStatus();
@@ -162,9 +182,9 @@ export class SyncManager {
     if (typeof globalThis.document?.addEventListener === 'function') {
       globalThis.document.addEventListener('visibilitychange', () => {
         if (globalThis.document.visibilityState !== 'visible') return;
-        if (this.localFolderState !== 'granted') return;
-        if (Date.now() - this._lastLocalCheckAt < 3000) return;
-        this.checkLocalFolderNow({ silent: true }).catch(() => {});
+        if (this.sharedConfigState !== 'connected') return;
+        if (Date.now() - this._lastSharedCheckAt < 3000) return;
+        this.checkSharedConfigNow({ silent: true, autoPullIfClean: true }).catch(() => {});
       });
     }
   }
@@ -196,9 +216,9 @@ export class SyncManager {
 
   onLocalMutation() {
     this.config.localDirty = true;
-    this.config.localFolderDirty = true;
+    this.config.sharedConfigDirty = true;
     this._saveConfig();
-    this.scheduleLocalFolderBackup();
+    this.scheduleSharedConfigSync();
     if (this.config.provider !== 'none' && this.config.autoRemoteSync) {
       this.scheduleRemotePush();
     }
@@ -218,7 +238,7 @@ export class SyncManager {
     const preferences = readPreferences(globalThis.localStorage);
     const icons = BookmarkStore.exportIconData();
     return createBackupPayload({
-      mode: this.config.mode,
+      mode: this.isIndependentMode() ? 'independent' : 'chrome',
       bookmarks,
       preferences,
       ...icons,
@@ -232,11 +252,11 @@ export class SyncManager {
     const tree = bookmarksTree || await this.getCurrentPortableTree();
     const icons = BookmarkStore.exportIconData();
     const payload = createBackupPayload({
-      mode: this.config.mode,
+      mode: this.isIndependentMode() ? 'independent' : 'chrome',
       bookmarks: tree,
       preferences: readPreferences(globalThis.localStorage),
       ...icons,
-      includeSiteIcons: false // 内部快照不含大体积 siteIcons，防止突破 10MB 配额
+      includeSiteIcons: false
     });
     const entry = {
       id: `snap_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
@@ -271,6 +291,9 @@ export class SyncManager {
 
   async switchMode(nextMode, resolution = null) {
     if (nextMode !== 'chrome' && nextMode !== 'independent') return { ok: false };
+    if (nextMode === 'chrome' && !this.chromeBookmarksSupported) {
+      throw new Error('当前浏览器不支持调用或对齐原生书签，已锁定独立配置');
+    }
     if (nextMode === this.config.mode) return { ok: true };
 
     const chromeTree = extractChromeBookmarkBarTree(await globalThis.chrome.bookmarks.getTree());
@@ -309,6 +332,9 @@ export class SyncManager {
   }
 
   async pullFromChromeToIndependent() {
+    if (!this.chromeBookmarksSupported) {
+      throw new Error('当前浏览器不支持调用或对齐原生书签');
+    }
     const chromeTree = extractChromeBookmarkBarTree(await globalThis.chrome.bookmarks.getTree());
     await this.saveInternalSnapshot(await this.independentStore.load(), 'before-pull-chrome');
     await this.independentStore.replaceTree(chromeTree);
@@ -320,6 +346,9 @@ export class SyncManager {
   }
 
   async pushIndependentToChrome() {
+    if (!this.chromeBookmarksSupported) {
+      throw new Error('当前浏览器不支持调用或对齐原生书签');
+    }
     const indepTree = await this.independentStore.load();
     await this._writePortableTreeToChrome(indepTree);
     this._emitStatus();
@@ -341,6 +370,7 @@ export class SyncManager {
   }
 
   async resolveChromeOverwrite(action) {
+    if (!this.chromeBookmarksSupported) return { ok: false };
     if (action === 'restore-local') {
       const baseline = this.guard.prepareRestoreBaseline();
       if (!baseline) throw new Error('没有可还原的本地基准快照');
@@ -390,209 +420,204 @@ export class SyncManager {
     return await this.restoreFromPayload(found.payload, selection);
   }
 
-  // ========== 第二层：本机备份文件夹与手动导出导入 ==========
+  // ========== 第二层：预设路径统一配置与手动导出导入 ==========
 
-  async refreshLocalFolderStatus() {
-    const perm = await this.localFolder.checkPermission();
-    this.localFolderState = perm;
-    const handle = await this.localFolder.loadHandle();
-    this.localFolderName = handle?.name || '';
-    return perm;
-  }
-
-  async bindLocalFolder() {
-    const { name } = await this.localFolder.bindDirectory();
-    this.localFolderName = name;
-    this.localFolderState = 'granted';
-    this.localFolderSyncState = 'idle';
-    this.localFolderError = '';
-    this.pendingLocalPayload = null;
-
-    const peek = await this.localFolder.peekLatestBackup();
-    if (peek.exists && !peek.corrupted && peek.payload) {
-      const currentPayload = await this.buildCurrentPayload(true);
-      if (currentPayload.contentHash === peek.payload.contentHash) {
-        this.config.lastLocalFolderRev = peek.payload.revisionId;
-        this.config.lastLocalFolderHash = peek.payload.contentHash;
-        this.config.lastLocalBackupAt = peek.payload.exportedAt || new Date().toISOString();
-        this.config.localFolderDirty = false;
-        await this._saveConfig();
-        this._emitStatus();
-        return { name, aligned: true };
-      }
-      const diff = diffBookmarkTrees(currentPayload.bookmarks, peek.payload.bookmarks);
-      this.pendingLocalPayload = peek.payload;
+  async connectSharedConfig({ autoAdopt = false } = {}) {
+    const ping = await this.sharedConfig.ping();
+    if (!ping.available) {
+      this.sharedConfigState = 'unavailable';
+      this.sharedConfigPath = '';
+      this.sharedConfigSyncState = 'idle';
+      this.sharedConfigError = '';
+      this.pendingSharedPayload = null;
       this._emitStatus();
-      return { name, hasExisting: true, existingPayload: peek.payload, diff };
+      return { available: false, error: ping.error || '' };
     }
 
-    await this.backupToLocalFolderNow({ createDiskSnapshot: true, force: true });
-    return { name, created: true };
-  }
+    this.sharedConfigState = 'connected';
+    this.sharedConfigPath = ping.configPath || '';
+    this.sharedConfigError = '';
 
-  async reauthorizeLocalFolder() {
-    const granted = await this.localFolder.requestPermission();
-    this.localFolderState = granted ? 'granted' : 'needs-permission';
-    if (granted) {
-      const check = await this.checkLocalFolderNow({ silent: true });
-      if (this.localFolderSyncState === 'idle' && (this.config.localFolderDirty || !check?.exists)) {
-        await this.backupToLocalFolderNow();
+    if (autoAdopt) {
+      try {
+        const stat = await this.sharedConfig.stat();
+        if (!stat.exists) {
+          await this.syncToSharedConfigNow({ createDiskSnapshot: true, force: true });
+        } else if (stat.corrupted) {
+          this.sharedConfigSyncState = 'error';
+          this.sharedConfigError = stat.error || '统一配置文件格式异常';
+        } else if (!this.config.lastSharedConfigRev) {
+          const readRes = await this.sharedConfig.readConfig();
+          if (readRes.exists && !readRes.corrupted && readRes.payload) {
+            const currentPayload = await this.buildCurrentPayload(false);
+            if (currentPayload.contentHash === readRes.payload.contentHash) {
+              this.config.lastSharedConfigRev = readRes.payload.revisionId;
+              this.config.lastSharedConfigHash = readRes.payload.contentHash;
+              this.config.lastSharedConfigSyncAt = readRes.payload.exportedAt || new Date().toISOString();
+              this.config.sharedConfigDirty = false;
+              this.sharedConfigSyncState = 'idle';
+              await this._saveConfig();
+            } else {
+              await this.saveInternalSnapshot(null, 'before-adopt-shared');
+              this.pendingSharedPayload = readRes.payload;
+              await this.pullSharedConfigNow();
+            }
+          }
+        } else {
+          await this.checkSharedConfigNow({ silent: true, autoPullIfClean: true });
+        }
+      } catch (err) {
+        this.sharedConfigSyncState = 'error';
+        this.sharedConfigError = err?.message || '读取统一配置失败';
       }
     }
+
     this._emitStatus();
-    return granted;
+    return { available: true, configPath: this.sharedConfigPath };
   }
 
-  async unbindLocalFolder() {
-    if (this.localBackupTimer) {
-      clearTimeout(this.localBackupTimer);
-      this.localBackupTimer = null;
-    }
-    await this.localFolder.unbindDirectory();
-    this.localFolderState = 'unbound';
-    this.localFolderName = '';
-    this.localFolderSyncState = 'idle';
-    this.localFolderError = '';
-    this.pendingLocalPayload = null;
-    this.config.lastLocalFolderRev = null;
-    this.config.lastLocalFolderHash = null;
-    this.config.localFolderDirty = false;
-    await this._saveConfig();
-    this._emitStatus();
+  scheduleSharedConfigSync() {
+    if (this.sharedConfigState !== 'connected') return;
+    if (this.sharedConfigSyncState === 'conflict' || this.sharedConfigSyncState === 'update-available') return;
+    if (this.sharedSyncTimer) clearTimeout(this.sharedSyncTimer);
+    this.sharedSyncTimer = setTimeout(() => {
+      this.sharedSyncTimer = null;
+      this.syncToSharedConfigNow().catch(() => {});
+    }, SHARED_SYNC_DEBOUNCE_MS);
   }
 
-  scheduleLocalFolderBackup() {
-    if (this.localFolderState !== 'granted') return;
-    if (this.localFolderSyncState === 'conflict' || this.localFolderSyncState === 'update-available') return;
-    if (this.localBackupTimer) clearTimeout(this.localBackupTimer);
-    this.localBackupTimer = setTimeout(() => {
-      this.localBackupTimer = null;
-      this.backupToLocalFolderNow().catch(() => {});
-    }, LOCAL_BACKUP_DEBOUNCE_MS);
-  }
-
-  async checkLocalFolderNow({ silent = false } = {}) {
-    if (this.localFolderState !== 'granted') return { ok: false };
-    this._lastLocalCheckAt = Date.now();
+  async checkSharedConfigNow({ silent = false, autoPullIfClean = false } = {}) {
+    if (this.sharedConfigState !== 'connected') return { ok: false, unavailable: true };
+    this._lastSharedCheckAt = Date.now();
     try {
-      const peek = await this.localFolder.peekLatestBackup();
-      if (!peek.exists) {
-        if (peek.reason === 'needs-permission') {
-          this.localFolderState = 'needs-permission';
-          this._emitStatus();
-        }
+      const readRes = await this.sharedConfig.readConfig();
+      if (!readRes.exists) {
         return { ok: true, exists: false };
       }
-      if (peek.corrupted) {
-        this.localFolderSyncState = 'error';
-        this.localFolderError = peek.error?.message || '本机备份文件格式异常';
+      if (readRes.corrupted) {
+        this.sharedConfigSyncState = 'error';
+        this.sharedConfigError = readRes.error?.message || '统一配置文件格式异常';
         this._emitStatus();
         return { ok: false, corrupted: true };
       }
 
-      if (peek.payload.revisionId !== this.config.lastLocalFolderRev) {
-        const currentPayload = await this.buildCurrentPayload(true);
-        if (currentPayload.contentHash === peek.payload.contentHash) {
-          this.config.lastLocalFolderRev = peek.payload.revisionId;
-          this.config.lastLocalFolderHash = peek.payload.contentHash;
-          this.config.lastLocalBackupAt = peek.payload.exportedAt || this.config.lastLocalBackupAt;
-          this.config.localFolderDirty = false;
-          this.localFolderSyncState = 'idle';
-          this.localFolderError = '';
-          this.pendingLocalPayload = null;
+      if (readRes.payload.revisionId !== this.config.lastSharedConfigRev) {
+        const currentPayload = await this.buildCurrentPayload(false);
+        if (currentPayload.contentHash === readRes.payload.contentHash) {
+          this.config.lastSharedConfigRev = readRes.payload.revisionId;
+          this.config.lastSharedConfigHash = readRes.payload.contentHash;
+          this.config.lastSharedConfigSyncAt = readRes.payload.exportedAt || this.config.lastSharedConfigSyncAt;
+          this.config.sharedConfigDirty = false;
+          this.sharedConfigSyncState = 'idle';
+          this.sharedConfigError = '';
+          this.pendingSharedPayload = null;
           await this._saveConfig();
           this._emitStatus();
           return { ok: true, exists: true, status: 'up-to-date' };
         }
 
-        this.pendingLocalPayload = peek.payload;
         const hasLocalChanges = Boolean(
-          this.config.localFolderDirty &&
-          this.config.lastLocalFolderHash &&
-          currentPayload.contentHash !== this.config.lastLocalFolderHash
+          this.config.sharedConfigDirty &&
+          this.config.lastSharedConfigHash &&
+          currentPayload.contentHash !== this.config.lastSharedConfigHash
         );
-        this.localFolderSyncState = hasLocalChanges ? 'conflict' : 'update-available';
-        this.localFolderError = '';
+
+        this.pendingSharedPayload = readRes.payload;
+        if (!hasLocalChanges && autoPullIfClean) {
+          await this.pullSharedConfigNow();
+          return { ok: true, exists: true, status: 'auto-pulled', payload: readRes.payload };
+        }
+
+        this.sharedConfigSyncState = hasLocalChanges ? 'conflict' : 'update-available';
+        this.sharedConfigError = '';
         this._emitStatus();
-        return { ok: true, exists: true, status: this.localFolderSyncState, payload: peek.payload };
+        return { ok: true, exists: true, status: this.sharedConfigSyncState, payload: readRes.payload };
       }
 
-      if (!silent || this.localFolderSyncState !== 'idle') {
-        this.localFolderSyncState = 'idle';
-        this.localFolderError = '';
-        this.pendingLocalPayload = null;
+      if (!silent || this.sharedConfigSyncState !== 'idle') {
+        this.sharedConfigSyncState = 'idle';
+        this.sharedConfigError = '';
+        this.pendingSharedPayload = null;
         this._emitStatus();
       }
       return { ok: true, exists: true, status: 'up-to-date' };
     } catch (err) {
       if (!silent) {
-        this.localFolderSyncState = 'error';
-        this.localFolderError = err?.message || '检查本机备份文件夹失败';
+        this.sharedConfigSyncState = 'error';
+        this.sharedConfigError = err?.message || '检查统一配置失败';
         this._emitStatus();
       }
       throw err;
     }
   }
 
-  async backupToLocalFolderNow({ createDiskSnapshot = false, force = false } = {}) {
-    if (this.localFolderState !== 'granted') {
-      return { ok: false, reason: this.localFolderState };
+  async syncToSharedConfigNow({ createDiskSnapshot = false, force = false } = {}) {
+    if (this.sharedConfigState !== 'connected') {
+      return { ok: false, reason: 'unavailable' };
     }
-    const payload = await this.buildCurrentPayload(true);
+    const payload = await this.buildCurrentPayload(false);
     if (!force) {
-      const peek = await this.localFolder.peekLatestBackup();
-      if (peek.exists && !peek.corrupted && peek.payload) {
-        if (
-          this.config.lastLocalFolderRev &&
-          peek.payload.revisionId !== this.config.lastLocalFolderRev &&
-          peek.payload.contentHash !== payload.contentHash
-        ) {
-          this.pendingLocalPayload = peek.payload;
-          this.localFolderSyncState = 'conflict';
-          this.localFolderError = '';
-          this._emitStatus();
-          return { ok: false, conflict: true, existingPayload: peek.payload };
+      const stat = await this.sharedConfig.stat();
+      if (
+        stat.exists &&
+        !stat.corrupted &&
+        this.config.lastSharedConfigRev &&
+        stat.revisionId !== this.config.lastSharedConfigRev &&
+        stat.contentHash !== payload.contentHash
+      ) {
+        const readRes = await this.sharedConfig.readConfig().catch(() => null);
+        if (readRes?.exists && !readRes.corrupted && readRes.payload) {
+          this.pendingSharedPayload = readRes.payload;
         }
+        this.sharedConfigSyncState = 'conflict';
+        this.sharedConfigError = '';
+        this._emitStatus();
+        return { ok: false, conflict: true, existingPayload: this.pendingSharedPayload };
       }
     }
 
     const today = new Date().toISOString().slice(0, 10);
     const shouldSnapshot = createDiskSnapshot || this.config.lastDiskSnapshotDay !== today;
     try {
-      const res = await this.localFolder.writeBackup(payload, { createDiskSnapshot: shouldSnapshot });
+      const res = await this.sharedConfig.writeConfig(payload, { createDiskSnapshot: shouldSnapshot });
       if (res.ok) {
-        this.config.lastLocalBackupAt = new Date().toISOString();
-        this.config.lastLocalFolderRev = payload.revisionId;
-        this.config.lastLocalFolderHash = payload.contentHash;
-        this.config.localFolderDirty = false;
+        this.config.lastSharedConfigSyncAt = new Date().toISOString();
+        this.config.lastSharedConfigRev = payload.revisionId;
+        this.config.lastSharedConfigHash = payload.contentHash;
+        this.config.sharedConfigDirty = false;
         if (shouldSnapshot) this.config.lastDiskSnapshotDay = today;
-        this.localFolderSyncState = 'idle';
-        this.localFolderError = '';
-        this.pendingLocalPayload = null;
+        this.sharedConfigSyncState = 'idle';
+        this.sharedConfigError = '';
+        this.pendingSharedPayload = null;
         await this._saveConfig();
-      } else if (res.reason === 'needs-permission') {
-        this.localFolderState = 'needs-permission';
       }
       this._emitStatus();
       return res;
     } catch (err) {
-      this.localFolderSyncState = 'error';
-      this.localFolderError = err?.message || '写入本机备份失败';
+      this.sharedConfigSyncState = 'error';
+      this.sharedConfigError = err?.message || '写入统一配置失败';
       this._emitStatus();
       throw err;
     }
   }
 
-  async pullLocalFolderNow(selection = { bookmarks: true, preferences: true, icons: true }) {
-    const payload = this.pendingLocalPayload || await this.localFolder.readLatestBackup();
+  async pullSharedConfigNow(selection = { bookmarks: true, preferences: true, icons: true }) {
+    let payload = this.pendingSharedPayload;
+    if (!payload) {
+      const readRes = await this.sharedConfig.readConfig();
+      if (!readRes.exists || readRes.corrupted || !readRes.payload) {
+        throw new Error(readRes.error?.message || '未找到有效的统一配置文件');
+      }
+      payload = readRes.payload;
+    }
     await this.restoreFromPayload(payload, selection);
-    this.config.lastLocalFolderRev = payload.revisionId;
-    this.config.lastLocalFolderHash = payload.contentHash;
-    this.config.localFolderDirty = false;
-    this.config.lastLocalBackupAt = payload.exportedAt || new Date().toISOString();
-    this.localFolderSyncState = 'idle';
-    this.localFolderError = '';
-    this.pendingLocalPayload = null;
+    this.config.lastSharedConfigRev = payload.revisionId;
+    this.config.lastSharedConfigHash = payload.contentHash;
+    this.config.sharedConfigDirty = false;
+    this.config.lastSharedConfigSyncAt = payload.exportedAt || new Date().toISOString();
+    this.sharedConfigSyncState = 'idle';
+    this.sharedConfigError = '';
+    this.pendingSharedPayload = null;
     await this._saveConfig();
     this._emitStatus();
     return { ok: true, payload };
@@ -600,12 +625,12 @@ export class SyncManager {
 
   async exportManualBackup() {
     const payload = await this.buildCurrentPayload(true);
-    this.localFolder.downloadJsonBackup(payload);
+    this.sharedConfig.downloadJsonBackup(payload);
     return payload;
   }
 
   async importManualBackup(file) {
-    return await this.localFolder.parseUploadedBackupFile(file);
+    return await this.sharedConfig.parseUploadedBackupFile(file);
   }
 
   // ========== 第三层：远程同步 (WebDAV / GitHub Gist) ==========
@@ -766,43 +791,45 @@ export class SyncManager {
   }
 
   getStatus() {
-    const alert = this.guard.state.activeAlert;
-    const hasAutoBackupTarget = this.config.provider !== 'none' || this.localFolderState === 'granted';
+    const alert = this.chromeBookmarksSupported ? this.guard.state.activeAlert : null;
+    const mode = this.isIndependentMode() ? 'independent' : 'chrome';
+    const hasAutoBackupTarget = this.config.provider !== 'none' || this.sharedConfigState === 'connected';
     const hasPendingRemote = this.config.provider !== 'none' && this.config.localDirty;
-    const hasPendingLocal = this.localFolderState === 'granted' && this.config.localFolderDirty;
+    const hasPendingShared = this.sharedConfigState === 'connected' && this.config.sharedConfigDirty;
     let health = 'ok';
     if (alert) health = 'danger';
     else if (
       this.remoteState === 'conflict' ||
       this.remoteState === 'error' ||
-      this.localFolderSyncState === 'conflict' ||
-      this.localFolderSyncState === 'error'
+      this.sharedConfigSyncState === 'conflict' ||
+      this.sharedConfigSyncState === 'error'
     ) health = 'danger';
     else if (
       this.remoteState === 'update-available' ||
-      this.localFolderState === 'needs-permission' ||
-      this.localFolderSyncState === 'update-available'
+      this.sharedConfigSyncState === 'update-available'
     ) health = 'warning';
     else if (!this.online) health = 'offline';
-    else if (hasPendingRemote || hasPendingLocal) health = 'pending';
+    else if (hasPendingRemote || hasPendingShared) health = 'pending';
 
     return {
-      mode: this.config.mode,
+      mode,
+      chromeBookmarksSupported: this.chromeBookmarksSupported,
+      chromeBookmarksUnsupportedReason: this.chromeBookmarksUnsupportedReason,
       provider: this.config.provider,
       online: this.online,
       health,
-      hasBackupProtection: this.config.mode === 'chrome' || hasAutoBackupTarget,
+      hasBackupProtection: mode === 'chrome' || hasAutoBackupTarget,
       snapshotCount: this.snapshots.length,
       chromeAlert: alert,
       remoteState: this.remoteState,
       remoteError: this.remoteError,
       localDirty: this.config.localDirty,
       lastRemoteSyncAt: this.config.lastRemoteSyncAt,
-      lastLocalBackupAt: this.config.lastLocalBackupAt,
-      localFolderState: this.localFolderState,
-      localFolderName: this.localFolderName,
-      localFolderSyncState: this.localFolderSyncState,
-      localFolderError: this.localFolderError,
+      lastSharedConfigSyncAt: this.config.lastSharedConfigSyncAt,
+      sharedConfigState: this.sharedConfigState,
+      sharedConfigPath: this.sharedConfigPath,
+      sharedConfigSyncState: this.sharedConfigSyncState,
+      sharedConfigError: this.sharedConfigError,
       hasPassword: Boolean(this.secrets.password),
       hasToken: Boolean(this.secrets.token),
       config: this.config

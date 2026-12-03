@@ -6,10 +6,11 @@
 
 | 位置 | 职责 |
 | --- | --- |
-| `manifest.json` | 名称、安装版本、权限、新标签页与后台入口 |
+| `manifest.json` | 名称、安装版本、固定公钥 `key`、权限、新标签页与后台入口 |
 | `index.html` / `main.js` / `theme-init.js` | 页面结构、组件装配与全局交互、首次绘制前的主题初始化 |
 | `core/BookmarkStore.js` | Chrome 书签读写、树与子项查询、图标数据和缓存 |
-| `core/sync/*` | 双模式书签树、防覆盖护盾、本机文件夹落盘、WebDAV/Gist 远程同步与 `SyncManager` |
+| `core/sync/*` | 双模式书签树、书签能力探测、防覆盖护盾、预设路径统一配置、WebDAV/Gist 远程同步与 `SyncManager` |
+| `native-host/*` | 零依赖 Node Native Messaging 宿主（`com.wenje.markpad`）与一次性注册脚本 |
 | `components/SyncUI.js` | 顶部同步状态按钮、快捷浮层、警示条与「数据与同步」设置页签 |
 | `core/QuickBookmark.js` / `background.js` | Chrome 工具栏点击收藏、按地址去重与标签页结果反馈 |
 | `core/Router.js` / `core/EventBus.js` | 文件夹导航与浏览器历史、组件间事件通信 |

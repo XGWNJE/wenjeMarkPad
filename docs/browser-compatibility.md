@@ -37,6 +37,7 @@ Ego 的部分自动化输入会触发页面隐藏，使菜单按现有逻辑关�
 ## 使用边界
 
 - 推荐使用最新稳定版。清单没有设置 `minimum_chrome_version`，也未实测最低版本，不能据此承诺旧版兼容；不支持 `corner-shape` 时卡片回退为普通圆角，`color-mix()` 等样式仍要求现代浏览器。
+- 不支持或无法调用原生 `chrome.bookmarks` 对齐的浏览器会在启动时自动关闭书签同步并锁定独立配置（`independent`），仍可正常使用内置书签库、预设路径统一配置或云端同步。
 - Chrome 的无痕窗口不能由扩展替换新标签页，见[官方说明](https://developer.chrome.com/docs/extensions/develop/ui/override-chrome-pages#incognito_window_behavior)。其他新标签页扩展或组织策略也可能影响接管结果。
 - 表中结论不延伸到 Android、iOS 或 iPadOS；桌面触屏操作支持不代表手机版浏览器已经适配。
 

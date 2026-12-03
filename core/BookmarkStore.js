@@ -191,35 +191,38 @@ class BookmarkStore {
   }
 
   setupListeners() {
-    chrome.bookmarks.onCreated.addListener((_id, bookmark) => {
+    const bm = globalThis.chrome?.bookmarks;
+    if (!bm) return;
+
+    bm.onCreated?.addListener?.((_id, bookmark) => {
       if (this.syncBridge?.isIndependentMode?.()) return;
       this.invalidateCache();
       EventBus.emit('created', bookmark);
       this.syncBridge?.onChromeBookmarkEvent?.('created', bookmark);
     });
 
-    chrome.bookmarks.onRemoved.addListener((id, removeInfo) => {
+    bm.onRemoved?.addListener?.((id, removeInfo) => {
       if (this.syncBridge?.isIndependentMode?.()) return;
       this.invalidateCache();
       EventBus.emit('removed', { id, ...removeInfo });
       this.syncBridge?.onChromeBookmarkEvent?.('removed', { id, ...removeInfo });
     });
 
-    chrome.bookmarks.onChanged.addListener((id, changeInfo) => {
+    bm.onChanged?.addListener?.((id, changeInfo) => {
       if (this.syncBridge?.isIndependentMode?.()) return;
       this.invalidateCache();
       EventBus.emit('changed', { id, ...changeInfo });
       this.syncBridge?.onChromeBookmarkEvent?.('changed', { id, ...changeInfo });
     });
 
-    chrome.bookmarks.onMoved.addListener((id, moveInfo) => {
+    bm.onMoved?.addListener?.((id, moveInfo) => {
       if (this.syncBridge?.isIndependentMode?.()) return;
       this.invalidateCache();
       EventBus.emit('moved', { id, ...moveInfo });
       this.syncBridge?.onChromeBookmarkEvent?.('moved', { id, ...moveInfo });
     });
 
-    chrome.bookmarks.onChildrenReordered.addListener((id, reorderInfo) => {
+    bm.onChildrenReordered?.addListener?.((id, reorderInfo) => {
       if (this.syncBridge?.isIndependentMode?.()) return;
       this.invalidateCache();
       EventBus.emit('childrenReordered', { id, ...reorderInfo });

@@ -147,6 +147,8 @@ async function setupSyncUI(initialStatus = {}) {
   const state = {
     status: {
       mode: 'chrome',
+      chromeBookmarksSupported: true,
+      chromeBookmarksUnsupportedReason: '',
       provider: 'none',
       online: true,
       health: 'ok',
@@ -157,9 +159,11 @@ async function setupSyncUI(initialStatus = {}) {
       remoteError: '',
       localDirty: false,
       lastRemoteSyncAt: null,
-      lastLocalBackupAt: null,
-      localFolderState: 'unbound',
-      localFolderName: '',
+      lastSharedConfigSyncAt: null,
+      sharedConfigState: 'unavailable',
+      sharedConfigPath: '',
+      sharedConfigSyncState: 'idle',
+      sharedConfigError: '',
       hasPassword: false,
       hasToken: false,
       config: { webdavUrl: '', webdavUsername: '', gistId: '' },
@@ -195,10 +199,10 @@ async function setupSyncUI(initialStatus = {}) {
     pushRemoteNow: async () => { state.calls.push(['pushRemoteNow']); return { ok: true }; },
     checkRemoteNow: async () => { state.calls.push(['checkRemoteNow']); return { exists: true }; },
     pullRemoteNow: async () => { state.calls.push(['pullRemoteNow']); return { ok: true }; },
-    bindLocalFolder: async () => { throw new Error('测试权限错误'); },
-    reauthorizeLocalFolder: async () => true,
-    backupToLocalFolderNow: async () => ({ ok: true }),
-    unbindLocalFolder: async () => { state.calls.push(['unbindLocalFolder']); },
+    connectSharedConfig: async () => { throw new Error('测试桥接未连接'); },
+    checkSharedConfigNow: async () => ({ ok: true, exists: true }),
+    syncToSharedConfigNow: async () => ({ ok: true }),
+    pullSharedConfigNow: async () => ({ ok: true }),
     exportManualBackup: async () => ({}),
     importManualBackup: async () => ({}),
     saveInternalSnapshot: async (_tree, reason) => {
@@ -323,14 +327,31 @@ test('SyncUI requires confirmation before overwriting Chrome or independent book
 test('SyncUI reports errors inline without calling alert() and updates snapshots on manual save', async () => {
   const { ids, state } = await setupSyncUI();
 
-  await ids.get('sync-bind-folder').click();
+  await ids.get('sync-shared-retry').click();
   await new Promise(r => setTimeout(r, 0));
   assert.equal(state.alerts.length, 0);
-  assert.equal(ids.get('sync-local-feedback').textContent, '测试权限错误');
+  assert.equal(ids.get('sync-local-feedback').textContent, '测试桥接未连接');
   assert.equal(ids.get('sync-local-feedback').dataset.tone, 'error');
 
   await ids.get('sync-create-snapshot').click();
   await new Promise(r => setTimeout(r, 0));
   assert.equal(ids.get('sync-snapshots-count').textContent, '1 份');
   assert.equal(ids.get('sync-snapshots-list').children.length, 1);
+});
+
+test('SyncUI hides bookmark sync mode controls when chromeBookmarksSupported is false', async () => {
+  const { ids } = await setupSyncUI({
+    mode: 'independent',
+    chromeBookmarksSupported: false,
+    chromeBookmarksUnsupportedReason: 'api-missing',
+    sharedConfigState: 'connected',
+    sharedConfigPath: 'C:\\Users\\wen\\.markpad\\markpad-config.json'
+  });
+
+  assert.equal(ids.get('sync-mode-group').hidden, true);
+  assert.equal(ids.get('sync-chrome-manual-actions').hidden, true);
+  assert.equal(ids.get('sync-mode-badge').textContent, '独立配置');
+  assert.match(ids.get('sync-mode-hint').textContent, /自动关闭书签同步并改用独立配置/);
+  assert.equal(ids.get('sync-shared-badge').textContent, '自动同步');
+  assert.equal(ids.get('sync-shared-path').hidden, false);
 });

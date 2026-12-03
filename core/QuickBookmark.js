@@ -32,23 +32,43 @@ export function createQuickBookmarkAction(api) {
     ]);
   }
 
+  async function saveToIndependent(url, title) {
+    const stored = await api.storage?.local?.get?.([INDEPENDENT_TREE_STORAGE_KEY]);
+    const result = appendQuickBookmarkToTree(stored?.[INDEPENDENT_TREE_STORAGE_KEY], title, url);
+    if (result.status === 'exists') return 'exists';
+    await api.storage?.local?.set?.({ [INDEPENDENT_TREE_STORAGE_KEY]: result.tree });
+    return 'created';
+  }
+
   async function save(url, title) {
+    let isIndependent = false;
     if (api.storage?.local) {
       try {
         const stored = await api.storage.local.get(['markpad_sync_config_v1', INDEPENDENT_TREE_STORAGE_KEY]);
-        if (stored?.markpad_sync_config_v1?.mode === 'independent') {
-          const result = appendQuickBookmarkToTree(stored[INDEPENDENT_TREE_STORAGE_KEY], title, url);
-          if (result.status === 'exists') return 'exists';
-          await api.storage.local.set({ [INDEPENDENT_TREE_STORAGE_KEY]: result.tree });
-          return 'created';
-        }
+        isIndependent = stored?.markpad_sync_config_v1?.mode === 'independent';
       } catch {}
+    }
+
+    if (isIndependent) {
+      return await saveToIndependent(url, title);
+    }
+
+    const canUseChromeBookmarks = Boolean(
+      typeof api.bookmarks?.getTree === 'function' &&
+      typeof api.bookmarks?.create === 'function' &&
+      typeof api.bookmarks?.search === 'function'
+    );
+    if (!canUseChromeBookmarks) {
+      return await saveToIndependent(url, title);
+    }
+
+    const bar = findBookmarkBar(await api.bookmarks.getTree());
+    if (!bar) {
+      throw new Error('No writable bookmark bar');
     }
 
     const matches = await api.bookmarks.search({ url });
     if (matches.some(node => node.url === url)) return 'exists';
-    const bar = findBookmarkBar(await api.bookmarks.getTree());
-    if (!bar) throw new Error('No writable bookmark bar');
     await api.bookmarks.create({ parentId: bar.id, title, url });
     if (api.storage?.local) {
       api.storage.local.set({ markpad_last_quick_write_at: Date.now() }).catch?.(() => {});

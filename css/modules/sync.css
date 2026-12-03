@@ -258,6 +258,32 @@
   display: none;
 }
 
+.sync-shared-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  opacity: 0.85;
+}
+
+.sync-bridge-guide {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.sync-bridge-guide summary {
+  cursor: pointer;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.sync-bridge-guide[hidden] {
+  display: none;
+}
+
+.sync-bridge-guide code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--color-bg-soft);
+}
+
 .sync-sub-label {
   font-size: var(--font-size-xs);
   color: var(--text-secondary);

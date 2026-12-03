@@ -6,7 +6,7 @@
 
 Turn your Chrome bookmarks bar into a clean, touch-friendly card pad on every new tab.
 
-[![Version: 0.8.0](https://img.shields.io/badge/version-0.8.0-2da44e)](manifest.json)
+[![Version: 0.9.0](https://img.shields.io/badge/version-0.9.0-2da44e)](manifest.json)
 [![Platform: Desktop Chrome](https://img.shields.io/badge/platform-Chrome-2563eb?style=flat-square)](#quick-start)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df?style=flat-square)](manifest.json)
 [![CI](https://github.com/XGWNJE/wenjeMarkPad/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
@@ -33,11 +33,11 @@ Turn your Chrome bookmarks bar into a clean, touch-friendly card pad on every ne
 
 Once your Chrome bookmarks bar fills up, links spill into nested menus that break your flow—while the default new tab page sits mostly empty or cluttered with feeds you never asked for.
 
-MarkPad replaces the new tab page with a grid of square cards. It supports **Chrome Sync mode** (with external overwrite protection and snapshots) as well as **Independent mode** (isolated from Chrome sync), plus automatic local-folder backup and WebDAV / private GitHub Gist remote sync.
+MarkPad replaces the new tab page with a grid of square cards. It supports **Chrome Sync mode** (with external overwrite protection and snapshots) as well as **Independent mode** (automatically enabled when a browser cannot access or align native bookmarks). With the lightweight Native Messaging host, multiple browsers on the same machine automatically share one unified config at `~/.markpad/markpad-config.json` without manual folder picking, alongside WebDAV / private GitHub Gist remote sync.
 
 ## Features
 
-- **Dual-mode storage & overwrite protection**: In the default **Chrome Sync** mode, a sync guard distinguishes your edits from external Chrome sync changes and freezes the baseline with a one-click restore banner if a batch overwrite occurs. Or switch to **Independent** mode to isolate bookmarks from Chrome sync, backed by rolling internal snapshots, local-folder auto-backup, JSON import/export, and optional WebDAV / private GitHub Gist sync.
+- **Dual-mode storage & unified local config**: In **Chrome Sync** mode, a sync guard distinguishes your edits from external Chrome sync changes and freezes the baseline with a one-click restore banner on batch overwrites. On browsers where native bookmarks cannot be accessed or aligned, MarkPad automatically disables bookmark sync and switches to **Independent** mode. After a one-time host registration, all browsers automatically create and reuse the unified config under `~/.markpad/` (no per-user profiles), backed by rolling snapshots, JSON import/export, and optional WebDAV / private GitHub Gist sync.
 - **Single-tap open, built for mouse and touch**: Click or tap once to open a site (in the current tab or a background tab) or enter a folder. Short titles stay visible under every icon so you never have to guess.
 - **Drag-and-drop and batch organizing**: Cards shift smoothly as you drag; hover over a folder center for 180ms to drop inside, or drag toward the left/right edges to open the move panel and delete zone. The fixed toolbar also supports multi-select moves, in-folder reordering, and confirmed deletion.
 - **One-click toolbar bookmarking**: Click the MarkPad icon in Chrome's toolbar to save the active web or local file page straight to the bookmarks bar of your active mode, with full-URL deduplication and instant badge feedback (`✓`, `=`, `!`, `?`).
@@ -54,12 +54,13 @@ MarkPad uses native ES modules and CSS—**no Node.js, no build step, and no run
 2. Open `chrome://extensions/` in desktop Chrome and enable **Developer mode**.
 3. Click **Load unpacked** and select the repository root containing [manifest.json](manifest.json).
 4. Open a new tab to start using MarkPad. Pin it from Chrome's Extensions menu if you want quick toolbar bookmarking.
+5. *(Optional, for multi-browser unified config)* Run `native-host/install.cmd` (Windows) or `node native-host/install.mjs` (macOS / Linux) once so all browsers automatically share `~/.markpad/markpad-config.json`.
 
 > **Browser Compatibility**: Built for modern desktop Chrome and tested on Ego Lite (Chromium 154). Edge, Brave, and Vivaldi are expected to work; Opera, Firefox, and Safari are not currently supported. See [Browser Compatibility](docs/browser-compatibility.md) for details.
 
 ### Run Tests
 
-Current version: `0.8.0` (defined in [manifest.json](manifest.json)). To run the automated behavior test suite locally (requires Node.js):
+Current version: `0.9.0` (defined in [manifest.json](manifest.json)). To run the automated behavior test suite locally (requires Node.js):
 
 ```bash
 npm test
@@ -89,6 +90,7 @@ Available on the new tab page (disabled while typing inside input fields):
 | `bookmarks` | Read, create, edit, move, and delete native Chrome bookmarks. |
 | `storage` | Store custom icons, cached site icon bytes, and display preferences locally. |
 | `tabs` | Open bookmarks in the current or background tab; read the active tab's title and URL when clicking the toolbar icon. |
+| `nativeMessaging` | Optionally connect to the local config host (`com.wenje.markpad`) to auto-manage the unified config under `~/.markpad/`. |
 | `<all_urls>` | Fetch site icon declarations and image bytes in the background for HTTP(S) bookmarks on demand. |
 
 All preferences, internal snapshots, and icon caches stay on your device by default (site icons are cached as local image bytes after the first fetch, so normal browsing makes no external network requests). Remote connections happen only if you explicitly configure WebDAV or private GitHub Gist sync, and all backups and snapshots strip auth passwords and tokens automatically.

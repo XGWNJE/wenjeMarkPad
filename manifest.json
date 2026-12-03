@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "MarkPad",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "面向触控操作的新标签页书签面板",
   "chrome_url_overrides": {
     "newtab": "index.html"
@@ -22,7 +22,8 @@
   "permissions": [
     "bookmarks",
     "storage",
-    "tabs"
+    "tabs",
+    "nativeMessaging"
   ],
   "host_permissions": [
     "<all_urls>"
@@ -32,5 +33,6 @@
     "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
-  }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAgNDzspo9KlcKhFNBMPZDXOm2D24CxVxp0DPiXMK0GKpunW6YvbyfrPDxBe+E+EACqsn2zEm2OKfUm3F+9T1Kml/u6mGzIEZJBTTW5mkpA1/cbU94SEcdRedKXHOIWhHZAHVBuXa0ornKUm3Sy3KmLrjgRd7FpFktWFmLyo83K4A3LPnTmBQt5v0XmgTsTK7sg91/QbUA+s5KgZsuh8unbWsR+W01vcMSdwduIzeM1tsg1dMjxdL46R1L02Hu8TXpZsZEiaAN3YqfrG/Upla/7b1TF55DoMdQn24UnlI2U9gtpYP/cjTghGCCQyMlPiMkFjPE/sS/C5q37VTpmgZsWwIDAQAB"
 }

@@ -84,3 +84,92 @@ const quickBookmark = createQuickBookmarkAction(chrome);
 chrome.action.onClicked.addListener(quickBookmark.handleClick);
 chrome.tabs.onUpdated.addListener(quickBookmark.handleTabUpdated);
 chrome.tabs.onRemoved.addListener(quickBookmark.handleTabRemoved);
+
+const NATIVE_HOST_NAME = 'com.wenje.markpad';
+const NATIVE_INLINE_WRITE_BYTES = 512 * 1024;
+const NATIVE_CHUNK_CHARS = 256 * 1024;
+
+async function sendNativeHost(req) {
+  const fn = chrome.runtime?.sendNativeMessage;
+  if (typeof fn !== 'function') {
+    const err = new Error('Native Messaging 接口不可用');
+    err.unavailable = true;
+    throw err;
+  }
+  try {
+    return await fn.call(chrome.runtime, NATIVE_HOST_NAME, req);
+  } catch (err) {
+    const wrapped = new Error(err?.message || '无法连接 MarkPad 本机配置桥接');
+    wrapped.unavailable = true;
+    throw wrapped;
+  }
+}
+
+async function handleNativeSyncMessage(message) {
+  const type = message?.type;
+  if (type === 'sync:native-ping') {
+    return await sendNativeHost({ action: 'ping' });
+  }
+  if (type === 'sync:native-stat') {
+    return await sendNativeHost({ action: 'stat' });
+  }
+  if (type === 'sync:native-read') {
+    const res = await sendNativeHost({ action: 'read' });
+    if (!res?.ok || !res.exists || !res.chunked) return res;
+    const chunks = [];
+    const chunkSize = res.chunkSize || NATIVE_CHUNK_CHARS;
+    for (let offset = 0; offset < res.totalLength; offset += chunkSize) {
+      const part = await sendNativeHost({
+        action: 'readChunk',
+        transferId: res.transferId,
+        offset,
+        length: chunkSize
+      });
+      if (!part?.ok) return part;
+      chunks.push(part.chunk);
+    }
+    return { ok: true, exists: true, text: chunks.join(''), configPath: res.configPath };
+  }
+  if (type === 'sync:native-write') {
+    const text = String(message.text || '');
+    const createSnapshot = Boolean(message.createSnapshot);
+    const maxSnapshots = message.maxSnapshots;
+    const byteLen = new TextEncoder().encode(text).length;
+    if (byteLen <= NATIVE_INLINE_WRITE_BYTES) {
+      return await sendNativeHost({ action: 'write', text, createSnapshot, maxSnapshots });
+    }
+    const begin = await sendNativeHost({ action: 'writeBegin', createSnapshot, maxSnapshots });
+    if (!begin?.ok) return begin;
+    for (let offset = 0; offset < text.length; offset += NATIVE_CHUNK_CHARS) {
+      const part = await sendNativeHost({
+        action: 'writeChunk',
+        transferId: begin.transferId,
+        chunk: text.slice(offset, offset + NATIVE_CHUNK_CHARS)
+      });
+      if (!part?.ok) return part;
+    }
+    return await sendNativeHost({ action: 'writeCommit', transferId: begin.transferId });
+  }
+  if (type === 'sync:native-listSnapshots') {
+    return await sendNativeHost({ action: 'listSnapshots' });
+  }
+  if (type === 'sync:native-readSnapshot') {
+    return await sendNativeHost({ action: 'readSnapshot', filename: message.filename });
+  }
+  return { ok: false, error: '未知本机配置指令' };
+}
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  const type = message?.type;
+  if (!type || !type.startsWith('sync:native-')) return false;
+  if (!isOwnNewTab(chrome.runtime, sender)) return false;
+
+  handleNativeSyncMessage(message)
+    .then(result => sendResponse(result))
+    .catch(err => sendResponse({
+      ok: false,
+      unavailable: Boolean(err?.unavailable),
+      error: err?.message || '本机配置桥接通信失败'
+    }));
+  return true;
+});

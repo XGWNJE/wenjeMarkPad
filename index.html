@@ -521,19 +521,22 @@
 
               <div class="sync-card" id="sync-card-local">
                 <div class="sync-card-header">
-                  <span class="sync-card-title">本机备份</span>
-                  <span class="sync-pill" id="sync-local-badge">未开启</span>
+                  <span class="sync-card-title">本机统一配置</span>
+                  <span class="sync-pill" id="sync-shared-badge">仅本机</span>
                 </div>
-                <div class="sync-status-line" id="sync-local-folder-status">选择本机文件夹后，书签改动会自动保存副本，卸载扩展也不丢失。</div>
-                <div class="sync-action-row" id="sync-local-folder-actions">
-                  <button type="button" class="btn btn-secondary btn-sm" id="sync-bind-folder">选择备份文件夹</button>
-                  <button type="button" class="btn btn-primary btn-sm" id="sync-reauth-folder" hidden>重新授权</button>
-                  <button type="button" class="btn btn-primary btn-sm" id="sync-pull-folder" hidden>拉取更新</button>
-                  <button type="button" class="btn btn-secondary btn-sm" id="sync-backup-folder-now" hidden>立即备份</button>
-                  <button type="button" class="btn btn-secondary btn-sm" id="sync-check-folder" hidden>检查更新</button>
-                  <button type="button" class="btn btn-secondary btn-sm" id="sync-restore-folder" hidden>从文件夹恢复</button>
-                  <button type="button" class="btn btn-secondary btn-sm" id="sync-unbind-folder" hidden>解绑</button>
+                <div class="sync-status-line" id="sync-shared-status">正在检测预设路径统一配置…</div>
+                <div class="sync-status-line sync-shared-path" id="sync-shared-path" hidden></div>
+                <div class="sync-action-row" id="sync-shared-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="sync-shared-pull" hidden>沿用统一配置</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-push" hidden>立即同步</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-check" hidden>检查更新</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-restore" hidden>恢复配置</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-retry" hidden>重新检测</button>
                 </div>
+                <details class="sync-bridge-guide" id="sync-bridge-guide" hidden>
+                  <summary>如何开启跨浏览器自动沿用</summary>
+                  <p class="sync-hint">在仓库目录运行一次 <code>native-host/install.cmd</code>（Windows）或 <code>node native-host/install.mjs</code>，之后所有已安装 MarkPad 的浏览器将自动读写预设目录 <code>~/.markpad/</code> 中的统一配置，无需再手动选择文件夹。</p>
+                </details>
                 <div class="sync-sub-block">
                   <div class="sync-sub-label">单次备份文件</div>
                   <div class="sync-action-row">

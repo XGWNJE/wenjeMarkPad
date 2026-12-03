@@ -6,7 +6,7 @@
 
 把 Chrome 书签栏变成顺手的方形卡片面板，鼠标和触控都能直接打开与整理。
 
-[![版本：0.8.0](https://img.shields.io/badge/version-0.8.0-2da44e)](manifest.json)
+[![版本：0.9.0](https://img.shields.io/badge/version-0.9.0-2da44e)](manifest.json)
 [![平台：桌面版 Chrome](https://img.shields.io/badge/platform-Chrome-2563eb?style=flat-square)](#快速开始)
 [![扩展格式：Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df?style=flat-square)](manifest.json)
 [![CI](https://github.com/XGWNJE/wenjeMarkPad/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
@@ -33,11 +33,11 @@
 
 平时攒了一堆常用网站，Chrome 顶部书签栏一长就折叠，层层点菜单又打断节奏；而每次新建标签页，往往只看到一片空白或无关推荐。
 
-MarkPad 直接接管新标签页，把你的书签铺成大卡片。支持**跟 Chrome 同步**（带外部同步覆盖防护与历史快照）和**独立书签模式**（彻底隔离 Chrome 同步干扰），并支持本机备份文件夹自动落盘与 WebDAV / GitHub 私有 Gist 远程同步。
+MarkPad 直接接管新标签页，把你的书签铺成大卡片。支持**跟 Chrome 同步**（带外部同步覆盖防护与历史快照）和**独立书签模式**（遇到无法调用或对齐原生书签的浏览器会自动关闭同步并改用独立配置）；同时支持通过本机配置桥接自动管理预设路径 `~/.markpad/` 中的统一配置文件，让多个浏览器无需手动选文件夹即可自动沿用同一份配置，并支持 WebDAV / GitHub 私有 Gist 远程同步。
 
 ## 核心体验
 
-- **双模式存储与防覆盖保护**：默认「跟 Chrome 同步」时，由护盾自动区分本地操作与 Chrome 外部同步变更，遇到批量改删或覆盖风险即冻结基线并弹窗提示还原；也可切到「独立模式」完全隔离 Chrome 同步，并支持自动内部快照、本机备份文件夹落盘、JSON 导入导出及 WebDAV / GitHub 私有 Gist 远程同步。
+- **双模式存储与自动统一配置**：默认「跟 Chrome 同步」时，由护盾自动区分本地操作与 Chrome 外部同步变更，遇到批量改删或覆盖风险即冻结基线并弹窗提示还原；在无法调用或对齐原生书签的浏览器中会自动关闭书签同步并锁定「独立配置」。通过一次性注册的本机配置桥接，多个浏览器会自动读写预设路径 `~/.markpad/markpad-config.json`（不创建多用户配置），新浏览器装上即自动沿用统一配置，并支持自动内部快照、JSON 导入导出及 WebDAV / GitHub 私有 Gist 远程同步。
 - **即点即开，鼠标触控都顺手**：普通模式点击或轻触一次直接打开（支持当前页或后台新标签页），整理模式切换选中；卡片下方始终显示短标题，无需悬停盲猜。
 - **拖拽与批量整理**：鼠标拖动时邻卡自动让位，停在文件夹中央 180ms 即可松手移入；拖向左右两侧边缘呼出移动面板和确认删除区。顶部固定入口也支持多选移动、同目录排序与确认删除。
 - **工具栏一键收藏**：点击 Chrome 工具栏上的 MarkPad 图标，直接把当前网页或本地文件页添加到当前模式对应的书签栏；按完整 URL 查重，并用 `✓` / `=` / `!` / `?` 徽标给出即时反馈。
@@ -54,12 +54,13 @@ MarkPad 采用原生 JavaScript 模块与 CSS，**无需 Node.js、无需构建�
 2. 在桌面版 Chrome 地址栏打开 `chrome://extensions/`，开启右上角「开发者模式」。
 3. 点击「加载已解压的扩展程序」，选择包含 [manifest.json](manifest.json) 的仓库根目录。
 4. 打开新标签页即可使用；如需工具栏一键收藏，在扩展菜单（拼图图标）中将 MarkPad 固定。
+5. 如需让同一台电脑上的多个浏览器自动共用 `~/.markpad/markpad-config.json` 统一配置，运行一次 `native-host/install.cmd`（Windows）或 `node native-host/install.mjs`（macOS / Linux）即可，无需在扩展内手动选择文件夹。
 
 > **浏览器兼容性**：主要面向最新桌面版 Chrome，已在 Ego Lite（Chromium 154）实测主要功能；Edge、Brave、Vivaldi 预计兼容，Opera、Firefox、Safari 当前不兼容。详情见[浏览器兼容性说明](docs/browser-compatibility.md)。
 
 ### 运行测试
 
-当前版本：`0.8.0`，以 [manifest.json](manifest.json) 为准。如需运行本地自动化行为测试（需 Node.js）：
+当前版本：`0.9.0`，以 [manifest.json](manifest.json) 为准。如需运行本地自动化行为测试（需 Node.js）：
 
 ```bash
 npm test
@@ -89,6 +90,7 @@ npm test
 | `bookmarks` | 读取、创建、修改、移动和删除 Chrome 原生书签。 |
 | `storage` | 在本机保存自定义图标、网站图标字节缓存与显示偏好。 |
 | `tabs` | 在当前页或后台新标签页打开书签；点击工具栏图标时读取当前页标题与地址。 |
+| `nativeMessaging` | 可选连接本机配置桥接（`com.wenje.markpad`），在预设路径 `~/.markpad/` 自动创建并读写跨浏览器统一配置。 |
 | `<all_urls>` | 仅在后台按需抓取 HTTP(S) 书签网站的图标声明与图片字节。 |
 
 所有外观设置、内部快照与图标缓存默认均留在本地（网站图标在首次获取后缓存字节，后续展示不再访问原网站）。仅在你主动启用 WebDAV 或 GitHub 私有 Gist 同步时才会连接你指定的远端服务，且所有备份与快照均自动剔除认证密钥与 Token。
