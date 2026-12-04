@@ -88,6 +88,7 @@ class BookmarkCard {
     this.container = container;
     this.options = options;
     this.childCount = options.childCount ?? 0;
+    this.previewItems = Array.isArray(options.previewItems) ? options.previewItems.slice(0, 4) : [];
     this.element = null;
     this.isFolder = !data.url;
     this.selected = false;
@@ -134,13 +135,7 @@ class BookmarkCard {
 
     if (this.isFolder) {
       icon.classList.add('folder');
-      const iconModel = resolveBookmarkIcon(this.data, { storage: BookmarkStore });
-      if (iconModel) {
-        applyIconModelToElement(icon, iconModel);
-      } else {
-        icon.classList.add('folder-default');
-        applyDefaultFolderIcon(icon);
-      }
+      this.applyFolderVisual(icon);
     } else {
       icon.classList.add('favicon');
       const iconModel = resolveBookmarkIcon(this.data, { storage: BookmarkStore });
@@ -524,15 +519,20 @@ class BookmarkCard {
 
     const metaEl = this.element.querySelector('.card-meta');
     if (this.isFolder) {
+      const previewChanged = definedData.previewItems !== undefined;
+      if (previewChanged) {
+        this.previewItems = Array.isArray(definedData.previewItems) ? definedData.previewItems.slice(0, 4) : [];
+      }
       if (definedData.childCount !== undefined) {
         this.childCount = definedData.childCount;
       } else {
         const children = await BookmarkStore.getChildren(this.data.id);
         if (this.destroyed || updateVersion !== this.updateVersion) return;
         this.childCount = children.length;
+        if (!previewChanged) this.previewItems = children.slice(0, 4);
       }
       metaEl.textContent = `${this.childCount} 项`;
-      if (previousTitle !== this.data.title) this.updateIcon(null);
+      if (previousTitle !== this.data.title || previewChanged) this.updateIcon(null);
     } else {
       metaEl.textContent = this.getDomain(this.data.url);
       if (previousTitle !== this.data.title || previousUrl !== this.data.url) {
@@ -737,21 +737,14 @@ class BookmarkCard {
     if (this.isFolder) {
       this.setIconAvailable(true);
       if (iconData) {
-        iconEl.classList.remove('folder-default');
+        iconEl.classList.remove('folder-default', 'folder-preview');
         if (isSvgRaw(iconData)) {
           applySvgToElement(iconEl, iconData);
         } else {
           applyImageToElement(iconEl, iconData);
         }
       } else {
-        const libraryIcon = resolveBookmarkIcon(this.data, { storage: BookmarkStore });
-        if (libraryIcon) {
-          iconEl.classList.remove('folder-default');
-          applyIconModelToElement(iconEl, libraryIcon);
-        } else {
-          iconEl.classList.add('folder-default');
-          applyDefaultFolderIcon(iconEl);
-        }
+        this.applyFolderVisual(iconEl);
       }
     } else {
       const fallbackIcon = iconData || resolveBookmarkIcon(this.data, { storage: BookmarkStore });
@@ -766,6 +759,65 @@ class BookmarkCard {
       }
       this.setIconAvailable(Boolean(fallbackIcon));
     }
+  }
+
+  hasManualCustomIcon() {
+    return Boolean(BookmarkStore.getCustomIcon?.(this.data.id, this.data));
+  }
+
+  applyFolderVisual(iconEl) {
+    if (this.hasManualCustomIcon()) {
+      const customModel = resolveBookmarkIcon(this.data, { storage: BookmarkStore });
+      if (customModel) {
+        iconEl.classList.remove('folder-default', 'folder-preview');
+        applyIconModelToElement(iconEl, customModel);
+        return;
+      }
+    }
+    if (this.previewItems.length > 0) {
+      this.renderFolderPreview(iconEl, this.previewItems);
+      return;
+    }
+    const libraryIcon = resolveBookmarkIcon(this.data, { storage: BookmarkStore });
+    if (libraryIcon) {
+      iconEl.classList.remove('folder-default', 'folder-preview');
+      applyIconModelToElement(iconEl, libraryIcon);
+    } else {
+      iconEl.classList.remove('folder-preview');
+      iconEl.classList.add('folder-default');
+      applyDefaultFolderIcon(iconEl);
+    }
+  }
+
+  renderFolderPreview(iconEl, items) {
+    iconEl.classList.remove('folder-default');
+    iconEl.classList.add('folder-preview');
+    clearIconElement(iconEl);
+
+    const grid = document.createElement('div');
+    grid.className = 'folder-preview-grid';
+
+    for (const child of items.slice(0, 4)) {
+      const cell = document.createElement('div');
+      cell.className = 'folder-preview-cell';
+      if (!child?.url) {
+        cell.classList.add('is-subfolder');
+        cell.innerHTML = iconSvg('folder', { className: 'app-icon' });
+      } else {
+        const model = resolveBookmarkIcon(child, { storage: BookmarkStore })
+          || BookmarkStore.getSiteIcon?.(child.url)
+          || null;
+        if (model) {
+          applyIconModelToElement(cell, model);
+        } else {
+          cell.classList.add('is-fallback');
+          cell.innerHTML = iconSvg('bookmark', { className: 'app-icon' });
+        }
+      }
+      grid.appendChild(cell);
+    }
+
+    iconEl.appendChild(grid);
   }
 
   /**

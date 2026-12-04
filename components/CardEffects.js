@@ -150,7 +150,7 @@ class CardEffect {
       gsap.to(this.target, {
         scale: this.system.tokens.hoverScale,
         duration: this.system.tokens.hoverDuration,
-        ease: 'power2.out',
+        ease: 'power3.out',
         transformPerspective: 1000,
         overwrite: 'auto'
       });
@@ -168,7 +168,7 @@ class CardEffect {
     const { enableTilt, enableMagnetism } = this.options;
     if (!enableTilt && !enableMagnetism) return;
 
-    const vars = { duration: this.system.tokens.hoverReturnDuration, ease: 'power2.out', overwrite: 'auto', clearProps: 'transform' };
+    const vars = { duration: this.system.tokens.hoverReturnDuration, ease: 'back.out(1.2)', overwrite: 'auto', clearProps: 'transform' };
     if (enableTilt) {
       vars.rotateX = 0;
       vars.rotateY = 0;
@@ -210,7 +210,7 @@ class CardEffect {
     const centerY = height / 2;
 
     const tokens = this.system.tokens;
-    const vars = { duration: tokens.hoverDuration, ease: 'power2.out', overwrite: 'auto' };
+    const vars = { duration: tokens.hoverDuration, ease: 'power3.out', overwrite: 'auto' };
     if (enableTilt) {
       vars.rotateX = Math.max(-1, Math.min(1, (y - centerY) / centerY)) * -tokens.hoverTilt;
       vars.rotateY = Math.max(-1, Math.min(1, (x - centerX) / centerX)) * tokens.hoverTilt;

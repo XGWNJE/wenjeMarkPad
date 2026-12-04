@@ -16,7 +16,7 @@ test('three fixed controls expose create, organize and more without duplicate gr
   for (const id of ['new-trigger', 'organize-trigger', 'settings-trigger'])
     assert.match(html, new RegExp('id="' + id + '"'));
   assert.match(toolbar, /toolbar:newBookmark/);
-  assert.match(toolbar, /toolbar:newFolder/);
+  assert.doesNotMatch(toolbar, /toolbar:newFolder/);
   assert.match(toolbar, /settings:open/);
   assert.doesNotMatch(html, /grid-create-card|menu-trigger|help-trigger|help\.html/);
   assert.doesNotMatch(css, /@media[^{}]*max-width/);

@@ -132,17 +132,23 @@ class BookmarkGrid {
       }
       if (generation !== this.loadGeneration) return;
       const children = await BookmarkStore.getChildren(folderId);
-      const folderChildCounts = children.some(child => !child.url)
-        ? await BookmarkStore.getFolderChildCountMap()
-        : new Map();
+      const hasFolder = children.some(child => !child.url);
+      const [folderChildCounts, folderPreviewMap] = hasFolder
+        ? await Promise.all([
+            BookmarkStore.getFolderChildCountMap(),
+            BookmarkStore.getFolderPreviewMap?.(4) ?? Promise.resolve(new Map())
+          ])
+        : [new Map(), new Map()];
       if (generation !== this.loadGeneration) return;
       const nextCards = new Map();
       await Promise.all(children.map(async child => {
+        const childCount = folderChildCounts.get(child.id);
+        const previewItems = folderPreviewMap.get(child.id) || [];
         let card = this.cards.get(child.id);
         if (card) {
-          await card.update({ ...child, childCount: folderChildCounts.get(child.id) });
+          await card.update({ ...child, childCount, previewItems });
         } else {
-          card = new BookmarkCard(child, this.grid, { childCount: folderChildCounts.get(child.id) });
+          card = new BookmarkCard(child, this.grid, { childCount, previewItems });
           created.push(card);
           await card.render();
         }
@@ -176,6 +182,16 @@ class BookmarkGrid {
       EventBus.emit('selection:changed');
       this.currentFolderId = folderId;
       this.dragController.animateLayout(previous);
+      if (this.justPoppedFolderId) {
+        const poppedCard = this.cards.get(this.justPoppedFolderId);
+        this.justPoppedFolderId = null;
+        if (poppedCard?.element) {
+          poppedCard.element.classList.remove('folder-pop-in');
+          void poppedCard.element.offsetWidth;
+          poppedCard.element.classList.add('folder-pop-in');
+          setTimeout(() => poppedCard.element?.classList.remove('folder-pop-in'), 420);
+        }
+      }
       if (changingFolder) CardNavigation.enterFolder(this.grid);
     } catch (err) {
       created.forEach(card => card.destroy());
@@ -223,20 +239,26 @@ class BookmarkGrid {
       const target = nodes.find(node => node.id === targetId);
       if (action === 'createFolder') {
         if (!source?.url || !target?.url) return false;
+        const sourceParentId = source.parentId;
         const folder = await BookmarkStore.create(target.parentId, '新建文件夹');
         if (target.index !== undefined) {
           await BookmarkStore.move(folder.id, target.parentId, target.index);
         }
         await BookmarkStore.move(target.id, folder.id);
         await BookmarkStore.move(source.id, folder.id);
+        this.justPoppedFolderId = folder.id;
+        await this.pruneEmptyFolder(sourceParentId);
         await this.refresh();
         return true;
       }
       const destination = getMoveDestination(source, target, action);
       if (destination.noOp) return false;
+      const sourceParentId = source.parentId;
       this.pendingMoves.set(draggedId, { ...destination, oldParentId: source.parentId });
       if (action !== 'into') this.applyOptimisticReorder(draggedId, targetId, action);
       await BookmarkStore.move(draggedId, destination.parentId, destination.index);
+      if (action === 'into') this.justPoppedFolderId = destination.parentId;
+      await this.pruneEmptyFolder(sourceParentId);
       await this.refresh();
       return true;
     } catch (err) {
@@ -279,10 +301,31 @@ class BookmarkGrid {
     EventBus.emit('selection:changed');
   }
 
+  async pruneEmptyFolder(folderId) {
+    const rootId = Router.getRootId?.();
+    if (!folderId || folderId === rootId || folderId === '0' || folderId === '1' || folderId === '2') return false;
+    try {
+      const children = await BookmarkStore.getChildren(folderId);
+      if (children.length > 0) return false;
+      this.pendingDeletes.add(folderId);
+      await BookmarkStore.remove(folderId, true);
+      if (this.currentFolderId === folderId) {
+        if (Router.getPath?.().length > 1) Router.pop();
+        else if (rootId) Router.goToIndex(0);
+      }
+      return true;
+    } catch {
+      return false;
+    } finally {
+      this.pendingDeletes.delete(folderId);
+    }
+  }
+
   async deleteCard(id, isFolder) {
     const card = this.cards.get(id);
     if (!card) return false;
 
+    const parentId = card.data?.parentId || this.currentFolderId;
     try {
       // 先确认写入成功；失败时卡片仍可操作。
       this.pendingDeletes.add(id);
@@ -291,6 +334,7 @@ class BookmarkGrid {
       card.destroy();
       this.cards.delete(id);
       this.selectedCards.delete(id);
+      await this.pruneEmptyFolder(parentId);
       await this.refresh();
       return true;
     } catch (err) {

@@ -6,19 +6,7 @@ export default class Toolbar {
   constructor(grid) {
     this.grid = grid;
     const byId = (id) => document.getElementById(id);
-    byId('new-trigger').onclick = (event) =>
-      showActionMenu(event.currentTarget, [
-        {
-          icon: 'bookmark-plus',
-          label: '新建书签',
-          action: () => EventBus.emit('toolbar:newBookmark')
-        },
-        {
-          icon: 'folder-plus',
-          label: '新建文件夹',
-          action: () => EventBus.emit('toolbar:newFolder')
-        }
-      ]);
+    byId('new-trigger').onclick = () => EventBus.emit('toolbar:newBookmark');
     byId('organize-trigger').onclick = () => grid.setOrganizing(!grid.organizing);
     byId('organize-done').onclick = () => {
       grid.setOrganizing(false);

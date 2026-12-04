@@ -16,7 +16,7 @@
   opacity: 0;
   visibility: hidden;
   transition:
-    transform var(--overlay-popover-duration) var(--ease-lumen),
+    transform 240ms var(--ease-spring),
     opacity var(--overlay-popover-duration) var(--ease-lumen),
     visibility var(--overlay-popover-duration) var(--ease-lumen),
     background var(--transition-fast),
@@ -222,7 +222,7 @@
 .drag-delete-zone.over .drag-delete-icon {
   background: var(--danger);
   color: var(--color-danger-text);
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.08);
 }
 
 .drag-delete-zone.over .drag-delete-title,

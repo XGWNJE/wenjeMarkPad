@@ -355,6 +355,21 @@ class BookmarkStore {
     return counts;
   }
 
+  /** 返回每个文件夹前 N 个子节点，用于 2×2 缩略图预览。 */
+  async getFolderPreviewMap(limit = 4) {
+    const tree = await this.getTree();
+    const previews = new Map();
+
+    const walk = (node) => {
+      if (!node?.children) return;
+      previews.set(node.id, node.children.slice(0, limit));
+      node.children.forEach(walk);
+    };
+
+    tree.forEach(walk);
+    return previews;
+  }
+
   // ========== 自定义图标系统 ==========
 
   /**

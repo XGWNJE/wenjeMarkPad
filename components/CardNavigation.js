@@ -147,16 +147,34 @@ const CardNavigation = {
     const target = grid.closest?.('.grid-scroll-inner') || grid;
     if (reducedMotion() || !target.animate) return;
     const values = tokens(target);
+    const animations = [];
     const animation = animate(target, [
       { opacity: 0, transform: `translateY(${values.offset}px)` },
       { opacity: 1, transform: 'translateY(0)' }
     ], values.entrance, values.ease);
     if (!animation) return;
+    animations.push(animation);
+    const cards = [...(grid.children || [])].slice(0, 18);
+    cards.forEach((card, index) => {
+      if (!card?.animate) return;
+      try {
+        const anim = card.animate([
+          { opacity: 0, transform: 'translateY(8px) scale(0.96)' },
+          { opacity: 1, transform: 'translateY(0) scale(1)' }
+        ], {
+          duration: Math.min(280, values.entrance + 40),
+          delay: index * 14,
+          easing: 'cubic-bezier(0.22, 1.12, 0.36, 1)',
+          fill: 'backwards'
+        });
+        if (anim) animations.push(anim);
+      } catch {}
+    });
     let timer;
     const entrance = {
       cancel() {
         window.clearTimeout(timer);
-        animation.cancel();
+        animations.forEach(item => item?.cancel());
         entrances.delete(grid);
         release(entrance);
       },
@@ -165,7 +183,7 @@ const CardNavigation = {
     entrances.set(grid, entrance);
     active.add(entrance);
     watchLifecycle();
-    timer = window.setTimeout(() => entrance.cancel(), values.entrance);
+    timer = window.setTimeout(() => entrance.cancel(), values.entrance + Math.max(0, cards.length - 1) * 14 + 40);
   },
 
   cancelFolderEntrance(grid) { entrances.get(grid)?.cancel(); }

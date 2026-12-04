@@ -264,11 +264,24 @@ export default class GridDragController {
       return;
     }
     this.saving = true;
-    if (candidate.action !== 'into' && candidate.action !== 'createFolder') {
+    const isAbsorbDrop = candidate.action === 'into' || candidate.action === 'createFolder';
+    if (!isAbsorbDrop) {
       const order = getPreviewOrder(this.session.ids, draggedId, candidate.targetId, candidate.action);
       this.dropPosition = { id: draggedId, rect: this.currentSlots()[order.indexOf(draggedId)].rect };
     }
-    this.owner.cards.get(draggedId).element.classList.add('drag-saving-source');
+    const draggedEl = this.owner.cards.get(draggedId).element;
+    const targetEl = isAbsorbDrop ? this.owner.cards.get(candidate.targetId)?.element : null;
+    if (isAbsorbDrop && draggedEl?.animate && targetEl && this.duration() > 0) {
+      const fromRect = draggedEl.getBoundingClientRect();
+      const toRect = targetEl.getBoundingClientRect();
+      const dx = (toRect.left + toRect.width / 2) - (fromRect.left + fromRect.width / 2);
+      const dy = (toRect.top + toRect.height / 2) - (fromRect.top + fromRect.height / 2);
+      draggedEl.animate([
+        { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+        { transform: `translate(${dx}px, ${dy}px) scale(0.32)`, opacity: 0 }
+      ], { duration: 190, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+    }
+    draggedEl.classList.add('drag-saving-source');
     this.finish(true);
     try {
       await this.owner.moveCard({ draggedId, targetId: candidate.targetId, action: candidate.action });

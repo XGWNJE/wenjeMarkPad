@@ -36,6 +36,30 @@
   border-radius: var(--card-radius);
   corner-shape: var(--card-corner-shape);
   clip-path: inset(0 round var(--card-radius));
+  transition:
+    transform 220ms var(--ease-spring-soft),
+    box-shadow 220ms var(--ease-lumen),
+    background 200ms var(--ease-lumen);
+}
+
+.bookmark-card:active:not(.is-dragging) .card-surface {
+  transform: scale(0.95);
+  transition: transform 110ms var(--ease-lumen);
+}
+
+.bookmark-card.folder-pop-in .card-surface {
+  animation: folderPopIn 340ms var(--ease-spring) backwards;
+}
+
+@keyframes folderPopIn {
+  0% {
+    transform: scale(0.76);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 @supports (corner-shape: squircle) {
@@ -81,6 +105,63 @@
   stroke-width: 1.6;
 }
 
+.card-icon.folder-preview {
+  padding: 13%;
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--color-surface) 64%, var(--color-bg-soft));
+}
+
+.folder-preview-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 8%;
+}
+
+.folder-preview-cell {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 32%;
+  corner-shape: var(--card-corner-shape, squircle);
+  background: var(--color-builtin-icon-bg);
+  transition: transform 220ms var(--ease-spring, cubic-bezier(0.22, 1.12, 0.36, 1));
+}
+
+.folder-preview-cell svg,
+.folder-preview-cell .card-icon-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  transform: scale(var(--icon-content-scale, 1));
+  pointer-events: none;
+}
+
+.folder-preview-cell.is-subfolder,
+.folder-preview-cell.is-fallback {
+  background: var(--color-surface);
+  color: var(--text-secondary);
+}
+
+.folder-preview-cell.is-subfolder .app-icon,
+.folder-preview-cell.is-fallback .app-icon {
+  width: 58%;
+  height: 58%;
+  transform: none;
+}
+
+.bookmark-card.folder:hover .folder-preview-cell {
+  transform: scale(1.04);
+}
+
 :root[data-card-transparent='on'] {
   --color-builtin-icon-bg: transparent;
 }
@@ -88,6 +169,19 @@
 :root[data-card-transparent='on'] .card-surface,
 :root[data-card-transparent='on'] .card-icon.folder-default {
   background: transparent;
+}
+
+:root[data-card-transparent='on'] .bookmark-card.folder .card-surface {
+  background: color-mix(in srgb, var(--color-surface) 22%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-border-strong) 55%, transparent);
+}
+
+:root[data-card-transparent='on'] .card-icon.folder-preview {
+  background: transparent;
+}
+
+:root[data-card-transparent='on'] .folder-preview-cell {
+  background: color-mix(in srgb, var(--color-surface) 38%, transparent);
 }
 
 .card-info {
@@ -157,6 +251,12 @@
   background: var(--color-action);
   color: var(--color-action-text);
   border-color: var(--color-action);
+  animation: markPop 240ms var(--ease-spring);
+}
+
+@keyframes markPop {
+  0% { transform: scale(0.72); }
+  100% { transform: scale(1); }
 }
 
 .bookmark-card.deleting .card-surface {

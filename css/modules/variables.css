@@ -97,29 +97,31 @@
   --radius-card: var(--radius-lg);
 
   /* Motion */
-  --ease-lumen: cubic-bezier(0.2, 0, 0, 1);
-  --page-enter-duration: 280ms;
-  --page-enter-offset: 6px;
-  --card-open-duration: 220ms;
-  --card-open-press-scale: 0.985;
-  --folder-enter-duration: 180ms;
-  --folder-enter-offset: 4px;
+  --ease-lumen: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1.12, 0.36, 1);
+  --ease-spring-soft: cubic-bezier(0.18, 1.06, 0.32, 1);
+  --page-enter-duration: 300ms;
+  --page-enter-offset: 8px;
+  --card-open-duration: 240ms;
+  --card-open-press-scale: 0.965;
+  --folder-enter-duration: 240ms;
+  --folder-enter-offset: 8px;
   --transition-fast: 160ms var(--ease-lumen);
   --transition-base: 260ms var(--ease-lumen);
   --transition-slow: 360ms var(--ease-lumen);
-  --overlay-popover-duration: 160ms;
-  --overlay-dialog-duration: 200ms;
-  --overlay-enter-offset: 6px;
-  --card-motion-duration: 180ms;
-  --card-motion-ease: var(--ease-lumen);
-  --card-hover-duration: 160ms;
-  --card-hover-return-duration: 180ms;
-  --card-hover-scale: 1.006;
-  --card-icon-hover-scale: 1.01;
-  --card-hover-tilt: 2.5;
-  --card-hover-magnetism: 0.015;
-  --card-hover-max-offset: 3px;
-  --card-delete-duration: 200ms;
+  --overlay-popover-duration: 200ms;
+  --overlay-dialog-duration: 260ms;
+  --overlay-enter-offset: 8px;
+  --card-motion-duration: 260ms;
+  --card-motion-ease: var(--ease-spring-soft);
+  --card-hover-duration: 200ms;
+  --card-hover-return-duration: 280ms;
+  --card-hover-scale: 1.032;
+  --card-icon-hover-scale: 1.03;
+  --card-hover-tilt: 3.6;
+  --card-hover-magnetism: 0.024;
+  --card-hover-max-offset: 4px;
+  --card-delete-duration: 220ms;
   --card-shake-duration: 280ms;
 
   /* Shadows */
