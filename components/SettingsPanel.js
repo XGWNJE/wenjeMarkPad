@@ -11,7 +11,7 @@ const CARD_FONT_FAMILIES = Object.freeze({
 
 // 圆角以卡片边长的百分比保存，改卡片尺寸不需要重新调整；上限为 50%。
 const CARD_RADIUS_MAX_PERCENT = 50;
-const CARD_RADIUS_DEFAULT_PERCENT = 32;
+const CARD_RADIUS_DEFAULT_PERCENT = 50;
 // 卡片宽度与 --card-width 的换算：clamp(116px, 卡片尺寸 * 1.45, 320px)。
 const CARD_WIDTH_MIN = 116;
 const CARD_WIDTH_MAX = 320;

@@ -197,6 +197,48 @@ test('folder center needs a continuous 180 ms dwell before into becomes availabl
   h.assertIdle();
 });
 
+test('bookmark center needs a continuous 180 ms dwell before createFolder becomes available', async () => {
+  const h = await setup();
+  h.begin();
+  await h.document.fire('dragover', h.event('B'));
+  await h.advance(179);
+  assert.equal(h.cards.get('B').element.classList.contains('drop-pending'), true);
+  assert.notEqual(h.controller.session.candidate.action, 'createFolder');
+  assert.equal(h.overlays('.grid-drop-label')[0].textContent, '停留后合并为文件夹');
+  await h.advance(1);
+  assert.equal(h.cards.get('B').element.classList.contains('drop-into'), true);
+  assert.equal(h.controller.session.candidate.action, 'createFolder');
+  assert.equal(h.overlays('.grid-drop-label')[0].textContent, '松手创建文件夹');
+  await h.document.fire('drop', h.event('B'));
+  await h.advance(180);
+  assert.deepEqual(h.moves, [{ draggedId: 'A', targetId: 'B', action: 'createFolder' }]);
+  h.assertIdle();
+});
+
+test('dropping in a bookmark center before its dwell finishes cancels without a move', async () => {
+  const h = await setup();
+  h.begin();
+  await h.document.fire('dragover', h.event('B'));
+  await h.advance(179);
+  await h.document.fire('drop', h.event('B'));
+  await h.advance(500);
+  assert.equal(h.moves.length, 0);
+  h.assertIdle();
+});
+
+test('dragging a folder over a bookmark center reorders without merging', async () => {
+  const h = await setup();
+  h.begin('F');
+  await h.document.fire('dragover', h.event('B'));
+  await h.advance(180);
+  assert.equal(h.cards.get('B').element.classList.contains('drop-pending'), false);
+  assert.equal(h.cards.get('B').element.classList.contains('drop-into'), false);
+  await h.document.fire('drop', h.event('B', 0.2));
+  await h.advance(180);
+  assert.deepEqual(h.moves, [{ draggedId: 'F', targetId: 'B', action: 'before' }]);
+  h.assertIdle();
+});
+
 test('a creation card on the next row resolves to the last bookmark slot without entering the sortable cards', async () => {
   const h = await setup();
   const creation = new DragElement(h.clock);

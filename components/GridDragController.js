@@ -146,14 +146,18 @@ export default class GridDragController {
     session.candidate = candidate;
     if (candidate?.central) {
       const card = this.owner.cards.get(candidate.targetId);
+      const isFolder = Boolean(card?.isFolder);
+      const pendingText = isFolder ? '停留后移入文件夹' : '停留后合并为文件夹';
+      const readyText = isFolder ? '移入文件夹' : '松手创建文件夹';
+      const readyAction = isFolder ? 'into' : 'createFolder';
       card.element.classList.add('drop-pending');
-      this.setLabel(card.element.getBoundingClientRect(), '停留后移入文件夹');
+      this.setLabel(card.element.getBoundingClientRect(), pendingText);
       this.dwellTimer = setTimeout(() => {
         if (this.session !== session || session.key !== key) return;
-        session.candidate = { ...candidate, action: 'into' };
+        session.candidate = { ...candidate, action: readyAction };
         card.element.classList.remove('drop-pending');
         card.element.classList.add('drop-into');
-        this.setLabel(card.element.getBoundingClientRect(), '移入文件夹');
+        this.setLabel(card.element.getBoundingClientRect(), readyText);
         this.schedulePreview();
       }, 180);
     } else {
@@ -175,8 +179,9 @@ export default class GridDragController {
     const { ids, id, candidate } = this.session;
     if (!candidate && !this.session.previewed) return;
     this.session.previewed = true;
-    // 移入提示保留原排布，减少文件夹在进入状态时移动。
-    const previewIds = candidate && !candidate.central && candidate.action !== 'into'
+    const isDwellReady = candidate?.action === 'into' || candidate?.action === 'createFolder';
+    // 移入或合并提示保留原排布，减少目标卡片在进入状态时移动。
+    const previewIds = candidate && !candidate.central && !isDwellReady
       ? getPreviewOrder(ids, id, candidate.targetId, candidate.action) : ids;
     const slots = this.currentSlots();
     const original = new Map(slots.map(slot => [slot.id, slot.rect]));
@@ -190,14 +195,18 @@ export default class GridDragController {
       element.style.transition = duration ? 'transform var(--card-motion-duration) var(--card-motion-ease)' : 'none';
       element.style.transform = `translate(${to.left - from.left}px, ${to.top - from.top}px)`;
     });
-    if (!candidate || candidate.action === 'into') {
+    if (!candidate || isDwellReady) {
       this.placeholder?.remove();
-      if (candidate?.action === 'into') this.setLabel(original.get(candidate.targetId), '移入文件夹');
+      if (isDwellReady) {
+        const isFolder = Boolean(this.owner.cards.get(candidate.targetId)?.isFolder);
+        this.setLabel(original.get(candidate.targetId), isFolder ? '移入文件夹' : '松手创建文件夹');
+      }
       return;
     }
     if (candidate.central) {
       this.placeholder?.remove();
-      this.setLabel(original.get(candidate.targetId), '停留后移入文件夹');
+      const isFolder = Boolean(this.owner.cards.get(candidate.targetId)?.isFolder);
+      this.setLabel(original.get(candidate.targetId), isFolder ? '停留后移入文件夹' : '停留后合并为文件夹');
       return;
     }
     if (!this.placeholder) {
@@ -241,9 +250,10 @@ export default class GridDragController {
     }
     const hit = this.candidateAt(event);
     const previous = this.session.candidate;
-    const candidate = hit && previous?.action === 'into' && hit.central && hit.targetId === previous.targetId
-      ? { ...hit, action: 'into' } : hit;
-    if (!candidate || (candidate.central && candidate.action !== 'into')) {
+    const readyAction = previous?.action === 'into' || previous?.action === 'createFolder' ? previous.action : null;
+    const candidate = hit && readyAction && hit.central && hit.targetId === previous.targetId
+      ? { ...hit, action: readyAction } : hit;
+    if (!candidate || (candidate.central && candidate.action !== 'into' && candidate.action !== 'createFolder')) {
       this.cancel();
       return;
     }
@@ -254,7 +264,7 @@ export default class GridDragController {
       return;
     }
     this.saving = true;
-    if (candidate.action !== 'into') {
+    if (candidate.action !== 'into' && candidate.action !== 'createFolder') {
       const order = getPreviewOrder(this.session.ids, draggedId, candidate.targetId, candidate.action);
       this.dropPosition = { id: draggedId, rect: this.currentSlots()[order.indexOf(draggedId)].rect };
     }

@@ -221,6 +221,17 @@ class BookmarkGrid {
         : await chrome.bookmarks.get([draggedId, targetId]);
       const source = nodes.find(node => node.id === draggedId);
       const target = nodes.find(node => node.id === targetId);
+      if (action === 'createFolder') {
+        if (!source?.url || !target?.url) return false;
+        const folder = await BookmarkStore.create(target.parentId, '新建文件夹');
+        if (target.index !== undefined) {
+          await BookmarkStore.move(folder.id, target.parentId, target.index);
+        }
+        await BookmarkStore.move(target.id, folder.id);
+        await BookmarkStore.move(source.id, folder.id);
+        await this.refresh();
+        return true;
+      }
       const destination = getMoveDestination(source, target, action);
       if (destination.noOp) return false;
       this.pendingMoves.set(draggedId, { ...destination, oldParentId: source.parentId });
@@ -231,7 +242,7 @@ class BookmarkGrid {
     } catch (err) {
       console.error('Move failed:', err);
       if (previousFolderId === this.currentFolderId) this.applyOrder(previousOrder);
-      this.dragController.showStatus('移动失败，已恢复书签显示，请重试');
+      this.dragController.showStatus(action === 'createFolder' ? '创建文件夹失败，已恢复书签显示，请重试' : '移动失败，已恢复书签显示，请重试');
       await this.refresh();
       return false;
     } finally {

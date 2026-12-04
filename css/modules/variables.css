@@ -140,7 +140,7 @@
   --card-gap: 28px;
   --card-size: 88px;
   --card-width: calc(var(--card-size) + 24px);
-  --card-radius: 32%;
+  --card-radius: 50%;
   --card-corner-shape: squircle;
   --card-overlay-bg: rgb(0 0 0 / 0.64);
   --card-overlay-blur: 24px;

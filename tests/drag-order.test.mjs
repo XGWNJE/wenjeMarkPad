@@ -54,6 +54,7 @@ test('preview order matches forward, backward, adjacent, and no-op destinations'
 test('previews keep all unrelated IDs and ignore missing drag targets', () => {
   const original = ['A', 'B', 'F', 'C'];
   assert.deepEqual(getPreviewOrder(original, 'A', 'F', 'into'), ['B', 'F', 'C']);
+  assert.deepEqual(getPreviewOrder(original, 'A', 'B', 'createFolder'), ['B', 'F', 'C']);
   assert.deepEqual(getPreviewOrder(original, 'missing', 'B', 'after'), original);
   assert.deepEqual(getPreviewOrder(original, 'A', 'missing', 'before'), original);
   assert.deepEqual(original, ['A', 'B', 'F', 'C']);
@@ -89,4 +90,17 @@ test('fixed slots cover card gaps and wrapped rows without targeting the drag so
   assert.deepEqual(hitTestSlots(slots, 'B', 20, 145), { targetId: 'C', action: 'before', central: false });
   assert.equal(hitTestSlots(slots, 'A', 60, 60), null);
   assert.equal(hitTestSlots([], 'A', 60, 60), null);
+});
+
+test('bookmark central zone triggers merge only when both source and target are bookmarks', () => {
+  const target = slot('B', 100, 0, false);
+  target.rect.width = 100;
+  target.rect.right = 200;
+  const slots = [slot('A', -40, 0, false), target, slot('F', 240, 0, true)];
+  assert.deepEqual(hitTestSlots(slots, 'A', 123.9, 60), { targetId: 'B', action: 'before', central: false });
+  assert.deepEqual(hitTestSlots(slots, 'A', 124, 60), { targetId: 'B', action: 'before', central: true });
+  assert.deepEqual(hitTestSlots(slots, 'A', 176, 60), { targetId: 'B', action: 'after', central: true });
+  assert.deepEqual(hitTestSlots(slots, 'A', 176.1, 60), { targetId: 'B', action: 'after', central: false });
+  assert.equal(hitTestSlots(slots, 'A', 150, 130).central, false);
+  assert.equal(hitTestSlots(slots, 'F', 150, 60).central, false, 'dragging a folder onto a bookmark must not merge');
 });

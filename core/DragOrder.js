@@ -18,7 +18,7 @@ export function getMoveDestination(source, target, action) {
 export function getPreviewOrder(ids, sourceId, targetId, action) {
   if (sourceId === targetId || !ids.includes(sourceId) || !ids.includes(targetId)) return [...ids];
   const result = ids.filter(id => id !== sourceId);
-  if (action === 'into') return result;
+  if (action === 'into' || action === 'createFolder') return result;
   if (action !== 'before' && action !== 'after') return [...ids];
   result.splice(result.indexOf(targetId) + (action === 'after' ? 1 : 0), 0, sourceId);
   return result;
@@ -35,7 +35,11 @@ export function hitTestSlots(slots, sourceId, x, y) {
   const nearest = slots.reduce((best, slot) => distance(slot) < distance(best) ? slot : best);
   const { rect } = nearest;
   if (nearest.id === sourceId) return null;
+  const source = slots.find(slot => slot.id === sourceId);
   const ratio = (x - rect.left) / rect.width;
-  const central = nearest.isFolder && ratio >= 0.18 && ratio <= 0.82 && y >= rect.top && y <= rect.bottom;
+  const inVertical = y >= rect.top && y <= rect.bottom;
+  const central = nearest.isFolder
+    ? ratio >= 0.18 && ratio <= 0.82 && inVertical
+    : !source?.isFolder && ratio >= 0.24 && ratio <= 0.76 && inVertical;
   return { targetId: nearest.id, action: ratio < 0.5 ? 'before' : 'after', central };
 }

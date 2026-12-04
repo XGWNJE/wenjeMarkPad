@@ -312,16 +312,16 @@ test('legacy pixel card radius migrates once into a percentage of the card width
   assert.equal(clamped.stored.get('cardRadiusPercent'), '50');
 });
 
-test('first run defaults to 88px cards with 32% corners, 28px gaps and current-page opening', async () => {
+test('first run defaults to 88px cards with 50% corners, 28px gaps and current-page opening', async () => {
   const h = await setupSettings({ cardSize: undefined, cardRadiusPercent: undefined, cardGap: undefined, openMode: undefined });
   assert.equal(h.ids.get('card-size').value, '88');
   assert.equal(h.ids.get('card-size-value').textContent, '88px');
-  assert.equal(h.ids.get('card-radius').value, '32');
-  assert.equal(h.ids.get('card-radius-value').textContent, '32%');
+  assert.equal(h.ids.get('card-radius').value, '50');
+  assert.equal(h.ids.get('card-radius-value').textContent, '50%');
   assert.equal(h.ids.get('card-gap').value, '28');
   assert.equal(h.ids.get('card-gap-value').textContent, '28px');
   assert.equal(h.document.documentElement.style.getPropertyValue('--card-size'), '88px');
-  assert.equal(h.document.documentElement.style.getPropertyValue('--card-radius'), '32%');
+  assert.equal(h.document.documentElement.style.getPropertyValue('--card-radius'), '50%');
   assert.equal(h.document.documentElement.style.getPropertyValue('--card-gap'), '28px');
   assert.equal(h.stored.get('cardSize'), '88');
   assert.equal(h.stored.get('cardRadiusPercent'), undefined, '默认圆角不覆盖已有设置或额外写入存储键');
