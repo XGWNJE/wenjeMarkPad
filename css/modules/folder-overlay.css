@@ -1,0 +1,259 @@
+body.folder-overlay-open .content {
+  filter: blur(10px);
+  transform: scale(0.975);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.content {
+  transition:
+    filter 260ms var(--ease-lumen),
+    transform 280ms var(--ease-lumen),
+    opacity 240ms var(--ease-lumen);
+}
+
+.folder-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px calc(var(--toolbar-height, 80px) + 32px);
+  box-sizing: border-box;
+}
+
+.folder-overlay.hidden {
+  display: none;
+}
+
+.folder-overlay.drag-out-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.folder-overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--color-bg-rgb) / 0.28);
+}
+
+.folder-overlay-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(
+    calc(100vw - 48px),
+    max(
+      340px,
+      calc(
+        var(--folder-panel-cols, 4) * var(--card-width) +
+        (var(--folder-panel-cols, 4) - 1) * var(--card-gap) +
+        64px
+      )
+    )
+  );
+  max-height: calc(100dvh - var(--toolbar-height, 80px) - 72px);
+  border-radius: 28px;
+  background: rgb(var(--color-bg-rgb) / var(--toolbar-alpha, 0.84));
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid color-mix(in srgb, var(--color-border) 78%, transparent);
+  box-shadow: var(--shadow-dialog);
+  overflow: hidden;
+  transition:
+    transform 180ms var(--ease-lumen),
+    opacity 180ms var(--ease-lumen);
+}
+
+.folder-overlay-panel.drag-leaving {
+  transform: scale(0.985);
+  opacity: 0.82;
+}
+
+.folder-overlay-header {
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 16px 18px 8px;
+  min-height: 56px;
+  flex: none;
+}
+
+.folder-overlay-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  justify-self: start;
+}
+
+.folder-overlay-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+}
+
+.folder-overlay-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text-secondary);
+  transition:
+    background 160ms var(--ease-lumen),
+    color 160ms var(--ease-lumen),
+    transform 200ms var(--ease-spring);
+}
+
+.folder-overlay-icon-btn:hover,
+.folder-overlay-icon-btn[aria-expanded='true'] {
+  background: var(--color-bg-soft);
+  color: var(--text-primary);
+}
+
+.folder-overlay-icon-btn:active {
+  transform: scale(0.92);
+}
+
+.folder-overlay-icon-btn .app-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.folder-overlay-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.folder-overlay-crumb {
+  flex: 0 1 auto;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 140px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folder-overlay-crumb:hover {
+  background: var(--color-bg-soft);
+  color: var(--text-primary);
+}
+
+.folder-overlay-crumb-sep {
+  flex: none;
+  color: var(--text-tertiary);
+  display: inline-flex;
+  align-items: center;
+}
+
+.folder-overlay-crumb-sep .app-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.folder-overlay-crumb-more {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.folder-overlay-crumb-more:hover {
+  background: var(--color-bg-soft);
+  color: var(--text-primary);
+}
+
+.folder-overlay-title-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: min(46vw, 320px);
+}
+
+.folder-overlay-title-btn {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 160ms var(--ease-lumen);
+}
+
+.folder-overlay-title-btn:hover {
+  background: var(--color-bg-soft);
+}
+
+.folder-overlay-title-input {
+  width: min(36vw, 260px);
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--color-focus);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+}
+
+.folder-overlay-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px 28px 28px;
+}
+
+.folder-overlay-grid {
+  width: 100%;
+}
+
+.folder-overlay-grid .grid-state {
+  padding: 48px 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content,
+  .folder-overlay-panel {
+    transition: none;
+  }
+
+  body.folder-overlay-open .content {
+    transform: none;
+  }
+}

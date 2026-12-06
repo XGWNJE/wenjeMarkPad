@@ -6,7 +6,7 @@ import Router from './core/Router.js';
 import { iconSvg, renderIcons } from './core/IconLibrary.js';
 import { containsRoundedPoint } from './core/DropTargetGeometry.js';
 import BookmarkGrid from './components/BookmarkGrid.js';
-import Breadcrumb from './components/Breadcrumb.js';
+import FolderOverlay from './components/FolderOverlay.js';
 import EditDialog from './components/EditDialog.js';
 import MoveDialog from './components/MoveDialog.js';
 import IconStudio from './components/IconStudio.js';
@@ -41,15 +41,17 @@ class App {
 
     // 初始化组件
     this.grid = new BookmarkGrid();
-    new Breadcrumb();
+    this.folderOverlay = new FolderOverlay(this.grid);
+    const getActiveGrid = () => (this.folderOverlay?.isOpen ? this.folderOverlay : this.grid);
+    this.getActiveGrid = getActiveGrid;
     this.editDialog = new EditDialog();
     this.moveDialog = new MoveDialog();
     this.iconStudio = new IconStudio();
     // 外观偏好直接映射到主题与卡片令牌。
     new SettingsPanel();
-    new Toolbar(this.grid);
+    new Toolbar(this.grid, getActiveGrid);
     this.syncUI = new SyncUI();
-    this.deleteDialog = new DeleteDialog(this.grid);
+    this.deleteDialog = new DeleteDialog(this.grid, getActiveGrid);
     this.hideDeleteConfirmation = () => this.deleteDialog.hide();
     renderIcons(document);
 
@@ -99,9 +101,17 @@ class App {
       }
 
       if (e.target.closest?.('.context-menu')) return;
+      if (e.target.id === 'folder-overlay-title-input') return;
       if (key === 'escape') {
         closeMenus({ returnFocus: true });
-        EventBus.emit('grid:organize', false);
+        const activeGrid = this.getActiveGrid?.() || this.grid;
+        if (activeGrid.organizing) {
+          EventBus.emit('grid:organize', false);
+        } else if (Router.isFolderOpen()) {
+          Router.back();
+        } else {
+          EventBus.emit('grid:organize', false);
+        }
         return;
       }
 
@@ -111,9 +121,10 @@ class App {
       }
       if (e.target.closest?.('#menu-panel')) return;
 
+      const activeGrid = this.getActiveGrid?.() || this.grid;
       const ctrl = e.ctrlKey || e.metaKey;
-      if (ctrl && key === 'a' && this.grid.organizing) { e.preventDefault(); this.grid.selectAll(); return; }
-      if (key === 'delete' && this.grid.organizing && this.grid.selectedCards.size) {
+      if (ctrl && key === 'a' && activeGrid.organizing) { e.preventDefault(); activeGrid.selectAll(); return; }
+      if (key === 'delete' && activeGrid.organizing && activeGrid.selectedCards.size) {
         e.preventDefault(); e.stopImmediatePropagation(); EventBus.emit('selection:delete'); return;
       }
       const shift = e.shiftKey;
@@ -163,7 +174,10 @@ class App {
   }
 
   navigateCards(direction) {
-    const cards = Array.from(document.querySelectorAll('#bookmark-grid > .bookmark-card, #bookmark-grid > .grid-create-card'));
+    const selector = this.folderOverlay?.isOpen
+      ? '#folder-overlay-grid > .bookmark-card, #folder-overlay-grid > .grid-create-card'
+      : '#bookmark-grid > .bookmark-card, #bookmark-grid > .grid-create-card';
+    const cards = Array.from(document.querySelectorAll(selector));
     if (cards.length === 0) return;
 
     let index = Math.max(0, cards.indexOf(document.activeElement));

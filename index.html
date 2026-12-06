@@ -78,7 +78,6 @@
           </button>
         </div>
         <div class="toolbar-row">
-          <nav id="breadcrumb" class="breadcrumb" aria-label="文件夹路径"></nav>
           <div class="toolbar-section toolbar-utility-actions">
             <button
               id="new-trigger"
@@ -135,6 +134,73 @@
           </div>
         </div>
       </main>
+      <div
+        id="folder-overlay"
+        class="folder-overlay hidden"
+        inert
+        aria-hidden="true"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="folder-overlay-title"
+      >
+        <div id="folder-overlay-backdrop" class="folder-overlay-backdrop"></div>
+        <section id="folder-overlay-panel" class="folder-overlay-panel">
+          <header class="folder-overlay-header">
+            <div id="folder-overlay-nav" class="folder-overlay-nav">
+              <button
+                id="folder-overlay-back"
+                type="button"
+                class="folder-overlay-icon-btn"
+                aria-label="返回上一级"
+                title="返回上一级"
+                hidden
+              >
+                <span data-icon="chevron-left"></span>
+              </button>
+              <nav
+                id="folder-overlay-breadcrumb"
+                class="folder-overlay-breadcrumb"
+                aria-label="文件夹路径"
+                hidden
+              ></nav>
+            </div>
+            <div class="folder-overlay-title-wrap">
+              <button
+                id="folder-overlay-title"
+                type="button"
+                class="folder-overlay-title-btn"
+                title="点击重命名"
+              ></button>
+              <input
+                id="folder-overlay-title-input"
+                type="text"
+                class="folder-overlay-title-input"
+                aria-label="文件夹名称"
+                autocomplete="off"
+                hidden
+              />
+            </div>
+            <div class="folder-overlay-actions">
+              <button
+                id="folder-overlay-close"
+                type="button"
+                class="folder-overlay-icon-btn"
+                aria-label="关闭文件夹"
+                title="关闭"
+              >
+                <span data-icon="x"></span>
+              </button>
+            </div>
+          </header>
+          <div id="folder-overlay-scroll" class="folder-overlay-scroll">
+            <div
+              id="folder-overlay-grid"
+              class="bookmark-grid folder-overlay-grid"
+              aria-label="文件夹内容"
+            ></div>
+          </div>
+        </section>
+      </div>
       <aside id="drag-move-panel" class="drag-move-panel" aria-label="移动书签">
         <div class="drag-panel-header">
           <span class="drag-panel-symbol" data-icon="folder-input"></span>

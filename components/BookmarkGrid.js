@@ -17,6 +17,7 @@ class BookmarkGrid {
     this.selectedCards = new Set();
     this.isLoading = false;
     this.organizing = false;
+    this.overlayMode = false;
     this.loadGeneration = 0;
     this.pendingMoves = new Map();
     this.pendingDeletes = new Set();
@@ -27,11 +28,18 @@ class BookmarkGrid {
   }
 
   init() {
-    EventBus.on('grid:organize', active => this.setOrganizing(active));
+    const hasOverlay = () => Boolean(this.overlayMode);
+    EventBus.on('grid:organize', (active) => {
+      if (!active || !Router.isFolderOpen?.() || !hasOverlay()) this.setOrganizing(active);
+    });
     EventBus.on('grid:refresh', () => this.refresh());
-    // 监听导航
+    // 监听导航：有悬浮文件夹层时主网格保持在根目录并在返回时刷新预览
     EventBus.on('navigate', async ({ id }) => {
       this.setOrganizing(false);
+      if (hasOverlay()) {
+        if (!Router.isFolderOpen?.()) await this.loadFolder(Router.getRootId());
+        return;
+      }
       await this.loadFolder(id);
     });
 
@@ -53,18 +61,20 @@ class BookmarkGrid {
 
     // 监听卡片事件
     EventBus.on('card:openFolder', ({ id, title }) => {
-      Router.push(id, title);
+      if (!hasOverlay()) Router.push(id, title);
     });
 
     EventBus.on('card:delete', ({ id, isFolder }) => {
-      this.deleteCard(id, isFolder);
+      if (this.cards.has(id)) this.deleteCard(id, isFolder);
     });
 
     EventBus.on('card:rename', ({ id, title }) => {
-      BookmarkStore.update(id, title).catch(err => {
-        console.error('Rename failed:', err);
-        this.dragController.showStatus('重命名失败，请重试');
-      });
+      if (this.cards.has(id) || !hasOverlay()) {
+        BookmarkStore.update(id, title).catch(err => {
+          console.error('Rename failed:', err);
+          this.dragController.showStatus('重命名失败，请重试');
+        });
+      }
     });
 
     EventBus.on('icon:applied', ({ id, iconData }) => {
@@ -105,6 +115,7 @@ class BookmarkGrid {
     });
 
     EventBus.on('card:select', ({ id, selected }) => {
+      if (!this.cards.has(id)) return;
       if (selected) {
         this.selectedCards.add(id);
       } else {
@@ -113,7 +124,11 @@ class BookmarkGrid {
       EventBus.emit('selection:changed');
     });
 
-    EventBus.on('card:drop', operation => this.moveCard(operation));
+    EventBus.on('card:drop', (operation) => {
+      if (!hasOverlay() || this.cards.has(operation.draggedId) || this.dragController.session?.external) {
+        this.moveCard(operation);
+      }
+    });
 
     // 初始加载（根节点 ID 启动时已由 Router 解析）
     return this.loadFolder(Router.getRootId());
@@ -214,10 +229,12 @@ class BookmarkGrid {
   }
 
   async refresh() {
-    const current = Router.getCurrent();
-    if (!current) return;
+    const targetId = this.overlayMode
+      ? Router.getRootId()
+      : Router.getCurrent()?.id;
+    if (!targetId) return;
 
-    await this.loadFolder(current.id);
+    await this.loadFolder(targetId);
   }
 
   moveCard(operation) {

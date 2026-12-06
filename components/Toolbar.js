@@ -3,18 +3,24 @@ import BookmarkStore from '../core/BookmarkStore.js';
 import { showActionMenu } from '../core/ActionMenu.js';
 
 export default class Toolbar {
-  constructor(grid) {
+  constructor(grid, getActiveGrid = () => grid) {
     this.grid = grid;
+    this.getActiveGrid = getActiveGrid;
     const byId = (id) => document.getElementById(id);
     byId('new-trigger').onclick = () => EventBus.emit('toolbar:newBookmark');
-    byId('organize-trigger').onclick = () => grid.setOrganizing(!grid.organizing);
+    byId('organize-trigger').onclick = () => {
+      const active = this.getActiveGrid();
+      active.setOrganizing(!active.organizing);
+    };
     byId('organize-done').onclick = () => {
-      grid.setOrganizing(false);
+      this.getActiveGrid().setOrganizing(false);
       byId('organize-trigger').focus();
     };
     byId('settings-trigger').onclick = () => EventBus.emit('settings:open');
-    const selected = () =>
-      [...grid.cards.values()].filter((card) => grid.selectedCards.has(card.data.id));
+    const selected = () => {
+      const active = this.getActiveGrid();
+      return [...active.cards.values()].filter((card) => active.selectedCards.has(card.data.id));
+    };
     byId('action-rename').onclick = () => selected()[0]?.startEdit();
     byId('action-icon').onclick = () => {
       const card = selected()[0];
@@ -37,20 +43,21 @@ export default class Toolbar {
     byId('action-delete').onclick = requestDelete;
     EventBus.on('selection:delete', requestDelete);
     byId('action-more').onclick = (event) => {
+      const active = this.getActiveGrid();
       const one = selected().length === 1 ? selected()[0] : null;
       const rows = [];
       const overflow = [
         ['action-rename', 'pencil', '重命名…', Boolean(one)],
-        ['action-move', 'folder-input', '移动与排序…', grid.selectedCards.size > 0],
+        ['action-move', 'folder-input', '移动与排序…', active.selectedCards.size > 0],
         ['action-icon', 'image', '编辑图标…', Boolean(one)],
-        ['action-delete', 'trash', '删除…', grid.selectedCards.size > 0]
+        ['action-delete', 'trash', '删除…', active.selectedCards.size > 0]
       ];
       for (const [id, icon, label, enabled] of overflow)
         if (byId(id).hidden && enabled)
           rows.push({ icon, label, className: id === 'action-delete' ? 'danger' : '', action: () => byId(id).onclick() });
-      rows.push({ icon: 'square-check', label: '全选', action: () => grid.selectAll() });
-      if (grid.selectedCards.size)
-        rows.push({ icon: 'square-check', label: '取消选择', action: () => grid.clearSelection() });
+      rows.push({ icon: 'square-check', label: '全选', action: () => active.selectAll() });
+      if (active.selectedCards.size)
+        rows.push({ icon: 'square-check', label: '取消选择', action: () => active.clearSelection() });
       showActionMenu(event.currentTarget, rows);
     };
     EventBus.on('selection:changed', () => this.update());
@@ -66,13 +73,14 @@ export default class Toolbar {
   }
 
   update() {
-    const count = this.grid.selectedCards.size;
-    document.getElementById('selection-bar').hidden = !this.grid.organizing;
+    const active = this.getActiveGrid();
+    const count = active.selectedCards.size;
+    document.getElementById('selection-bar').hidden = !active.organizing;
     document
       .getElementById('organize-trigger')
-      .setAttribute('aria-pressed', String(this.grid.organizing));
+      .setAttribute('aria-pressed', String(active.organizing));
     document.getElementById('selection-count').textContent = `已选 ${count} 项`;
-    document.body.classList.toggle('is-organizing', this.grid.organizing);
+    document.body.classList.toggle('is-organizing', active.organizing);
     for (const id of ['action-rename', 'action-icon'])
       document.getElementById(id).disabled = count !== 1;
     for (const id of ['action-move', 'action-delete'])

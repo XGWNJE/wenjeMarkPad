@@ -446,7 +446,11 @@ class BookmarkCard {
     if (this.isFolder) {
       return CardNavigation.open(this, {
         mode: 'folder',
-        navigate: () => EventBus.emit('card:openFolder', { id: this.data.id, title: this.data.title })
+        navigate: () => EventBus.emit('card:openFolder', {
+          id: this.data.id,
+          title: this.data.title,
+          sourceElement: this.element
+        })
       });
     } else {
       const url = this.data.url;

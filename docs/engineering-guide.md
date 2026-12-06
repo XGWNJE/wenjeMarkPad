@@ -16,11 +16,11 @@
 | `core/Router.js` / `core/EventBus.js` | 文件夹导航与浏览器历史、组件间事件通信 |
 | `core/IconLibrary.js` | 应用 UI 的线性 SVG 图标，包括默认文件夹图标 |
 | `core/icons/` / `background.js` | 书签图标解析、上传处理、安全清理及网站声明抓取 |
-| `components/BookmarkGrid.js` / `BookmarkCard.js` | 卡片网格、选择、排序及单卡片交互 |
+| `components/BookmarkGrid.js` / `FolderOverlay.js` / `BookmarkCard.js` | 主桌面网格、居中悬浮文件夹展开层、选择、排序及单卡片交互 |
 | `components/GridDragController.js` / `core/DragOrder.js` | 原生拖拽会话、固定插槽命中、让位动画及 Chrome 插入索引 |
 | `core/DropTargetGeometry.js` | 拖拽侧栏当前可见矩形与圆角命中 |
 | `core/MenuInteraction.js` | 临时菜单登记、关闭与键盘焦点；`ActionMenu.js` 提供共用动作菜单 |
-| `components/Toolbar.js` / `Breadcrumb.js` | 底部居中毛玻璃 Dock 栏、整理操作条、按内容折叠的操作与目录路径 |
+| `components/Toolbar.js` | 底部居中毛玻璃 Dock 栏、整理操作条与按内容折叠的操作 |
 | `components/EditDialog.js` / `MoveDialog.js` / `DeleteDialog.js` | 新建与重命名、批量移动和排序、确认删除与失败重试 |
 | `components/IconStudio.js` / `SettingsPanel.js` | 图标工坊、主题与外观偏好 |
 | `components/CardEffects.js` | 卡片指针动画与句柄清理 |
@@ -36,7 +36,7 @@
 - `QuickBookmark` 使用实时书签树中第一个可写的 `bookmarks-bar` 根文件夹，旧版 Chrome 缺少 `folderType` 时按根目录顺序兼容，不猜固定 ID。完整 URL（包括查询与片段）在所有目录中查重，并按 URL 合并并发写入；已有书签只提示，不修改名称或位置。
 - 收藏结果以当前标签页的徽标与悬停标题显示：`✓` 已添加、`=` 已存在、`!` 失败、`?` 不支持或正在跳转。导航清除结果，迟到完成不覆盖新页面；提示失败不重试书签写入。后台快速收藏直接调用 `chrome.bookmarks`，页面通过既有书签事件更新网格。
 - 组件业务动作通过 `EventBus` 通信。底栏 `+` 按钮直接打开「新建书签」弹窗（新建文件夹统一通过拖拽两张书签合并创建），快捷键 `N` 同样发出 `toolbar:newBookmark`；网格监听 `navigate` 更新内容，移空或删空的非根目录文件夹自动清理。
-- 普通模式点击／轻触卡片直接打开；整理模式切换选择。底部居中毛玻璃 Dock 栏提供面包屑路径与新建、整理、同步、设置平铺入口；整理动作与面包屑按实际可用宽度折叠，不按固定视口断点切换。
+- 普通模式点击／轻触卡片直接打开（文件夹在屏幕中央悬浮毛玻璃面板中展开）；整理模式切换选择。底部居中毛玻璃 Dock 栏提供新建、整理、同步、设置平铺入口；整理动作按实际可用宽度折叠，不按固定视口断点切换。悬浮文件夹打开时，底栏浮在遮罩上方并将新建、整理、删除等操作指向当前展开的文件夹。
 - `card:requestDelete` 由 `DeleteDialog` 确认后调用网格删除；文件夹信息读取成功后才能确认，并展示当前名称与子项数量。批量删除、移动逐项等待，失败只保留未完成项目供重试。移动面板可选当前目录，并指定最前、最后或某项之前。
 - 名称保存和移动提交期间禁用重复确认，状态与错误显示在弹窗固定底部；失败保留当前输入或目标，可直接重试。
 - 网格只包含书签；空目录显示状态，读取失败清空旧卡片并提供重试。进入整理会结束残留落位动画，卡片随即可以选择。

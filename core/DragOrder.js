@@ -24,8 +24,16 @@ export function getPreviewOrder(ids, sourceId, targetId, action) {
   return result;
 }
 
+export function getExternalPreviewOrder(ids, sourceId, targetId, action) {
+  if (sourceId === targetId || !ids.includes(targetId)) return [...ids];
+  const result = ids.filter(id => id !== sourceId);
+  if (action !== 'before' && action !== 'after') return result;
+  result.splice(result.indexOf(targetId) + (action === 'after' ? 1 : 0), 0, sourceId);
+  return result;
+}
+
 /** 命中固定插槽，动画后的邻卡坐标不会反过来改变目标。 */
-export function hitTestSlots(slots, sourceId, x, y) {
+export function hitTestSlots(slots, sourceId, x, y, sourceIsFolder = false) {
   if (!slots.length) return null;
   const distance = ({ rect }) => {
     const dx = Math.max(rect.left - x, 0, x - rect.right);
@@ -36,10 +44,11 @@ export function hitTestSlots(slots, sourceId, x, y) {
   const { rect } = nearest;
   if (nearest.id === sourceId) return null;
   const source = slots.find(slot => slot.id === sourceId);
+  const isSourceFolder = source ? source.isFolder : Boolean(sourceIsFolder);
   const ratio = (x - rect.left) / rect.width;
   const inVertical = y >= rect.top && y <= rect.bottom;
   const central = nearest.isFolder
     ? ratio >= 0.18 && ratio <= 0.82 && inVertical
-    : !source?.isFolder && ratio >= 0.24 && ratio <= 0.76 && inVertical;
+    : !isSourceFolder && ratio >= 0.24 && ratio <= 0.76 && inVertical;
   return { targetId: nearest.id, action: ratio < 0.5 ? 'before' : 'after', central };
 }

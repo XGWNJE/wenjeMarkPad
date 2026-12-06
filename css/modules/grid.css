@@ -88,7 +88,7 @@
   background: color-mix(in srgb, var(--color-surface) 38%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-border) 45%, transparent);
   pointer-events: none;
-  z-index: 40;
+  z-index: 240;
   animation: placeholderIn 200ms var(--ease-spring-soft);
 }
 
@@ -111,7 +111,7 @@
   font-size: var(--menu-caption-size);
   font-weight: 500;
   pointer-events: none;
-  z-index: 50;
+  z-index: 250;
 }
 
 .grid-drop-label {

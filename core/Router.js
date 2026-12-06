@@ -36,7 +36,7 @@ class Router {
     // 监听浏览器返回/前进
     window.addEventListener('popstate', (e) => {
       if (e.state && e.state.index !== undefined) {
-        this.currentIndex = e.state.index;
+        this.currentIndex = Math.max(0, Math.min(this.stack.length - 1, e.state.index));
         EventBus.emit('navigate', this.getCurrent());
       }
     });
@@ -54,6 +54,20 @@ class Router {
    */
   getPath() {
     return this.stack.slice(0, this.currentIndex + 1);
+  }
+
+  /**
+   * 获取悬浮层内的文件夹路径（不含根书签栏）
+   */
+  getFolderPath() {
+    return this.stack.slice(1, this.currentIndex + 1);
+  }
+
+  /**
+   * 当前是否处于文件夹悬浮展开状态
+   */
+  isFolderOpen() {
+    return this.currentIndex > 0;
   }
 
   /**
@@ -87,13 +101,43 @@ class Router {
   }
 
   /**
+   * 返回上级（pruneEmptyFolder 兼容入口）
+   */
+  pop() {
+    this.back();
+  }
+
+  /**
+   * 收起悬浮文件夹并回到主桌面根目录
+   */
+  close() {
+    if (this.currentIndex === 0) return;
+    this.currentIndex = 0;
+    this.stack = [this.stack[0]];
+    history.replaceState({ index: 0 }, '', location.pathname + location.search);
+    EventBus.emit('navigate', this.getCurrent());
+  }
+
+  /**
+   * 同步更新栈中指定文件夹的标题
+   * @param {string} id - 文件夹 ID
+   * @param {string} title - 新标题
+   */
+  updateTitle(id, title) {
+    for (const item of this.stack) {
+      if (item.id === id) item.title = title;
+    }
+  }
+
+  /**
    * 跳转到指定索引
    * @param {number} index - 栈索引
    */
   goToIndex(index) {
     if (index >= 0 && index < this.stack.length && index !== this.currentIndex) {
       this.currentIndex = index;
-      history.replaceState({ index }, '', `#${this.getCurrent().id}`);
+      const url = index === 0 ? location.pathname + location.search : `#${this.getCurrent().id}`;
+      history.replaceState({ index }, '', url);
       EventBus.emit('navigate', this.getCurrent());
     }
   }

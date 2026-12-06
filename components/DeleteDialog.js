@@ -2,8 +2,9 @@ import EventBus from '../core/EventBus.js';
 import BookmarkStore from '../core/BookmarkStore.js';
 
 class DeleteDialog {
-  constructor(grid) {
+  constructor(grid, getActiveGrid = () => grid) {
     this.grid = grid;
+    this.getActiveGrid = getActiveGrid;
     this.request = 0;
     this.items = [];
     this.dialog = document.getElementById('delete-confirm-dialog');
@@ -29,15 +30,16 @@ class DeleteDialog {
 
   show({ id, ids, isFolder, title, returnFocus }) {
     this.request++;
+    const active = this.getActiveGrid();
     this.items = (ids || [id]).map((id) => {
-      const card = this.grid.cards.get(id);
+      const card = active.cards.get(id);
       return {
         id,
         isFolder: card?.isFolder ?? isFolder,
         title: card?.data.title || title || '书签'
       };
     });
-    this.returnFocus = returnFocus || this.grid.cards.get(id)?.element || document.activeElement;
+    this.returnFocus = returnFocus || active.cards.get(id)?.element || document.activeElement;
     this.dialog.classList.remove('hidden');
     this.dialog.querySelector('[data-action="cancel"]').focus();
     void this.load();
@@ -80,19 +82,20 @@ class DeleteDialog {
   async save() {
     if (!this.ready || this.confirm.disabled) return;
     const request = this.request,
-      items = this.items;
+      items = this.items,
+      active = this.getActiveGrid();
     this.confirm.disabled = true;
     this.confirm.setAttribute('aria-busy', 'true');
     this.status.classList.remove('error');
     try {
       while (items.length && request === this.request) {
         this.status.textContent = `正在删除，剩余 ${items.length} 项…`;
-        if (!(await this.grid.deleteCard(items[0].id, items[0].isFolder)))
+        if (!(await active.deleteCard(items[0].id, items[0].isFolder)))
           throw Error('Delete failed');
         items.shift();
       }
       if (request === this.request) {
-        this.grid.clearSelection();
+        active.clearSelection();
         this.hide();
       }
     } catch {

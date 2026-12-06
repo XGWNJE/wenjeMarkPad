@@ -2,7 +2,7 @@
 @import './modules/base.css';
 @import './modules/animations.css';
 @import './modules/toolbar.css';
-@import './modules/breadcrumb.css';
+@import './modules/folder-overlay.css';
 @import './modules/grid.css';
 @import './modules/card.css';
 @import './modules/dialog.css';

@@ -6,7 +6,7 @@
 
 Turn your Chrome bookmarks bar into a clean, touch-friendly card pad on every new tab.
 
-[![Version: 0.13.0](https://img.shields.io/badge/version-0.13.0-2da44e?style=flat-square)](manifest.json)
+[![Version: 0.14.0](https://img.shields.io/badge/version-0.14.0-2da44e?style=flat-square)](manifest.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2da44e?style=flat-square)](LICENSE)
 [![Platform: Desktop Chrome](https://img.shields.io/badge/platform-Chrome-2563eb?style=flat-square)](#quick-start)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df?style=flat-square)](manifest.json)
@@ -40,7 +40,7 @@ MarkPad replaces the new tab page with a grid of square cards. It supports **Chr
 
 - **Dual-mode storage & unified local config**: In **Chrome Sync** mode, a sync guard distinguishes your edits from external Chrome sync changes and freezes the baseline with a one-click restore banner on batch overwrites. On browsers where native bookmarks cannot be accessed or aligned, MarkPad automatically disables bookmark sync and switches to **Independent** mode. After a one-time host registration, all browsers automatically create and reuse the unified config under `~/.markpad/` (no per-user profiles), backed by rolling snapshots, JSON import/export, and optional WebDAV / private GitHub Gist sync.
 - **Single-tap open, built for mouse and touch**: Click or tap once to open a site (in the current tab or a background tab) or enter a folder. Short titles stay visible under every icon so you never have to guess.
-- **Drag-and-drop and batch organizing**: Cards shift with spring physics as you drag; hover over a folder center for 180ms to absorb inside, hover over another bookmark center for 180ms to merge both into a new folder with a live 2×2 preview of its first 4 items (empty folders are pruned automatically), or drag toward the left/right edges to open the move panel and delete zone. The bottom-centered frosted-glass Dock also lets you toggle organize mode for multi-select moves, in-folder reordering, and confirmed deletion.
+- **Drag-and-drop and batch organizing**: Cards shift with spring physics as you drag; hover over a folder center for 180ms to absorb inside, hover over another bookmark center for 180ms to merge both into a new folder with a live 2×2 preview of its first 4 items (empty folders are pruned automatically), click a folder to open it in a centered frosted-glass overlay (with multi-level back navigation, inline title rename, and drag-out onto the desktop), or drag toward the left/right edges to open the move panel and delete zone. The bottom-centered frosted-glass Dock also lets you toggle organize mode for multi-select moves, in-folder reordering, and confirmed deletion.
 - **One-click toolbar bookmarking**: Click the MarkPad icon in Chrome's toolbar to save the active web or local file page straight to the bookmarks bar of your active mode, with full-URL deduplication and instant badge feedback (`✓`, `=`, `!`, `?`).
 - **Built-in flat icons & Icon Studio**: Includes 88 website identities and 3 folder icons as clean colorful flat SVGs, with a Settings toggle to switch between **Built-in First** and **Site Icons Only** (disabling auto-matching while keeping manually chosen icons). Unmatched sites fetch and cache icon bytes locally in the background, or you can upload PNG/APNG/GIF/JPG/WebP/SVG files and tune background fill and scale—kept intact across sync via URL/path fingerprints.
 - **Light/dark themes & flexible layout**: Switch between light and dark themes or toggle transparent card backgrounds, and fine-tune card size, squircle corner percentage, spacing, font family, and Dock background opacity.
@@ -86,7 +86,7 @@ MarkPad uses native ES modules and CSS—**no Node.js, no build step, and no run
 
 ### Run Tests
 
-Current version: `0.13.0` (defined in [manifest.json](manifest.json)). To run the automated behavior test suite locally (requires Node.js):
+Current version: `0.14.0` (defined in [manifest.json](manifest.json)). To run the automated behavior test suite locally (requires Node.js):
 
 ```bash
 npm test
@@ -101,7 +101,7 @@ Available on the new tab page (disabled while typing inside input fields):
 | Key | Action |
 | --- | --- |
 | `N` / `Shift+N` | Create a new bookmark / folder in the current directory |
-| `Backspace` / `Alt+←` | Go back to the parent folder |
+| `Backspace` / `Alt+←` | Go back to the parent folder (or close the folder overlay) |
 | Arrow keys / `Enter` / `Space` | Move focus; open card or toggle selection in organize mode |
 | `F2` / `Delete` | Rename focused card; delete focused or selected items (with confirmation) |
 | Context Menu / `Shift+F10` | Open the action menu for the focused card |

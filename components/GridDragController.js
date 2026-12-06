@@ -1,5 +1,5 @@
 import EventBus from '../core/EventBus.js';
-import { getPreviewOrder, hitTestSlots } from '../core/DragOrder.js';
+import { getExternalPreviewOrder, getPreviewOrder, hitTestSlots } from '../core/DragOrder.js';
 
 /** 单次原生拖拽：固定插槽命中、可中断让位动画、松手一次写入。 */
 export default class GridDragController {
@@ -93,7 +93,21 @@ export default class GridDragController {
     const slots = [...this.owner.cards].map(([slotId, card]) => ({
       id: slotId, isFolder: card.isFolder, rect: card.element.getBoundingClientRect()
     }));
-    this.session = { id, slots, ids: slots.map(slot => slot.id), gridLeft: rect.left, gridTop: rect.top, candidate: null };
+    this.session = { id, isFolder: Boolean(this.owner.cards.get(id)?.isFolder), external: false, slots, ids: slots.map(slot => slot.id), gridLeft: rect.left, gridTop: rect.top, candidate: null };
+    this.owner.cards.forEach(card => card.setInteractionPaused(true));
+    this.grid.classList.add('drag-active');
+  }
+
+  /** 接管从悬浮文件夹拖出的外部卡片拖拽会话。 */
+  beginExternal(id, isFolder = false) {
+    this.cancel();
+    if (this.saving || this.owner.isLoading) return;
+    this.clearMotion();
+    const rect = this.grid.getBoundingClientRect();
+    const slots = [...this.owner.cards].map(([slotId, card]) => ({
+      id: slotId, isFolder: card.isFolder, rect: card.element.getBoundingClientRect()
+    }));
+    this.session = { id, isFolder: Boolean(isFolder), external: true, slots, ids: slots.map(slot => slot.id), gridLeft: rect.left, gridTop: rect.top, candidate: null };
     this.owner.cards.forEach(card => card.setInteractionPaused(true));
     this.grid.classList.add('drag-active');
   }
@@ -114,6 +128,7 @@ export default class GridDragController {
   }
 
   candidateAt(event) {
+    if (!this.session?.slots.length) return null;
     const rect = this.grid.getBoundingClientRect();
     if (this.isSideTarget(event) || event.clientX < rect.left - 24 || event.clientX > rect.right + 24 ||
         event.clientY < rect.top - 24 || event.clientY > rect.bottom + 24) return null;
@@ -121,13 +136,13 @@ export default class GridDragController {
       const lastId = this.session.ids[this.session.ids.length - 1];
       return lastId === this.session.id ? null : { targetId: lastId, action: 'after', central: false };
     }
-    return hitTestSlots(this.currentSlots(), this.session.id, event.clientX, event.clientY);
+    return hitTestSlots(this.currentSlots(), this.session.id, event.clientX, event.clientY, this.session.isFolder);
   }
 
   onDragOver(event) {
     if (!this.session) return;
     const candidate = this.candidateAt(event);
-    if (candidate || this.grid.contains(event.target)) {
+    if (candidate || this.grid.contains(event.target) || (this.session.external && !this.isSideTarget(event))) {
       event.preventDefault();
       event.dataTransfer.dropEffect = 'move';
     }
@@ -181,19 +196,29 @@ export default class GridDragController {
     this.session.previewed = true;
     const isDwellReady = candidate?.action === 'into' || candidate?.action === 'createFolder';
     // 移入或合并提示保留原排布，减少目标卡片在进入状态时移动。
+    const orderFn = this.session.external ? getExternalPreviewOrder : getPreviewOrder;
     const previewIds = candidate && !candidate.central && !isDwellReady
-      ? getPreviewOrder(ids, id, candidate.targetId, candidate.action) : ids;
+      ? orderFn(ids, id, candidate.targetId, candidate.action) : ids;
     const slots = this.currentSlots();
     const original = new Map(slots.map(slot => [slot.id, slot.rect]));
+    const overflowSlot = () => {
+      const last = slots[slots.length - 1]?.rect;
+      if (!last) return { left: 0, top: 0, width: 88, height: 88 };
+      const step = slots.length >= 2 && slots[1].rect.top === slots[0].rect.top
+        ? slots[1].rect.left - slots[0].rect.left
+        : last.width + 24;
+      return { left: last.left + step, top: last.top, width: last.width, height: last.height };
+    };
     const duration = this.duration();
     previewIds.forEach((cardId, index) => {
       // 原生拖拽源在松手前保持原 DOM 位置，防止浏览器取消拖拽。
       if (cardId === id) return;
-      const element = this.owner.cards.get(cardId).element;
+      const card = this.owner.cards.get(cardId);
+      if (!card) return;
       const from = original.get(cardId);
-      const to = slots[index].rect;
-      element.style.transition = duration ? 'transform var(--card-motion-duration) var(--card-motion-ease)' : 'none';
-      element.style.transform = `translate(${to.left - from.left}px, ${to.top - from.top}px)`;
+      const to = slots[index]?.rect || overflowSlot();
+      card.element.style.transition = duration ? 'transform var(--card-motion-duration) var(--card-motion-ease)' : 'none';
+      card.element.style.transform = `translate(${to.left - from.left}px, ${to.top - from.top}px)`;
     });
     if (!candidate || isDwellReady) {
       this.placeholder?.remove();
@@ -214,7 +239,7 @@ export default class GridDragController {
       this.placeholder.className = 'grid-drop-placeholder';
       this.placeholder.setAttribute('aria-hidden', 'true');
     }
-    const slot = slots[previewIds.indexOf(id)].rect;
+    const slot = slots[previewIds.indexOf(id)]?.rect || overflowSlot();
     this.position(this.placeholder, slot);
     document.body.appendChild(this.placeholder);
   }
@@ -248,12 +273,14 @@ export default class GridDragController {
       }, 0);
       return;
     }
+    const isExternal = Boolean(this.session.external);
     const hit = this.candidateAt(event);
     const previous = this.session.candidate;
     const readyAction = previous?.action === 'into' || previous?.action === 'createFolder' ? previous.action : null;
     const candidate = hit && readyAction && hit.central && hit.targetId === previous.targetId
       ? { ...hit, action: readyAction } : hit;
-    if (!candidate || (candidate.central && candidate.action !== 'into' && candidate.action !== 'createFolder')) {
+    const dropToCurrentRoot = isExternal && !candidate;
+    if (!dropToCurrentRoot && (!candidate || (candidate.central && candidate.action !== 'into' && candidate.action !== 'createFolder'))) {
       this.cancel();
       return;
     }
@@ -264,12 +291,14 @@ export default class GridDragController {
       return;
     }
     this.saving = true;
-    const isAbsorbDrop = candidate.action === 'into' || candidate.action === 'createFolder';
-    if (!isAbsorbDrop) {
-      const order = getPreviewOrder(this.session.ids, draggedId, candidate.targetId, candidate.action);
-      this.dropPosition = { id: draggedId, rect: this.currentSlots()[order.indexOf(draggedId)].rect };
+    const isAbsorbDrop = !dropToCurrentRoot && (candidate.action === 'into' || candidate.action === 'createFolder');
+    if (!isAbsorbDrop && !dropToCurrentRoot) {
+      const orderFn = isExternal ? getExternalPreviewOrder : getPreviewOrder;
+      const order = orderFn(this.session.ids, draggedId, candidate.targetId, candidate.action);
+      const rect = this.currentSlots()[order.indexOf(draggedId)]?.rect;
+      if (rect) this.dropPosition = { id: draggedId, rect };
     }
-    const draggedEl = this.owner.cards.get(draggedId).element;
+    const draggedEl = this.owner.cards.get(draggedId)?.element;
     const targetEl = isAbsorbDrop ? this.owner.cards.get(candidate.targetId)?.element : null;
     if (isAbsorbDrop && draggedEl?.animate && targetEl && this.duration() > 0) {
       const fromRect = draggedEl.getBoundingClientRect();
@@ -281,10 +310,15 @@ export default class GridDragController {
         { transform: `translate(${dx}px, ${dy}px) scale(0.32)`, opacity: 0 }
       ], { duration: 190, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
     }
-    draggedEl.classList.add('drag-saving-source');
+    draggedEl?.classList.add('drag-saving-source');
     this.finish(true);
     try {
-      await this.owner.moveCard({ draggedId, targetId: candidate.targetId, action: candidate.action });
+      if (dropToCurrentRoot) {
+        await this.owner.moveCard({ draggedId, targetId: this.owner.currentFolderId, action: 'into' });
+      } else {
+        await this.owner.moveCard({ draggedId, targetId: candidate.targetId, action: candidate.action });
+      }
+      if (isExternal) EventBus.emit('drag:externalDropped', { id: draggedId });
     } finally {
       this.saving = false;
       const positions = this.capturePositions();
