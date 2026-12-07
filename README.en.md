@@ -17,9 +17,9 @@ Turn your Chrome bookmarks bar into a clean, touch-friendly card pad on every ne
 
 </div>
 
-![MarkPad dark mode: colorful flat icons, continuous rounded corners, persistent labels, and bottom Dock](assets/readme/markpad-dark-preview.png)
+![MarkPad animated hero: high-frequency bookmark cards, tactile hover tilt, drag reorder, and centered frosted-glass folder overlay](assets/readme/markpad-hero.gif)
 
-> Dark mode · Colorful flat icons (default 50% continuous corners, persistent labels, and bottom-centered frosted-glass Dock). Captured from the live UI using public sample bookmarks; theme, transparent card background, and icon matching can be switched independently.
+> Dark mode · Colorful flat icons (default 50% continuous corners, persistent labels, and bottom-centered frosted-glass Dock). Built 1:1 to match the live UI, demonstrating tactile hover tilt, spring drag-reorder, and the centered frosted-glass folder overlay; theme, transparent card background, and icon matching can be switched independently.
 
 <details>
 <summary>View light mode and Icon Studio previews</summary>
@@ -44,31 +44,6 @@ MarkPad replaces the new tab page with a grid of square cards. It supports **Chr
 - **One-click toolbar bookmarking**: Click the MarkPad icon in Chrome's toolbar to save the active web or local file page straight to the bookmarks bar of your active mode, with full-URL deduplication and instant badge feedback (`✓`, `=`, `!`, `?`).
 - **Built-in flat icons & Icon Studio**: Includes 88 website identities and 3 folder icons as clean colorful flat SVGs, with a Settings toggle to switch between **Built-in First** and **Site Icons Only** (disabling auto-matching while keeping manually chosen icons). Unmatched sites fetch and cache icon bytes locally in the background, or you can upload PNG/APNG/GIF/JPG/WebP/SVG files and tune background fill and scale—kept intact across sync via URL/path fingerprints.
 - **Light/dark themes & flexible layout**: Switch between light and dark themes or toggle transparent card backgrounds, and fine-tune card size, squircle corner percentage, spacing, font family, and Dock background opacity.
-
-### Live Previews
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="assets/readme/demo-card-grid.gif" alt="Card grid and hover tilt glow" width="100%" /><br />
-      <sub><b>Card Grid & Hover Glow</b> · 32% squircle corners with tilt feedback</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/readme/demo-drag-organize.gif" alt="Drag reorder and folder drop" width="100%" /><br />
-      <sub><b>Precision Drag & Drop</b> · Smooth neighbor shift, folder drop & move panel</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="assets/readme/demo-icon-studio.gif" alt="Icon Studio background and scale" width="100%" /><br />
-      <sub><b>Icon Studio</b> · 88+ built-in flat SVGs, background fill & fluid scale</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/readme/demo-theme-layout.gif" alt="Light/dark themes and squircle layout" width="100%" /><br />
-      <sub><b>Dual Themes & Layout</b> · Light/dark switch with live corner & size tuning</sub>
-    </td>
-  </tr>
-</table>
 
 ## Quick Start
 
