@@ -4,6 +4,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 
 import { getCentralHoldOrder, getExternalPreviewOrder, getPreviewOrder, hitTestSlots } from '../core/DragOrder.js';
+import { DEFAULT_SPRING, stepSpring2D } from '../core/SpringPhysics.js';
 import DragFloatingCard from '../components/DragFloatingCard.js';
 import { Element, deferred } from './helpers/grid-harness.mjs';
 
@@ -42,7 +43,7 @@ class DragElement extends Element {
   }
   getBoundingClientRect() {
     const base = this.rect || { left: 0, top: 0, width: 0, height: 0 };
-    const translation = this.style.transform?.match(/translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/);
+    const translation = this.style.transform?.match(/translate(?:3d)?\((-?[\d.]+)px,\s*(-?[\d.]+)px/);
     const left = base.left + (translation ? Number(translation[1]) : 0) + (this.slot ? this.parentElement.rect.left : 0);
     const top = base.top + (translation ? Number(translation[2]) : 0) + (this.slot ? this.parentElement.rect.top : 0);
     return { left, top, width: base.width, height: base.height, right: left + base.width, bottom: top + base.height };
@@ -135,13 +136,14 @@ async function setup({ reducedMotion = false, move = async () => true } = {}) {
   };
   const source = await readFile(new URL('../components/GridDragController.js', import.meta.url), 'utf8');
     const context = vm.createContext({
-    EventBus, document, window, getPreviewOrder, getExternalPreviewOrder, getCentralHoldOrder, hitTestSlots, DragFloatingCard, queueMicrotask,
+    EventBus, document, window, getPreviewOrder, getExternalPreviewOrder, getCentralHoldOrder, hitTestSlots,
+    DEFAULT_SPRING, stepSpring2D, DragFloatingCard, queueMicrotask,
     performance: { now: () => clock.now },
     getComputedStyle: () => ({ getPropertyValue: key => ({
       '--card-motion-duration': '180ms', '--card-motion-ease': 'cubic-bezier(0.2, 0, 0, 1)'
     }[key] || '') }),
     setTimeout: clock.setTimeout.bind(clock), clearTimeout: clock.clearTimeout.bind(clock),
-    requestAnimationFrame: callback => clock.setTimeout(callback, 16),
+    requestAnimationFrame: callback => clock.setTimeout(() => callback(clock.now), 16),
     cancelAnimationFrame: clock.clearTimeout.bind(clock)
   });
   vm.runInContext(source.replace(/^import .*;\r?\n/gm, '')
@@ -192,9 +194,9 @@ test('fixed slots keep the target stable while neighbors preview a new order and
   const h = await setup();
   h.begin();
   await h.document.fire('dragover', h.event('C', 0.9));
-  await h.advance(16);
+  await h.advance(900);
   assert.equal(h.cards.get('A').element.style.transform || '', '');
-  for (const id of ['B', 'F', 'C']) assert.equal(h.cards.get(id).element.style.transform, 'translate(-140px, 0px)');
+  for (const id of ['B', 'F', 'C']) assert.equal(h.cards.get(id).element.style.transform, 'translate3d(-140.00px, 0.00px, 0)');
   assert.deepEqual(h.grid.children.map(element => element.dataset.id), ['A', 'B', 'F', 'C'], 'preview must not reorder the native drag source DOM');
   assert.equal(h.overlays('.grid-drop-placeholder')[0].style.left, '420px');
   const placeholder = h.controller.placeholder;
@@ -492,14 +494,12 @@ test('reduced motion keeps the same preview and drop behavior with no animation 
   h.assertIdle();
 });
 
-test('pickup creates a floating card and shows an origin slot placeholder immediately', async () => {
+test('pickup creates a floating card without showing a redundant placeholder at origin', async () => {
   const h = await setup();
   h.begin('A');
   assert.equal(h.overlays('.drag-floating-card').length, 1);
   assert.equal(h.controller.session.zoneState, 'pickup');
-  assert.equal(h.overlays('.grid-drop-placeholder').length, 1);
-  assert.equal(h.overlays('.grid-drop-placeholder')[0].dataset.slotState, 'origin');
-  assert.equal(h.overlays('.grid-drop-placeholder')[0].style.left, '0px');
+  assert.equal(h.overlays('.grid-drop-placeholder').length, 0);
   h.controller.cancel();
   await h.advance(250);
   h.assertIdle();
@@ -509,31 +509,28 @@ test('crossing central zones keeps already-shifted neighbors steady without snap
   const h = await setup();
   h.begin('A');
   await h.document.fire('dragover', h.event('F'));
-  await h.advance(16);
-  assert.equal(h.controller.session.zoneState, 'central-pending');
-  assert.equal(h.controller.ghost.mode, 'pending');
-  assert.equal(h.cards.get('B').element.style.transform, 'translate(-140px, 0px)', 'B should stay shifted left without snapping back');
-  assert.equal(h.cards.get('F').element.style.transform, 'translate(0px, 0px)', 'target folder F must stay locked in its original slot');
-  assert.equal(h.overlays('.grid-drop-placeholder').length, 0);
-  await h.advance(180);
+  await h.advance(900);
   assert.equal(h.controller.session.zoneState, 'central-ready');
   assert.equal(h.controller.ghost.mode, 'absorb');
+  assert.equal(h.cards.get('B').element.style.transform, 'translate3d(-140.00px, 0.00px, 0)', 'B should stay shifted left without snapping back');
+  assert.equal(h.cards.get('F').element.style.transform, 'translate3d(0.00px, 0.00px, 0)', 'target folder F must stay locked in its original slot');
+  assert.equal(h.overlays('.grid-drop-placeholder').length, 0);
   h.controller.cancel();
   await h.advance(250);
   h.assertIdle();
 });
 
-test('returning over the source slot restores neighbor positions and origin placeholder', async () => {
+test('returning over the source slot restores neighbor positions and hides placeholder', async () => {
   const h = await setup();
   h.begin('A');
   await h.document.fire('dragover', h.event('C', 0.9));
-  await h.advance(16);
-  assert.equal(h.overlays('.grid-drop-placeholder')[0].dataset.slotState, 'target');
+  await h.advance(900);
+  assert.equal(h.overlays('.grid-drop-placeholder').length, 1);
   await h.document.fire('dragover', h.event('A', 0.5));
-  await h.advance(16);
+  await h.advance(900);
   assert.equal(h.controller.session.zoneState, 'pickup');
-  assert.equal(h.cards.get('B').element.style.transform, 'translate(0px, 0px)');
-  assert.equal(h.overlays('.grid-drop-placeholder')[0].dataset.slotState, 'origin');
+  assert.equal(h.cards.get('B').element.style.transform, 'translate3d(0.00px, 0.00px, 0)');
+  assert.equal(h.overlays('.grid-drop-placeholder').length, 0);
   h.controller.cancel();
   await h.advance(250);
   h.assertIdle();
@@ -550,13 +547,13 @@ test('hovering side zones resets neighbor shifts, hides placeholder, and switche
 
   h.begin('A');
   await h.document.fire('dragover', h.event('C', 0.9));
-  await h.advance(16);
+  await h.advance(900);
   await h.document.fire('dragover', h.event('C', 0.9, { target: deleteZone }));
-  await h.advance(16);
+  await h.advance(900);
   assert.equal(h.controller.session.zoneState, 'side-delete');
   assert.equal(h.controller.ghost.mode, 'delete');
   assert.equal(h.overlays('.grid-drop-placeholder').length, 0);
-  assert.equal(h.cards.get('B').element.style.transform, 'translate(0px, 0px)');
+  assert.equal(h.cards.get('B').element.style.transform, 'translate3d(0.00px, 0.00px, 0)');
 
   await h.document.fire('dragover', h.event('A', 0.1, { target: movePanel }));
   await h.advance(16);
@@ -564,6 +561,22 @@ test('hovering side zones resets neighbor shifts, hides placeholder, and switche
   assert.equal(h.controller.ghost.mode, 'move');
   h.controller.cancel(true);
   await h.advance(180);
+  h.assertIdle();
+});
+
+test('pointer-driven dragmove and dragdrop reorder cards without HTML5 dataTransfer', async () => {
+  const h = await setup();
+  h.begin('A', { pointerDriven: true });
+  const move = h.event('C', 0.9);
+  delete move.dataTransfer;
+  h.EventBus.emit('card:dragmove', move);
+  await h.advance(900);
+  assert.equal(h.overlays('.grid-drop-placeholder').length, 1);
+  assert.equal(h.cards.get('B').element.style.transform, 'translate3d(-140.00px, 0.00px, 0)');
+  h.EventBus.emit('card:dragdrop', move);
+  await h.flush();
+  await h.advance(250);
+  assert.deepEqual(h.moves, [{ draggedId: 'A', targetId: 'C', action: 'after' }]);
   h.assertIdle();
 });
 

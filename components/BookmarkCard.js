@@ -13,12 +13,6 @@ import { analyzeIconBackground } from '../core/icons/IconBackgroundAnalyzer.js';
 import CardEffects from './CardEffects.js';
 import CardNavigation from './CardNavigation.js';
 
-const TRANSPARENT_DRAG_IMAGE = typeof Image === 'function'
-  ? Object.assign(new Image(), {
-    src: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
-  })
-  : null;
-
 /** 将原始 SVG 文本应用到容器元素（注入 DOM，绕过 CSP） */
 function applySvgToElement(el, svgText) {
   el.style.backgroundImage = '';
@@ -125,7 +119,7 @@ class BookmarkCard {
     this.element.className = 'bookmark-card';
     this.element.setAttribute('tabindex', '0');
     this.element.setAttribute('data-id', this.data.id);
-    this.element.setAttribute('draggable', 'true');
+    this.element.setAttribute('draggable', 'false');
 
     if (this.isFolder) {
       this.element.classList.add('folder');
@@ -296,6 +290,7 @@ class BookmarkCard {
     this.destroyed = true;
     CardNavigation.cancel(this);
     this.cancelLongPress();
+    this.cancelPointerDrag(false);
     this.closeContextMenu();
     this.siteIconObserver?.disconnect();
     this.siteIconObserver = null;
@@ -345,38 +340,9 @@ class BookmarkCard {
       }
     }, listenerOptions);
 
-    // 拖拽
+    // 阻断系统原生 HTML5 拖拽，鼠标拖拽完全由 Pointer Events 驱动。
     this.element.addEventListener('dragstart', (e) => {
-      if (this.destroyed || this.interactionPaused || this.opening) {
-        e.preventDefault();
-        return;
-      }
-      this.cancelLongPress();
-      this.closeContextMenu();
-      this.element.classList.add('is-dragging');
-      try {
-        e.dataTransfer.clearData('text/uri-list');
-        e.dataTransfer.clearData('text/html');
-      } catch {}
-      if (TRANSPARENT_DRAG_IMAGE && typeof e.dataTransfer?.setDragImage === 'function') {
-        try {
-          e.dataTransfer.setDragImage(TRANSPARENT_DRAG_IMAGE, 0, 0);
-        } catch {}
-      }
-      e.dataTransfer.setData('text/plain', this.data.id);
-      e.dataTransfer.effectAllowed = 'move';
-      EventBus.emit('card:dragstart', {
-        id: this.data.id,
-        isFolder: this.isFolder,
-        clientX: e.clientX,
-        clientY: e.clientY,
-        sourceElement: this.element
-      });
-    }, listenerOptions);
-
-    this.element.addEventListener('dragend', () => {
-      this.element.classList.remove('is-dragging');
-      EventBus.emit('card:dragend', { id: this.data.id });
+      e.preventDefault();
     }, listenerOptions);
 
     // 键盘
@@ -416,6 +382,7 @@ class BookmarkCard {
       // 上一次长按可能以取消结束，没有产生要抑制的 click。
       this.suppressNextClick = false;
       this.startLongPress(e);
+      this.startPointerDrag(e);
     }, listenerOptions);
     this.element.addEventListener('pointermove', (e) => this.handleLongPressMove(e), listenerOptions);
     this.element.addEventListener('pointerup', () => this.cancelLongPress(), listenerOptions);
@@ -424,6 +391,114 @@ class BookmarkCard {
       this.suppressNextClick = false;
     }, listenerOptions);
     this.element.addEventListener('pointerleave', () => this.cancelLongPress(), listenerOptions);
+  }
+
+  startPointerDrag(e) {
+    if (this.destroyed || this.interactionPaused || this.opening || this.organizing) return;
+    if (e.button !== 0 || e.pointerType !== 'mouse') return;
+    this.cancelPointerDrag(false);
+
+    const state = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      started: false,
+      cleanup: null
+    };
+    const dragSessionEnd = () => this.cancelPointerDrag(false);
+    const onMove = (moveEvent) => {
+      if (moveEvent.pointerId !== state.pointerId || this.pointerDrag !== state) return;
+      if (!state.started) {
+        if (this.destroyed || this.interactionPaused || this.opening || this.organizing) {
+          this.cancelPointerDrag(false);
+          return;
+        }
+        if (Math.hypot(moveEvent.clientX - state.startX, moveEvent.clientY - state.startY) < 5) return;
+        state.started = true;
+        this.suppressNextClick = true;
+        try {
+          this.element.setPointerCapture?.(state.pointerId);
+        } catch {}
+        this.cancelLongPress();
+        this.closeContextMenu();
+        this.releaseEffectsTransform();
+        this.element.classList.add('is-dragging');
+        EventBus.emit('card:dragstart', {
+          id: this.data.id,
+          isFolder: this.isFolder,
+          clientX: moveEvent.clientX,
+          clientY: moveEvent.clientY,
+          sourceElement: this.element,
+          pointerDriven: true
+        });
+      }
+      const target = typeof document.elementFromPoint === 'function'
+        ? (document.elementFromPoint(moveEvent.clientX, moveEvent.clientY) || moveEvent.target)
+        : moveEvent.target;
+      EventBus.emit('card:dragmove', {
+        id: this.data.id,
+        clientX: moveEvent.clientX,
+        clientY: moveEvent.clientY,
+        target
+      });
+    };
+    const onUp = (upEvent) => {
+      if (upEvent.pointerId !== state.pointerId || this.pointerDrag !== state) return;
+      const wasStarted = state.started;
+      this.cleanupPointerDragState(state);
+      if (wasStarted) {
+        const target = typeof document.elementFromPoint === 'function'
+          ? (document.elementFromPoint(upEvent.clientX, upEvent.clientY) || upEvent.target)
+          : upEvent.target;
+        EventBus.emit('card:dragdrop', {
+          id: this.data.id,
+          clientX: upEvent.clientX,
+          clientY: upEvent.clientY,
+          target
+        });
+        EventBus.emit('card:dragend', { id: this.data.id });
+      }
+    };
+    const onCancel = (cancelEvent) => {
+      if (cancelEvent.pointerId !== undefined && cancelEvent.pointerId !== state.pointerId) return;
+      if (this.pointerDrag !== state) return;
+      this.cancelPointerDrag(true);
+    };
+
+    const unsubSessionEnd = EventBus.on('drag:sessionEnd', dragSessionEnd);
+    window.addEventListener('pointermove', onMove, true);
+    window.addEventListener('pointerup', onUp, true);
+    window.addEventListener('pointercancel', onCancel, true);
+    state.cleanup = () => {
+      unsubSessionEnd?.();
+      window.removeEventListener('pointermove', onMove, true);
+      window.removeEventListener('pointerup', onUp, true);
+      window.removeEventListener('pointercancel', onCancel, true);
+      try {
+        if (this.element?.hasPointerCapture?.(state.pointerId)) {
+          this.element.releasePointerCapture(state.pointerId);
+        }
+      } catch {}
+    };
+    this.pointerDrag = state;
+  }
+
+  cleanupPointerDragState(state) {
+    if (!state) return;
+    if (this.pointerDrag === state) this.pointerDrag = null;
+    state.cleanup?.();
+    state.cleanup = null;
+    this.element?.classList?.remove('is-dragging');
+  }
+
+  cancelPointerDrag(emitEnd = true) {
+    const state = this.pointerDrag;
+    if (!state) return;
+    const wasStarted = state.started;
+    this.cleanupPointerDragState(state);
+    if (wasStarted && emitEnd) {
+      EventBus.emit('card:dragend', { id: this.data.id });
+    }
   }
 
   startLongPress(e) {
@@ -459,6 +534,7 @@ class BookmarkCard {
   open() {
     if (this.destroyed || this.interactionPaused) return Promise.resolve(false);
     this.cancelLongPress();
+    this.cancelPointerDrag(false);
     this.closeContextMenu();
     if (this.isFolder) {
       return CardNavigation.open(this, {

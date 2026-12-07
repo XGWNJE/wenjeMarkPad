@@ -289,7 +289,7 @@ class App {
 
     const keepsPanelOpen = (panel, event) => {
       if (!panel.classList.contains('visible')) return false;
-      if (panel.contains(event.target)) return true;
+      if (event.target && panel.contains(event.target)) return true;
       const rect = panel.getBoundingClientRect();
       return event.clientX >= rect.left - EXIT_MARGIN && event.clientX <= rect.right + EXIT_MARGIN
         && event.clientY >= rect.top - EXIT_MARGIN && event.clientY <= rect.bottom + EXIT_MARGIN;
@@ -314,11 +314,10 @@ class App {
         && Number(getComputedStyle(deleteZone).opacity) !== 0
         && insideDeleteZone(event.clientX, event.clientY, margin));
 
-    // ── 全局 dragover：检测是否进入边缘区域 ──
-    document.addEventListener('dragover', (e) => {
+    // ── 全局 dragover / Pointer 移动：检测是否进入边缘区域 ──
+    const handleGlobalMove = (e) => {
       if (!activeDragId) return;
-      // 内部卡片拖拽全程阻止浏览器默认投放，防止拖到窗口左右边缘触发浏览器拆屏/打开链接
-      e.preventDefault();
+      e.preventDefault?.();
       if (e.dataTransfer && !movePanel.contains(e.target) && !deleteZone.contains(e.target)) {
         e.dataTransfer.dropEffect = 'move';
       }
@@ -356,7 +355,8 @@ class App {
         if (activeDragId !== requestedId) return;
         this._showMovePanel(movePanel, folderTree, requestedId);
       }, EDGE_DELAY);
-    });
+    };
+    document.addEventListener('dragover', handleGlobalMove);
 
     // 冒泡兜底：防止落到非目标空白边缘时浏览器接管链接拆屏或跳转
     document.addEventListener('drop', (e) => {
@@ -483,6 +483,59 @@ class App {
       const id = e.dataTransfer.getData('text/plain');
       const targetEl = e.target.closest('.drag-folder-item');
       if (id && id === activeDragId && targetEl && acceptsDrop(movePanel, e)) {
+        const targetFolderId = targetEl.dataset.id;
+        if (targetFolderId && targetFolderId !== id) {
+          EventBus.emit('card:drop', { draggedId: id, targetId: targetFolderId, action: 'into' });
+        }
+      }
+      this._hideDragZones(movePanel, deleteZone);
+    });
+
+    // ── Pointer 拖拽同步驱动侧栏高亮、滚动与松手投放 ──
+    EventBus.on('card:dragmove', (e) => {
+      if (!activeDragId) return;
+      handleGlobalMove(e);
+
+      if (acceptsDrop(deleteZone, e)) {
+        deleteZone.classList.add('over');
+        lastDeletePointer = { x: e.clientX, y: e.clientY };
+      } else {
+        deleteZone.classList.remove('over');
+        lastDeletePointer = null;
+      }
+
+      if (acceptsDrop(movePanel, e)) {
+        const item = e.target?.closest?.('.drag-folder-item');
+        folderTree.querySelectorAll('.drag-folder-item').forEach(el => el.classList.remove('drag-target'));
+        if (item) item.classList.add('drag-target');
+        const rect = folderTree.getBoundingClientRect();
+        const ZONE = 60;
+        const MAX = 12;
+        const distTop = e.clientY - rect.top;
+        const distBottom = rect.bottom - e.clientY;
+        if (distTop < ZONE && distTop > 0) {
+          _startAutoScroll(-Math.round(MAX * (1 - distTop / ZONE)));
+        } else if (distBottom < ZONE && distBottom > 0) {
+          _startAutoScroll(Math.round(MAX * (1 - distBottom / ZONE)));
+        } else {
+          _stopAutoScroll();
+        }
+      } else {
+        folderTree.querySelectorAll('.drag-folder-item').forEach(el => el.classList.remove('drag-target'));
+        _stopAutoScroll();
+      }
+    });
+
+    EventBus.on('card:dragdrop', (e) => {
+      if (!activeDragId) return;
+      _stopAutoScroll();
+      const id = e.id || activeDragId;
+      if (id === activeDragId && acceptsDeleteDrop(e, 8)) {
+        requestDragDelete(id);
+        return;
+      }
+      const targetEl = e.target?.closest?.('.drag-folder-item');
+      if (id === activeDragId && targetEl && acceptsDrop(movePanel, e)) {
         const targetFolderId = targetEl.dataset.id;
         if (targetFolderId && targetFolderId !== id) {
           EventBus.emit('card:drop', { draggedId: id, targetId: targetFolderId, action: 'into' });

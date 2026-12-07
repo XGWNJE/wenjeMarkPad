@@ -39,6 +39,12 @@
   will-change: transform;
 }
 
+body.is-card-dragging,
+body.is-card-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
 .bookmark-grid.drag-active .bookmark-card.is-dragging,
 .bookmark-grid .bookmark-card.drag-saving-source,
 .bookmark-grid .bookmark-card.drag-returning-source {
@@ -108,25 +114,14 @@
 .grid-drop-placeholder {
   position: fixed;
   box-sizing: border-box;
-  border: 1px solid color-mix(in srgb, var(--color-border-strong) 62%, transparent);
+  border: 1.5px dashed var(--text-secondary);
   border-radius: var(--card-radius);
   corner-shape: var(--card-corner-shape);
-  background: color-mix(in srgb, var(--color-bg-soft) 72%, transparent);
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.045);
+  background: color-mix(in srgb, var(--color-surface) 38%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-border) 45%, transparent);
   pointer-events: none;
   z-index: 240;
-  animation: placeholderIn 200ms var(--ease-drag-spring);
-}
-
-.grid-drop-placeholder[data-slot-state="origin"] {
-  background: color-mix(in srgb, var(--color-bg-soft) 52%, transparent);
-  border-color: color-mix(in srgb, var(--color-border) 70%, transparent);
-}
-
-.grid-drop-placeholder[data-slot-state="target"] {
-  background: color-mix(in srgb, var(--color-surface) 44%, var(--color-bg-soft));
-  border-color: color-mix(in srgb, var(--color-border-strong) 85%, transparent);
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.06);
+  animation: placeholderIn 200ms var(--ease-spring);
 }
 
 @keyframes placeholderIn {

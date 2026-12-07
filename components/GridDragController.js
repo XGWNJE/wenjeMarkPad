@@ -1,5 +1,6 @@
 import EventBus from '../core/EventBus.js';
 import { getCentralHoldOrder, getExternalPreviewOrder, getPreviewOrder, hitTestSlots } from '../core/DragOrder.js';
+import { DEFAULT_SPRING, stepSpring2D } from '../core/SpringPhysics.js';
 import DragFloatingCard from './DragFloatingCard.js';
 
 function getSurfaceBox(cardElement, cardRect) {
@@ -34,7 +35,7 @@ function isPointInRect(rect, x, y) {
   return Boolean(rect) && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
 }
 
-/** 单次原生拖拽：固定插槽命中、真实悬浮卡片、空位补充状态机与可中断让位动画。 */
+/** 单次拖拽：Pointer Events 驱动、真实悬浮卡片、物理弹簧补位与 Remotion 占位框。 */
 export default class GridDragController {
   constructor(owner) {
     this.owner = owner;
@@ -43,8 +44,15 @@ export default class GridDragController {
     this.saving = false;
     this.ghost = null;
     this.returningCard = null;
+    this.springRaf = null;
+    this.springLastTime = 0;
+
     EventBus.on('card:dragstart', (payload) => this.begin(payload.id, payload));
+    EventBus.on('card:dragmove', (payload) => this.handlePointerMove(payload));
+    EventBus.on('card:dragdrop', (payload) => this.handleDrop(payload));
     EventBus.on('card:dragend', () => this.cancel());
+
+    // 保留原生 drag 事件适配层，兼容测试沙箱与外部文件拖入边界。
     document.addEventListener('dragover', event => this.onDragOver(event), true);
     document.addEventListener('drop', event => this.onDrop(event), true);
     document.addEventListener('dragend', () => this.cancel(), true);
@@ -79,7 +87,16 @@ export default class GridDragController {
     return positions;
   }
 
+  stopSpringLoop() {
+    if (this.springRaf !== null && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(this.springRaf);
+    }
+    this.springRaf = null;
+    this.springLastTime = 0;
+  }
+
   clearMotion() {
+    this.stopSpringLoop();
     this.animations.forEach(animation => animation.cancel());
     this.animations.clear();
     this.owner.cards.forEach(card => {
@@ -132,9 +149,7 @@ export default class GridDragController {
       clientX: meta.clientX,
       clientY: meta.clientY,
       reducedMotion: this.duration() === 0,
-      doc: typeof document !== 'undefined' ? document : null,
-      raf: typeof requestAnimationFrame === 'function' ? requestAnimationFrame : null,
-      cancelRaf: typeof cancelAnimationFrame === 'function' ? cancelAnimationFrame : null
+      doc: typeof document !== 'undefined' ? document : null
     });
   }
 
@@ -142,6 +157,12 @@ export default class GridDragController {
     const ghost = this.ghost;
     this.ghost = null;
     return ghost;
+  }
+
+  setBodyDragging(active) {
+    if (typeof document !== 'undefined' && document.body?.classList) {
+      document.body.classList.toggle('is-card-dragging', Boolean(active));
+    }
   }
 
   begin(id, meta = {}) {
@@ -168,18 +189,19 @@ export default class GridDragController {
       id,
       isFolder: Boolean(this.owner.cards.get(id)?.isFolder),
       external: false,
+      pointerDriven: Boolean(meta.pointerDriven),
       slots,
       ids: slots.map(slot => slot.id),
       gridLeft: rect.left,
       gridTop: rect.top,
       candidate: null,
       zoneState: 'pickup',
-      lastOffsets: new Map(),
+      springs: new Map(),
       sideDropped: false
     };
     this.owner.cards.forEach(card => card.setInteractionPaused(true));
     this.grid.classList.add('drag-active');
-    this.preview();
+    this.setBodyDragging(true);
   }
 
   /** 接管从悬浮文件夹拖出的外部卡片拖拽会话。 */
@@ -210,22 +232,25 @@ export default class GridDragController {
       id,
       isFolder: Boolean(isFolder),
       external: true,
+      pointerDriven: Boolean(meta.pointerDriven ?? true),
       slots,
       ids: slots.map(slot => slot.id),
       gridLeft: rect.left,
       gridTop: rect.top,
       candidate: null,
       zoneState: 'outside',
-      lastOffsets: new Map(),
+      springs: new Map(),
       sideDropped: false
     };
     this.owner.cards.forEach(card => card.setInteractionPaused(true));
     this.grid.classList.add('drag-active');
+    this.setBodyDragging(true);
   }
 
   getSideZone(event) {
-    if (event.target.closest?.('#drag-delete-zone')) return 'delete';
-    if (event.target.closest?.('#drag-move-panel')) return 'move';
+    const target = event?.target;
+    if (target?.closest?.('#drag-delete-zone')) return 'delete';
+    if (target?.closest?.('#drag-move-panel')) return 'move';
     return null;
   }
 
@@ -255,7 +280,7 @@ export default class GridDragController {
     const rect = this.grid.getBoundingClientRect();
     if (this.isSideTarget(event) || event.clientX < rect.left - 24 || event.clientX > rect.right + 24 ||
         event.clientY < rect.top - 24 || event.clientY > rect.bottom + 24) return null;
-    if (event.target.closest?.('.grid-create-card')) {
+    if (event.target?.closest?.('.grid-create-card')) {
       const lastId = this.session.ids[this.session.ids.length - 1];
       return lastId === this.session.id ? null : { targetId: lastId, action: 'after', central: false };
     }
@@ -289,16 +314,22 @@ export default class GridDragController {
     else this.ghost.setMode('normal');
   }
 
-  onDragOver(event) {
+  handlePointerMove(event) {
     if (!this.session) return;
     this.ghost?.moveTo(event.clientX, event.clientY);
     const candidate = this.candidateAt(event);
-    if (candidate || this.grid.contains(event.target) || (this.session.external && !this.isSideTarget(event))) {
-      event.preventDefault();
-      event.dataTransfer.dropEffect = 'move';
-    }
     this.lastPointer = { clientX: event.clientX, clientY: event.clientY, target: event.target };
     this.syncSessionState(this.lastPointer, candidate);
+    return candidate;
+  }
+
+  onDragOver(event) {
+    if (!this.session) return;
+    const candidate = this.handlePointerMove(event);
+    if (candidate || this.grid.contains(event.target) || (this.session.external && !this.isSideTarget(event))) {
+      event.preventDefault?.();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+    }
   }
 
   syncSessionState(pointer, candidate = this.candidateAt(pointer)) {
@@ -355,9 +386,50 @@ export default class GridDragController {
     });
   }
 
+  ensureSpringLoop() {
+    if (this.springRaf !== null || typeof requestAnimationFrame !== 'function') return;
+    this.springLastTime = 0;
+    const tick = (now) => {
+      this.springRaf = null;
+      const session = this.session;
+      if (!session) return;
+
+      const timestamp = Number.isFinite(now) ? now : Date.now();
+      const dt = this.springLastTime ? Math.max(0.004, Math.min(0.05, (timestamp - this.springLastTime) / 1000)) : 0.016;
+      this.springLastTime = timestamp;
+
+      let anyActive = false;
+      const stepFn = typeof stepSpring2D === 'function' ? stepSpring2D : null;
+      const springConfig = typeof DEFAULT_SPRING === 'object' ? DEFAULT_SPRING : { damping: 18, stiffness: 170, mass: 0.9 };
+
+      session.springs.forEach((springState, cardId) => {
+        const card = this.owner.cards.get(cardId);
+        if (!card) return;
+        const next = stepFn
+          ? stepFn(springState, springState.targetX, springState.targetY, dt, springConfig)
+          : { x: springState.targetX, y: springState.targetY, vx: 0, vy: 0, settled: true };
+        springState.x = next.x;
+        springState.y = next.y;
+        springState.vx = next.vx;
+        springState.vy = next.vy;
+        card.element.style.transition = 'none';
+        card.element.style.transform = `translate3d(${next.x.toFixed(2)}px, ${next.y.toFixed(2)}px, 0)`;
+        if (!next.settled) anyActive = true;
+      });
+
+      if (anyActive) {
+        this.springRaf = requestAnimationFrame(tick);
+      } else {
+        this.springLastTime = 0;
+      }
+    };
+    this.springRaf = requestAnimationFrame(tick);
+  }
+
   preview() {
     if (!this.session) return;
-    const { ids, id, candidate, zoneState } = this.session;
+    const { ids, id, candidate } = this.session;
+    if (!candidate && !this.session.previewed) return;
     this.session.previewed = true;
     const isDwellReady = candidate?.action === 'into' || candidate?.action === 'createFolder';
     const isCentral = Boolean(candidate?.central || isDwellReady);
@@ -386,30 +458,42 @@ export default class GridDragController {
     };
 
     const duration = this.duration();
-    const holeIndex = previewIds.indexOf(id);
+    let needsSpring = false;
     previewIds.forEach((cardId, index) => {
-      // 原生拖拽源在松手前保持原 DOM 位置，防止浏览器取消拖拽。
+      // 拖拽源保留原 DOM 位置
       if (cardId === id) return;
       const card = this.owner.cards.get(cardId);
       if (!card) return;
       const from = original.get(cardId);
       const to = (slots[index] || overflowSlot()).rect;
-      const dx = to.left - from.left;
-      const dy = to.top - from.top;
-      const prev = this.session.lastOffsets.get(cardId);
-      const changed = !prev || prev.dx !== dx || prev.dy !== dy;
-      this.session.lastOffsets.set(cardId, { dx, dy });
+      const targetX = to.left - from.left;
+      const targetY = to.top - from.top;
 
       if (!duration) {
         card.element.style.transition = 'none';
-      } else if (changed) {
-        const dist = holeIndex >= 0 ? Math.abs(index - holeIndex) : 0;
-        const delay = Math.min(dist * 14, 56);
-        card.element.style.transition =
-          `transform var(--drag-shift-duration, var(--card-motion-duration)) var(--ease-drag-spring, var(--card-motion-ease)) ${delay}ms`;
+        card.element.style.transform = `translate(${targetX}px, ${targetY}px)`;
+        return;
       }
-      card.element.style.transform = `translate(${dx}px, ${dy}px)`;
+
+      let springState = this.session.springs.get(cardId);
+      if (!springState) {
+        springState = { x: 0, y: 0, vx: 0, vy: 0, targetX, targetY };
+        this.session.springs.set(cardId, springState);
+      } else {
+        springState.targetX = targetX;
+        springState.targetY = targetY;
+      }
+      if (Math.abs(springState.targetX - springState.x) >= 0.15 ||
+          Math.abs(springState.targetY - springState.y) >= 0.15 ||
+          Math.abs(springState.vx) >= 0.5 ||
+          Math.abs(springState.vy) >= 0.5) {
+        needsSpring = true;
+      }
     });
+
+    if (duration && needsSpring) {
+      this.ensureSpringLoop();
+    }
 
     if (isDwellReady) {
       this.removePlaceholder();
@@ -424,18 +508,14 @@ export default class GridDragController {
       return;
     }
 
-    let placeholderRect = null;
-    let slotState = null;
-    if (candidate && !isCentral) {
-      const targetSlot = slots[previewIds.indexOf(id)] || overflowSlot();
-      placeholderRect = getSlotSurfaceRect(targetSlot);
-      slotState = 'target';
-    } else if (zoneState === 'pickup' && !this.session.external) {
-      const originSlot = slots.find(slot => slot.id === id);
-      placeholderRect = getSlotSurfaceRect(originSlot);
-      slotState = 'origin';
+    // 仅在排序目标状态显示 Remotion 虚线圆角占位框；pickup/侧栏/网格外不显示多余框。
+    if (!candidate || isCentral) {
+      this.removePlaceholder();
+      return;
     }
 
+    const targetSlot = slots[previewIds.indexOf(id)] || overflowSlot();
+    const placeholderRect = getSlotSurfaceRect(targetSlot);
     if (!placeholderRect) {
       this.removePlaceholder();
       return;
@@ -447,7 +527,6 @@ export default class GridDragController {
       this.placeholder.className = 'grid-drop-placeholder';
       this.placeholder.setAttribute('aria-hidden', 'true');
     }
-    if (this.placeholder.dataset) this.placeholder.dataset.slotState = slotState;
     const prevRect = !isNew && this.placeholder.isConnected
       ? {
         left: parseFloat(this.placeholder.style.left),
@@ -467,9 +546,9 @@ export default class GridDragController {
       const dy = prevRect.top - placeholderRect.top;
       this.placeholderAnim?.cancel?.();
       this.placeholderAnim = this.placeholder.animate([
-        { transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.96)` },
+        { transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.94)` },
         { transform: 'translate3d(0, 0, 0) scale(1)' }
-      ], { duration: 220, easing: 'cubic-bezier(0.22, 1.12, 0.36, 1)' });
+      ], { duration: 200, easing: 'cubic-bezier(0.22, 1.12, 0.36, 1)' });
       this.placeholderAnim?.finished?.catch?.(() => {});
     }
   }
@@ -498,16 +577,12 @@ export default class GridDragController {
     this.owner.cards.forEach(card => card.element.classList.remove('drop-pending', 'drop-into'));
   }
 
-  async onDrop(event) {
+  async handleDrop(event) {
     if (!this.session) return;
     if (this.isSideTarget(event)) {
-      // 原生事件在捕获与目标监听器之间也会执行微任务；留到下一任务
-      // 清理，确保侧栏先读取拖拽来源并派发动作，且不影响后续会话。
       const session = this.session;
       session.sideDropped = true;
-      setTimeout(() => {
-        if (this.session === session) this.cancel(true);
-      }, 0);
+      if (this.session === session) this.cancel(true);
       return;
     }
     const isExternal = Boolean(this.session.external);
@@ -521,9 +596,9 @@ export default class GridDragController {
       this.cancel();
       return;
     }
-    event.preventDefault();
+    event.preventDefault?.();
     const draggedId = this.session.id;
-    if (event.dataTransfer.getData('text/plain') !== draggedId) {
+    if (event.dataTransfer && event.dataTransfer.getData('text/plain') !== draggedId) {
       this.cancel();
       return;
     }
@@ -545,6 +620,7 @@ export default class GridDragController {
     const ghost = this.detachGhost();
     const duration = this.duration();
     let ghostSettling = false;
+
     if (isAbsorbDrop) {
       const targetBox = targetEl?.getBoundingClientRect?.();
       if (ghost && targetBox) {
@@ -595,11 +671,25 @@ export default class GridDragController {
     }
   }
 
+  async onDrop(event) {
+    if (!this.session) return;
+    if (this.isSideTarget(event)) {
+      const session = this.session;
+      session.sideDropped = true;
+      setTimeout(() => {
+        if (this.session === session) this.cancel(true);
+      }, 0);
+      return;
+    }
+    return this.handleDrop(event);
+  }
+
   finish(keepPreview = false, { immediate = false } = {}) {
     if (!this.session) return;
     const session = this.session;
     this.session = null;
     this.lastPointer = null;
+    this.stopSpringLoop();
     clearTimeout(this.dwellTimer);
     cancelAnimationFrame(this.previewFrame);
     this.previewFrame = null;
@@ -607,6 +697,7 @@ export default class GridDragController {
     this.label?.remove();
     this.clearFolderState();
     this.grid.classList.remove('drag-active');
+    this.setBodyDragging(false);
     this.owner.cards.forEach(card => card.element.classList.remove('is-dragging'));
 
     const ghost = this.detachGhost();
@@ -653,6 +744,7 @@ export default class GridDragController {
     if (!this.session) {
       this.ghost?.destroy?.();
       this.ghost = null;
+      this.setBodyDragging(false);
       return;
     }
     this.finish(false, { immediate });

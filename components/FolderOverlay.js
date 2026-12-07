@@ -230,7 +230,7 @@ export default class FolderOverlay {
       this.dragOutState = { id, isFolder: Boolean(isFolder), timer: null, handedOff: false };
     });
 
-    document.addEventListener('dragover', (event) => {
+    const handleDragMove = (event) => {
       const state = this.dragOutState;
       if (!state || state.handedOff || !this.isOpen) return;
 
@@ -238,7 +238,7 @@ export default class FolderOverlay {
       const insidePanel = panelRect &&
         event.clientX >= panelRect.left && event.clientX <= panelRect.right &&
         event.clientY >= panelRect.top && event.clientY <= panelRect.bottom;
-      const inSideZone = Boolean(event.target.closest?.('#drag-move-panel, #drag-delete-zone'));
+      const inSideZone = Boolean(event.target?.closest?.('#drag-move-panel, #drag-delete-zone'));
       const w = window.innerWidth || 1280;
       const inEdgeTrigger = event.clientX <= w * 0.18 || event.clientX >= w * 0.82;
 
@@ -258,10 +258,13 @@ export default class FolderOverlay {
           this.dragController.finish(true);
           this.overlay.classList.add('drag-out-hidden');
           document.body.classList.remove('folder-overlay-open');
-          this.rootGrid?.dragController?.beginExternal?.(state.id, state.isFolder, { ghost });
+          this.rootGrid?.dragController?.beginExternal?.(state.id, state.isFolder, { ghost, pointerDriven: true });
         }, 250);
       }
-    }, true);
+    };
+
+    EventBus.on('card:dragmove', handleDragMove);
+    document.addEventListener('dragover', handleDragMove, true);
 
     EventBus.on('drag:externalDropped', () => {
       clearDragOutTimer();
