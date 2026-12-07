@@ -51,7 +51,7 @@ body.is-card-dragging * {
   opacity: 0;
 }
 
-.drag-floating-card {
+.bookmark-card.drag-floating-card {
   position: fixed;
   left: 0;
   top: 0;
@@ -62,32 +62,32 @@ body.is-card-dragging * {
   transform-origin: center center;
 }
 
-.drag-floating-card:hover {
+.bookmark-card.drag-floating-card:hover {
   background: transparent;
 }
 
-.drag-floating-card .card-surface {
+.bookmark-card.drag-floating-card .card-surface {
   box-shadow: var(--shadow-drag-lift), inset 0 0 0 1px color-mix(in srgb, var(--color-border-strong) 45%, transparent);
   transition:
     box-shadow 200ms var(--ease-lumen),
     filter 180ms var(--ease-lumen);
 }
 
-.drag-floating-card[data-drag-mode="absorb"] .card-surface {
+.bookmark-card.drag-floating-card[data-drag-mode="absorb"] .card-surface {
   box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.22), 0 0 0 2px color-mix(in srgb, var(--color-action) 65%, transparent);
 }
 
-.drag-floating-card[data-drag-mode="delete"] .card-surface {
+.bookmark-card.drag-floating-card[data-drag-mode="delete"] .card-surface {
   box-shadow: 0 12px 28px -6px color-mix(in srgb, var(--color-danger) 36%, transparent), 0 0 0 2px color-mix(in srgb, var(--color-danger) 75%, transparent);
   filter: saturate(0.92);
 }
 
-.drag-floating-card .card-title {
+.bookmark-card.drag-floating-card .card-title {
   transition: opacity 160ms var(--ease-lumen);
 }
 
-.drag-floating-card[data-drag-mode="absorb"] .card-title,
-.drag-floating-card[data-drag-mode="delete"] .card-title {
+.bookmark-card.drag-floating-card[data-drag-mode="absorb"] .card-title,
+.bookmark-card.drag-floating-card[data-drag-mode="delete"] .card-title {
   opacity: 0.45;
 }
 

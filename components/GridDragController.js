@@ -166,8 +166,9 @@ export default class GridDragController {
   }
 
   begin(id, meta = {}) {
+    if (!this.owner.cards.has(id)) return;
     this.cancel(true);
-    if (this.saving || this.owner.isLoading || !this.owner.cards.has(id)) {
+    if (this.saving || this.owner.isLoading) {
       this.owner.cards.get(id)?.element.classList.remove('is-dragging');
       return;
     }
@@ -744,7 +745,6 @@ export default class GridDragController {
     if (!this.session) {
       this.ghost?.destroy?.();
       this.ghost = null;
-      this.setBodyDragging(false);
       return;
     }
     this.finish(false, { immediate });

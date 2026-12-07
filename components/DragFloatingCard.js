@@ -36,6 +36,7 @@ function cloneFloatingCard(sourceElement, originRect, doc) {
   }
 
   Object.assign(wrapper.style, {
+    position: 'fixed',
     left: '0px',
     top: '0px',
     width: `${originRect.width}px`,

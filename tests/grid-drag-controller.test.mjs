@@ -593,3 +593,27 @@ test('detachGhost hands off live floating card to external grid session', async 
   await h.advance(180);
   h.assertIdle();
 });
+
+test('floating card keeps fixed positioning and idle sibling controllers do not clear body drag state', async () => {
+  const h = await setup();
+  const gridCss = await readFile(new URL('../css/modules/grid.css', import.meta.url), 'utf8');
+  assert.match(gridCss, /\.bookmark-card\.drag-floating-card\s*\{[^}]*position:\s*fixed;/s);
+
+  const otherGrid = new DragElement(h.clock);
+  const otherController = new h.controller.constructor({
+    grid: otherGrid,
+    cards: new Map(),
+    isLoading: false,
+    moveCard: async () => true
+  });
+
+  h.begin('A', { pointerDriven: true });
+  assert.equal(h.controller.ghost.element.style.position, 'fixed');
+  assert.equal(h.document.body.classList.contains('is-card-dragging'), true);
+  assert.equal(Boolean(otherController.session), false);
+
+  h.controller.cancel(true);
+  await h.advance(180);
+  assert.equal(h.document.body.classList.contains('is-card-dragging'), false);
+  h.assertIdle();
+});
