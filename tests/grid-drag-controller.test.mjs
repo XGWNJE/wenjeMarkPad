@@ -3,7 +3,8 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
 
-import { getPreviewOrder, hitTestSlots } from '../core/DragOrder.js';
+import { getCentralHoldOrder, getExternalPreviewOrder, getPreviewOrder, hitTestSlots } from '../core/DragOrder.js';
+import DragFloatingCard from '../components/DragFloatingCard.js';
 import { Element, deferred } from './helpers/grid-harness.mjs';
 
 class FakeClock {
@@ -59,6 +60,33 @@ class DragElement extends Element {
   fire(name, event = {}) {
     return Promise.all([...this.listeners.get(name) || []].map(listener => listener({ target: this, ...event })));
   }
+  cloneNode(deep = false) {
+    const copy = new DragElement(this.clock);
+    copy.className = this.className;
+    copy.rect = this.rect ? { ...this.rect } : undefined;
+    if (deep) {
+      for (const child of this.children) {
+        copy.appendChild(typeof child.cloneNode === 'function' ? child.cloneNode(true) : new DragElement(this.clock));
+      }
+    }
+    return copy;
+  }
+  replaceChildren(...nodes) {
+    this.children = [];
+    for (const node of nodes) this.appendChild(node);
+  }
+  removeAttribute(name) {
+    if (name === 'id') this.id = '';
+  }
+  querySelector(selector) {
+    const match = selector.startsWith('.') ? el => el.classList.contains(selector.slice(1)) : el => `#${el.id}` === selector;
+    for (const child of this.children) {
+      if (match(child)) return child;
+      const nested = child.querySelector?.(selector);
+      if (nested) return nested;
+    }
+    return null;
+  }
 }
 
 async function setup({ reducedMotion = false, move = async () => true } = {}) {
@@ -106,8 +134,9 @@ async function setup({ reducedMotion = false, move = async () => true } = {}) {
     moveCard: payload => { moves.push(structuredClone(payload)); return move(payload); }
   };
   const source = await readFile(new URL('../components/GridDragController.js', import.meta.url), 'utf8');
-  const context = vm.createContext({
-    EventBus, document, window, getPreviewOrder, hitTestSlots, queueMicrotask,
+    const context = vm.createContext({
+    EventBus, document, window, getPreviewOrder, getExternalPreviewOrder, getCentralHoldOrder, hitTestSlots, DragFloatingCard, queueMicrotask,
+    performance: { now: () => clock.now },
     getComputedStyle: () => ({ getPropertyValue: key => ({
       '--card-motion-duration': '180ms', '--card-motion-ease': 'cubic-bezier(0.2, 0, 0, 1)'
     }[key] || '') }),
@@ -130,9 +159,10 @@ async function setup({ reducedMotion = false, move = async () => true } = {}) {
       dataTransfer: { dropEffect: '', getData: () => controller.session?.id || 'A' }, ...extra
     };
   };
-  const begin = (id = 'A') => {
-    cards.get(id)?.element.classList.add('is-dragging');
-    EventBus.emit('card:dragstart', { id });
+  const begin = (id = 'A', extra = {}) => {
+    const el = cards.get(id)?.element;
+    el?.classList.add('is-dragging');
+    EventBus.emit('card:dragstart', { id, sourceElement: el, clientX: (el?.rect?.left || 0) + 60, clientY: 60, ...extra });
   };
   const overlays = selector => body.querySelectorAll(selector);
   const assertCleared = () => {
@@ -146,6 +176,7 @@ async function setup({ reducedMotion = false, move = async () => true } = {}) {
   };
   const assertIdle = () => {
     assertCleared();
+    assert.equal(overlays('.drag-floating-card').length, 0);
     assert.equal(controller.animations.size, 0);
     assert.equal(controller.saving, false);
     for (const card of cards.values()) {
@@ -458,5 +489,94 @@ test('reduced motion keeps the same preview and drop behavior with no animation 
   await h.flush();
   assert.equal(h.moves.length, 1);
   assert.equal([...h.cards.values()].flatMap(card => card.element.animationCalls).length, 0);
+  h.assertIdle();
+});
+
+test('pickup creates a floating card and shows an origin slot placeholder immediately', async () => {
+  const h = await setup();
+  h.begin('A');
+  assert.equal(h.overlays('.drag-floating-card').length, 1);
+  assert.equal(h.controller.session.zoneState, 'pickup');
+  assert.equal(h.overlays('.grid-drop-placeholder').length, 1);
+  assert.equal(h.overlays('.grid-drop-placeholder')[0].dataset.slotState, 'origin');
+  assert.equal(h.overlays('.grid-drop-placeholder')[0].style.left, '0px');
+  h.controller.cancel();
+  await h.advance(250);
+  h.assertIdle();
+});
+
+test('crossing central zones keeps already-shifted neighbors steady without snap-back', async () => {
+  const h = await setup();
+  h.begin('A');
+  await h.document.fire('dragover', h.event('F'));
+  await h.advance(16);
+  assert.equal(h.controller.session.zoneState, 'central-pending');
+  assert.equal(h.controller.ghost.mode, 'pending');
+  assert.equal(h.cards.get('B').element.style.transform, 'translate(-140px, 0px)', 'B should stay shifted left without snapping back');
+  assert.equal(h.cards.get('F').element.style.transform, 'translate(0px, 0px)', 'target folder F must stay locked in its original slot');
+  assert.equal(h.overlays('.grid-drop-placeholder').length, 0);
+  await h.advance(180);
+  assert.equal(h.controller.session.zoneState, 'central-ready');
+  assert.equal(h.controller.ghost.mode, 'absorb');
+  h.controller.cancel();
+  await h.advance(250);
+  h.assertIdle();
+});
+
+test('returning over the source slot restores neighbor positions and origin placeholder', async () => {
+  const h = await setup();
+  h.begin('A');
+  await h.document.fire('dragover', h.event('C', 0.9));
+  await h.advance(16);
+  assert.equal(h.overlays('.grid-drop-placeholder')[0].dataset.slotState, 'target');
+  await h.document.fire('dragover', h.event('A', 0.5));
+  await h.advance(16);
+  assert.equal(h.controller.session.zoneState, 'pickup');
+  assert.equal(h.cards.get('B').element.style.transform, 'translate(0px, 0px)');
+  assert.equal(h.overlays('.grid-drop-placeholder')[0].dataset.slotState, 'origin');
+  h.controller.cancel();
+  await h.advance(250);
+  h.assertIdle();
+});
+
+test('hovering side zones resets neighbor shifts, hides placeholder, and switches floating card mode', async () => {
+  const h = await setup();
+  const deleteZone = new DragElement(h.clock);
+  deleteZone.id = 'drag-delete-zone';
+  const movePanel = new DragElement(h.clock);
+  movePanel.id = 'drag-move-panel';
+  h.document.body.appendChild(deleteZone);
+  h.document.body.appendChild(movePanel);
+
+  h.begin('A');
+  await h.document.fire('dragover', h.event('C', 0.9));
+  await h.advance(16);
+  await h.document.fire('dragover', h.event('C', 0.9, { target: deleteZone }));
+  await h.advance(16);
+  assert.equal(h.controller.session.zoneState, 'side-delete');
+  assert.equal(h.controller.ghost.mode, 'delete');
+  assert.equal(h.overlays('.grid-drop-placeholder').length, 0);
+  assert.equal(h.cards.get('B').element.style.transform, 'translate(0px, 0px)');
+
+  await h.document.fire('dragover', h.event('A', 0.1, { target: movePanel }));
+  await h.advance(16);
+  assert.equal(h.controller.session.zoneState, 'side-move');
+  assert.equal(h.controller.ghost.mode, 'move');
+  h.controller.cancel(true);
+  await h.advance(180);
+  h.assertIdle();
+});
+
+test('detachGhost hands off live floating card to external grid session', async () => {
+  const h = await setup();
+  h.begin('A');
+  const ghost = h.controller.detachGhost();
+  assert.ok(ghost);
+  h.controller.finish(true);
+  h.controller.beginExternal('A', false, { ghost });
+  assert.equal(h.controller.ghost, ghost);
+  assert.equal(h.controller.session.external, true);
+  h.controller.cancel(true);
+  await h.advance(180);
   h.assertIdle();
 });

@@ -254,10 +254,11 @@ export default class FolderOverlay {
           state.timer = null;
           state.handedOff = true;
           this.panel?.classList.remove('drag-leaving');
+          const ghost = this.dragController.detachGhost?.();
           this.dragController.finish(true);
           this.overlay.classList.add('drag-out-hidden');
           document.body.classList.remove('folder-overlay-open');
-          this.rootGrid?.dragController?.beginExternal?.(state.id, state.isFolder);
+          this.rootGrid?.dragController?.beginExternal?.(state.id, state.isFolder, { ghost });
         }, 250);
       }
     }, true);

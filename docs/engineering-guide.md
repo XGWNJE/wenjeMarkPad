@@ -17,7 +17,7 @@
 | `core/IconLibrary.js` | 应用 UI 的线性 SVG 图标，包括默认文件夹图标 |
 | `core/icons/` / `background.js` | 书签图标解析、上传处理、安全清理及网站声明抓取 |
 | `components/BookmarkGrid.js` / `FolderOverlay.js` / `BookmarkCard.js` | 主桌面网格、居中悬浮文件夹展开层、选择、排序及单卡片交互 |
-| `components/GridDragController.js` / `core/DragOrder.js` | 原生拖拽会话、固定插槽命中、让位动画及 Chrome 插入索引 |
+| `components/GridDragController.js` / `components/DragFloatingCard.js` / `core/DragOrder.js` | 原生拖拽会话、真实悬浮卡片、空位补充状态机、固定插槽命中及 Chrome 插入索引 |
 | `core/DropTargetGeometry.js` | 拖拽侧栏当前可见矩形与圆角命中 |
 | `core/MenuInteraction.js` | 临时菜单登记、关闭与键盘焦点；`ActionMenu.js` 提供共用动作菜单 |
 | `components/Toolbar.js` | 底部居中毛玻璃 Dock 栏、整理操作条与按内容折叠的操作 |
@@ -93,8 +93,8 @@
 - GSAP 仅为开发依赖。升级后在仓库根目录执行 `npm ci` 和 `npm run vendor:gsap` 生成两个 vendor 文件，禁止手改生成物。
 - `CardEffects.attach()` 以根卡片为键管理句柄，仅在 `.card-surface` 上执行轻微倾斜、磁吸和缩放。触摸、宽度 ≤768px 及系统减少动效时停用；`BookmarkCard.destroy()` 通过 `detach()` 释放句柄、事件、观察器和计时器。
 - `CardNavigation` 打开网页不播放卡片或页面转场，也不等待视觉计时器。后台新标签页立即提交且保留 `active:false`，当前页取得来源标签 ID 后立即更新该标签；API 等待期间防止重复打开，失败、销毁和页面恢复会清理忙状态。文件夹打开反馈使用 `.card-surface`，不修改根卡片位移；内容入场仅在新数据提交且目录改变时播放，失焦、隐藏和减少动效会跳过视觉等待。
-- `GridDragController` 独占根卡片位移，拖动与落位期间暂停悬停。拖动使用开始时的固定插槽，只在目标变化时按帧更新邻卡让位和一个占位框，松手才写入 Chrome；原生拖拽源在松手前保留原 DOM 位置。落位先批量读取位置，再执行可取消的动画；系统减少动效时直接落位。
-- 文件夹左右边缘与普通卡片采用相同插入规则，中央停留 180ms 后显示「移入文件夹」；普通书签中央（24%–76%）停留 180ms 后显示「松手创建文件夹」，松手在目标位置创建「新建文件夹」并移入两项（拖动文件夹时不触发合并）。取消、松手、失焦和页面隐藏统一结束会话并清理侧栏、占位与临时高亮。
+- `GridDragController` 独占根卡片位移，拖动与落位期间暂停悬停。拖动开始时抑制系统原生残影并由 `DragFloatingCard` 渲染真实悬浮卡片（阻尼跟随、速度微倾与上下文缩放）；使用开始时的固定插槽与六态空位补充状态机（`pickup` / `reorder` / `central-pending` / `central-ready` / `side-*` / `outside`），仅在目标或区域状态变化时按帧更新邻卡微交错弹簧让位与平滑滑动的连续圆角空位凹槽，松手才写入 Chrome 并播放悬浮卡片弹簧落位或吸入动效；原生拖拽源在松手前保留原 DOM 位置。落位先批量读取位置，再执行可取消的动画；系统减少动效时直接落位。
+- 文件夹左右边缘与普通卡片采用相同插入规则，中央停留 180ms 后显示「移入文件夹」；普通书签中央（24%–76%）停留 180ms 后显示「松手创建文件夹」，松手在目标位置创建「新建文件夹」并移入两项（拖动文件夹时不触发合并）。经过目标中心区时锁定目标原位且保留已让位邻卡不回弹；取消、松手、失焦和页面隐藏统一结束会话并清理侧栏、占位、浮卡与临时高亮。
 - 移动与删除侧栏沿窗口边缘居中悬浮，与底栏和窗口保持留白；目录随内容收缩，超高时内部滚动。面板显示的留存缓冲仅用于保持展开，实际松手必须命中当前可见矩形与圆角；删除侧栏进入确认弹窗后才删除。
 - 设置为居中模态弹窗，隐藏时使用 `inert` 与 `aria-hidden`，同步入口的 `aria-expanded`；分类页签通过 `hidden` 隔离非当前内容。主题与打开方式同步按钮 `aria-pressed`。卡片操作菜单使用单一可 Tab 聚焦项，方向键、Home 与 End 在菜单内导航，Escape 返回源卡焦点，Tab 关闭菜单并继续页面导航。
 - `MenuInteraction` 统一登记当前临时菜单并释放外部监听。设置和卡片菜单互斥，弹窗、导航、拖拽、外部滚动及页面失焦会关闭菜单；内部滚动不会关闭，外部操作保留原生点击和焦点。模态弹窗优先接管键盘，使用 `role="dialog"` 与 `aria-modal` 表明状态。

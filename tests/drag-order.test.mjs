@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { getMoveDestination, getPreviewOrder, hitTestSlots } from '../core/DragOrder.js';
+import { getCentralHoldOrder, getMoveDestination, getPreviewOrder, hitTestSlots } from '../core/DragOrder.js';
 
 const node = (id, index, parentId = 'root') => ({ id, index, parentId });
 
@@ -103,4 +103,13 @@ test('bookmark central zone triggers merge only when both source and target are 
   assert.deepEqual(hitTestSlots(slots, 'A', 176.1, 60), { targetId: 'B', action: 'after', central: false });
   assert.equal(hitTestSlots(slots, 'A', 150, 130).central, false);
   assert.equal(hitTestSlots(slots, 'F', 150, 60).central, false, 'dragging a folder onto a bookmark must not merge');
+});
+
+test('central hold order locks target slot while preventing neighbor snap-back', () => {
+  const original = ['A', 'B', 'F', 'C'];
+  assert.deepEqual(getCentralHoldOrder(original, 'A', 'F'), ['B', 'A', 'F', 'C']);
+  assert.deepEqual(getCentralHoldOrder(original, 'C', 'B'), ['A', 'B', 'C', 'F']);
+  assert.deepEqual(getCentralHoldOrder(original, 'A', 'B'), original);
+  assert.deepEqual(getCentralHoldOrder(original, 'external', 'F'), original);
+  assert.deepEqual(original, ['A', 'B', 'F', 'C']);
 });

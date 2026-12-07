@@ -100,6 +100,9 @@
   --ease-lumen: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.22, 1.12, 0.36, 1);
   --ease-spring-soft: cubic-bezier(0.18, 1.06, 0.32, 1);
+  --ease-drag-spring: cubic-bezier(0.22, 1.15, 0.36, 1);
+  --ease-drag-settle: cubic-bezier(0.2, 1.08, 0.32, 1);
+  --drag-shift-duration: 300ms;
   --page-enter-duration: 300ms;
   --page-enter-offset: 8px;
   --card-open-duration: 240ms;
@@ -129,6 +132,7 @@
   --shadow-card-hover: 0 18px 50px rgba(0, 0, 0, 0.06);
   --shadow-dialog: 0 24px 80px rgba(0, 0, 0, 0.12);
   --shadow-popover: 0 8px 28px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.03);
+  --shadow-drag-lift: 0 22px 44px -10px rgba(0, 0, 0, 0.16), 0 8px 18px -6px rgba(0, 0, 0, 0.09);
 
   /* Card glow effect (MagicBento style): color follows the theme instead of a fixed purple.
      光效只作用在卡片自身：--card-glow-peak 控描边光晕，--card-spotlight-peak 控卡片内跟随光标的光斑。 */
@@ -185,6 +189,7 @@
   --shadow-card-hover: 0 18px 50px rgba(0, 0, 0, 0.32);
   --shadow-dialog: 0 24px 80px rgba(0, 0, 0, 0.5);
   --shadow-popover: 0 8px 28px rgba(0, 0, 0, 0.32), 0 2px 6px rgba(0, 0, 0, 0.18);
+  --shadow-drag-lift: 0 24px 48px -10px rgba(0, 0, 0, 0.52), 0 8px 20px -6px rgba(0, 0, 0, 0.34);
   --card-iconless-bg: #303030;
 
   --card-glow-rgb: 242, 242, 242;

@@ -13,6 +13,12 @@ import { analyzeIconBackground } from '../core/icons/IconBackgroundAnalyzer.js';
 import CardEffects from './CardEffects.js';
 import CardNavigation from './CardNavigation.js';
 
+const TRANSPARENT_DRAG_IMAGE = typeof Image === 'function'
+  ? Object.assign(new Image(), {
+    src: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+  })
+  : null;
+
 /** 将原始 SVG 文本应用到容器元素（注入 DOM，绕过 CSP） */
 function applySvgToElement(el, svgText) {
   el.style.backgroundImage = '';
@@ -352,9 +358,20 @@ class BookmarkCard {
         e.dataTransfer.clearData('text/uri-list');
         e.dataTransfer.clearData('text/html');
       } catch {}
+      if (TRANSPARENT_DRAG_IMAGE && typeof e.dataTransfer?.setDragImage === 'function') {
+        try {
+          e.dataTransfer.setDragImage(TRANSPARENT_DRAG_IMAGE, 0, 0);
+        } catch {}
+      }
       e.dataTransfer.setData('text/plain', this.data.id);
       e.dataTransfer.effectAllowed = 'move';
-      EventBus.emit('card:dragstart', { id: this.data.id, isFolder: this.isFolder });
+      EventBus.emit('card:dragstart', {
+        id: this.data.id,
+        isFolder: this.isFolder,
+        clientX: e.clientX,
+        clientY: e.clientY,
+        sourceElement: this.element
+      });
     }, listenerOptions);
 
     this.element.addEventListener('dragend', () => {

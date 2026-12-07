@@ -32,6 +32,16 @@ export function getExternalPreviewOrder(ids, sourceId, targetId, action) {
   return result;
 }
 
+/** 光标停留在目标中心区时锁定目标原位，同时保留已让位邻卡不回弹。 */
+export function getCentralHoldOrder(ids, sourceId, targetId) {
+  const sourceIndex = ids.indexOf(sourceId);
+  const targetIndex = ids.indexOf(targetId);
+  if (sourceIndex === -1 || targetIndex === -1 || sourceIndex === targetIndex) {
+    return [...ids];
+  }
+  return getPreviewOrder(ids, sourceId, targetId, sourceIndex < targetIndex ? 'before' : 'after');
+}
+
 /** 命中固定插槽，动画后的邻卡坐标不会反过来改变目标。 */
 export function hitTestSlots(slots, sourceId, x, y, sourceIsFolder = false) {
   if (!slots.length) return null;

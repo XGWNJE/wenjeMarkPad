@@ -128,7 +128,7 @@ test('FolderOverlay wires backdrop/close, back navigation, inline title rename, 
   assert.match(source, /startTitleEdit\(\)/);
   assert.match(source, /commitTitleEdit\(\)/);
   assert.match(source, /cancelTitleEdit\(\)/);
-  assert.match(source, /beginExternal\?\.\(state\.id, state\.isFolder\)/);
+  assert.match(source, /beginExternal\?\.\(state\.id, state\.isFolder/);
   assert.match(source, /250/);
   assert.match(source, /drag:externalDropped/);
 });
