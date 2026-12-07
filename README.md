@@ -6,7 +6,7 @@
 
 把 Chrome 书签栏变成顺手的方形卡片面板，鼠标和触控都能直接打开与整理。
 
-[![版本：0.14.2](https://img.shields.io/badge/version-0.14.2-2da44e?style=flat-square)](manifest.json)
+[![版本：0.14.3](https://img.shields.io/badge/version-0.14.3-2da44e?style=flat-square)](manifest.json)
 [![协议：MIT](https://img.shields.io/badge/license-MIT-2da44e?style=flat-square)](LICENSE)
 [![平台：桌面版 Chrome](https://img.shields.io/badge/platform-Chrome-2563eb?style=flat-square)](#快速开始)
 [![扩展格式：Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df?style=flat-square)](manifest.json)
@@ -38,7 +38,7 @@ MarkPad 直接接管新标签页，把你的书签铺成大卡片。支持**跟 
 
 ## 核心体验
 
-- **双模式存储与自动统一配置**：默认「跟 Chrome 同步」时，由护盾自动区分本地操作与 Chrome 外部同步变更，遇到批量改删或覆盖风险即冻结基线并弹窗提示还原；在无法调用或对齐原生书签的浏览器中会自动关闭书签同步并锁定「独立配置」。通过一次性注册的本机配置桥接，多个浏览器会自动读写预设路径 `~/.markpad/markpad-config.json`（不创建多用户配置），新浏览器装上即自动沿用统一配置，并支持自动内部快照、JSON 导入导出及 WebDAV / GitHub 私有 Gist 远程同步。
+- **双模式存储与自动统一配置**：默认采用「独立保存」模式，书签保存在扩展内部不受 Chrome 账号同步与跨浏览器环境干扰；切换为「跟 Chrome 同步」时，由护盾自动区分本地操作与 Chrome 外部同步变更，遇到批量改删或覆盖风险即冻结基线并弹窗提示还原（无法调用或对齐原生书签的浏览器会自动锁定「独立配置」）。通过一次性注册的本机配置桥接，多个浏览器会自动读写预设路径 `~/.markpad/markpad-config.json`（不创建多用户配置），新浏览器装上即自动沿用统一配置，并支持自动内部快照、JSON 导入导出及 WebDAV / GitHub 私有 Gist 远程同步。
 - **即点即开，鼠标触控都顺手**：普通模式点击或轻触一次直接打开（支持当前页或后台新标签页），整理模式切换选中；卡片下方始终显示短标题，无需悬停盲猜。
 - **拖拽与批量整理**：鼠标拖动时邻卡以物理弹簧阻尼自动让位，停在文件夹中央 180ms 即可松手吸入移入；将普通书签拖到另一张书签中央停留 180ms 可直接合并创建新文件夹并展示前 4 项 2×2 缩略图（移空或删空后自动清理空文件夹）；点击文件夹可在屏幕中央毛玻璃浮层中展开（支持多级返回、点标题重命名及将卡片拖出面板落回桌面）；拖向左右两侧边缘呼出移动面板和确认删除区。底部居中毛玻璃 Dock 栏也支持一键进入整理模式，进行多选移动、同目录排序与确认删除。
 - **工具栏一键收藏**：点击 Chrome 工具栏上的 MarkPad 图标，直接把当前网页或本地文件页添加到当前模式对应的书签栏；按完整 URL 查重，并用 `✓` / `=` / `!` / `?` 徽标给出即时反馈。
@@ -61,7 +61,7 @@ MarkPad 采用原生 JavaScript 模块与 CSS，**无需 Node.js、无需构建�
 
 ### 运行测试
 
-当前版本：`0.14.2`，以 [manifest.json](manifest.json) 为准。如需运行本地自动化行为测试（需 Node.js）：
+当前版本：`0.14.3`，以 [manifest.json](manifest.json) 为准。如需运行本地自动化行为测试（需 Node.js）：
 
 ```bash
 npm test

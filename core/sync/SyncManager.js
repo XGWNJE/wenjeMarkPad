@@ -29,7 +29,7 @@ const REMOTE_PUSH_DEBOUNCE_MS = 5000;
 const REMOTE_CHECK_COOLDOWN_MS = 5 * 60 * 1000;
 
 const DEFAULT_CONFIG = {
-  mode: 'chrome', // 'chrome' | 'independent'
+  mode: 'independent', // 'chrome' | 'independent'
   provider: 'none', // 'none' | 'webdav' | 'gist'
   webdavUrl: '',
   webdavUsername: '',

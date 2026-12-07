@@ -31,7 +31,7 @@
 
 ## 书签与事件
 
-- `BookmarkStore` 封装 `chrome.bookmarks`；根文件夹 ID 通过 `getRootFolderIds()` 动态解析。书签修改直接作用于 Chrome 数据。
+- `BookmarkStore` 封装书签读写与树查询，默认采用独立保存模式（`independent`，持久化于 `chrome.storage.local`），也可切换为跟 Chrome 同步模式（`chrome.bookmarks`）；根文件夹 ID 通过 `getRootFolderIds()` 动态解析。
 - 工具栏快速收藏由后台顶层同步注册的 `chrome.action.onClicked` 触发，不设置 popup。使用点击事件携带的标题与完整 URL，支持 HTTP(S) 和本地文件页面，跳转中的页面提示等待；不查询或切换其他标签页。
 - `QuickBookmark` 使用实时书签树中第一个可写的 `bookmarks-bar` 根文件夹，旧版 Chrome 缺少 `folderType` 时按根目录顺序兼容，不猜固定 ID。完整 URL（包括查询与片段）在所有目录中查重，并按 URL 合并并发写入；已有书签只提示，不修改名称或位置。
 - 收藏结果以当前标签页的徽标与悬停标题显示：`✓` 已添加、`=` 已存在、`!` 失败、`?` 不支持或正在跳转。导航清除结果，迟到完成不覆盖新页面；提示失败不重试书签写入。后台快速收藏直接调用 `chrome.bookmarks`，页面通过既有书签事件更新网格。

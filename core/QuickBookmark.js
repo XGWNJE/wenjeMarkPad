@@ -45,7 +45,7 @@ export function createQuickBookmarkAction(api) {
     if (api.storage?.local) {
       try {
         const stored = await api.storage.local.get(['markpad_sync_config_v1', INDEPENDENT_TREE_STORAGE_KEY]);
-        isIndependent = stored?.markpad_sync_config_v1?.mode === 'independent';
+        isIndependent = stored?.markpad_sync_config_v1?.mode !== 'chrome';
       } catch {}
     }
 

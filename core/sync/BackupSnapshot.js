@@ -96,7 +96,7 @@ function stripForbiddenFields(obj) {
 }
 
 export function createBackupPayload({
-  mode = 'chrome',
+  mode = 'independent',
   bookmarks,
   preferences = {},
   customIcons = {},
@@ -138,7 +138,7 @@ export function createBackupPayload({
     exportedAt,
     revisionId: `${Date.now().toString(36)}-${contentHash.slice(0, 8)}`,
     contentHash,
-    mode: mode === 'independent' ? 'independent' : 'chrome',
+    mode: mode === 'chrome' ? 'chrome' : 'independent',
     bookmarks: normalizedBookmarks,
     preferences: cleanPrefs,
     icons: {
@@ -185,7 +185,7 @@ export function validateBackupPayload(raw) {
     exportedAt: typeof data.exportedAt === 'string' ? data.exportedAt : new Date().toISOString(),
     revisionId: typeof data.revisionId === 'string' ? data.revisionId : '',
     contentHash: typeof data.contentHash === 'string' ? data.contentHash : hashBookmarkTree(bookmarks),
-    mode: data.mode === 'independent' ? 'independent' : 'chrome',
+    mode: data.mode === 'chrome' ? 'chrome' : 'independent',
     bookmarks,
     preferences,
     icons: {

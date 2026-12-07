@@ -259,10 +259,11 @@ test('SyncManager avoids pending health when no backup target is configured and 
   manager.onLocalMutation('bookmark');
   const statusNoTarget = manager.getStatus();
   assert.equal(statusNoTarget.health, 'ok');
-  assert.equal(statusNoTarget.hasBackupProtection, true);
+  assert.equal(statusNoTarget.mode, 'independent');
+  assert.equal(statusNoTarget.hasBackupProtection, false);
 
-  manager.config.mode = 'independent';
-  assert.equal(manager.getStatus().hasBackupProtection, false);
+  manager.config.mode = 'chrome';
+  assert.equal(manager.getStatus().hasBackupProtection, true);
 
   manager.config.provider = 'webdav';
   manager.remoteState = 'error';

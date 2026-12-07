@@ -53,7 +53,7 @@ test('detectChromeBookmarksCapability detects missing API, getTree failure, and 
 });
 
 test('SyncManager locks independent mode when browser cannot align native bookmarks', async () => {
-  const storage = createMemoryStorage();
+  const storage = createMemoryStorage({ markpad_sync_config_v1: { mode: 'chrome' } });
   globalThis.chrome = {
     bookmarks: undefined,
     storage: { local: storage },
@@ -72,7 +72,7 @@ test('SyncManager locks independent mode when browser cannot align native bookma
 
   const { SyncManager } = await import('../core/sync/SyncManager.js');
   const manager = new SyncManager();
-  assert.equal(manager.config.mode, 'chrome');
+  assert.equal(manager.config.mode, 'independent');
 
   await manager.init();
   const status = manager.getStatus();
