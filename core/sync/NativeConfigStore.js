@@ -3,6 +3,7 @@
  * 并提供手动单文件 JSON 导出/导入兜底。
  */
 import { validateBackupPayload } from './BackupSnapshot.js';
+import { t } from '../i18n.js';
 
 function formatSnapshotTimestamp(date = new Date()) {
   const pad = n => String(n).padStart(2, '0');
@@ -14,7 +15,7 @@ export class NativeConfigStore {
     return new Promise((resolve, reject) => {
       const send = globalThis.chrome?.runtime?.sendMessage;
       if (!send) {
-        const err = new Error('扩展后台通道不可用');
+        const err = new Error(t('errNativeChannelUnavailable'));
         err.unavailable = true;
         reject(err);
         return;
@@ -22,7 +23,7 @@ export class NativeConfigStore {
       Promise.resolve(send({ type, ...extra })).then(
         res => {
           if (!res || res.ok === false) {
-            const err = new Error(res?.error || '本机统一配置通信失败');
+            const err = new Error(res?.error || t('errNativeCommFailed'));
             err.unavailable = Boolean(res?.unavailable);
             reject(err);
           } else {
@@ -30,7 +31,7 @@ export class NativeConfigStore {
           }
         },
         err => {
-          const wrapped = new Error(err?.message || '本机统一配置通信失败');
+          const wrapped = new Error(err?.message || t('errNativeCommFailed'));
           wrapped.unavailable = true;
           reject(wrapped);
         }
@@ -50,7 +51,7 @@ export class NativeConfigStore {
     } catch (err) {
       return {
         available: false,
-        error: err?.message || '未连接本机配置桥接'
+        error: err?.message || t('errNativeNotConnected')
       };
     }
   }
@@ -109,7 +110,7 @@ export class NativeConfigStore {
   }
 
   async parseUploadedBackupFile(file) {
-    if (!file) throw new Error('未选择备份文件');
+    if (!file) throw new Error(t('errBackupFileNotSelected'));
     const text = await file.text();
     return validateBackupPayload(text);
   }

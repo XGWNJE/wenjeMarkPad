@@ -50,7 +50,7 @@ test('move busy state prevents duplicate writes and failure preserves the select
   assert.equal(target.disabled, false);
   assert.equal(confirm.disabled, false);
   assert.equal(confirm.textContent, '确认');
-  assert.match(find('.dialog-status').textContent, /重试/);
+  assert.match(find('.dialog-status').textContent, /try again|重试/);
   store.move = async () => {};
   await instance.confirm();
   assert.equal(dialog.classList.contains('hidden'), true);
@@ -99,7 +99,7 @@ test('same-folder sorting uses Chrome insertion slots and preserves the order of
   });
   await instance.show(['C', 'D']);
   assert.equal(find('[data-id="root"]').disabled, false);
-  assert.match(find('[data-id="root"]').textContent, /当前位置/);
+  assert.match(find('[data-id="root"]').textContent, /Current location|当前位置/);
   find('#move-position').value = 'first';
   await instance.confirm();
   assert.deepEqual(order, ['C', 'D', 'A', 'B']);
@@ -154,7 +154,7 @@ test('a partial batch move retries only unfinished items', async () => {
   await instance.confirm();
   assert.deepEqual(calls, ['A', 'B']);
   assert.deepEqual([...instance.currentIds], ['B']);
-  assert.match(find('.dialog-status').textContent, /剩余 1 项/);
+  assert.match(find('.dialog-status').textContent, /1 remaining|剩余 1 项/);
   await instance.confirm();
   assert.deepEqual(calls, ['A', 'B', 'B']);
   assert.equal(dialog.classList.contains('hidden'), true);
@@ -197,5 +197,5 @@ test('move dialog updates subtitle and syncs quick position buttons', async () =
   assert.equal(find('[data-position="last"]').getAttribute('aria-pressed'), 'false');
 
   await instance.show(['A', 'B']);
-  assert.equal(find('#move-dialog-subtitle').textContent, '已选 2 项');
+  assert.equal(find('#move-dialog-subtitle').textContent, '2 selected');
 });

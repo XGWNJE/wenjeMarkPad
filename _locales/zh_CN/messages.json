@@ -1,0 +1,1250 @@
+{
+  "extDescription": {
+    "message": "面向触控操作的新标签页书签面板"
+  },
+  "quickBookmarkTitle": {
+    "message": "MarkPad：点击添加当前页面到书签栏"
+  },
+  "quickBookmarkCreated": {
+    "message": "已添加到书签栏"
+  },
+  "quickBookmarkExists": {
+    "message": "当前页面已是书签，无需重复添加"
+  },
+  "quickBookmarkUnsupported": {
+    "message": "此页面不支持快速收藏，请在网页或本地文件页面使用"
+  },
+  "quickBookmarkLoading": {
+    "message": "页面正在跳转，请加载完成后重试"
+  },
+  "quickBookmarkFailed": {
+    "message": "添加失败，请重试或检查书签栏是否可写"
+  },
+  "toolbarNewBookmark": {
+    "message": "新建书签"
+  },
+  "toolbarOrganize": {
+    "message": "整理书签"
+  },
+  "toolbarSyncStatus": {
+    "message": "同步与备份状态"
+  },
+  "toolbarSettings": {
+    "message": "设置"
+  },
+  "toolbarDone": {
+    "message": "完成"
+  },
+  "selectionCount": {
+    "message": "已选 {count} 项"
+  },
+  "actionRename": {
+    "message": "重命名"
+  },
+  "actionMove": {
+    "message": "移动或排序"
+  },
+  "actionIcon": {
+    "message": "图标"
+  },
+  "actionDelete": {
+    "message": "删除"
+  },
+  "actionMore": {
+    "message": "更多整理操作"
+  },
+  "actionSelectAll": {
+    "message": "全选"
+  },
+  "actionClearSelection": {
+    "message": "取消选择"
+  },
+  "bookmarkGridLabel": {
+    "message": "书签"
+  },
+  "bookmarkEmpty": {
+    "message": "这里还没有书签"
+  },
+  "bookmarkLoadError": {
+    "message": "暂时无法读取书签"
+  },
+  "retry": {
+    "message": "重试"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "create": {
+    "message": "创建"
+  },
+  "move": {
+    "message": "移动"
+  },
+  "bookmarkLabel": {
+    "message": "书签"
+  },
+  "folderLabel": {
+    "message": "文件夹"
+  },
+  "folderItemCount": {
+    "message": "{count} 项"
+  },
+  "unnamedBookmark": {
+    "message": "未命名书签"
+  },
+  "unnamedItem": {
+    "message": "未命名项目"
+  },
+  "newFolderDefaultName": {
+    "message": "新建文件夹"
+  },
+  "folderEmpty": {
+    "message": "这个文件夹还是空的"
+  },
+  "parentFolder": {
+    "message": "上级文件夹"
+  },
+  "parentDirectory": {
+    "message": "上级目录"
+  },
+  "folderPathLabel": {
+    "message": "文件夹路径"
+  },
+  "clickToRename": {
+    "message": "点击重命名"
+  },
+  "folderNameLabel": {
+    "message": "文件夹名称"
+  },
+  "closeFolder": {
+    "message": "关闭文件夹"
+  },
+  "folderContentsLabel": {
+    "message": "文件夹内容"
+  },
+  "folderBackLabel": {
+    "message": "返回上一级"
+  },
+  "dragMoveLabel": {
+    "message": "移动书签"
+  },
+  "dragMoveTo": {
+    "message": "移动到"
+  },
+  "dragDeleteZone": {
+    "message": "删除投放区"
+  },
+  "dragDeleteHint": {
+    "message": "松手后确认"
+  },
+  "dragLoading": {
+    "message": "加载中…"
+  },
+  "dragLoadFailed": {
+    "message": "加载失败"
+  },
+  "dragDropToMovePending": {
+    "message": "停留后移入文件夹"
+  },
+  "dragDropToMoveReady": {
+    "message": "移入文件夹"
+  },
+  "dragDropToMergePending": {
+    "message": "停留后合并为文件夹"
+  },
+  "dragDropToMergeReady": {
+    "message": "松手创建文件夹"
+  },
+  "dragCreateFolderFailed": {
+    "message": "创建文件夹失败，已恢复书签显示，请重试"
+  },
+  "dragMoveFailed": {
+    "message": "移动失败，已恢复书签显示，请重试"
+  },
+  "dragRenameFailed": {
+    "message": "重命名失败，请重试"
+  },
+  "cardActionsLabel": {
+    "message": "{title}的操作"
+  },
+  "menuRenameEllipsis": {
+    "message": "重命名…"
+  },
+  "menuMoveEllipsis": {
+    "message": "移动与排序…"
+  },
+  "menuEditIconEllipsis": {
+    "message": "编辑图标…"
+  },
+  "menuDeleteEllipsis": {
+    "message": "删除…"
+  },
+  "sourceTabMissing": {
+    "message": "无法确定来源标签页"
+  },
+  "settingsClose": {
+    "message": "关闭设置"
+  },
+  "settingsTabsLabel": {
+    "message": "设置分类"
+  },
+  "settingsTabAppearance": {
+    "message": "外观"
+  },
+  "settingsTabText": {
+    "message": "文字"
+  },
+  "settingsTabBehavior": {
+    "message": "操作"
+  },
+  "settingsTabSync": {
+    "message": "数据与同步"
+  },
+  "settingsTheme": {
+    "message": "主题"
+  },
+  "settingsThemeLight": {
+    "message": "浅色"
+  },
+  "settingsThemeDark": {
+    "message": "深色"
+  },
+  "settingsIcons": {
+    "message": "图标"
+  },
+  "settingsIconsBuiltin": {
+    "message": "优先内置"
+  },
+  "settingsIconsSiteOnly": {
+    "message": "仅网站图标"
+  },
+  "settingsCardSurface": {
+    "message": "卡片底色"
+  },
+  "settingsCardSurfaceDefault": {
+    "message": "默认底色"
+  },
+  "settingsCardSurfaceTransparent": {
+    "message": "无底色透明"
+  },
+  "settingsCardSize": {
+    "message": "卡片尺寸"
+  },
+  "settingsCardRadius": {
+    "message": "圆角"
+  },
+  "settingsCardGap": {
+    "message": "间距"
+  },
+  "settingsHeaderOpacity": {
+    "message": "底栏背景"
+  },
+  "settingsFont": {
+    "message": "字体"
+  },
+  "settingsFontSystem": {
+    "message": "系统清晰"
+  },
+  "settingsFontPingfang": {
+    "message": "苹方"
+  },
+  "settingsFontYahei": {
+    "message": "微软雅黑"
+  },
+  "settingsFontNoto": {
+    "message": "思源黑体"
+  },
+  "settingsFontSerif": {
+    "message": "思源宋体"
+  },
+  "settingsTitleSize": {
+    "message": "标题字号"
+  },
+  "settingsTitleTracking": {
+    "message": "标题字距"
+  },
+  "settingsOpenBookmark": {
+    "message": "打开书签"
+  },
+  "settingsOpenCurrent": {
+    "message": "当前页"
+  },
+  "settingsOpenNewTab": {
+    "message": "后台新标签页"
+  },
+  "settingsLanguage": {
+    "message": "界面语言"
+  },
+  "settingsLanguageAuto": {
+    "message": "跟随浏览器"
+  },
+  "editDialogNewFolder": {
+    "message": "新建文件夹"
+  },
+  "editDialogRenameFolder": {
+    "message": "编辑文件夹名称"
+  },
+  "editDialogRenameBookmark": {
+    "message": "编辑书签名称"
+  },
+  "editFieldName": {
+    "message": "名称"
+  },
+  "editFieldUrl": {
+    "message": "网址"
+  },
+  "editErrorMissingName": {
+    "message": "请输入名称。"
+  },
+  "editErrorInvalidUrl": {
+    "message": "请输入有效的网址。"
+  },
+  "editStatusSaving": {
+    "message": "正在保存…"
+  },
+  "editErrorSaveFailed": {
+    "message": "保存失败，请重试。"
+  },
+  "moveDialogTitle": {
+    "message": "移动与排序"
+  },
+  "moveTargetFolder": {
+    "message": "目标文件夹"
+  },
+  "movePositionLabel": {
+    "message": "放置位置"
+  },
+  "moveQuickPositionsLabel": {
+    "message": "快捷位置"
+  },
+  "movePosFirst": {
+    "message": "放在最前"
+  },
+  "movePosLast": {
+    "message": "放在最后"
+  },
+  "movePosBefore": {
+    "message": "{title} 之前"
+  },
+  "moveStatusLoading": {
+    "message": "正在读取文件夹…"
+  },
+  "moveErrorLoadFailed": {
+    "message": "文件夹读取失败，请关闭后重试。"
+  },
+  "moveCurrentLocation": {
+    "message": "当前位置"
+  },
+  "moveErrorPositionsFailed": {
+    "message": "读取放置位置失败，请重新选择目录重试。"
+  },
+  "moveStatusMoving": {
+    "message": "正在移动…"
+  },
+  "movePartialFailed": {
+    "message": "部分项目已移动，剩余 {count} 项，请重试。"
+  },
+  "moveFailed": {
+    "message": "移动失败，请重试。"
+  },
+  "deleteDialogTitle": {
+    "message": "确认删除"
+  },
+  "deleteStatusReading": {
+    "message": "正在读取书签信息…"
+  },
+  "deleteSingleSubject": {
+    "message": "“{title}”"
+  },
+  "deleteMultiSubject": {
+    "message": "所选 {count} 项"
+  },
+  "deleteConfirmMessage": {
+    "message": "删除{subject}？{childrenHint}此操作会同步到浏览器书签。"
+  },
+  "deleteFolderChildrenHint": {
+    "message": "包含 {count} 个子项。"
+  },
+  "deleteErrorUnableToConfirm": {
+    "message": "暂时无法确认要删除的项目。"
+  },
+  "deleteErrorReadFailed": {
+    "message": "信息读取失败，请重试。"
+  },
+  "deleteStatusDeleting": {
+    "message": "正在删除，剩余 {count} 项…"
+  },
+  "deleteRemainingMessage": {
+    "message": "剩余 {count} 项尚未删除。"
+  },
+  "deleteErrorFailed": {
+    "message": "删除失败，请重试。"
+  },
+  "iconStudioTitle": {
+    "message": "编辑图标"
+  },
+  "iconStudioRestoreDefault": {
+    "message": "恢复默认图标"
+  },
+  "iconStudioSourceLabel": {
+    "message": "图标来源"
+  },
+  "iconStudioTabBuiltin": {
+    "message": "内置图标"
+  },
+  "iconStudioTabSite": {
+    "message": "网站图标"
+  },
+  "iconStudioTabUpload": {
+    "message": "本地上传"
+  },
+  "iconStudioSearchPlaceholder": {
+    "message": "搜索内置图标"
+  },
+  "iconStudioBrowseAll": {
+    "message": "全部"
+  },
+  "iconStudioRefreshSite": {
+    "message": "重新获取网站图标"
+  },
+  "iconStudioUploadTitle": {
+    "message": "点击选择图片，或直接拖拽 / Ctrl+V 粘贴"
+  },
+  "iconStudioUploadHint": {
+    "message": "支持 SVG、PNG/APNG、GIF、JPG、WebP（位图至少 256×256）"
+  },
+  "iconStudioPromptSummary": {
+    "message": "生成提示词模板"
+  },
+  "iconStudioPromptLabel": {
+    "message": "单枚图标生成提示词"
+  },
+  "iconStudioCopyPrompt": {
+    "message": "复制提示词"
+  },
+  "iconStudioBackground": {
+    "message": "背景"
+  },
+  "iconStudioBgModesLabel": {
+    "message": "图标背景模式"
+  },
+  "iconStudioBgRaw": {
+    "message": "原样"
+  },
+  "iconStudioBgAuto": {
+    "message": "融合"
+  },
+  "iconStudioBgBlack": {
+    "message": "黑"
+  },
+  "iconStudioBgWhite": {
+    "message": "白"
+  },
+  "iconStudioBgCustom": {
+    "message": "自选"
+  },
+  "iconStudioBgColorLabel": {
+    "message": "背景颜色"
+  },
+  "iconStudioBgHexLabel": {
+    "message": "背景色 HEX"
+  },
+  "iconStudioEyedropper": {
+    "message": "取色"
+  },
+  "iconStudioScale": {
+    "message": "缩放"
+  },
+  "iconStudioResetScale": {
+    "message": "重置"
+  },
+  "iconStudioApply": {
+    "message": "应用图标"
+  },
+  "iconStudioInvalidHex": {
+    "message": "请输入 #RRGGBB 格式的颜色。"
+  },
+  "iconStudioNoMatches": {
+    "message": "没有匹配的图标"
+  },
+  "iconStudioPromptCopied": {
+    "message": "提示词已复制，生成时请附上清晰品牌标识。"
+  },
+  "iconStudioPromptCopyManual": {
+    "message": "请手动复制已选中的提示词。"
+  },
+  "iconStudioReading": {
+    "message": "正在读取图标…"
+  },
+  "iconStudioReadFailed": {
+    "message": "图标读取失败，请重新选择文件。"
+  },
+  "iconStudioRefreshingSite": {
+    "message": "正在重新获取网站图标…"
+  },
+  "iconStudioSiteUpdated": {
+    "message": "已获取最新网站图标。"
+  },
+  "iconStudioSiteUnavailable": {
+    "message": "暂未获取到可用网站图标。"
+  },
+  "iconStudioSiteFailed": {
+    "message": "重新获取网站图标失败，请稍后重试。"
+  },
+  "iconStudioAnalyzingAutoBg": {
+    "message": "正在分析图标第一帧边缘颜色…"
+  },
+  "iconStudioAutoBgUnavailable": {
+    "message": "自动融合不可用：{reason}。请选择黑色、白色或自定义颜色。"
+  },
+  "iconStudioAutoBgGradient": {
+    "message": "已生成多色融合渐变。"
+  },
+  "iconStudioAutoBgSolid": {
+    "message": "已生成融合纯色背景。"
+  },
+  "iconStudioAutoBgFailed": {
+    "message": "自动融合失败，请重试或选择其他背景。"
+  },
+  "iconStudioEyedropperUnsupported": {
+    "message": "当前 Chrome 不支持屏幕取色，请用颜色控件或 HEX 输入。"
+  },
+  "iconStudioNoUrl": {
+    "message": "当前书签无网页地址"
+  },
+  "iconStudioSiteHttpOnly": {
+    "message": "仅 HTTP(S) 书签支持抓取网站图标。"
+  },
+  "iconStudioSiteCachedHint": {
+    "message": "已缓存网站图标，可直接调整背景与缩放或重新获取。"
+  },
+  "iconStudioSiteMissingHint": {
+    "message": "暂未获取到网站图标，可点击右侧按钮重新获取。"
+  },
+  "iconStudioKindUpload": {
+    "message": "上传图标"
+  },
+  "iconStudioKindDefault": {
+    "message": "默认图标"
+  },
+  "iconStudioKindSite": {
+    "message": "网站图标"
+  },
+  "iconStudioKindBuiltin": {
+    "message": "内置图标"
+  },
+  "iconStudioKindCustom": {
+    "message": "自定义图片"
+  },
+  "iconStudioApplyFailed": {
+    "message": "图标应用失败，请重试。"
+  },
+  "syncTimeNever": {
+    "message": "从未"
+  },
+  "syncDialogTitle": {
+    "message": "同步确认"
+  },
+  "syncPopoverTitle": {
+    "message": "数据与同步"
+  },
+  "syncStatusTitle": {
+    "message": "数据与同步 · {mode}"
+  },
+  "syncModeIndependent": {
+    "message": "独立保存"
+  },
+  "syncModeIndependentNoChrome": {
+    "message": "独立配置（已关闭书签同步）"
+  },
+  "syncModeChrome": {
+    "message": "跟 Chrome 同步"
+  },
+  "syncModeChromeShort": {
+    "message": "同步 Chrome"
+  },
+  "syncModeIndependentCardBadge": {
+    "message": "独立配置"
+  },
+  "syncModeCardTitle": {
+    "message": "书签保存方式"
+  },
+  "syncModeHintUnsupported": {
+    "message": "当前浏览器不支持调用或对齐原生书签，已自动关闭书签同步并改用独立配置。"
+  },
+  "syncModeHintIndependent": {
+    "message": "书签仅保存在 MarkPad 扩展内，不受 Chrome 账户同步覆盖影响。"
+  },
+  "syncModeHintChrome": {
+    "message": "直接使用 Chrome 书签栏，遇到外部同步批量改删时自动保护并提示还原。"
+  },
+  "syncChromeManualLabel": {
+    "message": "与 Chrome 手动同步"
+  },
+  "syncPullChrome": {
+    "message": "从 Chrome 复制进来"
+  },
+  "syncPushChrome": {
+    "message": "覆盖到 Chrome"
+  },
+  "syncModeSwitchedIndependent": {
+    "message": "已切换到独立保存模式"
+  },
+  "syncModeSwitchedChrome": {
+    "message": "已切换到跟 Chrome 同步"
+  },
+  "syncModeSwitchFailed": {
+    "message": "切换模式失败"
+  },
+  "syncAlertChromeDiff": {
+    "message": "检测到 Chrome 外部同步改动（新增 {added}、删除 {removed}、修改 {modified}），已保留本地基准快照。"
+  },
+  "syncBtnRestoreLocal": {
+    "message": "一键还原本地"
+  },
+  "syncBtnAcceptChrome": {
+    "message": "接受 Chrome"
+  },
+  "syncAlertRemoteConflict": {
+    "message": "云端备份与本地均有新改动，请选择保留哪一方。"
+  },
+  "syncBtnPullOverwriteLocal": {
+    "message": "拉取云端覆盖本地"
+  },
+  "syncBtnPushOverwriteRemote": {
+    "message": "推送本地覆盖云端"
+  },
+  "syncAlertRemoteUpdate": {
+    "message": "检测到云端有更新的备份版本。"
+  },
+  "syncBtnPullUpdate": {
+    "message": "拉取更新"
+  },
+  "syncAlertSharedConflict": {
+    "message": "本机统一配置与当前浏览器均有新改动，请选择保留哪一方。"
+  },
+  "syncBtnUseShared": {
+    "message": "沿用统一配置"
+  },
+  "syncBtnOverwriteWithCurrent": {
+    "message": "用本浏览器覆盖"
+  },
+  "syncAlertSharedUpdate": {
+    "message": "本机统一配置有来自其他浏览器的更新版本。"
+  },
+  "syncBtnKeepAndOverwrite": {
+    "message": "保留当前并覆盖"
+  },
+  "syncLabelBookmarkStorage": {
+    "message": "书签保存"
+  },
+  "syncLabelRemoteSync": {
+    "message": "云端同步"
+  },
+  "syncLabelSharedConfig": {
+    "message": "统一配置"
+  },
+  "syncLocalOnlyStorage": {
+    "message": "仅本浏览器独立存储"
+  },
+  "syncSharedStatusConflictShort": {
+    "message": "预设统一配置 · 有冲突"
+  },
+  "syncSharedStatusUpdateShort": {
+    "message": "预设统一配置 · 有更新"
+  },
+  "syncSharedStatusErrorShort": {
+    "message": "预设统一配置 · 写入失败"
+  },
+  "syncSharedStatusWithTime": {
+    "message": "预设统一配置 · {time}"
+  },
+  "syncBtnPushNow": {
+    "message": "立即推送"
+  },
+  "syncBtnCheckUpdate": {
+    "message": "检查更新"
+  },
+  "syncBtnEditConfig": {
+    "message": "修改配置"
+  },
+  "syncBtnOpenSettings": {
+    "message": "数据与同步设置"
+  },
+  "syncToastPulledRemote": {
+    "message": "已拉取云端更新"
+  },
+  "syncToastPushedRemote": {
+    "message": "已推送到云端"
+  },
+  "syncToastUsedShared": {
+    "message": "已沿用本机统一配置"
+  },
+  "syncRemoteCardTitle": {
+    "message": "云端同步"
+  },
+  "syncRemoteProviderLabel": {
+    "message": "同步服务"
+  },
+  "syncRemoteProviderNone": {
+    "message": "不开启"
+  },
+  "syncRemoteProviderGist": {
+    "message": "GitHub 私有 Gist"
+  },
+  "syncRemoteWebdavUrl": {
+    "message": "WebDAV 地址"
+  },
+  "syncRemoteWebdavUser": {
+    "message": "用户名"
+  },
+  "syncRemoteWebdavPass": {
+    "message": "密码 / 应用授权码"
+  },
+  "syncRemoteWebdavPassPlaceholder": {
+    "message": "输入密码"
+  },
+  "syncRemoteGistToken": {
+    "message": "GitHub Token（需 gist 权限）"
+  },
+  "syncRemoteGistId": {
+    "message": "Gist ID（留空则自动创建私有 Gist）"
+  },
+  "syncRemoteGistIdPlaceholder": {
+    "message": "留空自动创建"
+  },
+  "syncRemoteSaveTest": {
+    "message": "保存并测试"
+  },
+  "syncRemoteDisable": {
+    "message": "停用云端同步"
+  },
+  "syncRemoteSavedPlaceholder": {
+    "message": "已保存（留空不修改）"
+  },
+  "syncSharedCardTitle": {
+    "message": "本机统一配置"
+  },
+  "syncSharedBadgeLocalOnly": {
+    "message": "仅本机"
+  },
+  "syncSharedBadgeConflict": {
+    "message": "有冲突"
+  },
+  "syncSharedBadgeError": {
+    "message": "同步失败"
+  },
+  "syncSharedBadgeUpdate": {
+    "message": "有更新"
+  },
+  "syncSharedBadgeAuto": {
+    "message": "自动同步"
+  },
+  "syncSharedChecking": {
+    "message": "正在检测预设路径统一配置…"
+  },
+  "syncSharedBtnSyncNow": {
+    "message": "立即同步"
+  },
+  "syncSharedBtnRestore": {
+    "message": "恢复配置"
+  },
+  "syncSharedBtnRetry": {
+    "message": "重新检测"
+  },
+  "syncSharedGuideSummary": {
+    "message": "如何开启跨浏览器自动沿用"
+  },
+  "syncSharedGuideBody": {
+    "message": "在仓库目录运行一次 <code>native-host/install.cmd</code>（Windows）或 <code>node native-host/install.mjs</code>，之后所有已安装 MarkPad 的浏览器将自动读写预设目录 <code>~/.markpad/</code> 中的统一配置，无需再手动选择文件夹。"
+  },
+  "syncBackupSectionLabel": {
+    "message": "单次备份文件"
+  },
+  "syncExportJson": {
+    "message": "导出 JSON"
+  },
+  "syncImportJson": {
+    "message": "导入 JSON"
+  },
+  "syncSnapshotsCardTitle": {
+    "message": "历史快照"
+  },
+  "syncSnapshotsCount": {
+    "message": "{count} 份"
+  },
+  "syncSnapshotsHint": {
+    "message": "切换模式或恢复前会自动存档"
+  },
+  "syncSnapshotsCreate": {
+    "message": "立即存一份快照"
+  },
+  "syncSnapshotsEmpty": {
+    "message": "暂无历史快照，切换模式或恢复前会自动存档。"
+  },
+  "syncSnapshotsRestoreBtn": {
+    "message": "恢复"
+  },
+  "syncSnapshotsRestoreTitle": {
+    "message": "恢复快照（{time}）"
+  },
+  "syncReasonBeforeModeSwitch": {
+    "message": "切换模式前"
+  },
+  "syncReasonBeforeRestore": {
+    "message": "恢复快照前"
+  },
+  "syncReasonBeforeChromeRestore": {
+    "message": "还原到 Chrome 前"
+  },
+  "syncReasonBeforeExternalChange": {
+    "message": "外部变更前"
+  },
+  "syncReasonBeforePullChrome": {
+    "message": "从 Chrome 复制前"
+  },
+  "syncReasonBeforePushChrome": {
+    "message": "覆盖到 Chrome 前"
+  },
+  "syncReasonBeforeImport": {
+    "message": "导入备份前"
+  },
+  "syncReasonBeforeRemotePull": {
+    "message": "拉取云端前"
+  },
+  "syncReasonManual": {
+    "message": "手动存档"
+  },
+  "syncReasonInit": {
+    "message": "初始化"
+  },
+  "syncStatusUsingShared": {
+    "message": "正在沿用统一配置…"
+  },
+  "syncStatusSyncingShared": {
+    "message": "正在同步到预设路径…"
+  },
+  "syncStatusSharedConflict": {
+    "message": "统一配置已有其他浏览器的新改动，请先在上方选择处理方式"
+  },
+  "syncStatusSharedSynced": {
+    "message": "已同步到本机统一配置"
+  },
+  "syncStatusCheckingShared": {
+    "message": "正在检查统一配置…"
+  },
+  "syncStatusSharedNotFound": {
+    "message": "预设路径暂无统一配置，可点击「立即同步」"
+  },
+  "syncStatusSharedUpdateFound": {
+    "message": "发现来自其他浏览器的更新，可点击「沿用统一配置」"
+  },
+  "syncStatusSharedInSync": {
+    "message": "与本机统一配置一致"
+  },
+  "syncStatusReadingShared": {
+    "message": "正在读取统一配置…"
+  },
+  "syncStatusInvalidSharedFile": {
+    "message": "未找到有效的统一配置文件"
+  },
+  "syncRestoreFromSharedTitle": {
+    "message": "从本机统一配置恢复"
+  },
+  "syncStatusDetectingBridge": {
+    "message": "正在检测本机配置桥接…"
+  },
+  "syncStatusBridgeNotFound": {
+    "message": "未检测到本机配置桥接，请先运行 native-host/install.cmd"
+  },
+  "syncStatusBridgeConnected": {
+    "message": "已自动连接本机统一配置"
+  },
+  "syncStatusExporting": {
+    "message": "正在导出…"
+  },
+  "syncStatusExported": {
+    "message": "已导出 JSON 备份文件"
+  },
+  "syncImportBackupTitle": {
+    "message": "导入备份文件"
+  },
+  "syncErrorReadBackup": {
+    "message": "读取备份文件失败"
+  },
+  "syncStatusDisabling": {
+    "message": "正在停用…"
+  },
+  "syncStatusDisabled": {
+    "message": "已停用云端同步"
+  },
+  "syncStatusSaving": {
+    "message": "正在保存…"
+  },
+  "syncStatusSavingTesting": {
+    "message": "正在保存并测试连接…"
+  },
+  "syncStatusTestPassed": {
+    "message": "连接测试成功，已保存配置"
+  },
+  "syncStatusPushingRemote": {
+    "message": "正在推送到云端…"
+  },
+  "syncStatusRemoteConflict": {
+    "message": "云端有新改动，请先处理冲突"
+  },
+  "syncErrorOffline": {
+    "message": "当前处于离线状态"
+  },
+  "syncStatusCheckingRemote": {
+    "message": "正在检查云端版本…"
+  },
+  "syncStatusPullingRemote": {
+    "message": "正在从云端拉取…"
+  },
+  "syncStatusPulledRemote": {
+    "message": "已从云端拉取并恢复"
+  },
+  "syncSharedStatusUnavailable": {
+    "message": "未检测到本机配置桥接，当前使用浏览器独立配置（不影响正常使用）。"
+  },
+  "syncSharedStatusConflictDetail": {
+    "message": "检测到另一个浏览器也修改了统一配置，请选择保留哪一方。"
+  },
+  "syncSharedStatusUpdateDetail": {
+    "message": "检测到来自其他浏览器的统一配置更新。"
+  },
+  "syncSharedStatusErrorFallback": {
+    "message": "读写预设统一配置失败"
+  },
+  "syncSharedStatusConnectedTime": {
+    "message": "已自动连接预设路径 · 上次同步：{time}"
+  },
+  "syncRemoteSummaryTime": {
+    "message": "{endpoint} · 上次同步：{time}"
+  },
+  "syncModeSwitchTitle": {
+    "message": "切换书签保存方式"
+  },
+  "syncModeSwitchDiffSummary": {
+    "message": "当前独立书签库与 Chrome 书签栏存在 {total} 处差异（新增 {added} · 删除 {removed} · 修改 {modified}）。"
+  },
+  "syncModeSwitchHintToIndependent": {
+    "message": "切换前会自动保存一份历史快照，之后你可以随时改回。"
+  },
+  "syncModeSwitchHintToChrome": {
+    "message": "切回跟 Chrome 同步前会自动保存一份历史快照。"
+  },
+  "syncModeSwitchKeepIndependent": {
+    "message": "保留上次独立库"
+  },
+  "syncModeSwitchUseChromeCopy": {
+    "message": "从 Chrome 复制过来"
+  },
+  "syncModeSwitchUseChromeDirect": {
+    "message": "直接使用 Chrome 书签"
+  },
+  "syncModeSwitchPushToChrome": {
+    "message": "用独立库覆盖 Chrome"
+  },
+  "syncConfirmPullChrome": {
+    "message": "确定要用 Chrome 书签栏覆盖当前独立书签库吗？"
+  },
+  "syncConfirmPushChrome": {
+    "message": "确定要用当前独立书签库覆盖 Chrome 书签栏吗？"
+  },
+  "syncConfirmPullChromeHint": {
+    "message": "操作前会自动保存一份历史快照，方便随时恢复。"
+  },
+  "syncConfirmPushChromeHint": {
+    "message": "此操作会直接修改你的 Chrome 书签栏，请确认无误后再继续。"
+  },
+  "syncConfirmPullChromeTitle": {
+    "message": "从 Chrome 复制进来"
+  },
+  "syncConfirmPushChromeTitle": {
+    "message": "覆盖到 Chrome 书签栏"
+  },
+  "syncConfirmPullChromeBtn": {
+    "message": "确认复制覆盖"
+  },
+  "syncConfirmPushChromeBtn": {
+    "message": "确认覆盖 Chrome"
+  },
+  "syncDonePullChrome": {
+    "message": "已从 Chrome 复制到独立书签库"
+  },
+  "syncDonePushChrome": {
+    "message": "已同步覆盖到 Chrome 书签栏"
+  },
+  "syncErrorSyncFailed": {
+    "message": "同步失败"
+  },
+  "syncRestoreTime": {
+    "message": "备份时间：{time}"
+  },
+  "syncRestoreOptBookmarks": {
+    "message": "书签结构"
+  },
+  "syncRestoreOptPrefs": {
+    "message": "外观与操作偏好"
+  },
+  "syncRestoreOptIcons": {
+    "message": "自定义图标与网站图标缓存"
+  },
+  "syncRestoreConfirmBtn": {
+    "message": "确认恢复"
+  },
+  "syncRemoteCheckNone": {
+    "message": "云端暂无备份"
+  },
+  "syncRemoteCheckConflict": {
+    "message": "云端与本地均有改动，请先处理冲突"
+  },
+  "syncRemoteCheckUpdate": {
+    "message": "发现云端有更新版本，可点击「拉取更新」"
+  },
+  "syncRemoteCheckLatest": {
+    "message": "云端已是最新版本"
+  },
+  "syncErrorActionFailed": {
+    "message": "操作失败"
+  },
+  "syncOverallChromeAlert": {
+    "message": "外部变更待处理"
+  },
+  "syncOverallRemoteConflict": {
+    "message": "云端冲突"
+  },
+  "syncOverallSharedConflict": {
+    "message": "统一配置冲突"
+  },
+  "syncOverallSharedError": {
+    "message": "统一配置失败"
+  },
+  "syncOverallRemoteUpdate": {
+    "message": "云端有更新"
+  },
+  "syncOverallSharedUpdate": {
+    "message": "统一配置有更新"
+  },
+  "syncOverallOffline": {
+    "message": "离线"
+  },
+  "syncOverallPending": {
+    "message": "待同步"
+  },
+  "syncOverallOk": {
+    "message": "正常"
+  },
+  "syncBadgeOff": {
+    "message": "未开启"
+  },
+  "syncBadgeSyncing": {
+    "message": "同步中"
+  },
+  "syncBadgeConnError": {
+    "message": "连接失败"
+  },
+  "syncBadgePendingPush": {
+    "message": "待推送"
+  },
+  "syncBadgeConnected": {
+    "message": "已连接"
+  },
+  "syncPopoverChromeAlert": {
+    "message": "检测到 Chrome 外部同步改动，请确认保留本地还是接受 Chrome。"
+  },
+  "syncPopoverRemoteConflict": {
+    "message": "云端备份与本地均有新改动，请在上方警示条或设置中解决冲突。"
+  },
+  "syncPopoverSharedConflict": {
+    "message": "本机统一配置与当前浏览器均有新改动，请在上方警示条或设置中解决冲突。"
+  },
+  "syncPopoverRemoteUpdate": {
+    "message": "云端有更新的备份版本，可点击下方「拉取更新」。"
+  },
+  "syncPopoverSharedUpdate": {
+    "message": "本机统一配置有来自其他浏览器的更新，可点击下方「沿用统一配置」。"
+  },
+  "syncPopoverSharedError": {
+    "message": "统一配置错误：{error}"
+  },
+  "syncPopoverRemoteError": {
+    "message": "云端错误：{error}"
+  },
+  "syncGistWithId": {
+    "message": "GitHub 私有 Gist · #{id}"
+  },
+  "syncRemoteShortWithState": {
+    "message": "{name} · {state}"
+  },
+  "syncRemoteStateFailed": {
+    "message": "失败"
+  },
+  "bgUnknownRemoteCmd": {
+    "message": "未知远程同步指令"
+  },
+  "bgRemoteSyncFailed": {
+    "message": "远程同步失败"
+  },
+  "bgNativeUnavailable": {
+    "message": "Native Messaging 接口不可用"
+  },
+  "bgNativeConnectFailed": {
+    "message": "无法连接 MarkPad 本机配置桥接"
+  },
+  "bgUnknownNativeCmd": {
+    "message": "未知本机配置指令"
+  },
+  "bgNativeCommFailed": {
+    "message": "本机配置桥接通信失败"
+  },
+  "errBackupInvalidJson": {
+    "message": "备份文件不是有效的 JSON 格式"
+  },
+  "errBackupInvalidFormat": {
+    "message": "备份文件格式无效"
+  },
+  "errBackupSchemaMismatch": {
+    "message": "不是 MarkPad 备份文件（schema 不匹配）"
+  },
+  "errBackupVersionTooHigh": {
+    "message": "备份版本 ({version}) 高于当前支持版本 ({supported})"
+  },
+  "errTreeBarNotWritable": {
+    "message": "未找到可写的 Chrome 书签栏"
+  },
+  "errTreeTargetFolderMissing": {
+    "message": "目标文件夹不存在"
+  },
+  "errTreeNodeMissing": {
+    "message": "书签或文件夹不存在"
+  },
+  "errTreeMoveSourceMissing": {
+    "message": "要移动的节点不存在"
+  },
+  "errTreeMoveIntoSelf": {
+    "message": "不能将文件夹移动到自身或子文件夹中"
+  },
+  "errTreeDeleteMissing": {
+    "message": "要删除的节点不存在"
+  },
+  "errNativeChannelUnavailable": {
+    "message": "扩展后台通道不可用"
+  },
+  "errNativeCommFailed": {
+    "message": "本机统一配置通信失败"
+  },
+  "errNativeNotConnected": {
+    "message": "未连接本机配置桥接"
+  },
+  "errBackupFileNotSelected": {
+    "message": "未选择备份文件"
+  },
+  "errWebdavUrlRequired": {
+    "message": "请输入 WebDAV 地址"
+  },
+  "errWebdavHttpOnly": {
+    "message": "WebDAV 地址仅支持 HTTP 或 HTTPS"
+  },
+  "errWebdavAuthFailed": {
+    "message": "WebDAV 认证失败，请检查用户名或密码"
+  },
+  "errWebdavConnFailed": {
+    "message": "WebDAV 连接失败 ({status})"
+  },
+  "errWebdavCheckFailed": {
+    "message": "检查 WebDAV 失败 ({status})"
+  },
+  "errWebdavNotFound": {
+    "message": "远端尚无 MarkPad 备份文件"
+  },
+  "errWebdavPullFailed": {
+    "message": "拉取 WebDAV 失败 ({status})"
+  },
+  "errWebdavPushFailed": {
+    "message": "推送 WebDAV 失败 ({status})"
+  },
+  "errGistTokenRequired": {
+    "message": "请输入 GitHub Token"
+  },
+  "errGistTokenInvalid": {
+    "message": "GitHub Token 无效或缺少 gist 权限"
+  },
+  "errGistNotFound": {
+    "message": "指定的 Gist 不存在或无权访问"
+  },
+  "errGistConnFailed": {
+    "message": "GitHub Gist 连接失败 ({status})"
+  },
+  "errGithubConnFailed": {
+    "message": "GitHub 连接失败 ({status})"
+  },
+  "errGistCheckFailed": {
+    "message": "检查 Gist 失败 ({status})"
+  },
+  "errGistIdMissing": {
+    "message": "尚未配置 Gist ID"
+  },
+  "errGistPullFailed": {
+    "message": "拉取 Gist 失败 ({status})"
+  },
+  "errGistFileMissing": {
+    "message": "Gist 中未找到 {filename}"
+  },
+  "errGistRawFailed": {
+    "message": "读取 Gist 原始内容失败 ({status})"
+  },
+  "errGistCreateFailed": {
+    "message": "创建私有 Gist 失败 ({status})"
+  },
+  "errGistUpdateFailed": {
+    "message": "更新 Gist 失败 ({status})"
+  },
+  "errRemoteProviderMissing": {
+    "message": "未选择远程同步方式"
+  },
+  "errChromeBookmarksLocked": {
+    "message": "当前浏览器不支持调用或对齐原生书签，已锁定独立配置"
+  },
+  "errChromeBookmarksUnsupported": {
+    "message": "当前浏览器不支持调用或对齐原生书签"
+  },
+  "errNoLocalBaseline": {
+    "message": "没有可还原的本地基准快照"
+  },
+  "errSnapshotNotFound": {
+    "message": "未找到指定快照"
+  },
+  "errSharedConfigMalformed": {
+    "message": "统一配置文件格式异常"
+  },
+  "errSharedConfigReadFailed": {
+    "message": "读取统一配置失败"
+  },
+  "errSharedConfigCheckFailed": {
+    "message": "检查统一配置失败"
+  },
+  "errSharedConfigWriteFailed": {
+    "message": "写入统一配置失败"
+  },
+  "errRemoteNotConfigured": {
+    "message": "尚未配置远程同步"
+  },
+  "errRemotePushFailed": {
+    "message": "推送失败"
+  },
+  "errRemoteCheckFailed": {
+    "message": "检查远端失败"
+  },
+  "errRemotePullFailed": {
+    "message": "拉取失败"
+  }
+}

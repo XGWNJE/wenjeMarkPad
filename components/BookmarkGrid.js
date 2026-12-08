@@ -9,6 +9,7 @@ import { getMoveDestination, getPreviewOrder } from '../core/DragOrder.js';
 import GridDragController from './GridDragController.js';
 import CardNavigation from './CardNavigation.js';
 import { resolveBookmarkIcon } from '../core/icons/IconResolver.js';
+import { t } from '../core/i18n.js';
 
 class BookmarkGrid {
   constructor() {
@@ -72,9 +73,13 @@ class BookmarkGrid {
       if (this.cards.has(id) || !hasOverlay()) {
         BookmarkStore.update(id, title).catch(err => {
           console.error('Rename failed:', err);
-          this.dragController.showStatus('重命名失败，请重试');
+          this.dragController.showStatus(t('dragRenameFailed'));
         });
       }
+    });
+
+    EventBus.on('i18n:changed', () => {
+      if (!this.isLoading) void this.refresh();
     });
 
     EventBus.on('icon:applied', ({ id, iconData }) => {
@@ -193,7 +198,7 @@ class BookmarkGrid {
         card.setOrganizing?.(this.organizing);
         card.resolveSiteIconWhenVisible();
       }
-      if (!children.length) this.renderState('这里还没有书签');
+      if (!children.length) this.renderState(t('bookmarkEmpty'));
       EventBus.emit('selection:changed');
       this.currentFolderId = folderId;
       this.dragController.animateLayout(previous);
@@ -217,7 +222,7 @@ class BookmarkGrid {
         this.cards.clear();
         this.clearSelection();
         this.currentFolderId = folderId;
-        this.renderState('暂时无法读取书签', true);
+        this.renderState(t('bookmarkLoadError'), true);
       }
     } finally {
       if (generation === this.loadGeneration) {
@@ -257,7 +262,7 @@ class BookmarkGrid {
       if (action === 'createFolder') {
         if (!source?.url || !target?.url) return false;
         const sourceParentId = source.parentId;
-        const folder = await BookmarkStore.create(target.parentId, '新建文件夹');
+        const folder = await BookmarkStore.create(target.parentId, t('newFolderDefaultName'));
         if (target.index !== undefined) {
           await BookmarkStore.move(folder.id, target.parentId, target.index);
         }
@@ -281,7 +286,7 @@ class BookmarkGrid {
     } catch (err) {
       console.error('Move failed:', err);
       if (previousFolderId === this.currentFolderId) this.applyOrder(previousOrder);
-      this.dragController.showStatus(action === 'createFolder' ? '创建文件夹失败，已恢复书签显示，请重试' : '移动失败，已恢复书签显示，请重试');
+      this.dragController.showStatus(t(action === 'createFolder' ? 'dragCreateFolderFailed' : 'dragMoveFailed'));
       await this.refresh();
       return false;
     } finally {
@@ -299,7 +304,7 @@ class BookmarkGrid {
     state.appendChild(title);
     if (retry) {
       const button = document.createElement('button');
-      button.type = 'button'; button.className = 'btn btn-secondary'; button.textContent = '重试';
+      button.type = 'button'; button.className = 'btn btn-secondary'; button.textContent = t('retry');
       button.addEventListener('click', () => this.refresh());
       state.appendChild(button);
     }

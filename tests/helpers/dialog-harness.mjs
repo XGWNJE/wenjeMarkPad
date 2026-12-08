@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { applyTranslations, t } from '../../core/i18n.js';
 import { Element as BaseElement } from './grid-harness.mjs';
 import { createCustomIconRecord, isValidHexColor, normalizeIconScale } from '../../core/icons/IconUploadProcessor.js';
 import { backgroundCssValue, cloneIconBackground, getIconScale } from '../../core/icons/IconBackground.js';
@@ -124,6 +125,7 @@ export async function setupDialog(name, storeOverrides = {}, dependencyOverrides
     readIconUpload: async () => ({ ok: true, kind: 'svg', data: '<svg></svg>' }),
     analyzeIconBackground: async () => ({ ok: true, result: { type: 'solid', color: '#445566' } }),
     isSvgRaw: value => /^<svg/.test(value), window: {}, URL, console: { error() {} },
+    t, applyTranslations,
     ...dependencyOverrides
   });
   const source = (await readFile(new URL(`../../components/${name}.js`, import.meta.url), 'utf8'))

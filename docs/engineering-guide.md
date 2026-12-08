@@ -14,6 +14,7 @@
 | `components/SyncUI.js` | 底栏同步状态按钮、快捷浮层、警示条与「数据与同步」设置页签 |
 | `core/QuickBookmark.js` / `background.js` | Chrome 工具栏点击收藏、按地址去重与标签页结果反馈 |
 | `core/Router.js` / `core/EventBus.js` | 文件夹导航与浏览器历史、组件间事件通信 |
+| `core/i18n.js` / `_locales/*` | 10 种主流语言本地化词典加载、占位符替换、时间格式化与即时切换 |
 | `core/IconLibrary.js` | 应用 UI 的线性 SVG 图标，包括默认文件夹图标 |
 | `core/icons/` / `background.js` | 书签图标解析、上传处理、安全清理及网站声明抓取 |
 | `components/BookmarkGrid.js` / `FolderOverlay.js` / `BookmarkCard.js` | 主桌面网格、居中悬浮文件夹展开层、选择、排序及单卡片交互 |
@@ -72,6 +73,7 @@
 | `cardTitleSize` / `cardTitleTracking` | 卡片标题字号与字距 |
 | `headerOpacity` | 底栏背景强度 |
 | `openMode` | `new` / `current`，默认在当前页打开 |
+| `language` | `auto`（默认，跟随浏览器）或 10 种受支持语言代码之一，纳入配置同步与备份 |
 
 页面背景直接使用主题底色。已有 `backgroundEffect` / `backgroundEffectStrength` / `gridPageMargin` 值保留在本地，不再读取或写入；其他外观与图标偏好继续使用原键。
 

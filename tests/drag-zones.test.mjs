@@ -4,6 +4,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 import { containsRoundedPoint } from '../core/DropTargetGeometry.js';
 import { Element } from './helpers/grid-harness.mjs';
+import { t } from '../core/i18n.js';
 
 
 class PanelElement extends Element {
@@ -95,7 +96,8 @@ async function setup() {
     BookmarkStore: bookmarkStore,
     getComputedStyle: element => ({ display: 'flex', visibility: 'visible', opacity: element.opacity ?? '1', borderTopLeftRadius: '18px' }),
     setTimeout, clearTimeout,
-    requestAnimationFrame: callback => setTimeout(callback, 16), cancelAnimationFrame: clearTimeout
+    requestAnimationFrame: callback => setTimeout(callback, 16), cancelAnimationFrame: clearTimeout,
+    t, applyTranslations() {}, initI18n: async () => 'en'
   });
   const source = await readFile(new URL('../main.js', import.meta.url), 'utf8');
   vm.runInContext(source.replace(/^import .*;\r?\n/gm, '')

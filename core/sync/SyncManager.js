@@ -19,6 +19,7 @@ import { detectChromeBookmarksCapability } from './ChromeBookmarkCapability.js';
 import { ChromeSyncGuard } from './ChromeSyncGuard.js';
 import { IndependentBookmarkStore } from './IndependentBookmarkStore.js';
 import { NativeConfigStore } from './NativeConfigStore.js';
+import { t } from '../i18n.js';
 
 export const SYNC_CONFIG_KEY = 'markpad_sync_config_v1';
 export const SYNC_SECRETS_KEY = 'markpad_sync_secrets_v1';
@@ -292,7 +293,7 @@ export class SyncManager {
   async switchMode(nextMode, resolution = null) {
     if (nextMode !== 'chrome' && nextMode !== 'independent') return { ok: false };
     if (nextMode === 'chrome' && !this.chromeBookmarksSupported) {
-      throw new Error('当前浏览器不支持调用或对齐原生书签，已锁定独立配置');
+      throw new Error(t('errChromeBookmarksLocked'));
     }
     if (nextMode === this.config.mode) return { ok: true };
 
@@ -333,7 +334,7 @@ export class SyncManager {
 
   async pullFromChromeToIndependent() {
     if (!this.chromeBookmarksSupported) {
-      throw new Error('当前浏览器不支持调用或对齐原生书签');
+      throw new Error(t('errChromeBookmarksUnsupported'));
     }
     const chromeTree = extractChromeBookmarkBarTree(await globalThis.chrome.bookmarks.getTree());
     await this.saveInternalSnapshot(await this.independentStore.load(), 'before-pull-chrome');
@@ -347,7 +348,7 @@ export class SyncManager {
 
   async pushIndependentToChrome() {
     if (!this.chromeBookmarksSupported) {
-      throw new Error('当前浏览器不支持调用或对齐原生书签');
+      throw new Error(t('errChromeBookmarksUnsupported'));
     }
     const indepTree = await this.independentStore.load();
     await this._writePortableTreeToChrome(indepTree);
@@ -373,7 +374,7 @@ export class SyncManager {
     if (!this.chromeBookmarksSupported) return { ok: false };
     if (action === 'restore-local') {
       const baseline = this.guard.prepareRestoreBaseline();
-      if (!baseline) throw new Error('没有可还原的本地基准快照');
+      if (!baseline) throw new Error(t('errNoLocalBaseline'));
       await this._writePortableTreeToChrome(baseline);
       EventBus.emit('grid:refresh');
     } else if (action === 'accept-chrome') {
@@ -416,7 +417,7 @@ export class SyncManager {
 
   async restoreFromSnapshotId(snapshotId, selection) {
     const found = this.snapshots.find(item => item.id === snapshotId);
-    if (!found) throw new Error('未找到指定快照');
+    if (!found) throw new Error(t('errSnapshotNotFound'));
     return await this.restoreFromPayload(found.payload, selection);
   }
 
@@ -445,7 +446,7 @@ export class SyncManager {
           await this.syncToSharedConfigNow({ createDiskSnapshot: true, force: true });
         } else if (stat.corrupted) {
           this.sharedConfigSyncState = 'error';
-          this.sharedConfigError = stat.error || '统一配置文件格式异常';
+          this.sharedConfigError = stat.error || t('errSharedConfigMalformed');
         } else if (!this.config.lastSharedConfigRev) {
           const readRes = await this.sharedConfig.readConfig();
           if (readRes.exists && !readRes.corrupted && readRes.payload) {
@@ -468,7 +469,7 @@ export class SyncManager {
         }
       } catch (err) {
         this.sharedConfigSyncState = 'error';
-        this.sharedConfigError = err?.message || '读取统一配置失败';
+        this.sharedConfigError = err?.message || t('errSharedConfigReadFailed');
       }
     }
 
@@ -496,7 +497,7 @@ export class SyncManager {
       }
       if (readRes.corrupted) {
         this.sharedConfigSyncState = 'error';
-        this.sharedConfigError = readRes.error?.message || '统一配置文件格式异常';
+        this.sharedConfigError = readRes.error?.message || t('errSharedConfigMalformed');
         this._emitStatus();
         return { ok: false, corrupted: true };
       }
@@ -544,7 +545,7 @@ export class SyncManager {
     } catch (err) {
       if (!silent) {
         this.sharedConfigSyncState = 'error';
-        this.sharedConfigError = err?.message || '检查统一配置失败';
+        this.sharedConfigError = err?.message || t('errSharedConfigCheckFailed');
         this._emitStatus();
       }
       throw err;
@@ -595,7 +596,7 @@ export class SyncManager {
       return res;
     } catch (err) {
       this.sharedConfigSyncState = 'error';
-      this.sharedConfigError = err?.message || '写入统一配置失败';
+      this.sharedConfigError = err?.message || t('errSharedConfigWriteFailed');
       this._emitStatus();
       throw err;
     }
@@ -606,7 +607,7 @@ export class SyncManager {
     if (!payload) {
       const readRes = await this.sharedConfig.readConfig();
       if (!readRes.exists || readRes.corrupted || !readRes.payload) {
-        throw new Error(readRes.error?.message || '未找到有效的统一配置文件');
+        throw new Error(readRes.error?.message || t('syncStatusInvalidSharedFile'));
       }
       payload = readRes.payload;
     }
@@ -665,13 +666,13 @@ export class SyncManager {
     return new Promise((resolve, reject) => {
       const send = globalThis.chrome?.runtime?.sendMessage;
       if (!send) {
-        reject(new Error('扩展后台通道不可用'));
+        reject(new Error(t('errNativeChannelUnavailable')));
         return;
       }
       send({ type, ...extra }).then(
         res => {
           if (res?.ok === false && !res?.conflict) {
-            reject(new Error(res.error || '远程同步失败'));
+            reject(new Error(res.error || t('bgRemoteSyncFailed')));
           } else {
             resolve(res);
           }
@@ -701,7 +702,7 @@ export class SyncManager {
   }
 
   async pushRemoteNow({ force = false } = {}) {
-    if (this.config.provider === 'none') throw new Error('尚未配置远程同步');
+    if (this.config.provider === 'none') throw new Error(t('errRemoteNotConfigured'));
     if (!this.online) {
       this.remoteState = 'offline';
       this._emitStatus();
@@ -736,7 +737,7 @@ export class SyncManager {
       return res;
     } catch (err) {
       this.remoteState = 'error';
-      this.remoteError = err?.message || '推送失败';
+      this.remoteError = err?.message || t('errRemotePushFailed');
       this._emitStatus();
       throw err;
     }
@@ -759,7 +760,7 @@ export class SyncManager {
     } catch (err) {
       if (!silent) {
         this.remoteState = 'error';
-        this.remoteError = err?.message || '检查远端失败';
+        this.remoteError = err?.message || t('errRemoteCheckFailed');
         this._emitStatus();
       }
       throw err;
@@ -767,7 +768,7 @@ export class SyncManager {
   }
 
   async pullRemoteNow(selection = { bookmarks: true, preferences: true, icons: true }) {
-    if (this.config.provider === 'none') throw new Error('尚未配置远程同步');
+    if (this.config.provider === 'none') throw new Error(t('errRemoteNotConfigured'));
     this.remoteState = 'syncing';
     this.remoteError = '';
     this._emitStatus();
@@ -784,7 +785,7 @@ export class SyncManager {
       return res;
     } catch (err) {
       this.remoteState = 'error';
-      this.remoteError = err?.message || '拉取失败';
+      this.remoteError = err?.message || t('errRemotePullFailed');
       this._emitStatus();
       throw err;
     }

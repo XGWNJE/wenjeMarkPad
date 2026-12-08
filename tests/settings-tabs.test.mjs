@@ -9,6 +9,7 @@ import {
   isBuiltinIconMatchingEnabled,
   setBuiltinIconMatchingEnabled
 } from '../core/icons/IconStyle.js';
+import { LANGUAGE_STORAGE_KEY, getLanguagePreference, setLanguagePreference } from '../core/i18n.js';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 const pages = ['appearance', 'text', 'behavior', 'sync'];
@@ -108,6 +109,9 @@ async function setupSettings(overrides = {}) {
     localStorage,
     console,
     BUILTIN_ICON_MATCHING_KEY,
+    LANGUAGE_STORAGE_KEY,
+    getLanguagePreference,
+    setLanguagePreference,
     isBuiltinIconMatchingEnabled: () => isBuiltinIconMatchingEnabled(localStorage),
     setBuiltinIconMatchingEnabled: value => setBuiltinIconMatchingEnabled(value, localStorage)
   });
@@ -372,4 +376,20 @@ test('the close button emits one close request and the existing visibility contr
   assert.equal(h.document.activeElement, h.trigger);
   assert.deepEqual(h.stored, before);
   assert.equal(h.tabStops().length, 0);
+});
+
+test('language selector defaults to auto and persists manual locale switches without disturbing other preferences', async () => {
+  const h = await setupSettings();
+  const select = h.ids.get('language-select');
+  assert.ok(select, 'language-select should exist in behavior pane');
+  assert.equal(select.value, 'auto');
+
+  const changed = [];
+  h.bus.on('preferences:changed', key => changed.push(key));
+
+  h.dispatch(h.tab('behavior'), 'click');
+  h.input('language-select', 'ja', 'change');
+  assert.equal(h.stored.get('language'), 'ja');
+  assert.equal(h.stored.get('themeMode'), 'dark');
+  assert.equal(changed.at(-1), 'language');
 });

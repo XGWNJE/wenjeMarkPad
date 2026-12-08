@@ -2,13 +2,14 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { setupDialog } from './helpers/dialog-harness.mjs';
+import { t } from '../core/i18n.js';
 import { deferred } from './helpers/grid-harness.mjs';
 
 test('card rename opens the title dialog instead of editing card text', async () => {
   const source = await readFile(new URL('../components/BookmarkCard.js', import.meta.url), 'utf8');
   assert.match(source, /EventBus\.emit\('card:editTitle'/);
   assert.match(source, /e\.key === 'F2'[\s\S]*?this\.startEdit\(\)/);
-  assert.match(source, /label: '重命名…',[\s\S]*?this\.startEdit\(\)/);
+  assert.match(source, /label: t\('menuRenameEllipsis'\),[\s\S]*?this\.startEdit\(\)/);
   assert.doesNotMatch(source, /addEventListener\('dblclick'/);
   assert.doesNotMatch(source, /contentEditable|contenteditable/);
 });
@@ -20,8 +21,8 @@ test('rename dialog saves only a changed title and preserves cancel', async () =
   const dialogTitle = find('#edit-dialog-title');
   const confirmBtn = find('#edit-dialog-confirm');
   editor.showEditTitle({ id: 'bookmark-1', title: '旧标题', isFolder: false, returnFocus: card });
-  assert.equal(dialogTitle.textContent, '编辑书签名称');
-  assert.equal(confirmBtn.textContent, '保存');
+  assert.equal(dialogTitle.textContent, t('editDialogRenameBookmark'));
+  assert.equal(confirmBtn.textContent, t('save'));
   assert.equal(titleInput.value, '旧标题');
   assert.equal(titleInput.selected, true);
   assert.equal(urlInput.parentElement.style.display, 'none');
@@ -34,7 +35,7 @@ test('rename dialog saves only a changed title and preserves cancel', async () =
   assert.equal(card.focusCount, 2);
 
   editor.showEditTitle({ id: 'folder-1', title: '文件夹', isFolder: true, returnFocus: card });
-  assert.equal(dialogTitle.textContent, '编辑文件夹名称');
+  assert.equal(dialogTitle.textContent, t('editDialogRenameFolder'));
   titleInput.value = '未保存';
   editor.hide();
   assert.equal(writes.length, 1);
@@ -58,15 +59,15 @@ test('rename busy state prevents duplicate saves and a fixed status allows retry
   assert.equal(confirm.disabled, true);
   assert.equal(confirm.getAttribute('aria-busy'), 'true');
   assert.equal(title.disabled, true);
-  assert.equal(confirm.textContent, '保存');
+  assert.equal(confirm.textContent, t('save'));
   gate.reject(new Error('write denied'));
   await saving;
   assert.equal(dialog.classList.contains('hidden'), false);
   assert.equal(title.value, '新名称');
   assert.equal(title.disabled, false);
   assert.equal(status.classList.contains('error'), true);
-  assert.match(status.textContent, /重试/);
-  assert.equal(confirm.textContent, '保存');
+  assert.match(status.textContent, /try again|重试/);
+  assert.equal(confirm.textContent, t('save'));
   assert.equal(confirm.disabled, false);
   store.update = async () => {};
   await editor.confirm();
@@ -99,7 +100,7 @@ test('create validation uses the status area and awaits the store and refreshes 
   await editor.confirm();
   assert.equal(events.length, 0);
   assert.equal(find('#edit-url').getAttribute('aria-invalid'), 'true');
-  assert.equal(find('#edit-dialog-confirm').textContent, '创建');
+  assert.equal(find('#edit-dialog-confirm').textContent, t('create'));
   find('#edit-url').value = 'example.test'; find('#edit-url').dispatch('input');
   await editor.confirm();
   assert.deepEqual(writes[0], ['create','root','网址','https://example.test/']);
@@ -116,7 +117,7 @@ test('creation failure preserves inputs and ignores duplicate submission before 
   const pending=instance.confirm(); await instance.confirm(); assert.equal(calls.length,1);
   assert.equal(events.length,0); gate.reject(Error('write denied')); await pending;
   assert.equal(dialog.classList.contains('hidden'),false); assert.equal(find('#edit-title').value,'保留输入');
-  assert.equal(find('#edit-url').value,'https://example.test/'); assert.match(find('.dialog-status').textContent,/重试/);
+  assert.equal(find('#edit-url').value,'https://example.test/'); assert.match(find('.dialog-status').textContent,/try again|重试/);
   store.create=async(...args)=>calls.push(args); await instance.confirm();
   assert.equal(calls.length,2); assert.equal(events.filter(([name])=>name==='grid:refresh').length,1);
   assert.equal(dialog.classList.contains('hidden'),true);

@@ -84,6 +84,6 @@ test('moveInTree compensates forward same-folder index and rejects moving folder
   assert.deepEqual(intoFolder.tree.children.map(c => c.id), ['b1', 'f2']);
   assert.deepEqual(intoFolder.tree.children[1].children.map(c => c.id), ['f1']);
 
-  assert.throws(() => moveInTree(tree, 'f1', 'f1', undefined), /自身或子文件夹/);
-  assert.throws(() => moveInTree(tree, 'f1', 'f1-sub', undefined), /自身或子文件夹/);
+  assert.throws(() => moveInTree(tree, 'f1', 'f1', undefined), /Cannot move a folder into itself or a subfolder|自身或子文件夹/);
+  assert.throws(() => moveInTree(tree, 'f1', 'f1-sub', undefined), /Cannot move a folder into itself or a subfolder|自身或子文件夹/);
 });

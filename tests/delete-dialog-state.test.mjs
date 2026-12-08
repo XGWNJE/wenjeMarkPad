@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
 import { Element } from './helpers/dialog-harness.mjs';
 import { deferred } from './helpers/grid-harness.mjs';
+import { t } from '../core/i18n.js';
 
 async function setup({ getNode, remove } = {}) {
   const document = { activeElement: null };
@@ -56,7 +57,7 @@ async function setup({ getNode, remove } = {}) {
     getNode: getNode || (async (id) => ({ id, title: id, children: [{ id: 'child' }] })),
     countDescendants: (node) => node.children.length
   };
-  const context = vm.createContext({ document, BookmarkStore, EventBus: { on() {} }, console });
+  const context = vm.createContext({ document, BookmarkStore, EventBus: { on() {} }, console, t });
   const source = (await readFile(new URL('../components/DeleteDialog.js', import.meta.url), 'utf8'))
     .replace(/^import .*;\r?\n/gm, '')
     .replace('export default DeleteDialog;', 'globalThis.Component=DeleteDialog;');
@@ -95,7 +96,7 @@ test('folder confirmation waits for child information and includes its count', a
   assert.equal(h.find('#delete-confirm-btn').disabled, true);
   gate.resolve({ children: [{}] });
   await settle();
-  assert.match(h.find('#delete-confirm-message').textContent, /1 个子项/);
+  assert.match(h.find('#delete-confirm-message').textContent, /Contains 1 items|1 个子项/);
   assert.equal(h.find('#delete-confirm-btn').disabled, false);
 });
 test('folder read failure stays locked and can retry', async () => {
@@ -112,7 +113,7 @@ test('folder read failure stays locked and can retry', async () => {
   fail = false;
   await h.instance.load();
   assert.equal(h.find('#delete-confirm-btn').disabled, false);
-  assert.match(h.find('#delete-confirm-message').textContent, /0 个子项/);
+  assert.match(h.find('#delete-confirm-message').textContent, /Contains 0 items|0 个子项/);
 });
 test('closing while reading invalidates the old result', async () => {
   const gate = deferred();
@@ -182,7 +183,7 @@ test('folder confirmation uses the current title and rejects a missing or non-fo
   const h = await setup({ getNode: async () => node });
   h.instance.show({ id: 'F', title: '旧名称' });
   await settle();
-  assert.match(h.find('#delete-confirm-message').textContent, /当前名称.*1 个子项/);
+  assert.match(h.find('#delete-confirm-message').textContent, /当前名称.*(Contains 1 items|1 个子项)/);
   node = null;
   h.instance.show({ id: 'F' });
   await settle();

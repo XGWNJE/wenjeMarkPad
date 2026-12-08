@@ -1,0 +1,1250 @@
+{
+  "extDescription": {
+    "message": "Touch-friendly new tab bookmark board"
+  },
+  "quickBookmarkTitle": {
+    "message": "MarkPad: Click to add this page to the bookmarks bar"
+  },
+  "quickBookmarkCreated": {
+    "message": "Added to bookmarks bar"
+  },
+  "quickBookmarkExists": {
+    "message": "This page is already bookmarked"
+  },
+  "quickBookmarkUnsupported": {
+    "message": "Quick bookmarking is only supported on web or local file pages"
+  },
+  "quickBookmarkLoading": {
+    "message": "Page is loading, please try again once finished"
+  },
+  "quickBookmarkFailed": {
+    "message": "Failed to add bookmark; please try again or check permissions"
+  },
+  "toolbarNewBookmark": {
+    "message": "New bookmark"
+  },
+  "toolbarOrganize": {
+    "message": "Organize bookmarks"
+  },
+  "toolbarSyncStatus": {
+    "message": "Sync & backup status"
+  },
+  "toolbarSettings": {
+    "message": "Settings"
+  },
+  "toolbarDone": {
+    "message": "Done"
+  },
+  "selectionCount": {
+    "message": "{count} selected"
+  },
+  "actionRename": {
+    "message": "Rename"
+  },
+  "actionMove": {
+    "message": "Move or reorder"
+  },
+  "actionIcon": {
+    "message": "Icon"
+  },
+  "actionDelete": {
+    "message": "Delete"
+  },
+  "actionMore": {
+    "message": "More actions"
+  },
+  "actionSelectAll": {
+    "message": "Select all"
+  },
+  "actionClearSelection": {
+    "message": "Clear selection"
+  },
+  "bookmarkGridLabel": {
+    "message": "Bookmarks"
+  },
+  "bookmarkEmpty": {
+    "message": "No bookmarks here yet"
+  },
+  "bookmarkLoadError": {
+    "message": "Unable to load bookmarks right now"
+  },
+  "retry": {
+    "message": "Retry"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "create": {
+    "message": "Create"
+  },
+  "move": {
+    "message": "Move"
+  },
+  "bookmarkLabel": {
+    "message": "Bookmark"
+  },
+  "folderLabel": {
+    "message": "Folder"
+  },
+  "folderItemCount": {
+    "message": "{count} items"
+  },
+  "unnamedBookmark": {
+    "message": "Untitled bookmark"
+  },
+  "unnamedItem": {
+    "message": "Untitled item"
+  },
+  "newFolderDefaultName": {
+    "message": "New folder"
+  },
+  "folderEmpty": {
+    "message": "This folder is empty"
+  },
+  "parentFolder": {
+    "message": "Parent folder"
+  },
+  "parentDirectory": {
+    "message": "Parent directory"
+  },
+  "folderPathLabel": {
+    "message": "Folder path"
+  },
+  "clickToRename": {
+    "message": "Click to rename"
+  },
+  "folderNameLabel": {
+    "message": "Folder name"
+  },
+  "closeFolder": {
+    "message": "Close folder"
+  },
+  "folderContentsLabel": {
+    "message": "Folder contents"
+  },
+  "folderBackLabel": {
+    "message": "Go back"
+  },
+  "dragMoveLabel": {
+    "message": "Move bookmarks"
+  },
+  "dragMoveTo": {
+    "message": "Move to"
+  },
+  "dragDeleteZone": {
+    "message": "Delete drop zone"
+  },
+  "dragDeleteHint": {
+    "message": "Drop to confirm"
+  },
+  "dragLoading": {
+    "message": "Loading…"
+  },
+  "dragLoadFailed": {
+    "message": "Failed to load"
+  },
+  "dragDropToMovePending": {
+    "message": "Hold to move into folder"
+  },
+  "dragDropToMoveReady": {
+    "message": "Move into folder"
+  },
+  "dragDropToMergePending": {
+    "message": "Hold to create folder"
+  },
+  "dragDropToMergeReady": {
+    "message": "Release to create folder"
+  },
+  "dragCreateFolderFailed": {
+    "message": "Failed to create folder; view restored, please try again"
+  },
+  "dragMoveFailed": {
+    "message": "Failed to move; view restored, please try again"
+  },
+  "dragRenameFailed": {
+    "message": "Failed to rename, please try again"
+  },
+  "cardActionsLabel": {
+    "message": "Actions for {title}"
+  },
+  "menuRenameEllipsis": {
+    "message": "Rename…"
+  },
+  "menuMoveEllipsis": {
+    "message": "Move & reorder…"
+  },
+  "menuEditIconEllipsis": {
+    "message": "Edit icon…"
+  },
+  "menuDeleteEllipsis": {
+    "message": "Delete…"
+  },
+  "sourceTabMissing": {
+    "message": "Unable to determine the source tab"
+  },
+  "settingsClose": {
+    "message": "Close settings"
+  },
+  "settingsTabsLabel": {
+    "message": "Settings categories"
+  },
+  "settingsTabAppearance": {
+    "message": "Appearance"
+  },
+  "settingsTabText": {
+    "message": "Typography"
+  },
+  "settingsTabBehavior": {
+    "message": "Behavior"
+  },
+  "settingsTabSync": {
+    "message": "Data & Sync"
+  },
+  "settingsTheme": {
+    "message": "Theme"
+  },
+  "settingsThemeLight": {
+    "message": "Light"
+  },
+  "settingsThemeDark": {
+    "message": "Dark"
+  },
+  "settingsIcons": {
+    "message": "Icons"
+  },
+  "settingsIconsBuiltin": {
+    "message": "Prefer built-in"
+  },
+  "settingsIconsSiteOnly": {
+    "message": "Website icons only"
+  },
+  "settingsCardSurface": {
+    "message": "Card surface"
+  },
+  "settingsCardSurfaceDefault": {
+    "message": "Default surface"
+  },
+  "settingsCardSurfaceTransparent": {
+    "message": "Transparent"
+  },
+  "settingsCardSize": {
+    "message": "Card size"
+  },
+  "settingsCardRadius": {
+    "message": "Corner radius"
+  },
+  "settingsCardGap": {
+    "message": "Spacing"
+  },
+  "settingsHeaderOpacity": {
+    "message": "Dock opacity"
+  },
+  "settingsFont": {
+    "message": "Font"
+  },
+  "settingsFontSystem": {
+    "message": "System UI"
+  },
+  "settingsFontPingfang": {
+    "message": "PingFang"
+  },
+  "settingsFontYahei": {
+    "message": "Microsoft YaHei"
+  },
+  "settingsFontNoto": {
+    "message": "Noto Sans"
+  },
+  "settingsFontSerif": {
+    "message": "Noto Serif"
+  },
+  "settingsTitleSize": {
+    "message": "Title size"
+  },
+  "settingsTitleTracking": {
+    "message": "Letter spacing"
+  },
+  "settingsOpenBookmark": {
+    "message": "Open bookmarks in"
+  },
+  "settingsOpenCurrent": {
+    "message": "Current tab"
+  },
+  "settingsOpenNewTab": {
+    "message": "Background tab"
+  },
+  "settingsLanguage": {
+    "message": "Language"
+  },
+  "settingsLanguageAuto": {
+    "message": "Follow browser"
+  },
+  "editDialogNewFolder": {
+    "message": "New folder"
+  },
+  "editDialogRenameFolder": {
+    "message": "Rename folder"
+  },
+  "editDialogRenameBookmark": {
+    "message": "Rename bookmark"
+  },
+  "editFieldName": {
+    "message": "Name"
+  },
+  "editFieldUrl": {
+    "message": "URL"
+  },
+  "editErrorMissingName": {
+    "message": "Please enter a name."
+  },
+  "editErrorInvalidUrl": {
+    "message": "Please enter a valid URL."
+  },
+  "editStatusSaving": {
+    "message": "Saving…"
+  },
+  "editErrorSaveFailed": {
+    "message": "Failed to save, please try again."
+  },
+  "moveDialogTitle": {
+    "message": "Move & reorder"
+  },
+  "moveTargetFolder": {
+    "message": "Target folder"
+  },
+  "movePositionLabel": {
+    "message": "Position"
+  },
+  "moveQuickPositionsLabel": {
+    "message": "Quick positions"
+  },
+  "movePosFirst": {
+    "message": "At the start"
+  },
+  "movePosLast": {
+    "message": "At the end"
+  },
+  "movePosBefore": {
+    "message": "Before {title}"
+  },
+  "moveStatusLoading": {
+    "message": "Loading folders…"
+  },
+  "moveErrorLoadFailed": {
+    "message": "Failed to load folders, please close and try again."
+  },
+  "moveCurrentLocation": {
+    "message": "Current location"
+  },
+  "moveErrorPositionsFailed": {
+    "message": "Failed to load positions; please select another folder and retry."
+  },
+  "moveStatusMoving": {
+    "message": "Moving…"
+  },
+  "movePartialFailed": {
+    "message": "Some items were moved; {count} remaining, please try again."
+  },
+  "moveFailed": {
+    "message": "Failed to move, please try again."
+  },
+  "deleteDialogTitle": {
+    "message": "Confirm delete"
+  },
+  "deleteStatusReading": {
+    "message": "Reading bookmark info…"
+  },
+  "deleteSingleSubject": {
+    "message": "“{title}”"
+  },
+  "deleteMultiSubject": {
+    "message": "{count} selected items"
+  },
+  "deleteConfirmMessage": {
+    "message": "Delete {subject}? {childrenHint}This will sync with your bookmarks."
+  },
+  "deleteFolderChildrenHint": {
+    "message": "Contains {count} items. "
+  },
+  "deleteErrorUnableToConfirm": {
+    "message": "Unable to verify items to delete right now."
+  },
+  "deleteErrorReadFailed": {
+    "message": "Failed to read details, please try again."
+  },
+  "deleteStatusDeleting": {
+    "message": "Deleting, {count} remaining…"
+  },
+  "deleteRemainingMessage": {
+    "message": "{count} items were not deleted yet."
+  },
+  "deleteErrorFailed": {
+    "message": "Delete failed, please try again."
+  },
+  "iconStudioTitle": {
+    "message": "Edit icon"
+  },
+  "iconStudioRestoreDefault": {
+    "message": "Restore default icon"
+  },
+  "iconStudioSourceLabel": {
+    "message": "Icon source"
+  },
+  "iconStudioTabBuiltin": {
+    "message": "Built-in"
+  },
+  "iconStudioTabSite": {
+    "message": "Website"
+  },
+  "iconStudioTabUpload": {
+    "message": "Upload"
+  },
+  "iconStudioSearchPlaceholder": {
+    "message": "Search built-in icons"
+  },
+  "iconStudioBrowseAll": {
+    "message": "All"
+  },
+  "iconStudioRefreshSite": {
+    "message": "Refetch website icon"
+  },
+  "iconStudioUploadTitle": {
+    "message": "Click to choose an image, or drag / paste (Ctrl+V)"
+  },
+  "iconStudioUploadHint": {
+    "message": "Supports SVG, PNG/APNG, GIF, JPG, WebP (bitmaps at least 256×256)"
+  },
+  "iconStudioPromptSummary": {
+    "message": "AI prompt template"
+  },
+  "iconStudioPromptLabel": {
+    "message": "Single icon generation prompt"
+  },
+  "iconStudioCopyPrompt": {
+    "message": "Copy prompt"
+  },
+  "iconStudioBackground": {
+    "message": "Background"
+  },
+  "iconStudioBgModesLabel": {
+    "message": "Icon background mode"
+  },
+  "iconStudioBgRaw": {
+    "message": "Original"
+  },
+  "iconStudioBgAuto": {
+    "message": "Blend"
+  },
+  "iconStudioBgBlack": {
+    "message": "Black"
+  },
+  "iconStudioBgWhite": {
+    "message": "White"
+  },
+  "iconStudioBgCustom": {
+    "message": "Custom"
+  },
+  "iconStudioBgColorLabel": {
+    "message": "Background color"
+  },
+  "iconStudioBgHexLabel": {
+    "message": "Background color HEX"
+  },
+  "iconStudioEyedropper": {
+    "message": "Pick color"
+  },
+  "iconStudioScale": {
+    "message": "Scale"
+  },
+  "iconStudioResetScale": {
+    "message": "Reset"
+  },
+  "iconStudioApply": {
+    "message": "Apply icon"
+  },
+  "iconStudioInvalidHex": {
+    "message": "Please enter a color in #RRGGBB format."
+  },
+  "iconStudioNoMatches": {
+    "message": "No matching icons"
+  },
+  "iconStudioPromptCopied": {
+    "message": "Prompt copied. Attach a clear brand logo when generating."
+  },
+  "iconStudioPromptCopyManual": {
+    "message": "Please copy the selected prompt manually."
+  },
+  "iconStudioReading": {
+    "message": "Reading icon…"
+  },
+  "iconStudioReadFailed": {
+    "message": "Failed to read icon, please choose another file."
+  },
+  "iconStudioRefreshingSite": {
+    "message": "Fetching website icon…"
+  },
+  "iconStudioSiteUpdated": {
+    "message": "Fetched the latest website icon."
+  },
+  "iconStudioSiteUnavailable": {
+    "message": "No usable website icon found yet."
+  },
+  "iconStudioSiteFailed": {
+    "message": "Failed to fetch website icon, please try again later."
+  },
+  "iconStudioAnalyzingAutoBg": {
+    "message": "Analyzing icon edge colors…"
+  },
+  "iconStudioAutoBgUnavailable": {
+    "message": "Auto blend unavailable: {reason}. Choose black, white, or a custom color."
+  },
+  "iconStudioAutoBgGradient": {
+    "message": "Generated multi-color gradient background."
+  },
+  "iconStudioAutoBgSolid": {
+    "message": "Generated blended solid background."
+  },
+  "iconStudioAutoBgFailed": {
+    "message": "Auto blend failed, please try again or pick another background."
+  },
+  "iconStudioEyedropperUnsupported": {
+    "message": "Screen color picker is not supported here; use the color picker or HEX input."
+  },
+  "iconStudioNoUrl": {
+    "message": "This bookmark has no web address"
+  },
+  "iconStudioSiteHttpOnly": {
+    "message": "Website icon fetching only supports HTTP(S) bookmarks."
+  },
+  "iconStudioSiteCachedHint": {
+    "message": "Website icon cached; adjust background or scale, or refetch."
+  },
+  "iconStudioSiteMissingHint": {
+    "message": "No website icon cached yet; click the button on the right to fetch."
+  },
+  "iconStudioKindUpload": {
+    "message": "Uploaded icon"
+  },
+  "iconStudioKindDefault": {
+    "message": "Default icon"
+  },
+  "iconStudioKindSite": {
+    "message": "Website icon"
+  },
+  "iconStudioKindBuiltin": {
+    "message": "Built-in icon"
+  },
+  "iconStudioKindCustom": {
+    "message": "Custom image"
+  },
+  "iconStudioApplyFailed": {
+    "message": "Failed to apply icon, please try again."
+  },
+  "syncTimeNever": {
+    "message": "Never"
+  },
+  "syncDialogTitle": {
+    "message": "Sync confirmation"
+  },
+  "syncPopoverTitle": {
+    "message": "Data & Sync"
+  },
+  "syncStatusTitle": {
+    "message": "Data & Sync · {mode}"
+  },
+  "syncModeIndependent": {
+    "message": "Independent"
+  },
+  "syncModeIndependentNoChrome": {
+    "message": "Independent (Chrome sync off)"
+  },
+  "syncModeChrome": {
+    "message": "Sync with Chrome"
+  },
+  "syncModeChromeShort": {
+    "message": "Sync Chrome"
+  },
+  "syncModeIndependentCardBadge": {
+    "message": "Independent config"
+  },
+  "syncModeCardTitle": {
+    "message": "Bookmark storage"
+  },
+  "syncModeHintUnsupported": {
+    "message": "This browser cannot read or align native bookmarks; switched to independent storage."
+  },
+  "syncModeHintIndependent": {
+    "message": "Bookmarks stay inside MarkPad, unaffected by Chrome account sync."
+  },
+  "syncModeHintChrome": {
+    "message": "Uses the Chrome bookmarks bar directly with protection against bulk external overwrites."
+  },
+  "syncChromeManualLabel": {
+    "message": "Manual sync with Chrome"
+  },
+  "syncPullChrome": {
+    "message": "Copy from Chrome"
+  },
+  "syncPushChrome": {
+    "message": "Overwrite Chrome"
+  },
+  "syncModeSwitchedIndependent": {
+    "message": "Switched to independent storage"
+  },
+  "syncModeSwitchedChrome": {
+    "message": "Switched to Chrome sync"
+  },
+  "syncModeSwitchFailed": {
+    "message": "Failed to switch mode"
+  },
+  "syncAlertChromeDiff": {
+    "message": "External Chrome sync changes detected (+{added}, -{removed}, ~{modified}). Local baseline snapshot preserved."
+  },
+  "syncBtnRestoreLocal": {
+    "message": "Restore local"
+  },
+  "syncBtnAcceptChrome": {
+    "message": "Accept Chrome"
+  },
+  "syncAlertRemoteConflict": {
+    "message": "Both cloud backup and local data have new changes. Choose which one to keep."
+  },
+  "syncBtnPullOverwriteLocal": {
+    "message": "Pull cloud & overwrite local"
+  },
+  "syncBtnPushOverwriteRemote": {
+    "message": "Push local & overwrite cloud"
+  },
+  "syncAlertRemoteUpdate": {
+    "message": "A newer backup is available in the cloud."
+  },
+  "syncBtnPullUpdate": {
+    "message": "Pull update"
+  },
+  "syncAlertSharedConflict": {
+    "message": "Both the shared local config and this browser have new changes. Choose which one to keep."
+  },
+  "syncBtnUseShared": {
+    "message": "Use shared config"
+  },
+  "syncBtnOverwriteWithCurrent": {
+    "message": "Overwrite with this browser"
+  },
+  "syncAlertSharedUpdate": {
+    "message": "The shared local config has an update from another browser."
+  },
+  "syncBtnKeepAndOverwrite": {
+    "message": "Keep current & overwrite"
+  },
+  "syncLabelBookmarkStorage": {
+    "message": "Bookmarks"
+  },
+  "syncLabelRemoteSync": {
+    "message": "Cloud sync"
+  },
+  "syncLabelSharedConfig": {
+    "message": "Shared config"
+  },
+  "syncLocalOnlyStorage": {
+    "message": "This browser only"
+  },
+  "syncSharedStatusConflictShort": {
+    "message": "Shared config · Conflict"
+  },
+  "syncSharedStatusUpdateShort": {
+    "message": "Shared config · Update"
+  },
+  "syncSharedStatusErrorShort": {
+    "message": "Shared config · Write failed"
+  },
+  "syncSharedStatusWithTime": {
+    "message": "Shared config · {time}"
+  },
+  "syncBtnPushNow": {
+    "message": "Push now"
+  },
+  "syncBtnCheckUpdate": {
+    "message": "Check updates"
+  },
+  "syncBtnEditConfig": {
+    "message": "Edit config"
+  },
+  "syncBtnOpenSettings": {
+    "message": "Data & Sync settings"
+  },
+  "syncToastPulledRemote": {
+    "message": "Cloud update pulled"
+  },
+  "syncToastPushedRemote": {
+    "message": "Pushed to cloud"
+  },
+  "syncToastUsedShared": {
+    "message": "Applied shared local config"
+  },
+  "syncRemoteCardTitle": {
+    "message": "Cloud sync"
+  },
+  "syncRemoteProviderLabel": {
+    "message": "Sync service"
+  },
+  "syncRemoteProviderNone": {
+    "message": "Disabled"
+  },
+  "syncRemoteProviderGist": {
+    "message": "GitHub Private Gist"
+  },
+  "syncRemoteWebdavUrl": {
+    "message": "WebDAV URL"
+  },
+  "syncRemoteWebdavUser": {
+    "message": "Username"
+  },
+  "syncRemoteWebdavPass": {
+    "message": "Password / App token"
+  },
+  "syncRemoteWebdavPassPlaceholder": {
+    "message": "Enter password"
+  },
+  "syncRemoteGistToken": {
+    "message": "GitHub Token (needs gist scope)"
+  },
+  "syncRemoteGistId": {
+    "message": "Gist ID (leave blank to auto-create private Gist)"
+  },
+  "syncRemoteGistIdPlaceholder": {
+    "message": "Auto-create if blank"
+  },
+  "syncRemoteSaveTest": {
+    "message": "Save & test"
+  },
+  "syncRemoteDisable": {
+    "message": "Disable cloud sync"
+  },
+  "syncRemoteSavedPlaceholder": {
+    "message": "Saved (leave blank to keep)"
+  },
+  "syncSharedCardTitle": {
+    "message": "Shared local config"
+  },
+  "syncSharedBadgeLocalOnly": {
+    "message": "Local only"
+  },
+  "syncSharedBadgeConflict": {
+    "message": "Conflict"
+  },
+  "syncSharedBadgeError": {
+    "message": "Sync failed"
+  },
+  "syncSharedBadgeUpdate": {
+    "message": "Update available"
+  },
+  "syncSharedBadgeAuto": {
+    "message": "Auto sync"
+  },
+  "syncSharedChecking": {
+    "message": "Checking preset shared config path…"
+  },
+  "syncSharedBtnSyncNow": {
+    "message": "Sync now"
+  },
+  "syncSharedBtnRestore": {
+    "message": "Restore config"
+  },
+  "syncSharedBtnRetry": {
+    "message": "Re-check"
+  },
+  "syncSharedGuideSummary": {
+    "message": "How to enable automatic cross-browser sharing"
+  },
+  "syncSharedGuideBody": {
+    "message": "Run <code>native-host/install.cmd</code> (Windows) or <code>node native-host/install.mjs</code> once in the repository folder. All browsers with MarkPad will then automatically read and write the shared config in <code>~/.markpad/</code>."
+  },
+  "syncBackupSectionLabel": {
+    "message": "Manual backup file"
+  },
+  "syncExportJson": {
+    "message": "Export JSON"
+  },
+  "syncImportJson": {
+    "message": "Import JSON"
+  },
+  "syncSnapshotsCardTitle": {
+    "message": "Snapshots"
+  },
+  "syncSnapshotsCount": {
+    "message": "{count}"
+  },
+  "syncSnapshotsHint": {
+    "message": "Automatically saved before mode switch or restore"
+  },
+  "syncSnapshotsCreate": {
+    "message": "Save snapshot now"
+  },
+  "syncSnapshotsEmpty": {
+    "message": "No snapshots yet. Created automatically before mode switch or restore."
+  },
+  "syncSnapshotsRestoreBtn": {
+    "message": "Restore"
+  },
+  "syncSnapshotsRestoreTitle": {
+    "message": "Restore snapshot ({time})"
+  },
+  "syncReasonBeforeModeSwitch": {
+    "message": "Before mode switch"
+  },
+  "syncReasonBeforeRestore": {
+    "message": "Before restore"
+  },
+  "syncReasonBeforeChromeRestore": {
+    "message": "Before restoring to Chrome"
+  },
+  "syncReasonBeforeExternalChange": {
+    "message": "Before external change"
+  },
+  "syncReasonBeforePullChrome": {
+    "message": "Before copying from Chrome"
+  },
+  "syncReasonBeforePushChrome": {
+    "message": "Before overwriting Chrome"
+  },
+  "syncReasonBeforeImport": {
+    "message": "Before importing backup"
+  },
+  "syncReasonBeforeRemotePull": {
+    "message": "Before pulling from cloud"
+  },
+  "syncReasonManual": {
+    "message": "Manual snapshot"
+  },
+  "syncReasonInit": {
+    "message": "Initial"
+  },
+  "syncStatusUsingShared": {
+    "message": "Applying shared local config…"
+  },
+  "syncStatusSyncingShared": {
+    "message": "Syncing to preset path…"
+  },
+  "syncStatusSharedConflict": {
+    "message": "Shared config has changes from another browser; resolve above first."
+  },
+  "syncStatusSharedSynced": {
+    "message": "Synced to shared local config"
+  },
+  "syncStatusCheckingShared": {
+    "message": "Checking shared config…"
+  },
+  "syncStatusSharedNotFound": {
+    "message": "No shared config found yet; click \"Sync now\" to create one."
+  },
+  "syncStatusSharedUpdateFound": {
+    "message": "Update from another browser found; click \"Use shared config\"."
+  },
+  "syncStatusSharedInSync": {
+    "message": "In sync with shared local config"
+  },
+  "syncStatusReadingShared": {
+    "message": "Reading shared config…"
+  },
+  "syncStatusInvalidSharedFile": {
+    "message": "No valid shared config file found"
+  },
+  "syncRestoreFromSharedTitle": {
+    "message": "Restore from shared local config"
+  },
+  "syncStatusDetectingBridge": {
+    "message": "Checking native config bridge…"
+  },
+  "syncStatusBridgeNotFound": {
+    "message": "Native config bridge not detected; please run native-host/install.cmd first"
+  },
+  "syncStatusBridgeConnected": {
+    "message": "Connected to shared local config"
+  },
+  "syncStatusExporting": {
+    "message": "Exporting…"
+  },
+  "syncStatusExported": {
+    "message": "Exported JSON backup file"
+  },
+  "syncImportBackupTitle": {
+    "message": "Import backup file"
+  },
+  "syncErrorReadBackup": {
+    "message": "Failed to read backup file"
+  },
+  "syncStatusDisabling": {
+    "message": "Disabling…"
+  },
+  "syncStatusDisabled": {
+    "message": "Cloud sync disabled"
+  },
+  "syncStatusSaving": {
+    "message": "Saving…"
+  },
+  "syncStatusSavingTesting": {
+    "message": "Saving & testing connection…"
+  },
+  "syncStatusTestPassed": {
+    "message": "Connection test passed, configuration saved"
+  },
+  "syncStatusPushingRemote": {
+    "message": "Pushing to cloud…"
+  },
+  "syncStatusRemoteConflict": {
+    "message": "Cloud has new changes; please resolve the conflict first"
+  },
+  "syncErrorOffline": {
+    "message": "Currently offline"
+  },
+  "syncStatusCheckingRemote": {
+    "message": "Checking cloud version…"
+  },
+  "syncStatusPullingRemote": {
+    "message": "Pulling from cloud…"
+  },
+  "syncStatusPulledRemote": {
+    "message": "Pulled and restored from cloud"
+  },
+  "syncSharedStatusUnavailable": {
+    "message": "Native config bridge not detected; using browser-local config."
+  },
+  "syncSharedStatusConflictDetail": {
+    "message": "Another browser also modified the shared config; choose which one to keep."
+  },
+  "syncSharedStatusUpdateDetail": {
+    "message": "Update available from another browser."
+  },
+  "syncSharedStatusErrorFallback": {
+    "message": "Failed to read or write shared config"
+  },
+  "syncSharedStatusConnectedTime": {
+    "message": "Connected to preset path · Last sync: {time}"
+  },
+  "syncRemoteSummaryTime": {
+    "message": "{endpoint} · Last sync: {time}"
+  },
+  "syncModeSwitchTitle": {
+    "message": "Switch bookmark storage"
+  },
+  "syncModeSwitchDiffSummary": {
+    "message": "Found {total} differences between MarkPad and Chrome (+{added} · -{removed} · ~{modified})."
+  },
+  "syncModeSwitchHintToIndependent": {
+    "message": "A snapshot is saved automatically before switching so you can revert anytime."
+  },
+  "syncModeSwitchHintToChrome": {
+    "message": "A snapshot is saved automatically before switching to Chrome sync."
+  },
+  "syncModeSwitchKeepIndependent": {
+    "message": "Keep previous independent library"
+  },
+  "syncModeSwitchUseChromeCopy": {
+    "message": "Copy from Chrome"
+  },
+  "syncModeSwitchUseChromeDirect": {
+    "message": "Use Chrome bookmarks directly"
+  },
+  "syncModeSwitchPushToChrome": {
+    "message": "Overwrite Chrome with independent library"
+  },
+  "syncConfirmPullChrome": {
+    "message": "Overwrite the independent library with Chrome bookmarks bar?"
+  },
+  "syncConfirmPushChrome": {
+    "message": "Overwrite the Chrome bookmarks bar with the independent library?"
+  },
+  "syncConfirmPullChromeHint": {
+    "message": "A snapshot is saved automatically beforehand."
+  },
+  "syncConfirmPushChromeHint": {
+    "message": "This directly modifies your Chrome bookmarks bar."
+  },
+  "syncConfirmPullChromeTitle": {
+    "message": "Copy from Chrome"
+  },
+  "syncConfirmPushChromeTitle": {
+    "message": "Overwrite Chrome bookmarks bar"
+  },
+  "syncConfirmPullChromeBtn": {
+    "message": "Confirm copy & overwrite"
+  },
+  "syncConfirmPushChromeBtn": {
+    "message": "Confirm overwrite Chrome"
+  },
+  "syncDonePullChrome": {
+    "message": "Copied from Chrome to independent library"
+  },
+  "syncDonePushChrome": {
+    "message": "Overwrote Chrome bookmarks bar"
+  },
+  "syncErrorSyncFailed": {
+    "message": "Sync failed"
+  },
+  "syncRestoreTime": {
+    "message": "Backup time: {time}"
+  },
+  "syncRestoreOptBookmarks": {
+    "message": "Bookmark structure"
+  },
+  "syncRestoreOptPrefs": {
+    "message": "Appearance & behavior preferences"
+  },
+  "syncRestoreOptIcons": {
+    "message": "Custom icons & site icon cache"
+  },
+  "syncRestoreConfirmBtn": {
+    "message": "Confirm restore"
+  },
+  "syncRemoteCheckNone": {
+    "message": "No backup in cloud yet"
+  },
+  "syncRemoteCheckConflict": {
+    "message": "Both cloud and local have changes; resolve conflict first"
+  },
+  "syncRemoteCheckUpdate": {
+    "message": "Newer cloud version found; click \"Pull update\""
+  },
+  "syncRemoteCheckLatest": {
+    "message": "Cloud is already up to date"
+  },
+  "syncErrorActionFailed": {
+    "message": "Operation failed"
+  },
+  "syncOverallChromeAlert": {
+    "message": "External change pending"
+  },
+  "syncOverallRemoteConflict": {
+    "message": "Cloud conflict"
+  },
+  "syncOverallSharedConflict": {
+    "message": "Shared config conflict"
+  },
+  "syncOverallSharedError": {
+    "message": "Shared config failed"
+  },
+  "syncOverallRemoteUpdate": {
+    "message": "Cloud update available"
+  },
+  "syncOverallSharedUpdate": {
+    "message": "Shared config update"
+  },
+  "syncOverallOffline": {
+    "message": "Offline"
+  },
+  "syncOverallPending": {
+    "message": "Pending sync"
+  },
+  "syncOverallOk": {
+    "message": "OK"
+  },
+  "syncBadgeOff": {
+    "message": "Off"
+  },
+  "syncBadgeSyncing": {
+    "message": "Syncing"
+  },
+  "syncBadgeConnError": {
+    "message": "Connection failed"
+  },
+  "syncBadgePendingPush": {
+    "message": "Pending push"
+  },
+  "syncBadgeConnected": {
+    "message": "Connected"
+  },
+  "syncPopoverChromeAlert": {
+    "message": "External Chrome sync changes detected. Choose to restore local or accept Chrome."
+  },
+  "syncPopoverRemoteConflict": {
+    "message": "Cloud and local both changed; resolve the conflict in the banner or settings."
+  },
+  "syncPopoverSharedConflict": {
+    "message": "Shared config and this browser both changed; resolve in the banner or settings."
+  },
+  "syncPopoverRemoteUpdate": {
+    "message": "Newer cloud backup available; click \"Pull update\" below."
+  },
+  "syncPopoverSharedUpdate": {
+    "message": "Shared config has an update; click \"Use shared config\" below."
+  },
+  "syncPopoverSharedError": {
+    "message": "Shared config error: {error}"
+  },
+  "syncPopoverRemoteError": {
+    "message": "Cloud error: {error}"
+  },
+  "syncGistWithId": {
+    "message": "GitHub Private Gist · #{id}"
+  },
+  "syncRemoteShortWithState": {
+    "message": "{name} · {state}"
+  },
+  "syncRemoteStateFailed": {
+    "message": "Failed"
+  },
+  "bgUnknownRemoteCmd": {
+    "message": "Unknown remote sync command"
+  },
+  "bgRemoteSyncFailed": {
+    "message": "Remote sync failed"
+  },
+  "bgNativeUnavailable": {
+    "message": "Native Messaging API is unavailable"
+  },
+  "bgNativeConnectFailed": {
+    "message": "Unable to connect to the MarkPad native config bridge"
+  },
+  "bgUnknownNativeCmd": {
+    "message": "Unknown native config command"
+  },
+  "bgNativeCommFailed": {
+    "message": "Native config bridge communication failed"
+  },
+  "errBackupInvalidJson": {
+    "message": "Backup file is not valid JSON"
+  },
+  "errBackupInvalidFormat": {
+    "message": "Invalid backup file format"
+  },
+  "errBackupSchemaMismatch": {
+    "message": "Not a MarkPad backup file (schema mismatch)"
+  },
+  "errBackupVersionTooHigh": {
+    "message": "Backup version ({version}) is newer than supported ({supported})"
+  },
+  "errTreeBarNotWritable": {
+    "message": "No writable Chrome bookmarks bar found"
+  },
+  "errTreeTargetFolderMissing": {
+    "message": "Target folder does not exist"
+  },
+  "errTreeNodeMissing": {
+    "message": "Bookmark or folder does not exist"
+  },
+  "errTreeMoveSourceMissing": {
+    "message": "Item to move does not exist"
+  },
+  "errTreeMoveIntoSelf": {
+    "message": "Cannot move a folder into itself or a subfolder"
+  },
+  "errTreeDeleteMissing": {
+    "message": "Item to delete does not exist"
+  },
+  "errNativeChannelUnavailable": {
+    "message": "Extension background channel is unavailable"
+  },
+  "errNativeCommFailed": {
+    "message": "Shared local config communication failed"
+  },
+  "errNativeNotConnected": {
+    "message": "Not connected to native config bridge"
+  },
+  "errBackupFileNotSelected": {
+    "message": "No backup file selected"
+  },
+  "errWebdavUrlRequired": {
+    "message": "Please enter a WebDAV URL"
+  },
+  "errWebdavHttpOnly": {
+    "message": "WebDAV URL must use HTTP or HTTPS"
+  },
+  "errWebdavAuthFailed": {
+    "message": "WebDAV authentication failed; check username or password"
+  },
+  "errWebdavConnFailed": {
+    "message": "WebDAV connection failed ({status})"
+  },
+  "errWebdavCheckFailed": {
+    "message": "Failed to check WebDAV ({status})"
+  },
+  "errWebdavNotFound": {
+    "message": "No MarkPad backup file found on remote"
+  },
+  "errWebdavPullFailed": {
+    "message": "Failed to pull from WebDAV ({status})"
+  },
+  "errWebdavPushFailed": {
+    "message": "Failed to push to WebDAV ({status})"
+  },
+  "errGistTokenRequired": {
+    "message": "Please enter a GitHub Token"
+  },
+  "errGistTokenInvalid": {
+    "message": "Invalid GitHub Token or missing gist scope"
+  },
+  "errGistNotFound": {
+    "message": "Specified Gist does not exist or is inaccessible"
+  },
+  "errGistConnFailed": {
+    "message": "GitHub Gist connection failed ({status})"
+  },
+  "errGithubConnFailed": {
+    "message": "GitHub connection failed ({status})"
+  },
+  "errGistCheckFailed": {
+    "message": "Failed to check Gist ({status})"
+  },
+  "errGistIdMissing": {
+    "message": "Gist ID is not configured yet"
+  },
+  "errGistPullFailed": {
+    "message": "Failed to pull Gist ({status})"
+  },
+  "errGistFileMissing": {
+    "message": "{filename} was not found in the Gist"
+  },
+  "errGistRawFailed": {
+    "message": "Failed to read raw Gist content ({status})"
+  },
+  "errGistCreateFailed": {
+    "message": "Failed to create private Gist ({status})"
+  },
+  "errGistUpdateFailed": {
+    "message": "Failed to update Gist ({status})"
+  },
+  "errRemoteProviderMissing": {
+    "message": "No remote sync provider selected"
+  },
+  "errChromeBookmarksLocked": {
+    "message": "This browser does not support native bookmarks; locked to independent config"
+  },
+  "errChromeBookmarksUnsupported": {
+    "message": "This browser does not support native bookmarks"
+  },
+  "errNoLocalBaseline": {
+    "message": "No local baseline snapshot available to restore"
+  },
+  "errSnapshotNotFound": {
+    "message": "Specified snapshot not found"
+  },
+  "errSharedConfigMalformed": {
+    "message": "Shared config file format is invalid"
+  },
+  "errSharedConfigReadFailed": {
+    "message": "Failed to read shared config"
+  },
+  "errSharedConfigCheckFailed": {
+    "message": "Failed to check shared config"
+  },
+  "errSharedConfigWriteFailed": {
+    "message": "Failed to write shared config"
+  },
+  "errRemoteNotConfigured": {
+    "message": "Cloud sync is not configured yet"
+  },
+  "errRemotePushFailed": {
+    "message": "Push failed"
+  },
+  "errRemoteCheckFailed": {
+    "message": "Failed to check remote"
+  },
+  "errRemotePullFailed": {
+    "message": "Pull failed"
+  }
+}

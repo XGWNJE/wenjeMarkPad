@@ -5,28 +5,24 @@ import EventBus from '../core/EventBus.js';
 import { iconSvg, setIcon } from '../core/IconLibrary.js';
 import { activateMenu } from '../core/MenuInteraction.js';
 import SyncManager from '../core/sync/SyncManager.js';
+import { formatDateTime, t } from '../core/i18n.js';
 
 function formatTime(iso) {
-  if (!iso) return '从未';
-  try {
-    const d = new Date(iso);
-    return d.toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-  } catch {
-    return iso;
-  }
+  if (!iso) return t('syncTimeNever');
+  return formatDateTime(iso, { year: undefined, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) || iso;
 }
 
-const SNAPSHOT_REASON_LABELS = {
-  'before-mode-switch': '切换模式前',
-  'before-restore': '恢复快照前',
-  'before-chrome-restore': '还原到 Chrome 前',
-  'before-external-change': '外部变更前',
-  'before-pull-chrome': '从 Chrome 复制前',
-  'before-push-chrome': '覆盖到 Chrome 前',
-  'before-import': '导入备份前',
-  'before-remote-pull': '拉取云端前',
-  manual: '手动存档',
-  init: '初始化'
+const SNAPSHOT_REASON_KEYS = {
+  'before-mode-switch': 'syncReasonBeforeModeSwitch',
+  'before-restore': 'syncReasonBeforeRestore',
+  'before-chrome-restore': 'syncReasonBeforeChromeRestore',
+  'before-external-change': 'syncReasonBeforeExternalChange',
+  'before-pull-chrome': 'syncReasonBeforePullChrome',
+  'before-push-chrome': 'syncReasonBeforePushChrome',
+  'before-import': 'syncReasonBeforeImport',
+  'before-remote-pull': 'syncReasonBeforeRemotePull',
+  manual: 'syncReasonManual',
+  init: 'syncReasonInit'
 };
 
 export default class SyncUI {
@@ -48,6 +44,7 @@ export default class SyncUI {
     this.bindSettingsPane();
     this.bindDialog();
     EventBus.on('sync:statusChanged', (status) => this.render(status));
+    EventBus.on('i18n:changed', () => this.render(this.lastStatus || SyncManager.getStatus()));
     this.render(SyncManager.getStatus());
   }
 
@@ -86,7 +83,7 @@ export default class SyncUI {
     if (!this.dialog) return;
     this.dialogReturnFocus = document.activeElement;
     EventBus.emit('sync:openDialog');
-    document.getElementById('sync-dialog-title').textContent = title || '同步确认';
+    document.getElementById('sync-dialog-title').textContent = title || t('syncDialogTitle');
     const body = document.getElementById('sync-dialog-body');
     body.innerHTML = '';
     if (typeof bodyEl === 'string') body.textContent = bodyEl;
@@ -144,9 +141,9 @@ export default class SyncUI {
 
     this.statusDot.dataset.health = status.health || 'ok';
     const modeLabel = status.chromeBookmarksSupported === false
-      ? '独立配置（已关闭书签同步）'
-      : (status.mode === 'independent' ? '独立保存' : '跟 Chrome 同步');
-    this.trigger.title = `数据与同步 · ${modeLabel}`;
+      ? t('syncModeIndependentNoChrome')
+      : t(status.mode === 'independent' ? 'syncModeIndependent' : 'syncModeChrome');
+    this.trigger.title = t('syncStatusTitle', { mode: modeLabel });
   }
 
   renderAlertBanner(status) {
@@ -166,10 +163,10 @@ export default class SyncUI {
       const diff = status.chromeAlert.diff;
       setBanner(
         'danger',
-        `检测到 Chrome 外部同步改动（新增 ${diff.added.length}、删除 ${diff.removed.length}、修改 ${diff.modified.length}），已保留本地基准快照。`,
+        t('syncAlertChromeDiff', { added: diff.added.length, removed: diff.removed.length, modified: diff.modified.length }),
         [
-          this._makeActionBtn('一键还原本地', 'btn btn-primary btn-sm', null, () => SyncManager.resolveChromeOverwrite('restore-local')),
-          this._makeActionBtn('接受 Chrome', 'btn btn-secondary btn-sm', null, () => SyncManager.resolveChromeOverwrite('accept-chrome'))
+          this._makeActionBtn(t('syncBtnRestoreLocal'), 'btn btn-primary btn-sm', null, () => SyncManager.resolveChromeOverwrite('restore-local')),
+          this._makeActionBtn(t('syncBtnAcceptChrome'), 'btn btn-secondary btn-sm', null, () => SyncManager.resolveChromeOverwrite('accept-chrome'))
         ]
       );
       return;
@@ -178,10 +175,10 @@ export default class SyncUI {
     if (status.remoteState === 'conflict') {
       setBanner(
         'danger',
-        '云端备份与本地均有新改动，请选择保留哪一方。',
+        t('syncAlertRemoteConflict'),
         [
-          this._makeActionBtn('拉取云端覆盖本地', 'btn btn-secondary btn-sm', null, () => SyncManager.pullRemoteNow()),
-          this._makeActionBtn('推送本地覆盖云端', 'btn btn-primary btn-sm', null, () => SyncManager.pushRemoteNow({ force: true }))
+          this._makeActionBtn(t('syncBtnPullOverwriteLocal'), 'btn btn-secondary btn-sm', null, () => SyncManager.pullRemoteNow()),
+          this._makeActionBtn(t('syncBtnPushOverwriteRemote'), 'btn btn-primary btn-sm', null, () => SyncManager.pushRemoteNow({ force: true }))
         ]
       );
       return;
@@ -190,9 +187,9 @@ export default class SyncUI {
     if (status.remoteState === 'update-available') {
       setBanner(
         'warning',
-        '检测到云端有更新的备份版本。',
+        t('syncAlertRemoteUpdate'),
         [
-          this._makeActionBtn('拉取更新', 'btn btn-primary btn-sm', null, () => SyncManager.pullRemoteNow())
+          this._makeActionBtn(t('syncBtnPullUpdate'), 'btn btn-primary btn-sm', null, () => SyncManager.pullRemoteNow())
         ]
       );
       return;
@@ -201,10 +198,10 @@ export default class SyncUI {
     if (status.sharedConfigSyncState === 'conflict') {
       setBanner(
         'danger',
-        '本机统一配置与当前浏览器均有新改动，请选择保留哪一方。',
+        t('syncAlertSharedConflict'),
         [
-          this._makeActionBtn('沿用统一配置', 'btn btn-secondary btn-sm', null, () => SyncManager.pullSharedConfigNow()),
-          this._makeActionBtn('用本浏览器覆盖', 'btn btn-primary btn-sm', null, () => SyncManager.syncToSharedConfigNow({ createDiskSnapshot: true, force: true }))
+          this._makeActionBtn(t('syncBtnUseShared'), 'btn btn-secondary btn-sm', null, () => SyncManager.pullSharedConfigNow()),
+          this._makeActionBtn(t('syncBtnOverwriteWithCurrent'), 'btn btn-primary btn-sm', null, () => SyncManager.syncToSharedConfigNow({ createDiskSnapshot: true, force: true }))
         ]
       );
       return;
@@ -213,10 +210,10 @@ export default class SyncUI {
     if (status.sharedConfigSyncState === 'update-available') {
       setBanner(
         'warning',
-        '本机统一配置有来自其他浏览器的更新版本。',
+        t('syncAlertSharedUpdate'),
         [
-          this._makeActionBtn('沿用统一配置', 'btn btn-primary btn-sm', null, () => SyncManager.pullSharedConfigNow()),
-          this._makeActionBtn('保留当前并覆盖', 'btn btn-secondary btn-sm', null, () => SyncManager.syncToSharedConfigNow({ createDiskSnapshot: true, force: true }))
+          this._makeActionBtn(t('syncBtnUseShared'), 'btn btn-primary btn-sm', null, () => SyncManager.pullSharedConfigNow()),
+          this._makeActionBtn(t('syncBtnKeepAndOverwrite'), 'btn btn-secondary btn-sm', null, () => SyncManager.syncToSharedConfigNow({ createDiskSnapshot: true, force: true }))
         ]
       );
       return;
@@ -235,27 +232,27 @@ export default class SyncUI {
     const actions = document.getElementById('sync-popover-actions');
     if (!title || !body || !actions) return;
 
-    title.textContent = '数据与同步';
+    title.textContent = t('syncPopoverTitle');
     const badgeMeta = this._getOverallBadge(status);
     badge.textContent = badgeMeta.label;
     badge.dataset.tone = badgeMeta.tone;
 
     const modeValue = status.chromeBookmarksSupported === false
-      ? '独立配置（已关闭同步）'
-      : (status.mode === 'independent' ? '独立保存' : '跟 Chrome 同步');
+      ? t('syncModeIndependentNoChrome')
+      : t(status.mode === 'independent' ? 'syncModeIndependent' : 'syncModeChrome');
     const remoteValue = this._formatRemoteShort(status);
-    let localValue = '仅本浏览器独立存储';
+    let localValue = t('syncLocalOnlyStorage');
     if (status.sharedConfigState === 'connected') {
-      if (status.sharedConfigSyncState === 'conflict') localValue = '预设统一配置 · 有冲突';
-      else if (status.sharedConfigSyncState === 'update-available') localValue = '预设统一配置 · 有更新';
-      else if (status.sharedConfigSyncState === 'error') localValue = '预设统一配置 · 写入失败';
-      else localValue = `预设统一配置 · ${formatTime(status.lastSharedConfigSyncAt)}`;
+      if (status.sharedConfigSyncState === 'conflict') localValue = t('syncSharedStatusConflictShort');
+      else if (status.sharedConfigSyncState === 'update-available') localValue = t('syncSharedStatusUpdateShort');
+      else if (status.sharedConfigSyncState === 'error') localValue = t('syncSharedStatusErrorShort');
+      else localValue = t('syncSharedStatusWithTime', { time: formatTime(status.lastSharedConfigSyncAt) });
     }
 
     const rows = [
-      { icon: 'bookmark', label: '书签保存', value: modeValue },
-      { icon: status.online ? 'cloud' : 'cloud-off', label: '云端同步', value: remoteValue },
-      { icon: status.sharedConfigState === 'connected' ? 'folder-open' : 'hard-drive', label: '统一配置', value: localValue }
+      { icon: 'bookmark', label: t('syncLabelBookmarkStorage'), value: modeValue },
+      { icon: status.online ? 'cloud' : 'cloud-off', label: t('syncLabelRemoteSync'), value: remoteValue },
+      { icon: status.sharedConfigState === 'connected' ? 'folder-open' : 'hard-drive', label: t('syncLabelSharedConfig'), value: localValue }
     ];
     body.innerHTML = rows.map(row => `
       <div class="sync-popover-row">
@@ -279,17 +276,17 @@ export default class SyncUI {
     actions.innerHTML = '';
     if (status.provider !== 'none') {
       if (status.remoteState === 'update-available') {
-        actions.appendChild(this._makeActionBtn('拉取更新', 'btn btn-secondary btn-sm', feedback, () => SyncManager.pullRemoteNow(), '已拉取云端更新'));
+        actions.appendChild(this._makeActionBtn(t('syncBtnPullUpdate'), 'btn btn-secondary btn-sm', feedback, () => SyncManager.pullRemoteNow(), t('syncToastPulledRemote')));
       } else {
-        actions.appendChild(this._makeActionBtn('立即推送', 'btn btn-secondary btn-sm', feedback, () => SyncManager.pushRemoteNow(), '已推送到云端'));
+        actions.appendChild(this._makeActionBtn(t('syncBtnPushNow'), 'btn btn-secondary btn-sm', feedback, () => SyncManager.pushRemoteNow(), t('syncToastPushedRemote')));
       }
-      actions.appendChild(this._makeActionBtn('检查更新', 'btn btn-secondary btn-sm', feedback, () => this._checkRemoteWithMessage(), null));
+      actions.appendChild(this._makeActionBtn(t('syncBtnCheckUpdate'), 'btn btn-secondary btn-sm', feedback, () => this._checkRemoteWithMessage(), null));
     }
     if (status.sharedConfigState === 'connected' && status.sharedConfigSyncState === 'update-available') {
-      actions.appendChild(this._makeActionBtn('沿用统一配置', 'btn btn-secondary btn-sm', feedback, () => SyncManager.pullSharedConfigNow(), '已沿用本机统一配置'));
+      actions.appendChild(this._makeActionBtn(t('syncBtnUseShared'), 'btn btn-secondary btn-sm', feedback, () => SyncManager.pullSharedConfigNow(), t('syncToastUsedShared')));
     }
 
-    const openSettingsBtn = this._makeBtn('数据与同步设置', 'btn btn-primary btn-sm sync-popover-settings-btn', () => {
+    const openSettingsBtn = this._makeBtn(t('syncBtnOpenSettings'), 'btn btn-primary btn-sm sync-popover-settings-btn', () => {
       this.setPopoverVisible(false);
       EventBus.emit('settings:open');
       document.getElementById('settings-tab-sync')?.click();
@@ -313,10 +310,10 @@ export default class SyncUI {
         if (res?.needsDecision) {
           this.openModeSwitchDialog(res);
         } else if (res?.ok) {
-          this._setFeedback(modeFeedback, nextMode === 'independent' ? '已切换到独立保存模式' : '已切换到跟 Chrome 同步', 'ok');
+          this._setFeedback(modeFeedback, t(nextMode === 'independent' ? 'syncModeSwitchedIndependent' : 'syncModeSwitchedChrome'), 'ok');
         }
       } catch (err) {
-        this._setFeedback(modeFeedback, err?.message || '切换模式失败', 'error');
+        this._setFeedback(modeFeedback, err?.message || t('syncModeSwitchFailed'), 'error');
       }
     });
 
@@ -329,50 +326,50 @@ export default class SyncUI {
 
     const pullSharedBtn = document.getElementById('sync-shared-pull');
     pullSharedBtn?.addEventListener('click', () => {
-      this._runAction(pullSharedBtn, localFeedback, '正在沿用统一配置…', () => SyncManager.pullSharedConfigNow(), '已沿用本机统一配置');
+      this._runAction(pullSharedBtn, localFeedback, t('syncStatusUsingShared'), () => SyncManager.pullSharedConfigNow(), t('syncToastUsedShared'));
     });
     const pushSharedBtn = document.getElementById('sync-shared-push');
     pushSharedBtn?.addEventListener('click', () => {
-      this._runAction(pushSharedBtn, localFeedback, '正在同步到预设路径…', async () => {
+      this._runAction(pushSharedBtn, localFeedback, t('syncStatusSyncingShared'), async () => {
         const res = await SyncManager.syncToSharedConfigNow({ createDiskSnapshot: true });
-        if (res?.conflict) return '统一配置已有其他浏览器的新改动，请先在上方选择处理方式';
-        return '已同步到本机统一配置';
+        if (res?.conflict) return t('syncStatusSharedConflict');
+        return t('syncStatusSharedSynced');
       });
     });
     const checkSharedBtn = document.getElementById('sync-shared-check');
     checkSharedBtn?.addEventListener('click', () => {
-      this._runAction(checkSharedBtn, localFeedback, '正在检查统一配置…', async () => {
+      this._runAction(checkSharedBtn, localFeedback, t('syncStatusCheckingShared'), async () => {
         const res = await SyncManager.checkSharedConfigNow();
-        if (!res?.exists) return '预设路径暂无统一配置，可点击「立即同步」';
-        if (res.status === 'conflict') return '统一配置与当前浏览器均有改动，请在上方选择保留哪一方';
-        if (res.status === 'update-available') return '发现来自其他浏览器的更新，可点击「沿用统一配置」';
-        return '与本机统一配置一致';
+        if (!res?.exists) return t('syncStatusSharedNotFound');
+        if (res.status === 'conflict') return t('syncAlertSharedConflict');
+        if (res.status === 'update-available') return t('syncStatusSharedUpdateFound');
+        return t('syncStatusSharedInSync');
       });
     });
     const restoreSharedBtn = document.getElementById('sync-shared-restore');
     restoreSharedBtn?.addEventListener('click', () => {
-      this._runAction(restoreSharedBtn, localFeedback, '正在读取统一配置…', async () => {
+      this._runAction(restoreSharedBtn, localFeedback, t('syncStatusReadingShared'), async () => {
         const res = await SyncManager.sharedConfig.readConfig();
         if (!res.exists || res.corrupted || !res.payload) {
-          throw new Error(res.error?.message || '未找到有效的统一配置文件');
+          throw new Error(res.error?.message || t('syncStatusInvalidSharedFile'));
         }
-        this.openRestoreSelectionDialog(res.payload, '从本机统一配置恢复');
+        this.openRestoreSelectionDialog(res.payload, t('syncRestoreFromSharedTitle'));
       }, '');
     });
     const retrySharedBtn = document.getElementById('sync-shared-retry');
     retrySharedBtn?.addEventListener('click', () => {
-      this._runAction(retrySharedBtn, localFeedback, '正在检测本机配置桥接…', async () => {
+      this._runAction(retrySharedBtn, localFeedback, t('syncStatusDetectingBridge'), async () => {
         const res = await SyncManager.connectSharedConfig({ autoAdopt: true });
         if (!res?.available) {
-          throw new Error('未检测到本机配置桥接，请先运行 native-host/install.cmd');
+          throw new Error(t('syncStatusBridgeNotFound'));
         }
-        return '已自动连接本机统一配置';
+        return t('syncStatusBridgeConnected');
       });
     });
 
     const exportBtn = document.getElementById('sync-export-json');
     exportBtn?.addEventListener('click', () => {
-      this._runAction(exportBtn, localFeedback, '正在导出…', () => SyncManager.exportManualBackup(), '已导出 JSON 备份文件');
+      this._runAction(exportBtn, localFeedback, t('syncStatusExporting'), () => SyncManager.exportManualBackup(), t('syncStatusExported'));
     });
     const fileInput = document.getElementById('sync-import-file');
     document.getElementById('sync-import-json')?.addEventListener('click', () => fileInput?.click());
@@ -383,9 +380,9 @@ export default class SyncUI {
       try {
         const payload = await SyncManager.importManualBackup(file);
         this._setFeedback(localFeedback, '');
-        this.openRestoreSelectionDialog(payload, '导入备份文件');
+        this.openRestoreSelectionDialog(payload, t('syncImportBackupTitle'));
       } catch (err) {
-        this._setFeedback(localFeedback, err?.message || '读取备份文件失败', 'error');
+        this._setFeedback(localFeedback, err?.message || t('syncErrorReadBackup'), 'error');
       }
     });
 
@@ -412,26 +409,26 @@ export default class SyncUI {
 
     const disableBtn = document.getElementById('sync-remote-disable');
     disableBtn?.addEventListener('click', () => {
-      this._runAction(disableBtn, remoteFeedback, '正在停用…', async () => {
+      this._runAction(disableBtn, remoteFeedback, t('syncStatusDisabling'), async () => {
         await SyncManager.saveRemoteConfig({ provider: 'none' });
         this.editingRemote = false;
-      }, '已停用云端同步');
+      }, t('syncStatusDisabled'));
     });
 
     const saveBtn = document.getElementById('sync-remote-save');
     saveBtn?.addEventListener('click', () => {
       const provider = providerSelect?.value || 'none';
       if (provider === 'none') {
-        this._runAction(saveBtn, remoteFeedback, '正在保存…', async () => {
+        this._runAction(saveBtn, remoteFeedback, t('syncStatusSaving'), async () => {
           await SyncManager.saveRemoteConfig({ provider: 'none' });
           this.editingRemote = false;
-        }, '已停用云端同步');
+        }, t('syncStatusDisabled'));
         return;
       }
 
       const passInput = document.getElementById('sync-webdav-pass');
       const tokenInput = document.getElementById('sync-gist-token');
-      this._runAction(saveBtn, remoteFeedback, '正在保存并测试连接…', async () => {
+      this._runAction(saveBtn, remoteFeedback, t('syncStatusSavingTesting'), async () => {
         await SyncManager.saveRemoteConfig({
           provider,
           webdavUrl: document.getElementById('sync-webdav-url')?.value.trim() || '',
@@ -445,27 +442,27 @@ export default class SyncUI {
         if (passInput) passInput.value = '';
         if (tokenInput) tokenInput.value = '';
         this.editingRemote = false;
-      }, '连接测试成功，已保存配置');
+      }, t('syncStatusTestPassed'));
     });
 
     const pushBtn = document.getElementById('sync-remote-push');
     pushBtn?.addEventListener('click', () => {
-      this._runAction(pushBtn, remoteFeedback, '正在推送到云端…', async () => {
+      this._runAction(pushBtn, remoteFeedback, t('syncStatusPushingRemote'), async () => {
         const res = await SyncManager.pushRemoteNow();
-        if (res?.conflict) return '云端有新改动，请先处理冲突';
-        if (res?.offline) throw new Error('当前处于离线状态');
-        return '已推送到云端';
+        if (res?.conflict) return t('syncStatusRemoteConflict');
+        if (res?.offline) throw new Error(t('syncErrorOffline'));
+        return t('syncToastPushedRemote');
       });
     });
 
     const checkBtn = document.getElementById('sync-remote-check');
     checkBtn?.addEventListener('click', () => {
-      this._runAction(checkBtn, remoteFeedback, '正在检查云端版本…', () => this._checkRemoteWithMessage());
+      this._runAction(checkBtn, remoteFeedback, t('syncStatusCheckingRemote'), () => this._checkRemoteWithMessage());
     });
 
     const pullBtn = document.getElementById('sync-remote-pull');
     pullBtn?.addEventListener('click', () => {
-      this._runAction(pullBtn, remoteFeedback, '正在从云端拉取…', () => SyncManager.pullRemoteNow(), '已从云端拉取并恢复');
+      this._runAction(pullBtn, remoteFeedback, t('syncStatusPullingRemote'), () => SyncManager.pullRemoteNow(), t('syncStatusPulledRemote'));
     });
 
     const snapBtn = document.getElementById('sync-create-snapshot');
@@ -508,10 +505,10 @@ export default class SyncUI {
     const modeBadge = document.getElementById('sync-mode-badge');
     if (modeBadge) {
       if (!chromeSupported) {
-        modeBadge.textContent = '独立配置';
+        modeBadge.textContent = t('syncModeIndependentCardBadge');
         modeBadge.dataset.tone = 'neutral';
       } else {
-        modeBadge.textContent = status.mode === 'independent' ? '独立保存' : '同步 Chrome';
+        modeBadge.textContent = t(status.mode === 'independent' ? 'syncModeIndependent' : 'syncModeChromeShort');
         modeBadge.dataset.tone = status.chromeAlert ? 'danger' : 'neutral';
       }
     }
@@ -519,11 +516,9 @@ export default class SyncUI {
     const modeHint = document.getElementById('sync-mode-hint');
     if (modeHint) {
       if (!chromeSupported) {
-        modeHint.textContent = '当前浏览器不支持调用或对齐原生书签，已自动关闭书签同步并改用独立配置。';
+        modeHint.textContent = t('syncModeHintUnsupported');
       } else {
-        modeHint.textContent = status.mode === 'independent'
-          ? '书签仅保存在 MarkPad 扩展内，不受 Chrome 账户同步覆盖影响。'
-          : '直接使用 Chrome 书签栏，遇到外部同步批量改删时自动保护并提示还原。';
+        modeHint.textContent = t(status.mode === 'independent' ? 'syncModeHintIndependent' : 'syncModeHintChrome');
       }
     }
 
@@ -535,19 +530,19 @@ export default class SyncUI {
     const sharedBadge = document.getElementById('sync-shared-badge');
     if (sharedBadge) {
       if (!connected) {
-        sharedBadge.textContent = '仅本机';
+        sharedBadge.textContent = t('syncSharedBadgeLocalOnly');
         sharedBadge.dataset.tone = 'neutral';
       } else if (status.sharedConfigSyncState === 'conflict') {
-        sharedBadge.textContent = '有冲突';
+        sharedBadge.textContent = t('syncSharedBadgeConflict');
         sharedBadge.dataset.tone = 'danger';
       } else if (status.sharedConfigSyncState === 'error') {
-        sharedBadge.textContent = '同步失败';
+        sharedBadge.textContent = t('syncSharedBadgeError');
         sharedBadge.dataset.tone = 'danger';
       } else if (status.sharedConfigSyncState === 'update-available') {
-        sharedBadge.textContent = '有更新';
+        sharedBadge.textContent = t('syncSharedBadgeUpdate');
         sharedBadge.dataset.tone = 'warning';
       } else {
-        sharedBadge.textContent = '自动同步';
+        sharedBadge.textContent = t('syncSharedBadgeAuto');
         sharedBadge.dataset.tone = 'ok';
       }
     }
@@ -555,15 +550,15 @@ export default class SyncUI {
     const sharedStatusEl = document.getElementById('sync-shared-status');
     if (sharedStatusEl) {
       if (!connected) {
-        sharedStatusEl.textContent = '未检测到本机配置桥接，当前使用浏览器独立配置（不影响正常使用）。';
+        sharedStatusEl.textContent = t('syncSharedStatusUnavailable');
       } else if (status.sharedConfigSyncState === 'conflict') {
-        sharedStatusEl.textContent = '检测到另一个浏览器也修改了统一配置，请选择保留哪一方。';
+        sharedStatusEl.textContent = t('syncSharedStatusConflictDetail');
       } else if (status.sharedConfigSyncState === 'update-available') {
-        sharedStatusEl.textContent = '检测到来自其他浏览器的统一配置更新。';
+        sharedStatusEl.textContent = t('syncSharedStatusUpdateDetail');
       } else if (status.sharedConfigSyncState === 'error') {
-        sharedStatusEl.textContent = status.sharedConfigError || '读写预设统一配置失败';
+        sharedStatusEl.textContent = status.sharedConfigError || t('syncSharedStatusErrorFallback');
       } else {
-        sharedStatusEl.textContent = `已自动连接预设路径 · 上次同步：${formatTime(status.lastSharedConfigSyncAt)}`;
+        sharedStatusEl.textContent = t('syncSharedStatusConnectedTime', { time: formatTime(status.lastSharedConfigSyncAt) });
       }
     }
 
@@ -603,7 +598,10 @@ export default class SyncUI {
 
     const summaryText = document.getElementById('sync-remote-summary-text');
     if (summaryText && isConfigured) {
-      summaryText.textContent = `${this._formatRemoteEndpoint(status)} · 上次同步：${formatTime(status.lastRemoteSyncAt)}`;
+      summaryText.textContent = t('syncRemoteSummaryTime', {
+        endpoint: this._formatRemoteEndpoint(status),
+        time: formatTime(status.lastRemoteSyncAt)
+      });
     }
 
     const pushBtn = document.getElementById('sync-remote-push');
@@ -629,9 +627,9 @@ export default class SyncUI {
     const userInput = document.getElementById('sync-webdav-user');
     if (userInput && !userInput.value && status.config.webdavUsername) userInput.value = status.config.webdavUsername;
     const passInput = document.getElementById('sync-webdav-pass');
-    if (passInput) passInput.placeholder = status.hasPassword ? '已保存（留空不修改）' : '输入密码';
+    if (passInput) passInput.placeholder = status.hasPassword ? t('syncRemoteSavedPlaceholder') : t('syncRemoteWebdavPassPlaceholder');
     const tokenInput = document.getElementById('sync-gist-token');
-    if (tokenInput) tokenInput.placeholder = status.hasToken ? '已保存（留空不修改）' : 'ghp_...';
+    if (tokenInput) tokenInput.placeholder = status.hasToken ? t('syncRemoteSavedPlaceholder') : 'ghp_...';
     const gistIdInput = document.getElementById('sync-gist-id');
     if (gistIdInput && !gistIdInput.value && status.config.gistId) gistIdInput.value = status.config.gistId;
 
@@ -643,11 +641,11 @@ export default class SyncUI {
     const countBadge = document.getElementById('sync-snapshots-count');
     const snaps = SyncManager.getSnapshots();
     if (countBadge) {
-      countBadge.textContent = `${snaps.length} 份`;
+      countBadge.textContent = t('syncSnapshotsCount', { count: snaps.length });
     }
     if (!list) return;
     if (!snaps.length) {
-      list.innerHTML = '<div class="sync-empty">暂无历史快照，切换模式或恢复前会自动存档。</div>';
+      list.innerHTML = `<div class="sync-empty">${this._escape(t('syncSnapshotsEmpty'))}</div>`;
       return;
     }
     list.innerHTML = '';
@@ -655,10 +653,11 @@ export default class SyncUI {
       const row = document.createElement('div');
       row.className = 'sync-snapshot-row';
       const label = document.createElement('span');
-      const reasonText = SNAPSHOT_REASON_LABELS[snap.reason] || snap.reason;
+      const reasonKey = SNAPSHOT_REASON_KEYS[snap.reason];
+      const reasonText = reasonKey ? t(reasonKey) : snap.reason;
       label.textContent = `${formatTime(snap.createdAt)} · ${reasonText}`;
-      const btn = this._makeBtn('恢复', 'btn btn-secondary btn-sm', () => {
-        this.openRestoreSelectionDialog(snap.payload, `恢复快照（${formatTime(snap.createdAt)}）`);
+      const btn = this._makeBtn(t('syncSnapshotsRestoreBtn'), 'btn btn-secondary btn-sm', () => {
+        this.openRestoreSelectionDialog(snap.payload, t('syncSnapshotsRestoreTitle', { time: formatTime(snap.createdAt) }));
       });
       row.append(label, btn);
       list.appendChild(row);
@@ -669,26 +668,29 @@ export default class SyncUI {
     const wrap = document.createElement('div');
     wrap.className = 'sync-dialog-copy';
     const summary = document.createElement('p');
-    summary.textContent = `当前独立书签库与 Chrome 书签栏存在 ${diff.totalChanges} 处差异（新增 ${diff.added.length} · 删除 ${diff.removed.length} · 修改 ${diff.modified.length}）。`;
+    summary.textContent = t('syncModeSwitchDiffSummary', {
+      total: diff.totalChanges,
+      added: diff.added.length,
+      removed: diff.removed.length,
+      modified: diff.modified.length
+    });
     const tip = document.createElement('p');
     tip.className = 'sync-dialog-note';
-    tip.textContent = nextMode === 'independent'
-      ? '切换前会自动保存一份历史快照，之后你可以随时改回。'
-      : '切回跟 Chrome 同步前会自动保存一份历史快照。';
+    tip.textContent = t(nextMode === 'independent' ? 'syncModeSwitchHintToIndependent' : 'syncModeSwitchHintToChrome');
     wrap.append(summary, tip);
 
     const actions = nextMode === 'independent'
       ? [
-          { label: '取消', className: 'btn btn-secondary' },
-          { label: '保留上次独立库', className: 'btn btn-secondary', onClick: () => SyncManager.switchMode('independent', 'keep-independent') },
-          { label: '从 Chrome 复制过来', className: 'btn btn-primary', onClick: () => SyncManager.switchMode('independent', 'use-chrome') }
+          { label: t('cancel'), className: 'btn btn-secondary' },
+          { label: t('syncModeSwitchKeepIndependent'), className: 'btn btn-secondary', onClick: () => SyncManager.switchMode('independent', 'keep-independent') },
+          { label: t('syncModeSwitchUseChromeCopy'), className: 'btn btn-primary', onClick: () => SyncManager.switchMode('independent', 'use-chrome') }
         ]
       : [
-          { label: '取消', className: 'btn btn-secondary' },
-          { label: '直接使用 Chrome 书签', className: 'btn btn-secondary', onClick: () => SyncManager.switchMode('chrome', 'use-chrome') },
-          { label: '用独立库覆盖 Chrome', className: 'btn btn-primary', onClick: () => SyncManager.switchMode('chrome', 'push-independent-to-chrome') }
+          { label: t('cancel'), className: 'btn btn-secondary' },
+          { label: t('syncModeSwitchUseChromeDirect'), className: 'btn btn-secondary', onClick: () => SyncManager.switchMode('chrome', 'use-chrome') },
+          { label: t('syncModeSwitchPushToChrome'), className: 'btn btn-primary', onClick: () => SyncManager.switchMode('chrome', 'push-independent-to-chrome') }
         ];
-    this.showDialog({ title: '切换书签保存方式', bodyEl: wrap, actions });
+    this.showDialog({ title: t('syncModeSwitchTitle'), bodyEl: wrap, actions });
   }
 
   _confirmChromeSync(direction, feedbackEl) {
@@ -696,35 +698,31 @@ export default class SyncUI {
     const wrap = document.createElement('div');
     wrap.className = 'sync-dialog-copy';
     const main = document.createElement('p');
-    main.textContent = isPull
-      ? '确定要用 Chrome 书签栏覆盖当前独立书签库吗？'
-      : '确定要用当前独立书签库覆盖 Chrome 书签栏吗？';
+    main.textContent = t(isPull ? 'syncConfirmPullChrome' : 'syncConfirmPushChrome');
     const note = document.createElement('p');
     note.className = 'sync-dialog-note';
-    note.textContent = isPull
-      ? '操作前会自动保存一份历史快照，方便随时恢复。'
-      : '此操作会直接修改你的 Chrome 书签栏，请确认无误后再继续。';
+    note.textContent = t(isPull ? 'syncConfirmPullChromeHint' : 'syncConfirmPushChromeHint');
     wrap.append(main, note);
 
     this.showDialog({
-      title: isPull ? '从 Chrome 复制进来' : '覆盖到 Chrome 书签栏',
+      title: t(isPull ? 'syncConfirmPullChromeTitle' : 'syncConfirmPushChromeTitle'),
       bodyEl: wrap,
       actions: [
-        { label: '取消', className: 'btn btn-secondary' },
+        { label: t('cancel'), className: 'btn btn-secondary' },
         {
-          label: isPull ? '确认复制覆盖' : '确认覆盖 Chrome',
+          label: t(isPull ? 'syncConfirmPullChromeBtn' : 'syncConfirmPushChromeBtn'),
           className: 'btn btn-primary',
           onClick: async () => {
             try {
               if (isPull) {
                 await SyncManager.pullFromChromeToIndependent();
-                this._setFeedback(feedbackEl, '已从 Chrome 复制到独立书签库', 'ok');
+                this._setFeedback(feedbackEl, t('syncDonePullChrome'), 'ok');
               } else {
                 await SyncManager.pushIndependentToChrome();
-                this._setFeedback(feedbackEl, '已同步覆盖到 Chrome 书签栏', 'ok');
+                this._setFeedback(feedbackEl, t('syncDonePushChrome'), 'ok');
               }
             } catch (err) {
-              this._setFeedback(feedbackEl, err?.message || '同步失败', 'error');
+              this._setFeedback(feedbackEl, err?.message || t('syncErrorSyncFailed'), 'error');
             }
           }
         }
@@ -736,18 +734,18 @@ export default class SyncUI {
     const wrap = document.createElement('div');
     wrap.className = 'sync-restore-options';
     wrap.innerHTML = `
-      <p>备份时间：${this._escape(formatTime(payload.exportedAt))}</p>
-      <label class="sync-check"><input type="checkbox" id="restore-opt-bookmarks" checked /> 书签结构</label>
-      <label class="sync-check"><input type="checkbox" id="restore-opt-prefs" checked /> 外观与操作偏好</label>
-      <label class="sync-check"><input type="checkbox" id="restore-opt-icons" checked /> 自定义图标与网站图标缓存</label>
+      <p>${this._escape(t('syncRestoreTime', { time: formatTime(payload.exportedAt) }))}</p>
+      <label class="sync-check"><input type="checkbox" id="restore-opt-bookmarks" checked /> ${this._escape(t('syncRestoreOptBookmarks'))}</label>
+      <label class="sync-check"><input type="checkbox" id="restore-opt-prefs" checked /> ${this._escape(t('syncRestoreOptPrefs'))}</label>
+      <label class="sync-check"><input type="checkbox" id="restore-opt-icons" checked /> ${this._escape(t('syncRestoreOptIcons'))}</label>
     `;
     this.showDialog({
       title,
       bodyEl: wrap,
       actions: [
-        { label: '取消', className: 'btn btn-secondary' },
+        { label: t('cancel'), className: 'btn btn-secondary' },
         {
-          label: '确认恢复',
+          label: t('syncRestoreConfirmBtn'),
           className: 'btn btn-primary',
           onClick: () => SyncManager.restoreFromPayload(payload, {
             bookmarks: wrap.querySelector('#restore-opt-bookmarks').checked,
@@ -761,10 +759,10 @@ export default class SyncUI {
 
   async _checkRemoteWithMessage() {
     const res = await SyncManager.checkRemoteNow();
-    if (!res?.exists) return '云端暂无备份';
-    if (this.lastStatus?.remoteState === 'conflict') return '云端与本地均有改动，请先处理冲突';
-    if (this.lastStatus?.remoteState === 'update-available') return '发现云端有更新版本，可点击「拉取更新」';
-    return '云端已是最新版本';
+    if (!res?.exists) return t('syncRemoteCheckNone');
+    if (this.lastStatus?.remoteState === 'conflict') return t('syncRemoteCheckConflict');
+    if (this.lastStatus?.remoteState === 'update-available') return t('syncRemoteCheckUpdate');
+    return t('syncRemoteCheckLatest');
   }
 
   async _runAction(btn, feedbackEl, busyText, fn, successText = '') {
@@ -786,7 +784,7 @@ export default class SyncUI {
         return;
       }
       if (feedbackEl) {
-        this._setFeedback(feedbackEl, err?.message || '操作失败', 'error');
+        this._setFeedback(feedbackEl, err?.message || t('syncErrorActionFailed'), 'error');
       }
     } finally {
       btn.disabled = false;
@@ -806,38 +804,38 @@ export default class SyncUI {
   }
 
   _getOverallBadge(status) {
-    if (status.chromeAlert) return { label: '外部变更待处理', tone: 'danger' };
-    if (status.remoteState === 'conflict') return { label: '云端冲突', tone: 'danger' };
-    if (status.sharedConfigSyncState === 'conflict') return { label: '统一配置冲突', tone: 'danger' };
-    if (status.remoteState === 'error') return { label: '同步失败', tone: 'danger' };
-    if (status.sharedConfigSyncState === 'error') return { label: '统一配置失败', tone: 'danger' };
-    if (status.remoteState === 'update-available') return { label: '云端有更新', tone: 'warning' };
-    if (status.sharedConfigSyncState === 'update-available') return { label: '统一配置有更新', tone: 'warning' };
-    if (!status.online) return { label: '离线', tone: 'neutral' };
-    if (status.health === 'pending') return { label: '待同步', tone: 'info' };
-    if (status.hasBackupProtection === false) return { label: '仅本地', tone: 'neutral' };
-    return { label: '正常', tone: 'ok' };
+    if (status.chromeAlert) return { label: t('syncOverallChromeAlert'), tone: 'danger' };
+    if (status.remoteState === 'conflict') return { label: t('syncOverallRemoteConflict'), tone: 'danger' };
+    if (status.sharedConfigSyncState === 'conflict') return { label: t('syncOverallSharedConflict'), tone: 'danger' };
+    if (status.remoteState === 'error') return { label: t('syncErrorSyncFailed'), tone: 'danger' };
+    if (status.sharedConfigSyncState === 'error') return { label: t('syncOverallSharedError'), tone: 'danger' };
+    if (status.remoteState === 'update-available') return { label: t('syncOverallRemoteUpdate'), tone: 'warning' };
+    if (status.sharedConfigSyncState === 'update-available') return { label: t('syncOverallSharedUpdate'), tone: 'warning' };
+    if (!status.online) return { label: t('syncOverallOffline'), tone: 'neutral' };
+    if (status.health === 'pending') return { label: t('syncOverallPending'), tone: 'info' };
+    if (status.hasBackupProtection === false) return { label: t('syncSharedBadgeLocalOnly'), tone: 'neutral' };
+    return { label: t('syncOverallOk'), tone: 'ok' };
   }
 
   _getRemoteBadge(status) {
-    if (status.provider === 'none') return { label: '未开启', tone: 'neutral' };
-    if (!status.online) return { label: '离线', tone: 'neutral' };
-    if (status.remoteState === 'syncing') return { label: '同步中', tone: 'info' };
-    if (status.remoteState === 'conflict') return { label: '有冲突', tone: 'danger' };
-    if (status.remoteState === 'error') return { label: '连接失败', tone: 'danger' };
-    if (status.remoteState === 'update-available') return { label: '有更新', tone: 'warning' };
-    if (status.localDirty) return { label: '待推送', tone: 'info' };
-    return { label: '已连接', tone: 'ok' };
+    if (status.provider === 'none') return { label: t('syncBadgeOff'), tone: 'neutral' };
+    if (!status.online) return { label: t('syncOverallOffline'), tone: 'neutral' };
+    if (status.remoteState === 'syncing') return { label: t('syncBadgeSyncing'), tone: 'info' };
+    if (status.remoteState === 'conflict') return { label: t('syncSharedBadgeConflict'), tone: 'danger' };
+    if (status.remoteState === 'error') return { label: t('syncBadgeConnError'), tone: 'danger' };
+    if (status.remoteState === 'update-available') return { label: t('syncSharedBadgeUpdate'), tone: 'warning' };
+    if (status.localDirty) return { label: t('syncBadgePendingPush'), tone: 'info' };
+    return { label: t('syncBadgeConnected'), tone: 'ok' };
   }
 
   _getPopoverAlertText(status) {
-    if (status.chromeAlert) return '检测到 Chrome 外部同步改动，请确认保留本地还是接受 Chrome。';
-    if (status.remoteState === 'conflict') return '云端备份与本地均有新改动，请在上方警示条或设置中解决冲突。';
-    if (status.sharedConfigSyncState === 'conflict') return '本机统一配置与当前浏览器均有新改动，请在上方警示条或设置中解决冲突。';
-    if (status.remoteState === 'update-available') return '云端有更新的备份版本，可点击下方「拉取更新」。';
-    if (status.sharedConfigSyncState === 'update-available') return '本机统一配置有来自其他浏览器的更新，可点击下方「沿用统一配置」。';
-    if (status.sharedConfigError) return `统一配置错误：${status.sharedConfigError}`;
-    if (status.remoteError) return `云端错误：${status.remoteError}`;
+    if (status.chromeAlert) return t('syncPopoverChromeAlert');
+    if (status.remoteState === 'conflict') return t('syncPopoverRemoteConflict');
+    if (status.sharedConfigSyncState === 'conflict') return t('syncPopoverSharedConflict');
+    if (status.remoteState === 'update-available') return t('syncPopoverRemoteUpdate');
+    if (status.sharedConfigSyncState === 'update-available') return t('syncPopoverSharedUpdate');
+    if (status.sharedConfigError) return t('syncPopoverSharedError', { error: status.sharedConfigError });
+    if (status.remoteError) return t('syncPopoverRemoteError', { error: status.remoteError });
     return '';
   }
 
@@ -851,18 +849,18 @@ export default class SyncUI {
     }
     if (status.provider === 'gist') {
       const id = status.config.gistId;
-      return id ? `GitHub 私有 Gist · #${id.slice(0, 7)}` : 'GitHub 私有 Gist';
+      return id ? t('syncGistWithId', { id: id.slice(0, 7) }) : t('syncRemoteProviderGist');
     }
-    return '未开启';
+    return t('syncBadgeOff');
   }
 
   _formatRemoteShort(status) {
-    if (status.provider === 'none') return '未开启';
+    if (status.provider === 'none') return t('syncBadgeOff');
     const name = status.provider === 'webdav' ? 'WebDAV' : 'Gist';
-    if (status.remoteState === 'syncing') return `${name} · 同步中`;
-    if (status.remoteState === 'conflict') return `${name} · 有冲突`;
-    if (status.remoteState === 'update-available') return `${name} · 有更新`;
-    if (status.remoteState === 'error') return `${name} · 失败`;
+    if (status.remoteState === 'syncing') return t('syncRemoteShortWithState', { name, state: t('syncBadgeSyncing') });
+    if (status.remoteState === 'conflict') return t('syncRemoteShortWithState', { name, state: t('syncSharedBadgeConflict') });
+    if (status.remoteState === 'update-available') return t('syncRemoteShortWithState', { name, state: t('syncSharedBadgeUpdate') });
+    if (status.remoteState === 'error') return t('syncRemoteShortWithState', { name, state: t('syncRemoteStateFailed') });
     return `${name} · ${formatTime(status.lastRemoteSyncAt)}`;
   }
 

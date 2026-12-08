@@ -1,0 +1,1250 @@
+{
+  "extDescription": {
+    "message": "專為觸控操作打造的新分頁書籤面板"
+  },
+  "quickBookmarkTitle": {
+    "message": "MarkPad：點擊將目前頁面加入書籤列"
+  },
+  "quickBookmarkCreated": {
+    "message": "已加入書籤列"
+  },
+  "quickBookmarkExists": {
+    "message": "目前頁面已是書籤，無需重複加入"
+  },
+  "quickBookmarkUnsupported": {
+    "message": "此頁面不支援快速收藏，請於網頁或本機檔案頁面使用"
+  },
+  "quickBookmarkLoading": {
+    "message": "頁面正在載入，請在載入完成後重試"
+  },
+  "quickBookmarkFailed": {
+    "message": "加入失敗，請重試或檢查書籤列是否可寫入"
+  },
+  "toolbarNewBookmark": {
+    "message": "新增書籤"
+  },
+  "toolbarOrganize": {
+    "message": "整理書籤"
+  },
+  "toolbarSyncStatus": {
+    "message": "同步與備份狀態"
+  },
+  "toolbarSettings": {
+    "message": "設定"
+  },
+  "toolbarDone": {
+    "message": "完成"
+  },
+  "selectionCount": {
+    "message": "已選 {count} 項"
+  },
+  "actionRename": {
+    "message": "重新命名"
+  },
+  "actionMove": {
+    "message": "移動或排序"
+  },
+  "actionIcon": {
+    "message": "圖示"
+  },
+  "actionDelete": {
+    "message": "刪除"
+  },
+  "actionMore": {
+    "message": "更多整理操作"
+  },
+  "actionSelectAll": {
+    "message": "全選"
+  },
+  "actionClearSelection": {
+    "message": "取消選取"
+  },
+  "bookmarkGridLabel": {
+    "message": "書籤"
+  },
+  "bookmarkEmpty": {
+    "message": "這裡還沒有書籤"
+  },
+  "bookmarkLoadError": {
+    "message": "暫時無法讀取書籤"
+  },
+  "retry": {
+    "message": "重試"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "close": {
+    "message": "關閉"
+  },
+  "save": {
+    "message": "儲存"
+  },
+  "create": {
+    "message": "建立"
+  },
+  "move": {
+    "message": "移動"
+  },
+  "bookmarkLabel": {
+    "message": "書籤"
+  },
+  "folderLabel": {
+    "message": "資料夾"
+  },
+  "folderItemCount": {
+    "message": "{count} 項"
+  },
+  "unnamedBookmark": {
+    "message": "未命名書籤"
+  },
+  "unnamedItem": {
+    "message": "未命名項目"
+  },
+  "newFolderDefaultName": {
+    "message": "新增資料夾"
+  },
+  "folderEmpty": {
+    "message": "這個資料夾還是空的"
+  },
+  "parentFolder": {
+    "message": "上層資料夾"
+  },
+  "parentDirectory": {
+    "message": "上層目錄"
+  },
+  "folderPathLabel": {
+    "message": "資料夾路徑"
+  },
+  "clickToRename": {
+    "message": "點擊重新命名"
+  },
+  "folderNameLabel": {
+    "message": "資料夾名稱"
+  },
+  "closeFolder": {
+    "message": "關閉資料夾"
+  },
+  "folderContentsLabel": {
+    "message": "資料夾內容"
+  },
+  "folderBackLabel": {
+    "message": "返回上一層"
+  },
+  "dragMoveLabel": {
+    "message": "移動書籤"
+  },
+  "dragMoveTo": {
+    "message": "移動到"
+  },
+  "dragDeleteZone": {
+    "message": "刪除投放區"
+  },
+  "dragDeleteHint": {
+    "message": "放開後確認"
+  },
+  "dragLoading": {
+    "message": "載入中…"
+  },
+  "dragLoadFailed": {
+    "message": "載入失敗"
+  },
+  "dragDropToMovePending": {
+    "message": "停留後移入資料夾"
+  },
+  "dragDropToMoveReady": {
+    "message": "移入資料夾"
+  },
+  "dragDropToMergePending": {
+    "message": "停留後合併為資料夾"
+  },
+  "dragDropToMergeReady": {
+    "message": "放開建立資料夾"
+  },
+  "dragCreateFolderFailed": {
+    "message": "建立資料夾失敗，已恢復書籤顯示，請重試"
+  },
+  "dragMoveFailed": {
+    "message": "移動失敗，已恢復書籤顯示，請重試"
+  },
+  "dragRenameFailed": {
+    "message": "重新命名失敗，請重試"
+  },
+  "cardActionsLabel": {
+    "message": "{title}的操作"
+  },
+  "menuRenameEllipsis": {
+    "message": "重新命名…"
+  },
+  "menuMoveEllipsis": {
+    "message": "移動與排序…"
+  },
+  "menuEditIconEllipsis": {
+    "message": "編輯圖示…"
+  },
+  "menuDeleteEllipsis": {
+    "message": "刪除…"
+  },
+  "sourceTabMissing": {
+    "message": "無法確認來源分頁"
+  },
+  "settingsClose": {
+    "message": "關閉設定"
+  },
+  "settingsTabsLabel": {
+    "message": "設定分類"
+  },
+  "settingsTabAppearance": {
+    "message": "外觀"
+  },
+  "settingsTabText": {
+    "message": "文字"
+  },
+  "settingsTabBehavior": {
+    "message": "操作"
+  },
+  "settingsTabSync": {
+    "message": "資料與同步"
+  },
+  "settingsTheme": {
+    "message": "主題"
+  },
+  "settingsThemeLight": {
+    "message": "淺色"
+  },
+  "settingsThemeDark": {
+    "message": "深色"
+  },
+  "settingsIcons": {
+    "message": "圖示"
+  },
+  "settingsIconsBuiltin": {
+    "message": "優先內建"
+  },
+  "settingsIconsSiteOnly": {
+    "message": "僅網站圖示"
+  },
+  "settingsCardSurface": {
+    "message": "卡片底色"
+  },
+  "settingsCardSurfaceDefault": {
+    "message": "預設底色"
+  },
+  "settingsCardSurfaceTransparent": {
+    "message": "無底色透明"
+  },
+  "settingsCardSize": {
+    "message": "卡片尺寸"
+  },
+  "settingsCardRadius": {
+    "message": "圓角"
+  },
+  "settingsCardGap": {
+    "message": "間距"
+  },
+  "settingsHeaderOpacity": {
+    "message": "底列背景"
+  },
+  "settingsFont": {
+    "message": "字型"
+  },
+  "settingsFontSystem": {
+    "message": "系統預設"
+  },
+  "settingsFontPingfang": {
+    "message": "蘋方"
+  },
+  "settingsFontYahei": {
+    "message": "微軟正黑體"
+  },
+  "settingsFontNoto": {
+    "message": "思源黑體"
+  },
+  "settingsFontSerif": {
+    "message": "思源宋體"
+  },
+  "settingsTitleSize": {
+    "message": "標題字號"
+  },
+  "settingsTitleTracking": {
+    "message": "標題字距"
+  },
+  "settingsOpenBookmark": {
+    "message": "開啟書籤"
+  },
+  "settingsOpenCurrent": {
+    "message": "目前分頁"
+  },
+  "settingsOpenNewTab": {
+    "message": "背景新分頁"
+  },
+  "settingsLanguage": {
+    "message": "介面語言"
+  },
+  "settingsLanguageAuto": {
+    "message": "跟隨瀏覽器"
+  },
+  "editDialogNewFolder": {
+    "message": "新增資料夾"
+  },
+  "editDialogRenameFolder": {
+    "message": "編輯資料夾名稱"
+  },
+  "editDialogRenameBookmark": {
+    "message": "編輯書籤名稱"
+  },
+  "editFieldName": {
+    "message": "名稱"
+  },
+  "editFieldUrl": {
+    "message": "網址"
+  },
+  "editErrorMissingName": {
+    "message": "請輸入名稱。"
+  },
+  "editErrorInvalidUrl": {
+    "message": "請輸入有效的網址。"
+  },
+  "editStatusSaving": {
+    "message": "正在儲存…"
+  },
+  "editErrorSaveFailed": {
+    "message": "儲存失敗，請重試。"
+  },
+  "moveDialogTitle": {
+    "message": "移動與排序"
+  },
+  "moveTargetFolder": {
+    "message": "目標資料夾"
+  },
+  "movePositionLabel": {
+    "message": "放置位置"
+  },
+  "moveQuickPositionsLabel": {
+    "message": "快速位置"
+  },
+  "movePosFirst": {
+    "message": "放在最前"
+  },
+  "movePosLast": {
+    "message": "放在最後"
+  },
+  "movePosBefore": {
+    "message": "{title} 之前"
+  },
+  "moveStatusLoading": {
+    "message": "正在讀取資料夾…"
+  },
+  "moveErrorLoadFailed": {
+    "message": "資料夾讀取失敗，請關閉後重試。"
+  },
+  "moveCurrentLocation": {
+    "message": "目前位置"
+  },
+  "moveErrorPositionsFailed": {
+    "message": "讀取放置位置失敗，請重新選擇目錄重試。"
+  },
+  "moveStatusMoving": {
+    "message": "正在移動…"
+  },
+  "movePartialFailed": {
+    "message": "部分項目已移動，剩餘 {count} 項，請重試。"
+  },
+  "moveFailed": {
+    "message": "移動失敗，請重試。"
+  },
+  "deleteDialogTitle": {
+    "message": "確認刪除"
+  },
+  "deleteStatusReading": {
+    "message": "正在讀取書籤資訊…"
+  },
+  "deleteSingleSubject": {
+    "message": "「{title}」"
+  },
+  "deleteMultiSubject": {
+    "message": "所選 {count} 項"
+  },
+  "deleteConfirmMessage": {
+    "message": "刪除{subject}？{childrenHint}此操作會同步至瀏覽器書籤。"
+  },
+  "deleteFolderChildrenHint": {
+    "message": "包含 {count} 個子項。"
+  },
+  "deleteErrorUnableToConfirm": {
+    "message": "暫時無法確認要刪除的項目。"
+  },
+  "deleteErrorReadFailed": {
+    "message": "資訊讀取失敗，請重試。"
+  },
+  "deleteStatusDeleting": {
+    "message": "正在刪除，剩餘 {count} 項…"
+  },
+  "deleteRemainingMessage": {
+    "message": "剩餘 {count} 項尚未刪除。"
+  },
+  "deleteErrorFailed": {
+    "message": "刪除失敗，請重試。"
+  },
+  "iconStudioTitle": {
+    "message": "編輯圖示"
+  },
+  "iconStudioRestoreDefault": {
+    "message": "恢復預設圖示"
+  },
+  "iconStudioSourceLabel": {
+    "message": "圖示來源"
+  },
+  "iconStudioTabBuiltin": {
+    "message": "內建圖示"
+  },
+  "iconStudioTabSite": {
+    "message": "網站圖示"
+  },
+  "iconStudioTabUpload": {
+    "message": "本機上傳"
+  },
+  "iconStudioSearchPlaceholder": {
+    "message": "搜尋內建圖示"
+  },
+  "iconStudioBrowseAll": {
+    "message": "全部"
+  },
+  "iconStudioRefreshSite": {
+    "message": "重新取得網站圖示"
+  },
+  "iconStudioUploadTitle": {
+    "message": "點擊選擇圖片，或直接拖曳 / Ctrl+V 貼上"
+  },
+  "iconStudioUploadHint": {
+    "message": "支援 SVG、PNG/APNG、GIF、JPG、WebP（點陣圖至少 256×256）"
+  },
+  "iconStudioPromptSummary": {
+    "message": "生成提示詞範本"
+  },
+  "iconStudioPromptLabel": {
+    "message": "單枚圖示生成提示詞"
+  },
+  "iconStudioCopyPrompt": {
+    "message": "複製提示詞"
+  },
+  "iconStudioBackground": {
+    "message": "背景"
+  },
+  "iconStudioBgModesLabel": {
+    "message": "圖示背景模式"
+  },
+  "iconStudioBgRaw": {
+    "message": "原樣"
+  },
+  "iconStudioBgAuto": {
+    "message": "融合"
+  },
+  "iconStudioBgBlack": {
+    "message": "黑"
+  },
+  "iconStudioBgWhite": {
+    "message": "白"
+  },
+  "iconStudioBgCustom": {
+    "message": "自訂"
+  },
+  "iconStudioBgColorLabel": {
+    "message": "背景顏色"
+  },
+  "iconStudioBgHexLabel": {
+    "message": "背景色 HEX"
+  },
+  "iconStudioEyedropper": {
+    "message": "取色"
+  },
+  "iconStudioScale": {
+    "message": "縮放"
+  },
+  "iconStudioResetScale": {
+    "message": "重設"
+  },
+  "iconStudioApply": {
+    "message": "套用圖示"
+  },
+  "iconStudioInvalidHex": {
+    "message": "請輸入 #RRGGBB 格式的顏色。"
+  },
+  "iconStudioNoMatches": {
+    "message": "沒有符合的圖示"
+  },
+  "iconStudioPromptCopied": {
+    "message": "提示詞已複製，生成時請附上清晰品牌標誌。"
+  },
+  "iconStudioPromptCopyManual": {
+    "message": "請手動複製已選取的提示詞。"
+  },
+  "iconStudioReading": {
+    "message": "正在讀取圖示…"
+  },
+  "iconStudioReadFailed": {
+    "message": "圖示讀取失敗，請重新選擇檔案。"
+  },
+  "iconStudioRefreshingSite": {
+    "message": "正在重新取得網站圖示…"
+  },
+  "iconStudioSiteUpdated": {
+    "message": "已取得最新網站圖示。"
+  },
+  "iconStudioSiteUnavailable": {
+    "message": "暫未取得可用的網站圖示。"
+  },
+  "iconStudioSiteFailed": {
+    "message": "重新取得網站圖示失敗，請稍後重試。"
+  },
+  "iconStudioAnalyzingAutoBg": {
+    "message": "正在分析圖示邊緣顏色…"
+  },
+  "iconStudioAutoBgUnavailable": {
+    "message": "自動融合無法使用：{reason}。請選擇黑色、白色或自訂顏色。"
+  },
+  "iconStudioAutoBgGradient": {
+    "message": "已產生多色融合漸層。"
+  },
+  "iconStudioAutoBgSolid": {
+    "message": "已產生融合純色背景。"
+  },
+  "iconStudioAutoBgFailed": {
+    "message": "自動融合失敗，請重試或選擇其他背景。"
+  },
+  "iconStudioEyedropperUnsupported": {
+    "message": "目前瀏覽器不支援螢幕取色，請使用色彩選擇器或 HEX 輸入。"
+  },
+  "iconStudioNoUrl": {
+    "message": "目前書籤沒有網頁位址"
+  },
+  "iconStudioSiteHttpOnly": {
+    "message": "僅 HTTP(S) 書籤支援擷取網站圖示。"
+  },
+  "iconStudioSiteCachedHint": {
+    "message": "已快取網站圖示，可直接調整背景與縮放或重新取得。"
+  },
+  "iconStudioSiteMissingHint": {
+    "message": "暫未取得網站圖示，可點擊右側按鈕重新取得。"
+  },
+  "iconStudioKindUpload": {
+    "message": "上傳圖示"
+  },
+  "iconStudioKindDefault": {
+    "message": "預設圖示"
+  },
+  "iconStudioKindSite": {
+    "message": "網站圖示"
+  },
+  "iconStudioKindBuiltin": {
+    "message": "內建圖示"
+  },
+  "iconStudioKindCustom": {
+    "message": "自訂圖片"
+  },
+  "iconStudioApplyFailed": {
+    "message": "套用圖示失敗，請重試。"
+  },
+  "syncTimeNever": {
+    "message": "從未"
+  },
+  "syncDialogTitle": {
+    "message": "同步確認"
+  },
+  "syncPopoverTitle": {
+    "message": "資料與同步"
+  },
+  "syncStatusTitle": {
+    "message": "資料與同步 · {mode}"
+  },
+  "syncModeIndependent": {
+    "message": "獨立儲存"
+  },
+  "syncModeIndependentNoChrome": {
+    "message": "獨立設定（已關閉書籤同步）"
+  },
+  "syncModeChrome": {
+    "message": "與 Chrome 同步"
+  },
+  "syncModeChromeShort": {
+    "message": "同步 Chrome"
+  },
+  "syncModeIndependentCardBadge": {
+    "message": "獨立設定"
+  },
+  "syncModeCardTitle": {
+    "message": "書籤儲存方式"
+  },
+  "syncModeHintUnsupported": {
+    "message": "目前瀏覽器不支援存取或對齊原生書籤，已自動改用獨立設定。"
+  },
+  "syncModeHintIndependent": {
+    "message": "書籤僅儲存在 MarkPad 擴充功能內，不受 Chrome 帳戶同步覆蓋影響。"
+  },
+  "syncModeHintChrome": {
+    "message": "直接使用 Chrome 書籤列，遇到外部同步大量變更時會自動保護並提示還原。"
+  },
+  "syncChromeManualLabel": {
+    "message": "與 Chrome 手動同步"
+  },
+  "syncPullChrome": {
+    "message": "從 Chrome 複製進來"
+  },
+  "syncPushChrome": {
+    "message": "覆蓋到 Chrome"
+  },
+  "syncModeSwitchedIndependent": {
+    "message": "已切換至獨立儲存模式"
+  },
+  "syncModeSwitchedChrome": {
+    "message": "已切換至與 Chrome 同步"
+  },
+  "syncModeSwitchFailed": {
+    "message": "切換模式失敗"
+  },
+  "syncAlertChromeDiff": {
+    "message": "偵測到 Chrome 外部同步變更（新增 {added}、刪除 {removed}、修改 {modified}），已保留本機基準快照。"
+  },
+  "syncBtnRestoreLocal": {
+    "message": "一鍵還原本機"
+  },
+  "syncBtnAcceptChrome": {
+    "message": "接受 Chrome"
+  },
+  "syncAlertRemoteConflict": {
+    "message": "雲端備份與本機均有新變更，請選擇保留哪一方。"
+  },
+  "syncBtnPullOverwriteLocal": {
+    "message": "拉取雲端覆蓋本機"
+  },
+  "syncBtnPushOverwriteRemote": {
+    "message": "推送本機覆蓋雲端"
+  },
+  "syncAlertRemoteUpdate": {
+    "message": "偵測到雲端有更新的備份版本。"
+  },
+  "syncBtnPullUpdate": {
+    "message": "拉取更新"
+  },
+  "syncAlertSharedConflict": {
+    "message": "本機統一設定與目前瀏覽器均有新變更，請選擇保留哪一方。"
+  },
+  "syncBtnUseShared": {
+    "message": "沿用統一設定"
+  },
+  "syncBtnOverwriteWithCurrent": {
+    "message": "用本瀏覽器覆蓋"
+  },
+  "syncAlertSharedUpdate": {
+    "message": "本機統一設定有來自其他瀏覽器的更新版本。"
+  },
+  "syncBtnKeepAndOverwrite": {
+    "message": "保留目前並覆蓋"
+  },
+  "syncLabelBookmarkStorage": {
+    "message": "書籤儲存"
+  },
+  "syncLabelRemoteSync": {
+    "message": "雲端同步"
+  },
+  "syncLabelSharedConfig": {
+    "message": "統一設定"
+  },
+  "syncLocalOnlyStorage": {
+    "message": "僅本瀏覽器獨立儲存"
+  },
+  "syncSharedStatusConflictShort": {
+    "message": "預設統一設定 · 有衝突"
+  },
+  "syncSharedStatusUpdateShort": {
+    "message": "預設統一設定 · 有更新"
+  },
+  "syncSharedStatusErrorShort": {
+    "message": "預設統一設定 · 寫入失敗"
+  },
+  "syncSharedStatusWithTime": {
+    "message": "預設統一設定 · {time}"
+  },
+  "syncBtnPushNow": {
+    "message": "立即推送"
+  },
+  "syncBtnCheckUpdate": {
+    "message": "檢查更新"
+  },
+  "syncBtnEditConfig": {
+    "message": "修改設定"
+  },
+  "syncBtnOpenSettings": {
+    "message": "資料與同步設定"
+  },
+  "syncToastPulledRemote": {
+    "message": "已拉取雲端更新"
+  },
+  "syncToastPushedRemote": {
+    "message": "已推送到雲端"
+  },
+  "syncToastUsedShared": {
+    "message": "已沿用本機統一設定"
+  },
+  "syncRemoteCardTitle": {
+    "message": "雲端同步"
+  },
+  "syncRemoteProviderLabel": {
+    "message": "同步服務"
+  },
+  "syncRemoteProviderNone": {
+    "message": "不開啟"
+  },
+  "syncRemoteProviderGist": {
+    "message": "GitHub 私人 Gist"
+  },
+  "syncRemoteWebdavUrl": {
+    "message": "WebDAV 位址"
+  },
+  "syncRemoteWebdavUser": {
+    "message": "使用者名稱"
+  },
+  "syncRemoteWebdavPass": {
+    "message": "密碼 / 應用程式授權碼"
+  },
+  "syncRemoteWebdavPassPlaceholder": {
+    "message": "輸入密碼"
+  },
+  "syncRemoteGistToken": {
+    "message": "GitHub Token（需 gist 權限）"
+  },
+  "syncRemoteGistId": {
+    "message": "Gist ID（留空將自動建立私人 Gist）"
+  },
+  "syncRemoteGistIdPlaceholder": {
+    "message": "留空自動建立"
+  },
+  "syncRemoteSaveTest": {
+    "message": "儲存並測試"
+  },
+  "syncRemoteDisable": {
+    "message": "停用雲端同步"
+  },
+  "syncRemoteSavedPlaceholder": {
+    "message": "已儲存（留空不修改）"
+  },
+  "syncSharedCardTitle": {
+    "message": "本機統一設定"
+  },
+  "syncSharedBadgeLocalOnly": {
+    "message": "僅本機"
+  },
+  "syncSharedBadgeConflict": {
+    "message": "有衝突"
+  },
+  "syncSharedBadgeError": {
+    "message": "同步失敗"
+  },
+  "syncSharedBadgeUpdate": {
+    "message": "有更新"
+  },
+  "syncSharedBadgeAuto": {
+    "message": "自動同步"
+  },
+  "syncSharedChecking": {
+    "message": "正在偵測預設路徑統一設定…"
+  },
+  "syncSharedBtnSyncNow": {
+    "message": "立即同步"
+  },
+  "syncSharedBtnRestore": {
+    "message": "恢復設定"
+  },
+  "syncSharedBtnRetry": {
+    "message": "重新偵測"
+  },
+  "syncSharedGuideSummary": {
+    "message": "如何開啟跨瀏覽器自動沿用"
+  },
+  "syncSharedGuideBody": {
+    "message": "在儲存庫目錄執行一次 <code>native-host/install.cmd</code>（Windows）或 <code>node native-host/install.mjs</code>，之後所有已安裝 MarkPad 的瀏覽器將自動讀寫預設目錄 <code>~/.markpad/</code> 中的統一設定，無需再手動選擇資料夾。"
+  },
+  "syncBackupSectionLabel": {
+    "message": "單次備份檔案"
+  },
+  "syncExportJson": {
+    "message": "匯出 JSON"
+  },
+  "syncImportJson": {
+    "message": "匯入 JSON"
+  },
+  "syncSnapshotsCardTitle": {
+    "message": "歷史快照"
+  },
+  "syncSnapshotsCount": {
+    "message": "{count} 份"
+  },
+  "syncSnapshotsHint": {
+    "message": "切換模式或恢復前會自動存檔"
+  },
+  "syncSnapshotsCreate": {
+    "message": "立即存一份快照"
+  },
+  "syncSnapshotsEmpty": {
+    "message": "尚無歷史快照，切換模式或恢復前會自動存檔。"
+  },
+  "syncSnapshotsRestoreBtn": {
+    "message": "恢復"
+  },
+  "syncSnapshotsRestoreTitle": {
+    "message": "恢復快照（{time}）"
+  },
+  "syncReasonBeforeModeSwitch": {
+    "message": "切換模式前"
+  },
+  "syncReasonBeforeRestore": {
+    "message": "恢復快照前"
+  },
+  "syncReasonBeforeChromeRestore": {
+    "message": "還原到 Chrome 前"
+  },
+  "syncReasonBeforeExternalChange": {
+    "message": "外部變更前"
+  },
+  "syncReasonBeforePullChrome": {
+    "message": "從 Chrome 複製前"
+  },
+  "syncReasonBeforePushChrome": {
+    "message": "覆蓋到 Chrome 前"
+  },
+  "syncReasonBeforeImport": {
+    "message": "匯入備份前"
+  },
+  "syncReasonBeforeRemotePull": {
+    "message": "拉取雲端前"
+  },
+  "syncReasonManual": {
+    "message": "手動存檔"
+  },
+  "syncReasonInit": {
+    "message": "初始化"
+  },
+  "syncStatusUsingShared": {
+    "message": "正在沿用統一設定…"
+  },
+  "syncStatusSyncingShared": {
+    "message": "正在同步到預設路徑…"
+  },
+  "syncStatusSharedConflict": {
+    "message": "統一設定已有其他瀏覽器的新變更，請先在上方選擇處理方式"
+  },
+  "syncStatusSharedSynced": {
+    "message": "已同步至本機統一設定"
+  },
+  "syncStatusCheckingShared": {
+    "message": "正在檢查統一設定…"
+  },
+  "syncStatusSharedNotFound": {
+    "message": "預設路徑尚無統一設定，可點擊「立即同步」"
+  },
+  "syncStatusSharedUpdateFound": {
+    "message": "發現來自其他瀏覽器的更新，可點擊「沿用統一設定」"
+  },
+  "syncStatusSharedInSync": {
+    "message": "與本機統一設定一致"
+  },
+  "syncStatusReadingShared": {
+    "message": "正在讀取統一設定…"
+  },
+  "syncStatusInvalidSharedFile": {
+    "message": "找不到有效的統一設定檔"
+  },
+  "syncRestoreFromSharedTitle": {
+    "message": "從本機統一設定恢復"
+  },
+  "syncStatusDetectingBridge": {
+    "message": "正在偵測本機設定橋接…"
+  },
+  "syncStatusBridgeNotFound": {
+    "message": "未偵測到本機設定橋接，請先執行 native-host/install.cmd"
+  },
+  "syncStatusBridgeConnected": {
+    "message": "已自動連線本機統一設定"
+  },
+  "syncStatusExporting": {
+    "message": "正在匯出…"
+  },
+  "syncStatusExported": {
+    "message": "已匯出 JSON 備份檔案"
+  },
+  "syncImportBackupTitle": {
+    "message": "匯入備份檔案"
+  },
+  "syncErrorReadBackup": {
+    "message": "讀取備份檔案失敗"
+  },
+  "syncStatusDisabling": {
+    "message": "正在停用…"
+  },
+  "syncStatusDisabled": {
+    "message": "已停用雲端同步"
+  },
+  "syncStatusSaving": {
+    "message": "正在儲存…"
+  },
+  "syncStatusSavingTesting": {
+    "message": "正在儲存並測試連線…"
+  },
+  "syncStatusTestPassed": {
+    "message": "連線測試成功，已儲存設定"
+  },
+  "syncStatusPushingRemote": {
+    "message": "正在推送到雲端…"
+  },
+  "syncStatusRemoteConflict": {
+    "message": "雲端有新變更，請先處理衝突"
+  },
+  "syncErrorOffline": {
+    "message": "目前處於離線狀態"
+  },
+  "syncStatusCheckingRemote": {
+    "message": "正在檢查雲端版本…"
+  },
+  "syncStatusPullingRemote": {
+    "message": "正在從雲端拉取…"
+  },
+  "syncStatusPulledRemote": {
+    "message": "已從雲端拉取並恢復"
+  },
+  "syncSharedStatusUnavailable": {
+    "message": "未偵測到本機設定橋接，目前使用瀏覽器獨立設定（不影響正常使用）。"
+  },
+  "syncSharedStatusConflictDetail": {
+    "message": "偵測到另一個瀏覽器也修改了統一設定，請選擇保留哪一方。"
+  },
+  "syncSharedStatusUpdateDetail": {
+    "message": "偵測到來自其他瀏覽器的統一設定更新。"
+  },
+  "syncSharedStatusErrorFallback": {
+    "message": "讀寫預設統一設定失敗"
+  },
+  "syncSharedStatusConnectedTime": {
+    "message": "已自動連線預設路徑 · 上次同步：{time}"
+  },
+  "syncRemoteSummaryTime": {
+    "message": "{endpoint} · 上次同步：{time}"
+  },
+  "syncModeSwitchTitle": {
+    "message": "切換書籤儲存方式"
+  },
+  "syncModeSwitchDiffSummary": {
+    "message": "目前獨立書籤庫與 Chrome 書籤列存在 {total} 處差異（新增 {added} · 刪除 {removed} · 修改 {modified}）。"
+  },
+  "syncModeSwitchHintToIndependent": {
+    "message": "切換前會自動儲存一份歷史快照，之後可隨時改回。"
+  },
+  "syncModeSwitchHintToChrome": {
+    "message": "切回與 Chrome 同步前會自動儲存一份歷史快照。"
+  },
+  "syncModeSwitchKeepIndependent": {
+    "message": "保留上次獨立庫"
+  },
+  "syncModeSwitchUseChromeCopy": {
+    "message": "從 Chrome 複製過來"
+  },
+  "syncModeSwitchUseChromeDirect": {
+    "message": "直接使用 Chrome 書籤"
+  },
+  "syncModeSwitchPushToChrome": {
+    "message": "用獨立庫覆蓋 Chrome"
+  },
+  "syncConfirmPullChrome": {
+    "message": "確定要用 Chrome 書籤列覆蓋目前的獨立書籤庫嗎？"
+  },
+  "syncConfirmPushChrome": {
+    "message": "確定要用目前的獨立書籤庫覆蓋 Chrome 書籤列嗎？"
+  },
+  "syncConfirmPullChromeHint": {
+    "message": "操作前會自動儲存一份歷史快照，方便隨時恢復。"
+  },
+  "syncConfirmPushChromeHint": {
+    "message": "此操作會直接修改你的 Chrome 書籤列，請確認後再繼續。"
+  },
+  "syncConfirmPullChromeTitle": {
+    "message": "從 Chrome 複製進來"
+  },
+  "syncConfirmPushChromeTitle": {
+    "message": "覆蓋到 Chrome 書籤列"
+  },
+  "syncConfirmPullChromeBtn": {
+    "message": "確認複製覆蓋"
+  },
+  "syncConfirmPushChromeBtn": {
+    "message": "確認覆蓋 Chrome"
+  },
+  "syncDonePullChrome": {
+    "message": "已從 Chrome 複製到獨立書籤庫"
+  },
+  "syncDonePushChrome": {
+    "message": "已同步覆蓋到 Chrome 書籤列"
+  },
+  "syncErrorSyncFailed": {
+    "message": "同步失敗"
+  },
+  "syncRestoreTime": {
+    "message": "備份時間：{time}"
+  },
+  "syncRestoreOptBookmarks": {
+    "message": "書籤結構"
+  },
+  "syncRestoreOptPrefs": {
+    "message": "外觀與操作偏好"
+  },
+  "syncRestoreOptIcons": {
+    "message": "自訂圖示與網站圖示快取"
+  },
+  "syncRestoreConfirmBtn": {
+    "message": "確認恢復"
+  },
+  "syncRemoteCheckNone": {
+    "message": "雲端暫無備份"
+  },
+  "syncRemoteCheckConflict": {
+    "message": "雲端與本機均有變更，請先處理衝突"
+  },
+  "syncRemoteCheckUpdate": {
+    "message": "發現雲端有更新版本，可點擊「拉取更新」"
+  },
+  "syncRemoteCheckLatest": {
+    "message": "雲端已是最新版本"
+  },
+  "syncErrorActionFailed": {
+    "message": "操作失敗"
+  },
+  "syncOverallChromeAlert": {
+    "message": "外部變更待處理"
+  },
+  "syncOverallRemoteConflict": {
+    "message": "雲端衝突"
+  },
+  "syncOverallSharedConflict": {
+    "message": "統一設定衝突"
+  },
+  "syncOverallSharedError": {
+    "message": "統一設定失敗"
+  },
+  "syncOverallRemoteUpdate": {
+    "message": "雲端有更新"
+  },
+  "syncOverallSharedUpdate": {
+    "message": "統一設定有更新"
+  },
+  "syncOverallOffline": {
+    "message": "離線"
+  },
+  "syncOverallPending": {
+    "message": "待同步"
+  },
+  "syncOverallOk": {
+    "message": "正常"
+  },
+  "syncBadgeOff": {
+    "message": "未開啟"
+  },
+  "syncBadgeSyncing": {
+    "message": "同步中"
+  },
+  "syncBadgeConnError": {
+    "message": "連線失敗"
+  },
+  "syncBadgePendingPush": {
+    "message": "待推送"
+  },
+  "syncBadgeConnected": {
+    "message": "已連線"
+  },
+  "syncPopoverChromeAlert": {
+    "message": "偵測到 Chrome 外部同步變更，請確認保留本機或接受 Chrome。"
+  },
+  "syncPopoverRemoteConflict": {
+    "message": "雲端備份與本機均有新變更，請在上方警示列或設定中解決衝突。"
+  },
+  "syncPopoverSharedConflict": {
+    "message": "本機統一設定與目前瀏覽器均有新變更，請在上方警示列或設定中解決衝突。"
+  },
+  "syncPopoverRemoteUpdate": {
+    "message": "雲端有更新的備份版本，可點擊下方「拉取更新」。"
+  },
+  "syncPopoverSharedUpdate": {
+    "message": "本機統一設定有來自其他瀏覽器的更新，可點擊下方「沿用統一設定」。"
+  },
+  "syncPopoverSharedError": {
+    "message": "統一設定錯誤：{error}"
+  },
+  "syncPopoverRemoteError": {
+    "message": "雲端錯誤：{error}"
+  },
+  "syncGistWithId": {
+    "message": "GitHub 私人 Gist · #{id}"
+  },
+  "syncRemoteShortWithState": {
+    "message": "{name} · {state}"
+  },
+  "syncRemoteStateFailed": {
+    "message": "失敗"
+  },
+  "bgUnknownRemoteCmd": {
+    "message": "未知的遠端同步指令"
+  },
+  "bgRemoteSyncFailed": {
+    "message": "遠端同步失敗"
+  },
+  "bgNativeUnavailable": {
+    "message": "Native Messaging 介面無法使用"
+  },
+  "bgNativeConnectFailed": {
+    "message": "無法連線至 MarkPad 本機設定橋接"
+  },
+  "bgUnknownNativeCmd": {
+    "message": "未知的本機設定指令"
+  },
+  "bgNativeCommFailed": {
+    "message": "本機設定橋接通訊失敗"
+  },
+  "errBackupInvalidJson": {
+    "message": "備份檔案不是有效的 JSON 格式"
+  },
+  "errBackupInvalidFormat": {
+    "message": "備份檔案格式無效"
+  },
+  "errBackupSchemaMismatch": {
+    "message": "不是 MarkPad 備份檔案（schema 不符）"
+  },
+  "errBackupVersionTooHigh": {
+    "message": "備份版本 ({version}) 高於目前支援版本 ({supported})"
+  },
+  "errTreeBarNotWritable": {
+    "message": "找不到可寫入的 Chrome 書籤列"
+  },
+  "errTreeTargetFolderMissing": {
+    "message": "目標資料夾不存在"
+  },
+  "errTreeNodeMissing": {
+    "message": "書籤或資料夾不存在"
+  },
+  "errTreeMoveSourceMissing": {
+    "message": "要移動的項目不存在"
+  },
+  "errTreeMoveIntoSelf": {
+    "message": "無法將資料夾移動到自身或子資料夾中"
+  },
+  "errTreeDeleteMissing": {
+    "message": "要刪除的項目不存在"
+  },
+  "errNativeChannelUnavailable": {
+    "message": "擴充功能背景通道無法使用"
+  },
+  "errNativeCommFailed": {
+    "message": "本機統一設定通訊失敗"
+  },
+  "errNativeNotConnected": {
+    "message": "未連線至本機設定橋接"
+  },
+  "errBackupFileNotSelected": {
+    "message": "未選擇備份檔案"
+  },
+  "errWebdavUrlRequired": {
+    "message": "請輸入 WebDAV 位址"
+  },
+  "errWebdavHttpOnly": {
+    "message": "WebDAV 位址僅支援 HTTP 或 HTTPS"
+  },
+  "errWebdavAuthFailed": {
+    "message": "WebDAV 驗證失敗，請檢查使用者名稱或密碼"
+  },
+  "errWebdavConnFailed": {
+    "message": "WebDAV 連線失敗 ({status})"
+  },
+  "errWebdavCheckFailed": {
+    "message": "檢查 WebDAV 失敗 ({status})"
+  },
+  "errWebdavNotFound": {
+    "message": "遠端尚無 MarkPad 備份檔案"
+  },
+  "errWebdavPullFailed": {
+    "message": "拉取 WebDAV 失敗 ({status})"
+  },
+  "errWebdavPushFailed": {
+    "message": "推送 WebDAV 失敗 ({status})"
+  },
+  "errGistTokenRequired": {
+    "message": "請輸入 GitHub Token"
+  },
+  "errGistTokenInvalid": {
+    "message": "GitHub Token 無效或缺少 gist 權限"
+  },
+  "errGistNotFound": {
+    "message": "指定的 Gist 不存在或無權存取"
+  },
+  "errGistConnFailed": {
+    "message": "GitHub Gist 連線失敗 ({status})"
+  },
+  "errGithubConnFailed": {
+    "message": "GitHub 連線失敗 ({status})"
+  },
+  "errGistCheckFailed": {
+    "message": "檢查 Gist 失敗 ({status})"
+  },
+  "errGistIdMissing": {
+    "message": "尚未設定 Gist ID"
+  },
+  "errGistPullFailed": {
+    "message": "拉取 Gist 失敗 ({status})"
+  },
+  "errGistFileMissing": {
+    "message": "Gist 中找不到 {filename}"
+  },
+  "errGistRawFailed": {
+    "message": "讀取 Gist 原始內容失敗 ({status})"
+  },
+  "errGistCreateFailed": {
+    "message": "建立私人 Gist 失敗 ({status})"
+  },
+  "errGistUpdateFailed": {
+    "message": "更新 Gist 失敗 ({status})"
+  },
+  "errRemoteProviderMissing": {
+    "message": "未選擇遠端同步方式"
+  },
+  "errChromeBookmarksLocked": {
+    "message": "目前瀏覽器不支援存取或對齊原生書籤，已鎖定獨立設定"
+  },
+  "errChromeBookmarksUnsupported": {
+    "message": "目前瀏覽器不支援存取或對齊原生書籤"
+  },
+  "errNoLocalBaseline": {
+    "message": "沒有可還原的本機基準快照"
+  },
+  "errSnapshotNotFound": {
+    "message": "找不到指定的快照"
+  },
+  "errSharedConfigMalformed": {
+    "message": "統一設定檔格式異常"
+  },
+  "errSharedConfigReadFailed": {
+    "message": "讀取統一設定失敗"
+  },
+  "errSharedConfigCheckFailed": {
+    "message": "檢查統一設定失敗"
+  },
+  "errSharedConfigWriteFailed": {
+    "message": "寫入統一設定失敗"
+  },
+  "errRemoteNotConfigured": {
+    "message": "尚未設定遠端同步"
+  },
+  "errRemotePushFailed": {
+    "message": "推送失敗"
+  },
+  "errRemoteCheckFailed": {
+    "message": "檢查遠端失敗"
+  },
+  "errRemotePullFailed": {
+    "message": "拉取失敗"
+  }
+}

@@ -5,18 +5,20 @@
 .menu-tabs {
   flex: none;
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 0 24px 12px;
   border-bottom: 1px solid var(--color-border);
 }
 
 .menu-tab {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
   min-height: 44px;
-  padding: 8px 6px;
-  font-size: 14px;
-  white-space: nowrap;
+  padding: 6px 8px;
+  font-size: 13.5px;
+  line-height: 1.25;
+  text-align: center;
   border-radius: 11px;
   color: var(--text-secondary);
 }
@@ -67,6 +69,9 @@
   padding: 6px 10px;
   border-radius: 10px;
   font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .menu-toggle-btn.active {
@@ -86,8 +91,10 @@
 
 .menu-range-control > span {
   display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px;
+  gap: 6px 12px;
 }
 
 .menu-range-control strong {

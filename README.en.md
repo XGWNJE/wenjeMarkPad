@@ -6,7 +6,7 @@
 
 Turn your Chrome bookmarks bar into a clean, touch-friendly card pad on every new tab.
 
-[![Version: 0.14.3](https://img.shields.io/badge/version-0.14.3-2da44e?style=flat-square)](manifest.json)
+[![Version: 0.15.0](https://img.shields.io/badge/version-0.15.0-2da44e?style=flat-square)](manifest.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2da44e?style=flat-square)](LICENSE)
 [![Platform: Desktop Chrome](https://img.shields.io/badge/platform-Chrome-2563eb?style=flat-square)](#quick-start)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df?style=flat-square)](manifest.json)
@@ -48,6 +48,7 @@ MarkPad replaces the new tab page with a grid of square cards. It supports **Chr
 - **One-click toolbar bookmarking**: Click the MarkPad icon in Chrome's toolbar to save the active web or local file page straight to the bookmarks bar of your active mode, with full-URL deduplication and instant badge feedback (`✓`, `=`, `!`, `?`).
 - **Built-in flat icons & Icon Studio**: Includes 88 website identities and 3 folder icons as clean colorful flat SVGs, with a Settings toggle to switch between **Built-in First** and **Site Icons Only** (disabling auto-matching while keeping manually chosen icons). Unmatched sites fetch and cache icon bytes locally in the background, or you can upload PNG/APNG/GIF/JPG/WebP/SVG files and tune background fill and scale—kept intact across sync via URL/path fingerprints.
 - **Light/dark themes & flexible layout**: Switch between light and dark themes or toggle transparent card backgrounds, and fine-tune card size, squircle corner percentage, spacing, font family, and Dock background opacity.
+- **10-language localization**: Automatically follows your browser language (falling back to English), or switch manually in **Settings → Behavior** between English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil), and Русский.
 
 ## Quick Start
 
@@ -65,7 +66,7 @@ MarkPad uses native ES modules and CSS—**no Node.js, no build step, and no run
 
 ### Run Tests
 
-Current version: `0.14.3` (defined in [manifest.json](manifest.json)). To run the automated behavior test suite locally (requires Node.js):
+Current version: `0.15.0` (defined in [manifest.json](manifest.json)). To run the automated behavior test suite locally (requires Node.js):
 
 ```bash
 npm test

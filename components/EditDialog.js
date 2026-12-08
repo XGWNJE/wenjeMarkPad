@@ -4,6 +4,7 @@
 import EventBus from '../core/EventBus.js';
 import BookmarkStore from '../core/BookmarkStore.js';
 import Router from '../core/Router.js';
+import { t } from '../core/i18n.js';
 
 class EditDialog {
   constructor() {
@@ -74,8 +75,8 @@ class EditDialog {
     this.beginSession();
     this.isEditMode = false;
     this.returnFocus = document.activeElement;
-    this.dialogTitle.textContent = '新建书签';
-    this.confirmBtn.textContent = '创建';
+    this.dialogTitle.textContent = t('toolbarNewBookmark');
+    this.confirmBtn.textContent = t('create');
     this.titleInput.value = '';
     this.urlInput.value = '';
     this.urlInput.parentElement.style.display = 'block';
@@ -90,8 +91,8 @@ class EditDialog {
     this.beginSession();
     this.isEditMode = false;
     this.returnFocus = document.activeElement;
-    this.dialogTitle.textContent = '新建文件夹';
-    this.confirmBtn.textContent = '创建';
+    this.dialogTitle.textContent = t('editDialogNewFolder');
+    this.confirmBtn.textContent = t('create');
     this.titleInput.value = '';
     this.urlInput.parentElement.style.display = 'none';
     this.currentId = null;
@@ -107,8 +108,8 @@ class EditDialog {
     this.currentId = id;
     this.currentTitle = title;
     this.returnFocus = returnFocus || document.activeElement;
-    this.dialogTitle.textContent = isFolder ? '编辑文件夹名称' : '编辑书签名称';
-    this.confirmBtn.textContent = '保存';
+    this.dialogTitle.textContent = t(isFolder ? 'editDialogRenameFolder' : 'editDialogRenameBookmark');
+    this.confirmBtn.textContent = t('save');
     this.titleInput.value = title;
     this.urlInput.parentElement.style.display = 'none';
 
@@ -121,7 +122,7 @@ class EditDialog {
     if (this.isSaving) return;
     const title = this.titleInput.value.trim();
     if (!title) {
-      this.setStatus('请输入名称。', true);
+      this.setStatus(t('editErrorMissingName'), true);
       this.titleInput.setAttribute('aria-invalid', 'true');
       this.titleInput.focus();
       return;
@@ -134,21 +135,21 @@ class EditDialog {
     const isBookmark = !this.isEditMode && this.urlInput.parentElement.style.display !== 'none';
     const url = isBookmark ? this.normalizeUrl(this.urlInput.value.trim()) : undefined;
     if (isBookmark && !url) {
-      this.setStatus('请输入有效的网址。', true);
+      this.setStatus(t('editErrorInvalidUrl'), true);
       this.urlInput.setAttribute('aria-invalid', 'true');
       this.urlInput.focus();
       return;
     }
     const request = this.showRequest;
     this.setBusy(true);
-    this.setStatus('正在保存…');
+    this.setStatus(t('editStatusSaving'));
     try {
       if (this.isEditMode) await BookmarkStore.update(this.currentId, title);
       else await BookmarkStore.create(this.currentParentId, title, url);
       EventBus.emit('grid:refresh');
       if (request === this.showRequest) this.hide();
     } catch {
-      if (request === this.showRequest) this.setStatus('保存失败，请重试。', true);
+      if (request === this.showRequest) this.setStatus(t('editErrorSaveFailed'), true);
     } finally {
       if (request === this.showRequest) this.setBusy(false);
     }

@@ -1,0 +1,1250 @@
+{
+  "extDescription": {
+    "message": "タッチ操作対応の新しいタブ用ブックマークボード"
+  },
+  "quickBookmarkTitle": {
+    "message": "MarkPad：クリックして現在のページをブックマークバーに追加"
+  },
+  "quickBookmarkCreated": {
+    "message": "ブックマークバーに追加しました"
+  },
+  "quickBookmarkExists": {
+    "message": "このページはすでにブックマーク済みです"
+  },
+  "quickBookmarkUnsupported": {
+    "message": "このページではクイック追加を利用できません（Webページまたはローカルファイルのみ対応）"
+  },
+  "quickBookmarkLoading": {
+    "message": "ページを読み込み中です。完了後に再試行してください"
+  },
+  "quickBookmarkFailed": {
+    "message": "追加に失敗しました。再試行するか書き込み権限を確認してください"
+  },
+  "toolbarNewBookmark": {
+    "message": "新しいブックマーク"
+  },
+  "toolbarOrganize": {
+    "message": "ブックマークを整理"
+  },
+  "toolbarSyncStatus": {
+    "message": "同期とバックアップの状態"
+  },
+  "toolbarSettings": {
+    "message": "設定"
+  },
+  "toolbarDone": {
+    "message": "完了"
+  },
+  "selectionCount": {
+    "message": "{count} 件選択中"
+  },
+  "actionRename": {
+    "message": "名前を変更"
+  },
+  "actionMove": {
+    "message": "移動・並び替え"
+  },
+  "actionIcon": {
+    "message": "アイコン"
+  },
+  "actionDelete": {
+    "message": "削除"
+  },
+  "actionMore": {
+    "message": "その他の操作"
+  },
+  "actionSelectAll": {
+    "message": "すべて選択"
+  },
+  "actionClearSelection": {
+    "message": "選択を解除"
+  },
+  "bookmarkGridLabel": {
+    "message": "ブックマーク"
+  },
+  "bookmarkEmpty": {
+    "message": "ここにはまだブックマークがありません"
+  },
+  "bookmarkLoadError": {
+    "message": "ブックマークを読み込めませんでした"
+  },
+  "retry": {
+    "message": "再試行"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "create": {
+    "message": "作成"
+  },
+  "move": {
+    "message": "移動"
+  },
+  "bookmarkLabel": {
+    "message": "ブックマーク"
+  },
+  "folderLabel": {
+    "message": "フォルダ"
+  },
+  "folderItemCount": {
+    "message": "{count} 件"
+  },
+  "unnamedBookmark": {
+    "message": "無題のブックマーク"
+  },
+  "unnamedItem": {
+    "message": "無題の項目"
+  },
+  "newFolderDefaultName": {
+    "message": "新しいフォルダ"
+  },
+  "folderEmpty": {
+    "message": "このフォルダは空です"
+  },
+  "parentFolder": {
+    "message": "親フォルダ"
+  },
+  "parentDirectory": {
+    "message": "親ディレクトリ"
+  },
+  "folderPathLabel": {
+    "message": "フォルダのパス"
+  },
+  "clickToRename": {
+    "message": "クリックして名前を変更"
+  },
+  "folderNameLabel": {
+    "message": "フォルダ名"
+  },
+  "closeFolder": {
+    "message": "フォルダを閉じる"
+  },
+  "folderContentsLabel": {
+    "message": "フォルダの内容"
+  },
+  "folderBackLabel": {
+    "message": "前の階層へ戻る"
+  },
+  "dragMoveLabel": {
+    "message": "ブックマークを移動"
+  },
+  "dragMoveTo": {
+    "message": "移動先"
+  },
+  "dragDeleteZone": {
+    "message": "削除ドロップエリア"
+  },
+  "dragDeleteHint": {
+    "message": "ドロップして確認"
+  },
+  "dragLoading": {
+    "message": "読み込み中…"
+  },
+  "dragLoadFailed": {
+    "message": "読み込みに失敗しました"
+  },
+  "dragDropToMovePending": {
+    "message": "長押しでフォルダへ移動"
+  },
+  "dragDropToMoveReady": {
+    "message": "フォルダへ移動"
+  },
+  "dragDropToMergePending": {
+    "message": "長押しでフォルダを作成"
+  },
+  "dragDropToMergeReady": {
+    "message": "離してフォルダを作成"
+  },
+  "dragCreateFolderFailed": {
+    "message": "フォルダの作成に失敗しました。元の表示に戻しました"
+  },
+  "dragMoveFailed": {
+    "message": "移動に失敗しました。元の表示に戻しました"
+  },
+  "dragRenameFailed": {
+    "message": "名前の変更に失敗しました。再試行してください"
+  },
+  "cardActionsLabel": {
+    "message": "{title} の操作"
+  },
+  "menuRenameEllipsis": {
+    "message": "名前を変更…"
+  },
+  "menuMoveEllipsis": {
+    "message": "移動と並び替え…"
+  },
+  "menuEditIconEllipsis": {
+    "message": "アイコンを編集…"
+  },
+  "menuDeleteEllipsis": {
+    "message": "削除…"
+  },
+  "sourceTabMissing": {
+    "message": "元のタブを特定できません"
+  },
+  "settingsClose": {
+    "message": "設定を閉じる"
+  },
+  "settingsTabsLabel": {
+    "message": "設定カテゴリ"
+  },
+  "settingsTabAppearance": {
+    "message": "外観"
+  },
+  "settingsTabText": {
+    "message": "テキスト"
+  },
+  "settingsTabBehavior": {
+    "message": "操作"
+  },
+  "settingsTabSync": {
+    "message": "データと同期"
+  },
+  "settingsTheme": {
+    "message": "テーマ"
+  },
+  "settingsThemeLight": {
+    "message": "ライト"
+  },
+  "settingsThemeDark": {
+    "message": "ダーク"
+  },
+  "settingsIcons": {
+    "message": "アイコン"
+  },
+  "settingsIconsBuiltin": {
+    "message": "内蔵アイコン優先"
+  },
+  "settingsIconsSiteOnly": {
+    "message": "サイトアイコンのみ"
+  },
+  "settingsCardSurface": {
+    "message": "カード背景"
+  },
+  "settingsCardSurfaceDefault": {
+    "message": "標準背景"
+  },
+  "settingsCardSurfaceTransparent": {
+    "message": "透明"
+  },
+  "settingsCardSize": {
+    "message": "カードサイズ"
+  },
+  "settingsCardRadius": {
+    "message": "角丸"
+  },
+  "settingsCardGap": {
+    "message": "間隔"
+  },
+  "settingsHeaderOpacity": {
+    "message": "ドック背景"
+  },
+  "settingsFont": {
+    "message": "フォント"
+  },
+  "settingsFontSystem": {
+    "message": "システム標準"
+  },
+  "settingsFontPingfang": {
+    "message": "PingFang"
+  },
+  "settingsFontYahei": {
+    "message": "Microsoft YaHei"
+  },
+  "settingsFontNoto": {
+    "message": "Noto Sans"
+  },
+  "settingsFontSerif": {
+    "message": "Noto Serif"
+  },
+  "settingsTitleSize": {
+    "message": "タイトルサイズ"
+  },
+  "settingsTitleTracking": {
+    "message": "文字間隔"
+  },
+  "settingsOpenBookmark": {
+    "message": "ブックマークを開く"
+  },
+  "settingsOpenCurrent": {
+    "message": "現在のタブ"
+  },
+  "settingsOpenNewTab": {
+    "message": "バックグラウンドタブ"
+  },
+  "settingsLanguage": {
+    "message": "表示言語"
+  },
+  "settingsLanguageAuto": {
+    "message": "ブラウザーに合わせる"
+  },
+  "editDialogNewFolder": {
+    "message": "新しいフォルダ"
+  },
+  "editDialogRenameFolder": {
+    "message": "フォルダ名を変更"
+  },
+  "editDialogRenameBookmark": {
+    "message": "ブックマーク名を変更"
+  },
+  "editFieldName": {
+    "message": "名前"
+  },
+  "editFieldUrl": {
+    "message": "URL"
+  },
+  "editErrorMissingName": {
+    "message": "名前を入力してください。"
+  },
+  "editErrorInvalidUrl": {
+    "message": "有効なURLを入力してください。"
+  },
+  "editStatusSaving": {
+    "message": "保存中…"
+  },
+  "editErrorSaveFailed": {
+    "message": "保存に失敗しました。再試行してください。"
+  },
+  "moveDialogTitle": {
+    "message": "移動と並び替え"
+  },
+  "moveTargetFolder": {
+    "message": "移動先フォルダ"
+  },
+  "movePositionLabel": {
+    "message": "配置位置"
+  },
+  "moveQuickPositionsLabel": {
+    "message": "クイック位置"
+  },
+  "movePosFirst": {
+    "message": "先頭に配置"
+  },
+  "movePosLast": {
+    "message": "末尾に配置"
+  },
+  "movePosBefore": {
+    "message": "{title} の前"
+  },
+  "moveStatusLoading": {
+    "message": "フォルダを読み込み中…"
+  },
+  "moveErrorLoadFailed": {
+    "message": "フォルダの読み込みに失敗しました。閉じて再試行してください。"
+  },
+  "moveCurrentLocation": {
+    "message": "現在の場所"
+  },
+  "moveErrorPositionsFailed": {
+    "message": "配置位置の取得に失敗しました。フォルダを選び直してください。"
+  },
+  "moveStatusMoving": {
+    "message": "移動中…"
+  },
+  "movePartialFailed": {
+    "message": "一部を移動しました（残り {count} 件）。再試行してください。"
+  },
+  "moveFailed": {
+    "message": "移動に失敗しました。再試行してください。"
+  },
+  "deleteDialogTitle": {
+    "message": "削除の確認"
+  },
+  "deleteStatusReading": {
+    "message": "ブックマーク情報を読み込み中…"
+  },
+  "deleteSingleSubject": {
+    "message": "「{title}」"
+  },
+  "deleteMultiSubject": {
+    "message": "選択した {count} 件"
+  },
+  "deleteConfirmMessage": {
+    "message": "{subject}を削除しますか？{childrenHint}この操作はブックマークに反映されます。"
+  },
+  "deleteFolderChildrenHint": {
+    "message": "{count} 件の項目を含みます。"
+  },
+  "deleteErrorUnableToConfirm": {
+    "message": "削除する項目を確認できません。"
+  },
+  "deleteErrorReadFailed": {
+    "message": "情報の読み込みに失敗しました。再試行してください。"
+  },
+  "deleteStatusDeleting": {
+    "message": "削除中（残り {count} 件）…"
+  },
+  "deleteRemainingMessage": {
+    "message": "残り {count} 件が未削除です。"
+  },
+  "deleteErrorFailed": {
+    "message": "削除に失敗しました。再試行してください。"
+  },
+  "iconStudioTitle": {
+    "message": "アイコンを編集"
+  },
+  "iconStudioRestoreDefault": {
+    "message": "デフォルトに戻す"
+  },
+  "iconStudioSourceLabel": {
+    "message": "アイコンのソース"
+  },
+  "iconStudioTabBuiltin": {
+    "message": "内蔵アイコン"
+  },
+  "iconStudioTabSite": {
+    "message": "サイトアイコン"
+  },
+  "iconStudioTabUpload": {
+    "message": "アップロード"
+  },
+  "iconStudioSearchPlaceholder": {
+    "message": "内蔵アイコンを検索"
+  },
+  "iconStudioBrowseAll": {
+    "message": "すべて"
+  },
+  "iconStudioRefreshSite": {
+    "message": "アイコンを再取得"
+  },
+  "iconStudioUploadTitle": {
+    "message": "クリックして画像を選択、またはドラッグ / Ctrl+V で貼り付け"
+  },
+  "iconStudioUploadHint": {
+    "message": "SVG、PNG/APNG、GIF、JPG、WebP 対応（ビットマップは 256×256 以上）"
+  },
+  "iconStudioPromptSummary": {
+    "message": "生成プロンプトテンプレート"
+  },
+  "iconStudioPromptLabel": {
+    "message": "アイコン生成用プロンプト"
+  },
+  "iconStudioCopyPrompt": {
+    "message": "プロンプトをコピー"
+  },
+  "iconStudioBackground": {
+    "message": "背景"
+  },
+  "iconStudioBgModesLabel": {
+    "message": "アイコン背景モード"
+  },
+  "iconStudioBgRaw": {
+    "message": "そのまま"
+  },
+  "iconStudioBgAuto": {
+    "message": "自動合成"
+  },
+  "iconStudioBgBlack": {
+    "message": "黒"
+  },
+  "iconStudioBgWhite": {
+    "message": "白"
+  },
+  "iconStudioBgCustom": {
+    "message": "カスタム"
+  },
+  "iconStudioBgColorLabel": {
+    "message": "背景色"
+  },
+  "iconStudioBgHexLabel": {
+    "message": "背景色 HEX"
+  },
+  "iconStudioEyedropper": {
+    "message": "スポイト"
+  },
+  "iconStudioScale": {
+    "message": "拡大・縮小"
+  },
+  "iconStudioResetScale": {
+    "message": "リセット"
+  },
+  "iconStudioApply": {
+    "message": "アイコンを適用"
+  },
+  "iconStudioInvalidHex": {
+    "message": "#RRGGBB 形式で色を入力してください。"
+  },
+  "iconStudioNoMatches": {
+    "message": "一致するアイコンがありません"
+  },
+  "iconStudioPromptCopied": {
+    "message": "プロンプトをコピーしました。生成時はロゴ画像を添付してください。"
+  },
+  "iconStudioPromptCopyManual": {
+    "message": "選択されたプロンプトを手動でコピーしてください。"
+  },
+  "iconStudioReading": {
+    "message": "アイコンを読み込み中…"
+  },
+  "iconStudioReadFailed": {
+    "message": "アイコンを読み込めませんでした。別のファイルを選択してください。"
+  },
+  "iconStudioRefreshingSite": {
+    "message": "サイトアイコンを取得中…"
+  },
+  "iconStudioSiteUpdated": {
+    "message": "最新のサイトアイコンを取得しました。"
+  },
+  "iconStudioSiteUnavailable": {
+    "message": "利用可能なサイトアイコンが見つかりませんでした。"
+  },
+  "iconStudioSiteFailed": {
+    "message": "サイトアイコンの取得に失敗しました。後ほど再試行してください。"
+  },
+  "iconStudioAnalyzingAutoBg": {
+    "message": "アイコンの縁の色を解析中…"
+  },
+  "iconStudioAutoBgUnavailable": {
+    "message": "自動合成を利用できません（{reason}）。黒・白・カスタム色を選択してください。"
+  },
+  "iconStudioAutoBgGradient": {
+    "message": "グラデーション背景を生成しました。"
+  },
+  "iconStudioAutoBgSolid": {
+    "message": "単色の融合背景を生成しました。"
+  },
+  "iconStudioAutoBgFailed": {
+    "message": "自動合成に失敗しました。別の背景を選択してください。"
+  },
+  "iconStudioEyedropperUnsupported": {
+    "message": "この環境ではスポイトが利用できません。カラーピッカーまたは HEX を使用してください。"
+  },
+  "iconStudioNoUrl": {
+    "message": "このブックマークには URL がありません"
+  },
+  "iconStudioSiteHttpOnly": {
+    "message": "HTTP(S) ブックマークのみサイトアイコンを取得できます。"
+  },
+  "iconStudioSiteCachedHint": {
+    "message": "キャッシュ済みです。背景や拡大率の調整、または再取得が可能です。"
+  },
+  "iconStudioSiteMissingHint": {
+    "message": "アイコン未取得です。右側のボタンから取得してください。"
+  },
+  "iconStudioKindUpload": {
+    "message": "アップロードアイコン"
+  },
+  "iconStudioKindDefault": {
+    "message": "デフォルトアイコン"
+  },
+  "iconStudioKindSite": {
+    "message": "サイトアイコン"
+  },
+  "iconStudioKindBuiltin": {
+    "message": "内蔵アイコン"
+  },
+  "iconStudioKindCustom": {
+    "message": "カスタム画像"
+  },
+  "iconStudioApplyFailed": {
+    "message": "アイコンの適用に失敗しました。再試行してください。"
+  },
+  "syncTimeNever": {
+    "message": "なし"
+  },
+  "syncDialogTitle": {
+    "message": "同期の確認"
+  },
+  "syncPopoverTitle": {
+    "message": "データと同期"
+  },
+  "syncStatusTitle": {
+    "message": "データと同期 · {mode}"
+  },
+  "syncModeIndependent": {
+    "message": "独立保存"
+  },
+  "syncModeIndependentNoChrome": {
+    "message": "独立設定（Chrome同期オフ）"
+  },
+  "syncModeChrome": {
+    "message": "Chrome と同期"
+  },
+  "syncModeChromeShort": {
+    "message": "Chrome 同期"
+  },
+  "syncModeIndependentCardBadge": {
+    "message": "独立設定"
+  },
+  "syncModeCardTitle": {
+    "message": "ブックマークの保存方法"
+  },
+  "syncModeHintUnsupported": {
+    "message": "このブラウザーはネイティブブックマーク同期に対応していないため、独立保存を使用します。"
+  },
+  "syncModeHintIndependent": {
+    "message": "ブックマークは MarkPad 内にのみ保存され、Chrome アカウント同期の影響を受けません。"
+  },
+  "syncModeHintChrome": {
+    "message": "Chrome ブックマークバーを直接使用し、外部同期による一括変更から保護します。"
+  },
+  "syncChromeManualLabel": {
+    "message": "Chrome と手動同期"
+  },
+  "syncPullChrome": {
+    "message": "Chrome からコピー"
+  },
+  "syncPushChrome": {
+    "message": "Chrome へ上書き"
+  },
+  "syncModeSwitchedIndependent": {
+    "message": "独立保存モードに切り替えました"
+  },
+  "syncModeSwitchedChrome": {
+    "message": "Chrome 同期モードに切り替えました"
+  },
+  "syncModeSwitchFailed": {
+    "message": "モードの切り替えに失敗しました"
+  },
+  "syncAlertChromeDiff": {
+    "message": "Chrome 外部同期の変更を検出（追加 {added}、削除 {removed}、変更 {modified}）。ローカルスナップショットを保持しました。"
+  },
+  "syncBtnRestoreLocal": {
+    "message": "ローカルを復元"
+  },
+  "syncBtnAcceptChrome": {
+    "message": "Chrome を受け入れる"
+  },
+  "syncAlertRemoteConflict": {
+    "message": "クラウドとローカルの両方に新しい変更があります。保持する方を選んでください。"
+  },
+  "syncBtnPullOverwriteLocal": {
+    "message": "クラウドを取得して上書き"
+  },
+  "syncBtnPushOverwriteRemote": {
+    "message": "ローカルを送信して上書き"
+  },
+  "syncAlertRemoteUpdate": {
+    "message": "クラウドに新しいバックアップがあります。"
+  },
+  "syncBtnPullUpdate": {
+    "message": "更新を取得"
+  },
+  "syncAlertSharedConflict": {
+    "message": "ローカル共有設定とこのブラウザーの両方に変更があります。保持する方を選んでください。"
+  },
+  "syncBtnUseShared": {
+    "message": "共有設定を使用"
+  },
+  "syncBtnOverwriteWithCurrent": {
+    "message": "このブラウザーで上書き"
+  },
+  "syncAlertSharedUpdate": {
+    "message": "他のブラウザーからの共有設定アップデートがあります。"
+  },
+  "syncBtnKeepAndOverwrite": {
+    "message": "現在を保持して上書き"
+  },
+  "syncLabelBookmarkStorage": {
+    "message": "ブックマーク"
+  },
+  "syncLabelRemoteSync": {
+    "message": "クラウド同期"
+  },
+  "syncLabelSharedConfig": {
+    "message": "共有設定"
+  },
+  "syncLocalOnlyStorage": {
+    "message": "このブラウザーのみに保存"
+  },
+  "syncSharedStatusConflictShort": {
+    "message": "共有設定 · 競合あり"
+  },
+  "syncSharedStatusUpdateShort": {
+    "message": "共有設定 · 更新あり"
+  },
+  "syncSharedStatusErrorShort": {
+    "message": "共有設定 · 書き込み失敗"
+  },
+  "syncSharedStatusWithTime": {
+    "message": "共有設定 · {time}"
+  },
+  "syncBtnPushNow": {
+    "message": "今すぐ送信"
+  },
+  "syncBtnCheckUpdate": {
+    "message": "更新を確認"
+  },
+  "syncBtnEditConfig": {
+    "message": "設定を変更"
+  },
+  "syncBtnOpenSettings": {
+    "message": "データと同期の設定"
+  },
+  "syncToastPulledRemote": {
+    "message": "クラウドの更新を取得しました"
+  },
+  "syncToastPushedRemote": {
+    "message": "クラウドへ送信しました"
+  },
+  "syncToastUsedShared": {
+    "message": "ローカル共有設定を適用しました"
+  },
+  "syncRemoteCardTitle": {
+    "message": "クラウド同期"
+  },
+  "syncRemoteProviderLabel": {
+    "message": "同期サービス"
+  },
+  "syncRemoteProviderNone": {
+    "message": "オフ"
+  },
+  "syncRemoteProviderGist": {
+    "message": "GitHub 非公開 Gist"
+  },
+  "syncRemoteWebdavUrl": {
+    "message": "WebDAV URL"
+  },
+  "syncRemoteWebdavUser": {
+    "message": "ユーザー名"
+  },
+  "syncRemoteWebdavPass": {
+    "message": "パスワード / アプリトークン"
+  },
+  "syncRemoteWebdavPassPlaceholder": {
+    "message": "パスワードを入力"
+  },
+  "syncRemoteGistToken": {
+    "message": "GitHub トークン（gist 権限が必要）"
+  },
+  "syncRemoteGistId": {
+    "message": "Gist ID（空欄で非公開 Gist を自動作成）"
+  },
+  "syncRemoteGistIdPlaceholder": {
+    "message": "空欄で自動作成"
+  },
+  "syncRemoteSaveTest": {
+    "message": "保存してテスト"
+  },
+  "syncRemoteDisable": {
+    "message": "クラウド同期を無効化"
+  },
+  "syncRemoteSavedPlaceholder": {
+    "message": "保存済み（空欄で維持）"
+  },
+  "syncSharedCardTitle": {
+    "message": "ローカル共有設定"
+  },
+  "syncSharedBadgeLocalOnly": {
+    "message": "この端末のみ"
+  },
+  "syncSharedBadgeConflict": {
+    "message": "競合あり"
+  },
+  "syncSharedBadgeError": {
+    "message": "同期失敗"
+  },
+  "syncSharedBadgeUpdate": {
+    "message": "更新あり"
+  },
+  "syncSharedBadgeAuto": {
+    "message": "自動同期"
+  },
+  "syncSharedChecking": {
+    "message": "共有設定パスを確認中…"
+  },
+  "syncSharedBtnSyncNow": {
+    "message": "今すぐ同期"
+  },
+  "syncSharedBtnRestore": {
+    "message": "設定を復元"
+  },
+  "syncSharedBtnRetry": {
+    "message": "再確認"
+  },
+  "syncSharedGuideSummary": {
+    "message": "ブラウザー間での自動共有を有効にする方法"
+  },
+  "syncSharedGuideBody": {
+    "message": "リポジトリで <code>native-host/install.cmd</code>（Windows）または <code>node native-host/install.mjs</code> を一度実行すると、以降のブラウザーは <code>~/.markpad/</code> の共有設定を自動で読み書きします。"
+  },
+  "syncBackupSectionLabel": {
+    "message": "手動バックアップファイル"
+  },
+  "syncExportJson": {
+    "message": "JSON を書き出す"
+  },
+  "syncImportJson": {
+    "message": "JSON を読み込む"
+  },
+  "syncSnapshotsCardTitle": {
+    "message": "スナップショット"
+  },
+  "syncSnapshotsCount": {
+    "message": "{count} 件"
+  },
+  "syncSnapshotsHint": {
+    "message": "モード切替や復元前に自動保存されます"
+  },
+  "syncSnapshotsCreate": {
+    "message": "今すぐスナップショットを保存"
+  },
+  "syncSnapshotsEmpty": {
+    "message": "スナップショットはまだありません。モード切替や復元前に自動作成されます。"
+  },
+  "syncSnapshotsRestoreBtn": {
+    "message": "復元"
+  },
+  "syncSnapshotsRestoreTitle": {
+    "message": "スナップショットを復元（{time}）"
+  },
+  "syncReasonBeforeModeSwitch": {
+    "message": "モード切替前"
+  },
+  "syncReasonBeforeRestore": {
+    "message": "復元前"
+  },
+  "syncReasonBeforeChromeRestore": {
+    "message": "Chrome へ復元前"
+  },
+  "syncReasonBeforeExternalChange": {
+    "message": "外部変更前"
+  },
+  "syncReasonBeforePullChrome": {
+    "message": "Chrome からコピー前"
+  },
+  "syncReasonBeforePushChrome": {
+    "message": "Chrome 上書き前"
+  },
+  "syncReasonBeforeImport": {
+    "message": "バックアップ読込前"
+  },
+  "syncReasonBeforeRemotePull": {
+    "message": "クラウド取得前"
+  },
+  "syncReasonManual": {
+    "message": "手動スナップショット"
+  },
+  "syncReasonInit": {
+    "message": "初期状態"
+  },
+  "syncStatusUsingShared": {
+    "message": "共有設定を適用中…"
+  },
+  "syncStatusSyncingShared": {
+    "message": "共有パスへ同期中…"
+  },
+  "syncStatusSharedConflict": {
+    "message": "他のブラウザーによる変更があります。上の案内から解決してください。"
+  },
+  "syncStatusSharedSynced": {
+    "message": "ローカル共有設定に同期しました"
+  },
+  "syncStatusCheckingShared": {
+    "message": "共有設定を確認中…"
+  },
+  "syncStatusSharedNotFound": {
+    "message": "共有設定がまだありません。「今すぐ同期」で作成できます。"
+  },
+  "syncStatusSharedUpdateFound": {
+    "message": "他のブラウザーからの更新があります。「共有設定を使用」をクリックしてください。"
+  },
+  "syncStatusSharedInSync": {
+    "message": "ローカル共有設定と一致しています"
+  },
+  "syncStatusReadingShared": {
+    "message": "共有設定を読み込み中…"
+  },
+  "syncStatusInvalidSharedFile": {
+    "message": "有効な共有設定ファイルが見つかりません"
+  },
+  "syncRestoreFromSharedTitle": {
+    "message": "ローカル共有設定から復元"
+  },
+  "syncStatusDetectingBridge": {
+    "message": "ネイティブブリッジを確認中…"
+  },
+  "syncStatusBridgeNotFound": {
+    "message": "ネイティブブリッジが見つかりません。native-host/install.cmd を実行してください"
+  },
+  "syncStatusBridgeConnected": {
+    "message": "ローカル共有設定に接続しました"
+  },
+  "syncStatusExporting": {
+    "message": "書き出し中…"
+  },
+  "syncStatusExported": {
+    "message": "JSON バックアップを書き出しました"
+  },
+  "syncImportBackupTitle": {
+    "message": "バックアップファイルを読み込む"
+  },
+  "syncErrorReadBackup": {
+    "message": "バックアップファイルの読み込みに失敗しました"
+  },
+  "syncStatusDisabling": {
+    "message": "無効化中…"
+  },
+  "syncStatusDisabled": {
+    "message": "クラウド同期を無効にしました"
+  },
+  "syncStatusSaving": {
+    "message": "保存中…"
+  },
+  "syncStatusSavingTesting": {
+    "message": "保存して接続テスト中…"
+  },
+  "syncStatusTestPassed": {
+    "message": "接続テストに成功し、設定を保存しました"
+  },
+  "syncStatusPushingRemote": {
+    "message": "クラウドへ送信中…"
+  },
+  "syncStatusRemoteConflict": {
+    "message": "クラウドに新しい変更があります。先に競合を解決してください"
+  },
+  "syncErrorOffline": {
+    "message": "現在オフラインです"
+  },
+  "syncStatusCheckingRemote": {
+    "message": "クラウドのバージョンを確認中…"
+  },
+  "syncStatusPullingRemote": {
+    "message": "クラウドから取得中…"
+  },
+  "syncStatusPulledRemote": {
+    "message": "クラウドから取得して復元しました"
+  },
+  "syncSharedStatusUnavailable": {
+    "message": "ネイティブブリッジ未検出のため、ブラウザー固有の設定を使用しています。"
+  },
+  "syncSharedStatusConflictDetail": {
+    "message": "別のブラウザーも共有設定を変更しています。保持する方を選んでください。"
+  },
+  "syncSharedStatusUpdateDetail": {
+    "message": "他のブラウザーからの共有設定の更新があります。"
+  },
+  "syncSharedStatusErrorFallback": {
+    "message": "共有設定の読み書きに失敗しました"
+  },
+  "syncSharedStatusConnectedTime": {
+    "message": "共有パス接続済み · 最終同期: {time}"
+  },
+  "syncRemoteSummaryTime": {
+    "message": "{endpoint} · 最終同期: {time}"
+  },
+  "syncModeSwitchTitle": {
+    "message": "ブックマーク保存方法の切り替え"
+  },
+  "syncModeSwitchDiffSummary": {
+    "message": "独立ライブラリと Chrome バーに {total} 件の差分があります（追加 {added} · 削除 {removed} · 変更 {modified}）。"
+  },
+  "syncModeSwitchHintToIndependent": {
+    "message": "切り替え前にスナップショットが自動保存されるため、いつでも元に戻せます。"
+  },
+  "syncModeSwitchHintToChrome": {
+    "message": "Chrome 同期へ切り替える前にスナップショットを自動保存します。"
+  },
+  "syncModeSwitchKeepIndependent": {
+    "message": "以前の独立ライブラリを保持"
+  },
+  "syncModeSwitchUseChromeCopy": {
+    "message": "Chrome からコピー"
+  },
+  "syncModeSwitchUseChromeDirect": {
+    "message": "Chrome ブックマークを直接使用"
+  },
+  "syncModeSwitchPushToChrome": {
+    "message": "独立ライブラリで Chrome を上書き"
+  },
+  "syncConfirmPullChrome": {
+    "message": "Chrome ブックマークバーで現在の独立ライブラリを上書きしますか？"
+  },
+  "syncConfirmPushChrome": {
+    "message": "現在の独立ライブラリで Chrome ブックマークバーを上書きしますか？"
+  },
+  "syncConfirmPullChromeHint": {
+    "message": "操作前にスナップショットが自動保存されます。"
+  },
+  "syncConfirmPushChromeHint": {
+    "message": "この操作は Chrome ブックマークバーを直接変更します。"
+  },
+  "syncConfirmPullChromeTitle": {
+    "message": "Chrome からコピー"
+  },
+  "syncConfirmPushChromeTitle": {
+    "message": "Chrome ブックマークバーへ上書き"
+  },
+  "syncConfirmPullChromeBtn": {
+    "message": "コピーして上書き"
+  },
+  "syncConfirmPushChromeBtn": {
+    "message": "Chrome の上書きを確認"
+  },
+  "syncDonePullChrome": {
+    "message": "Chrome から独立ライブラリへコピーしました"
+  },
+  "syncDonePushChrome": {
+    "message": "Chrome ブックマークバーへ上書きしました"
+  },
+  "syncErrorSyncFailed": {
+    "message": "同期に失敗しました"
+  },
+  "syncRestoreTime": {
+    "message": "バックアップ日時: {time}"
+  },
+  "syncRestoreOptBookmarks": {
+    "message": "ブックマーク構造"
+  },
+  "syncRestoreOptPrefs": {
+    "message": "外観と操作設定"
+  },
+  "syncRestoreOptIcons": {
+    "message": "カスタムアイコンとキャッシュ"
+  },
+  "syncRestoreConfirmBtn": {
+    "message": "復元を実行"
+  },
+  "syncRemoteCheckNone": {
+    "message": "クラウドにバックアップがありません"
+  },
+  "syncRemoteCheckConflict": {
+    "message": "クラウドとローカルの両方に変更があります。先に競合を解決してください"
+  },
+  "syncRemoteCheckUpdate": {
+    "message": "クラウドに新しいバージョンがあります。「更新を取得」をクリックしてください"
+  },
+  "syncRemoteCheckLatest": {
+    "message": "クラウドは最新です"
+  },
+  "syncErrorActionFailed": {
+    "message": "操作に失敗しました"
+  },
+  "syncOverallChromeAlert": {
+    "message": "外部変更の確認待ち"
+  },
+  "syncOverallRemoteConflict": {
+    "message": "クラウド競合"
+  },
+  "syncOverallSharedConflict": {
+    "message": "共有設定競合"
+  },
+  "syncOverallSharedError": {
+    "message": "共有設定失敗"
+  },
+  "syncOverallRemoteUpdate": {
+    "message": "クラウド更新あり"
+  },
+  "syncOverallSharedUpdate": {
+    "message": "共有設定更新あり"
+  },
+  "syncOverallOffline": {
+    "message": "オフライン"
+  },
+  "syncOverallPending": {
+    "message": "同期待ち"
+  },
+  "syncOverallOk": {
+    "message": "正常"
+  },
+  "syncBadgeOff": {
+    "message": "オフ"
+  },
+  "syncBadgeSyncing": {
+    "message": "同期中"
+  },
+  "syncBadgeConnError": {
+    "message": "接続失敗"
+  },
+  "syncBadgePendingPush": {
+    "message": "送信待ち"
+  },
+  "syncBadgeConnected": {
+    "message": "接続済み"
+  },
+  "syncPopoverChromeAlert": {
+    "message": "Chrome 外部同期の変更を検出しました。ローカル復元か Chrome 受入を選択してください。"
+  },
+  "syncPopoverRemoteConflict": {
+    "message": "クラウドとローカルの両方に変更があります。バナーまたは設定で解決してください。"
+  },
+  "syncPopoverSharedConflict": {
+    "message": "共有設定とこのブラウザーの両方に変更があります。バナーまたは設定で解決してください。"
+  },
+  "syncPopoverRemoteUpdate": {
+    "message": "クラウドに新しいバックアップがあります。下の「更新を取得」をクリックしてください。"
+  },
+  "syncPopoverSharedUpdate": {
+    "message": "他のブラウザーからの更新があります。下の「共有設定を使用」をクリックしてください。"
+  },
+  "syncPopoverSharedError": {
+    "message": "共有設定エラー: {error}"
+  },
+  "syncPopoverRemoteError": {
+    "message": "クラウドエラー: {error}"
+  },
+  "syncGistWithId": {
+    "message": "GitHub 非公開 Gist · #{id}"
+  },
+  "syncRemoteShortWithState": {
+    "message": "{name} · {state}"
+  },
+  "syncRemoteStateFailed": {
+    "message": "失敗"
+  },
+  "bgUnknownRemoteCmd": {
+    "message": "不明なリモート同期コマンドです"
+  },
+  "bgRemoteSyncFailed": {
+    "message": "リモート同期に失敗しました"
+  },
+  "bgNativeUnavailable": {
+    "message": "Native Messaging API を利用できません"
+  },
+  "bgNativeConnectFailed": {
+    "message": "MarkPad ネイティブ設定ブリッジに接続できません"
+  },
+  "bgUnknownNativeCmd": {
+    "message": "不明なネイティブ設定コマンドです"
+  },
+  "bgNativeCommFailed": {
+    "message": "ネイティブ設定ブリッジとの通信に失敗しました"
+  },
+  "errBackupInvalidJson": {
+    "message": "バックアップファイルが有効な JSON ではありません"
+  },
+  "errBackupInvalidFormat": {
+    "message": "バックアップファイルの形式が無効です"
+  },
+  "errBackupSchemaMismatch": {
+    "message": "MarkPad のバックアップファイルではありません（スキーマ不一致）"
+  },
+  "errBackupVersionTooHigh": {
+    "message": "バックアップのバージョン ({version}) がサポート対象 ({supported}) より新しいです"
+  },
+  "errTreeBarNotWritable": {
+    "message": "書き込み可能な Chrome ブックマークバーが見つかりません"
+  },
+  "errTreeTargetFolderMissing": {
+    "message": "移動先フォルダが存在しません"
+  },
+  "errTreeNodeMissing": {
+    "message": "ブックマークまたはフォルダが存在しません"
+  },
+  "errTreeMoveSourceMissing": {
+    "message": "移動元の項目が存在しません"
+  },
+  "errTreeMoveIntoSelf": {
+    "message": "フォルダを自分自身やサブフォルダには移動できません"
+  },
+  "errTreeDeleteMissing": {
+    "message": "削除する項目が存在しません"
+  },
+  "errNativeChannelUnavailable": {
+    "message": "拡張機能のバックグラウンドチャネルを利用できません"
+  },
+  "errNativeCommFailed": {
+    "message": "ローカル共有設定との通信に失敗しました"
+  },
+  "errNativeNotConnected": {
+    "message": "ネイティブ設定ブリッジに未接続です"
+  },
+  "errBackupFileNotSelected": {
+    "message": "バックアップファイルが選択されていません"
+  },
+  "errWebdavUrlRequired": {
+    "message": "WebDAV URL を入力してください"
+  },
+  "errWebdavHttpOnly": {
+    "message": "WebDAV URL は HTTP または HTTPS のみ対応しています"
+  },
+  "errWebdavAuthFailed": {
+    "message": "WebDAV 認証に失敗しました。ユーザー名またはパスワードを確認してください"
+  },
+  "errWebdavConnFailed": {
+    "message": "WebDAV 接続に失敗しました ({status})"
+  },
+  "errWebdavCheckFailed": {
+    "message": "WebDAV の確認に失敗しました ({status})"
+  },
+  "errWebdavNotFound": {
+    "message": "リモートに MarkPad バックアップが見つかりません"
+  },
+  "errWebdavPullFailed": {
+    "message": "WebDAV からの取得に失敗しました ({status})"
+  },
+  "errWebdavPushFailed": {
+    "message": "WebDAV への送信に失敗しました ({status})"
+  },
+  "errGistTokenRequired": {
+    "message": "GitHub トークンを入力してください"
+  },
+  "errGistTokenInvalid": {
+    "message": "GitHub トークンが無効か、gist 権限がありません"
+  },
+  "errGistNotFound": {
+    "message": "指定された Gist が存在しないかアクセス権がありません"
+  },
+  "errGistConnFailed": {
+    "message": "GitHub Gist 接続に失敗しました ({status})"
+  },
+  "errGithubConnFailed": {
+    "message": "GitHub 接続に失敗しました ({status})"
+  },
+  "errGistCheckFailed": {
+    "message": "Gist の確認に失敗しました ({status})"
+  },
+  "errGistIdMissing": {
+    "message": "Gist ID が設定されていません"
+  },
+  "errGistPullFailed": {
+    "message": "Gist の取得に失敗しました ({status})"
+  },
+  "errGistFileMissing": {
+    "message": "Gist 内に {filename} が見つかりません"
+  },
+  "errGistRawFailed": {
+    "message": "Gist の生データ読込に失敗しました ({status})"
+  },
+  "errGistCreateFailed": {
+    "message": "非公開 Gist の作成に失敗しました ({status})"
+  },
+  "errGistUpdateFailed": {
+    "message": "Gist の更新に失敗しました ({status})"
+  },
+  "errRemoteProviderMissing": {
+    "message": "リモート同期サービスが選択されていません"
+  },
+  "errChromeBookmarksLocked": {
+    "message": "ネイティブブックマーク非対応のため独立設定に固定されています"
+  },
+  "errChromeBookmarksUnsupported": {
+    "message": "このブラウザーはネイティブブックマークに対応していません"
+  },
+  "errNoLocalBaseline": {
+    "message": "復元可能なローカル基準スナップショットがありません"
+  },
+  "errSnapshotNotFound": {
+    "message": "指定されたスナップショットが見つかりません"
+  },
+  "errSharedConfigMalformed": {
+    "message": "共有設定ファイルの形式が不正です"
+  },
+  "errSharedConfigReadFailed": {
+    "message": "共有設定の読み込みに失敗しました"
+  },
+  "errSharedConfigCheckFailed": {
+    "message": "共有設定の確認に失敗しました"
+  },
+  "errSharedConfigWriteFailed": {
+    "message": "共有設定の書き込みに失敗しました"
+  },
+  "errRemoteNotConfigured": {
+    "message": "クラウド同期が設定されていません"
+  },
+  "errRemotePushFailed": {
+    "message": "送信に失敗しました"
+  },
+  "errRemoteCheckFailed": {
+    "message": "リモートの確認に失敗しました"
+  },
+  "errRemotePullFailed": {
+    "message": "取得に失敗しました"
+  }
+}

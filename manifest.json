@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "MarkPad",
-  "version": "0.14.3",
-  "description": "面向触控操作的新标签页书签面板",
+  "version": "0.15.0",
+  "default_locale": "en",
+  "description": "__MSG_extDescription__",
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
@@ -11,7 +12,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "MarkPad：点击添加当前页面到书签栏",
+    "default_title": "__MSG_quickBookmarkTitle__",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",

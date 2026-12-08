@@ -31,6 +31,8 @@
               class="toolbar-btn toolbar-icon-btn"
               aria-label="重命名"
               title="重命名"
+              data-i18n-aria-label="actionRename"
+              data-i18n-title="actionRename"
             >
               <span data-icon="pencil"></span>
             </button>
@@ -40,6 +42,8 @@
               class="toolbar-btn toolbar-icon-btn"
               aria-label="移动或排序"
               title="移动或排序"
+              data-i18n-aria-label="actionMove"
+              data-i18n-title="actionMove"
             >
               <span data-icon="folder-input"></span>
             </button>
@@ -49,6 +53,8 @@
               class="toolbar-btn toolbar-icon-btn"
               aria-label="图标"
               title="图标"
+              data-i18n-aria-label="actionIcon"
+              data-i18n-title="actionIcon"
             >
               <span data-icon="image"></span>
             </button>
@@ -58,6 +64,8 @@
               class="toolbar-btn toolbar-icon-btn danger"
               aria-label="删除"
               title="删除"
+              data-i18n-aria-label="actionDelete"
+              data-i18n-title="actionDelete"
             >
               <span data-icon="trash"></span>
             </button>
@@ -69,11 +77,13 @@
               aria-haspopup="menu"
               aria-expanded="false"
               title="更多整理操作"
+              data-i18n-aria-label="actionMore"
+              data-i18n-title="actionMore"
             >
               <span data-icon="ellipsis"></span>
             </button>
           </div>
-          <button id="organize-done" type="button" class="text-button">
+          <button id="organize-done" type="button" class="text-button" data-i18n="toolbarDone">
             完成
           </button>
         </div>
@@ -85,6 +95,8 @@
               class="toolbar-btn toolbar-icon-btn"
               aria-label="新建书签"
               title="新建书签"
+              data-i18n-aria-label="toolbarNewBookmark"
+              data-i18n-title="toolbarNewBookmark"
             >
               <span data-icon="plus"></span>
             </button>
@@ -94,6 +106,8 @@
               class="toolbar-btn toolbar-icon-btn"
               aria-label="整理书签"
               title="整理书签"
+              data-i18n-aria-label="toolbarOrganize"
+              data-i18n-title="toolbarOrganize"
             >
               <span data-icon="square-check"></span>
             </button>
@@ -105,6 +119,8 @@
               aria-haspopup="dialog"
               aria-expanded="false"
               title="同步与备份状态"
+              data-i18n-aria-label="toolbarSyncStatus"
+              data-i18n-title="toolbarSyncStatus"
             >
               <span id="sync-trigger-icon" data-icon="cloud"></span>
               <span id="sync-status-dot" class="sync-status-dot" aria-hidden="true"></span>
@@ -117,6 +133,8 @@
               aria-haspopup="dialog"
               aria-expanded="false"
               title="设置"
+              data-i18n-aria-label="toolbarSettings"
+              data-i18n-title="toolbarSettings"
             >
               <span data-icon="settings"></span>
             </button>
@@ -130,6 +148,7 @@
               class="bookmark-grid"
               id="bookmark-grid"
               aria-label="书签"
+              data-i18n-aria-label="bookmarkGridLabel"
             ></div>
           </div>
         </div>
@@ -153,6 +172,8 @@
                 class="folder-overlay-icon-btn"
                 aria-label="返回上一级"
                 title="返回上一级"
+                data-i18n-aria-label="folderBackLabel"
+                data-i18n-title="folderBackLabel"
                 hidden
               >
                 <span data-icon="chevron-left"></span>
@@ -161,6 +182,7 @@
                 id="folder-overlay-breadcrumb"
                 class="folder-overlay-breadcrumb"
                 aria-label="文件夹路径"
+                data-i18n-aria-label="folderPathLabel"
                 hidden
               ></nav>
             </div>
@@ -170,12 +192,14 @@
                 type="button"
                 class="folder-overlay-title-btn"
                 title="点击重命名"
+                data-i18n-title="clickToRename"
               ></button>
               <input
                 id="folder-overlay-title-input"
                 type="text"
                 class="folder-overlay-title-input"
                 aria-label="文件夹名称"
+                data-i18n-aria-label="folderNameLabel"
                 autocomplete="off"
                 hidden
               />
@@ -187,6 +211,8 @@
                 class="folder-overlay-icon-btn"
                 aria-label="关闭文件夹"
                 title="关闭"
+                data-i18n-aria-label="closeFolder"
+                data-i18n-title="close"
               >
                 <span data-icon="x"></span>
               </button>
@@ -197,14 +223,15 @@
               id="folder-overlay-grid"
               class="bookmark-grid folder-overlay-grid"
               aria-label="文件夹内容"
+              data-i18n-aria-label="folderContentsLabel"
             ></div>
           </div>
         </section>
       </div>
-      <aside id="drag-move-panel" class="drag-move-panel" aria-label="移动书签">
+      <aside id="drag-move-panel" class="drag-move-panel" aria-label="移动书签" data-i18n-aria-label="dragMoveLabel">
         <div class="drag-panel-header">
           <span class="drag-panel-symbol" data-icon="folder-input"></span>
-          <span>移动到</span>
+          <span data-i18n="dragMoveTo">移动到</span>
         </div>
         <div id="drag-folder-tree" class="drag-folder-tree"></div>
       </aside>
@@ -212,12 +239,13 @@
         id="drag-delete-zone"
         class="drag-delete-zone"
         aria-label="删除投放区"
+        data-i18n-aria-label="dragDeleteZone"
       >
         <div class="drag-delete-content">
           <span class="drag-delete-icon" data-icon="trash"></span>
           <div class="drag-delete-copy">
-            <span class="drag-delete-title">删除</span>
-            <span class="drag-delete-label">松手后确认</span>
+            <span class="drag-delete-title" data-i18n="actionDelete">删除</span>
+            <span class="drag-delete-label" data-i18n="dragDeleteHint">松手后确认</span>
           </div>
         </div>
       </aside>
@@ -233,12 +261,13 @@
         <div class="dialog-overlay"></div>
         <div class="dialog-content menu-panel-content-shell">
           <div class="dialog-header">
-            <h3 id="settings-title">设置</h3>
+            <h3 id="settings-title" data-i18n="toolbarSettings">设置</h3>
             <button
               class="dialog-close"
               type="button"
               id="settings-close"
               aria-label="关闭设置"
+              data-i18n-aria-label="settingsClose"
             >
               <span data-icon="x"></span>
             </button>
@@ -248,6 +277,7 @@
             id="settings-tabs"
             role="tablist"
             aria-label="设置分类"
+            data-i18n-aria-label="settingsTabsLabel"
           >
             <button
               type="button"
@@ -257,6 +287,7 @@
               aria-selected="true"
               aria-controls="settings-pane-appearance"
               tabindex="0"
+              data-i18n="settingsTabAppearance"
             >
               外观
             </button>
@@ -268,6 +299,7 @@
               aria-selected="false"
               aria-controls="settings-pane-text"
               tabindex="-1"
+              data-i18n="settingsTabText"
             >
               文字
             </button>
@@ -279,6 +311,7 @@
               aria-selected="false"
               aria-controls="settings-pane-behavior"
               tabindex="-1"
+              data-i18n="settingsTabBehavior"
             >
               操作
             </button>
@@ -290,6 +323,7 @@
               aria-selected="false"
               aria-controls="settings-pane-sync"
               tabindex="-1"
+              data-i18n="settingsTabSync"
             >
               数据与同步
             </button>
@@ -302,13 +336,14 @@
               aria-labelledby="settings-tab-appearance"
             >
               <div class="menu-section">
-                <div class="menu-section-label">主题</div>
+                <div class="menu-section-label" data-i18n="settingsTheme">主题</div>
                 <div class="menu-toggle-group" id="theme-group">
                   <button
                     class="menu-toggle-btn"
                     type="button"
                     id="theme-light"
                     data-value="light"
+                    data-i18n="settingsThemeLight"
                   >
                     浅色
                   </button>
@@ -317,19 +352,21 @@
                     type="button"
                     id="theme-dark"
                     data-value="dark"
+                    data-i18n="settingsThemeDark"
                   >
                     深色
                   </button>
                 </div>
               </div>
               <div class="menu-section">
-                <div class="menu-section-label">图标</div>
+                <div class="menu-section-label" data-i18n="settingsIcons">图标</div>
                 <div class="menu-toggle-group" id="builtin-icons-group">
                   <button
                     class="menu-toggle-btn"
                     type="button"
                     id="builtin-icons-on"
                     data-value="on"
+                    data-i18n="settingsIconsBuiltin"
                   >
                     优先内置
                   </button>
@@ -338,19 +375,21 @@
                     type="button"
                     id="builtin-icons-off"
                     data-value="off"
+                    data-i18n="settingsIconsSiteOnly"
                   >
                     仅网站图标
                   </button>
                 </div>
               </div>
               <div class="menu-section">
-                <div class="menu-section-label">卡片底色</div>
+                <div class="menu-section-label" data-i18n="settingsCardSurface">卡片底色</div>
                 <div class="menu-toggle-group" id="card-transparent-group">
                   <button
                     class="menu-toggle-btn"
                     type="button"
                     id="card-transparent-off"
                     data-value="off"
+                    data-i18n="settingsCardSurfaceDefault"
                   >
                     默认底色
                   </button>
@@ -359,6 +398,7 @@
                     type="button"
                     id="card-transparent-on"
                     data-value="on"
+                    data-i18n="settingsCardSurfaceTransparent"
                   >
                     无底色透明
                   </button>
@@ -367,7 +407,7 @@
               <div class="menu-section">
                 <label class="menu-range-control">
                   <span>
-                    卡片尺寸
+                    <span data-i18n="settingsCardSize">卡片尺寸</span>
                     <strong id="card-size-value">88px</strong>
                   </span>
                   <input
@@ -381,7 +421,7 @@
                 </label>
                 <label class="menu-range-control">
                   <span>
-                    圆角
+                    <span data-i18n="settingsCardRadius">圆角</span>
                     <strong id="card-radius-value">50%</strong>
                   </span>
                   <input
@@ -395,7 +435,7 @@
                 </label>
                 <label class="menu-range-control">
                   <span>
-                    间距
+                    <span data-i18n="settingsCardGap">间距</span>
                     <strong id="card-gap-value">28px</strong>
                   </span>
                   <input
@@ -409,7 +449,7 @@
                 </label>
                 <label class="menu-range-control">
                   <span>
-                    底栏背景
+                    <span data-i18n="settingsHeaderOpacity">底栏背景</span>
                     <strong id="header-opacity-value">94%</strong>
                   </span>
                   <input
@@ -432,18 +472,18 @@
             >
               <div class="menu-section">
                 <label class="menu-select-control">
-                  <span>字体</span>
+                  <span data-i18n="settingsFont">字体</span>
                   <select id="card-font-family">
-                    <option value="system">系统清晰</option>
-                    <option value="pingfang">苹方</option>
-                    <option value="yahei">微软雅黑</option>
-                    <option value="noto">思源黑体</option>
-                    <option value="serif">思源宋体</option>
+                    <option value="system" data-i18n="settingsFontSystem">系统清晰</option>
+                    <option value="pingfang" data-i18n="settingsFontPingfang">苹方</option>
+                    <option value="yahei" data-i18n="settingsFontYahei">微软雅黑</option>
+                    <option value="noto" data-i18n="settingsFontNoto">思源黑体</option>
+                    <option value="serif" data-i18n="settingsFontSerif">思源宋体</option>
                   </select>
                 </label>
                 <label class="menu-range-control">
                   <span>
-                    标题字号
+                    <span data-i18n="settingsTitleSize">标题字号</span>
                     <strong id="card-title-size-value">14px</strong>
                   </span>
                   <input
@@ -457,7 +497,7 @@
                 </label>
                 <label class="menu-range-control">
                   <span>
-                    标题字距
+                    <span data-i18n="settingsTitleTracking">标题字距</span>
                     <strong id="card-title-tracking-value">0em</strong>
                   </span>
                   <input
@@ -479,13 +519,14 @@
               hidden
             >
               <div class="menu-section">
-                <div class="menu-section-label">打开书签</div>
+                <div class="menu-section-label" data-i18n="settingsOpenBookmark">打开书签</div>
                 <div class="menu-toggle-group" id="open-mode-group">
                   <button
                     class="menu-toggle-btn"
                     type="button"
                     id="open-mode-current"
                     data-value="current"
+                    data-i18n="settingsOpenCurrent"
                   >
                     当前页
                   </button>
@@ -494,10 +535,29 @@
                     type="button"
                     id="open-mode-new"
                     data-value="new"
+                    data-i18n="settingsOpenNewTab"
                   >
                     后台新标签页
                   </button>
                 </div>
+              </div>
+              <div class="menu-section">
+                <label class="menu-select-control">
+                  <span data-i18n="settingsLanguage">界面语言</span>
+                  <select id="language-select">
+                    <option value="auto" data-i18n="settingsLanguageAuto">跟随浏览器</option>
+                    <option value="en">English</option>
+                    <option value="zh_CN">简体中文</option>
+                    <option value="zh_TW">繁體中文</option>
+                    <option value="ja">日本語</option>
+                    <option value="ko">한국어</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="pt_BR">Português (Brasil)</option>
+                    <option value="ru">Русский</option>
+                  </select>
+                </label>
               </div>
             </div>
             <div
@@ -509,28 +569,28 @@
             >
               <div class="sync-card" id="sync-card-mode">
                 <div class="sync-card-header">
-                  <span class="sync-card-title">书签保存方式</span>
-                  <span class="sync-pill" id="sync-mode-badge">独立保存</span>
+                  <span class="sync-card-title" data-i18n="syncModeCardTitle">书签保存方式</span>
+                  <span class="sync-pill" id="sync-mode-badge" data-i18n="syncModeIndependent">独立保存</span>
                 </div>
                 <div class="menu-toggle-group" id="sync-mode-group">
-                  <button class="menu-toggle-btn" type="button" id="sync-mode-independent" data-value="independent">
+                  <button class="menu-toggle-btn" type="button" id="sync-mode-independent" data-value="independent" data-i18n="syncModeIndependent">
                     独立保存
                   </button>
-                  <button class="menu-toggle-btn" type="button" id="sync-mode-chrome" data-value="chrome">
+                  <button class="menu-toggle-btn" type="button" id="sync-mode-chrome" data-value="chrome" data-i18n="syncModeChrome">
                     跟 Chrome 同步
                   </button>
                 </div>
-                <p class="sync-hint" id="sync-mode-hint">书签保存在扩展内部，完全不受 Chrome 账号同步与跨浏览器环境干扰。</p>
+                <p class="sync-hint" id="sync-mode-hint" data-i18n="syncModeHintIndependent">书签保存在扩展内部，完全不受 Chrome 账号同步与跨浏览器环境干扰。</p>
                 <div class="sync-sub-block" id="sync-chrome-manual-actions" hidden>
-                  <div class="sync-sub-label">与 Chrome 手动同步</div>
+                  <div class="sync-sub-label" data-i18n="syncChromeManualLabel">与 Chrome 手动同步</div>
                   <div class="sync-action-row">
                     <button type="button" class="btn btn-secondary btn-sm" id="sync-pull-chrome">
                       <span data-icon="download"></span>
-                      从 Chrome 复制进来
+                      <span data-i18n="syncPullChrome">从 Chrome 复制进来</span>
                     </button>
                     <button type="button" class="btn btn-secondary btn-sm" id="sync-push-chrome">
                       <span data-icon="upload"></span>
-                      覆盖到 Chrome
+                      <span data-i18n="syncPushChrome">覆盖到 Chrome</span>
                     </button>
                   </div>
                 </div>
@@ -539,55 +599,55 @@
 
               <div class="sync-card" id="sync-card-remote">
                 <div class="sync-card-header">
-                  <span class="sync-card-title">云端同步</span>
-                  <span class="sync-pill" id="sync-remote-badge">未开启</span>
+                  <span class="sync-card-title" data-i18n="syncRemoteCardTitle">云端同步</span>
+                  <span class="sync-pill" id="sync-remote-badge" data-i18n="syncBadgeOff">未开启</span>
                 </div>
                 <div id="sync-remote-summary" hidden>
                   <div class="sync-status-line" id="sync-remote-summary-text"></div>
                   <div class="sync-action-row">
-                    <button type="button" class="btn btn-primary btn-sm" id="sync-remote-push">立即推送</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-check">检查更新</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-pull">拉取更新</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-edit">修改配置</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="sync-remote-push" data-i18n="syncBtnPushNow">立即推送</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-check" data-i18n="syncBtnCheckUpdate">检查更新</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-pull" data-i18n="syncBtnPullUpdate">拉取更新</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-edit" data-i18n="syncBtnEditConfig">修改配置</button>
                   </div>
                 </div>
                 <div id="sync-remote-form">
                   <label class="menu-select-control">
-                    <span>同步服务</span>
+                    <span data-i18n="syncRemoteProviderLabel">同步服务</span>
                     <select id="sync-remote-provider">
-                      <option value="none">不开启</option>
+                      <option value="none" data-i18n="syncRemoteProviderNone">不开启</option>
                       <option value="webdav">WebDAV</option>
-                      <option value="gist">GitHub 私有 Gist</option>
+                      <option value="gist" data-i18n="syncRemoteProviderGist">GitHub 私有 Gist</option>
                     </select>
                   </label>
                   <div id="sync-webdav-fields" class="sync-remote-fields" hidden>
                     <label class="sync-field">
-                      <span>WebDAV 地址</span>
+                      <span data-i18n="syncRemoteWebdavUrl">WebDAV 地址</span>
                       <input type="url" id="sync-webdav-url" class="form-input" placeholder="https://dav.example.com/markpad/" autocomplete="off" />
                     </label>
                     <label class="sync-field">
-                      <span>用户名</span>
+                      <span data-i18n="syncRemoteWebdavUser">用户名</span>
                       <input type="text" id="sync-webdav-user" class="form-input" autocomplete="off" />
                     </label>
                     <label class="sync-field">
-                      <span>密码 / 应用授权码</span>
-                      <input type="password" id="sync-webdav-pass" class="form-input" placeholder="输入密码" autocomplete="off" />
+                      <span data-i18n="syncRemoteWebdavPass">密码 / 应用授权码</span>
+                      <input type="password" id="sync-webdav-pass" class="form-input" placeholder="输入密码" data-i18n-placeholder="syncRemoteWebdavPassPlaceholder" autocomplete="off" />
                     </label>
                   </div>
                   <div id="sync-gist-fields" class="sync-remote-fields" hidden>
                     <label class="sync-field">
-                      <span>GitHub Token（需 gist 权限）</span>
+                      <span data-i18n="syncRemoteGistToken">GitHub Token（需 gist 权限）</span>
                       <input type="password" id="sync-gist-token" class="form-input" placeholder="ghp_..." autocomplete="off" />
                     </label>
                     <label class="sync-field">
-                      <span>Gist ID（留空则自动创建私有 Gist）</span>
-                      <input type="text" id="sync-gist-id" class="form-input" placeholder="留空自动创建" autocomplete="off" />
+                      <span data-i18n="syncRemoteGistId">Gist ID（留空则自动创建私有 Gist）</span>
+                      <input type="text" id="sync-gist-id" class="form-input" placeholder="留空自动创建" data-i18n-placeholder="syncRemoteGistIdPlaceholder" autocomplete="off" />
                     </label>
                   </div>
                   <div class="sync-action-row" id="sync-remote-form-actions" hidden>
-                    <button type="button" class="btn btn-primary btn-sm" id="sync-remote-save">保存并测试</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-disable" hidden>停用云端同步</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-cancel-edit" hidden>取消</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="sync-remote-save" data-i18n="syncRemoteSaveTest">保存并测试</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-disable" data-i18n="syncRemoteDisable" hidden>停用云端同步</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-cancel-edit" data-i18n="cancel" hidden>取消</button>
                   </div>
                 </div>
                 <div class="sync-feedback" id="sync-remote-status" role="status"></div>
@@ -595,27 +655,27 @@
 
               <div class="sync-card" id="sync-card-local">
                 <div class="sync-card-header">
-                  <span class="sync-card-title">本机统一配置</span>
-                  <span class="sync-pill" id="sync-shared-badge">仅本机</span>
+                  <span class="sync-card-title" data-i18n="syncSharedCardTitle">本机统一配置</span>
+                  <span class="sync-pill" id="sync-shared-badge" data-i18n="syncSharedBadgeLocalOnly">仅本机</span>
                 </div>
-                <div class="sync-status-line" id="sync-shared-status">正在检测预设路径统一配置…</div>
+                <div class="sync-status-line" id="sync-shared-status" data-i18n="syncSharedChecking">正在检测预设路径统一配置…</div>
                 <div class="sync-status-line sync-shared-path" id="sync-shared-path" hidden></div>
                 <div class="sync-action-row" id="sync-shared-actions">
-                  <button type="button" class="btn btn-primary btn-sm" id="sync-shared-pull" hidden>沿用统一配置</button>
-                  <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-push" hidden>立即同步</button>
-                  <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-check" hidden>检查更新</button>
-                  <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-restore" hidden>恢复配置</button>
-                  <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-retry" hidden>重新检测</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="sync-shared-pull" data-i18n="syncBtnUseShared" hidden>沿用统一配置</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-push" data-i18n="syncSharedBtnSyncNow" hidden>立即同步</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-check" data-i18n="syncBtnCheckUpdate" hidden>检查更新</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-restore" data-i18n="syncSharedBtnRestore" hidden>恢复配置</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-retry" data-i18n="syncSharedBtnRetry" hidden>重新检测</button>
                 </div>
                 <details class="sync-bridge-guide" id="sync-bridge-guide" hidden>
-                  <summary>如何开启跨浏览器自动沿用</summary>
-                  <p class="sync-hint">在仓库目录运行一次 <code>native-host/install.cmd</code>（Windows）或 <code>node native-host/install.mjs</code>，之后所有已安装 MarkPad 的浏览器将自动读写预设目录 <code>~/.markpad/</code> 中的统一配置，无需再手动选择文件夹。</p>
+                  <summary data-i18n="syncSharedGuideSummary">如何开启跨浏览器自动沿用</summary>
+                  <p class="sync-hint" data-i18n-html="syncSharedGuideBody">在仓库目录运行一次 <code>native-host/install.cmd</code>（Windows）或 <code>node native-host/install.mjs</code>，之后所有已安装 MarkPad 的浏览器将自动读写预设目录 <code>~/.markpad/</code> 中的统一配置，无需再手动选择文件夹。</p>
                 </details>
                 <div class="sync-sub-block">
-                  <div class="sync-sub-label">单次备份文件</div>
+                  <div class="sync-sub-label" data-i18n="syncBackupSectionLabel">单次备份文件</div>
                   <div class="sync-action-row">
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-export-json">导出 JSON</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-import-json">导入 JSON</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="sync-export-json" data-i18n="syncExportJson">导出 JSON</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="sync-import-json" data-i18n="syncImportJson">导入 JSON</button>
                     <input type="file" id="sync-import-file" accept=".json,application/json" hidden />
                   </div>
                 </div>
@@ -624,16 +684,16 @@
 
               <details class="sync-card sync-snapshots-details" id="sync-card-snapshots">
                 <summary class="sync-snapshots-summary">
-                  <span class="sync-card-title">历史快照</span>
+                  <span class="sync-card-title" data-i18n="syncSnapshotsCardTitle">历史快照</span>
                   <span class="sync-snapshots-summary-meta">
-                    <span class="sync-pill" id="sync-snapshots-count">0 份</span>
+                    <span class="sync-pill" id="sync-snapshots-count">0</span>
                     <span data-icon="chevron-right"></span>
                   </span>
                 </summary>
                 <div class="sync-snapshots-body">
                   <div class="sync-snapshots-toolbar">
-                    <span class="sync-hint">切换模式或恢复前会自动存档</span>
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-create-snapshot">立即存一份快照</button>
+                    <span class="sync-hint" data-i18n="syncSnapshotsHint">切换模式或恢复前会自动存档</span>
+                    <button type="button" class="btn btn-secondary btn-sm" id="sync-create-snapshot" data-i18n="syncSnapshotsCreate">立即存一份快照</button>
                   </div>
                   <div id="sync-snapshots-list" class="sync-snapshots-list"></div>
                 </div>
@@ -652,19 +712,20 @@
         <div class="dialog-overlay"></div>
         <div class="dialog-content">
           <div class="dialog-header">
-            <h3 id="edit-dialog-title">新建书签</h3>
+            <h3 id="edit-dialog-title" data-i18n="toolbarNewBookmark">新建书签</h3>
             <button
               class="dialog-close"
               type="button"
               data-action="close"
               aria-label="关闭"
+              data-i18n-aria-label="close"
             >
               <span data-icon="x"></span>
             </button>
           </div>
           <div class="dialog-body">
             <div class="form-group">
-              <label for="edit-title">名称</label>
+              <label for="edit-title" data-i18n="editFieldName">名称</label>
               <input
                 type="text"
                 id="edit-title"
@@ -673,7 +734,7 @@
               />
             </div>
             <div class="form-group">
-              <label for="edit-url">网址</label>
+              <label for="edit-url" data-i18n="editFieldUrl">网址</label>
               <input
                 type="url"
                 id="edit-url"
@@ -688,6 +749,7 @@
               type="button"
               class="btn btn-secondary"
               data-action="cancel"
+              data-i18n="cancel"
             >
               取消
             </button>
@@ -695,6 +757,7 @@
               type="button"
               class="btn btn-primary"
               id="edit-dialog-confirm"
+              data-i18n="create"
             >
               创建
             </button>
@@ -712,7 +775,7 @@
         <div class="dialog-content">
           <div class="dialog-header">
             <div>
-              <h3 id="move-dialog-title">移动与排序</h3>
+              <h3 id="move-dialog-title" data-i18n="moveDialogTitle">移动与排序</h3>
               <div id="move-dialog-subtitle" class="move-dialog-subtitle"></div>
             </div>
             <button
@@ -720,22 +783,23 @@
               type="button"
               data-action="close"
               aria-label="关闭"
+              data-i18n-aria-label="close"
             >
               <span data-icon="x"></span>
             </button>
           </div>
           <div class="dialog-body">
-            <div class="move-section-label">目标文件夹</div>
+            <div class="move-section-label" data-i18n="moveTargetFolder">目标文件夹</div>
             <div id="move-dialog-tree" class="folder-tree"></div>
             <div class="form-group">
-              <label for="move-position">放置位置</label>
-              <div id="move-quick-positions" class="move-quick-positions" role="group" aria-label="快捷位置">
-                <button type="button" class="menu-toggle-btn" data-position="first">放在最前</button>
-                <button type="button" class="menu-toggle-btn active" data-position="last">放在最后</button>
+              <label for="move-position" data-i18n="movePositionLabel">放置位置</label>
+              <div id="move-quick-positions" class="move-quick-positions" role="group" aria-label="快捷位置" data-i18n-aria-label="moveQuickPositionsLabel">
+                <button type="button" class="menu-toggle-btn" data-position="first" data-i18n="movePosFirst">放在最前</button>
+                <button type="button" class="menu-toggle-btn active" data-position="last" data-i18n="movePosLast">放在最后</button>
               </div>
               <select id="move-position" class="form-input">
-                <option value="last">放在最后</option>
-                <option value="first">放在最前</option>
+                <option value="last" data-i18n="movePosLast">放在最后</option>
+                <option value="first" data-i18n="movePosFirst">放在最前</option>
               </select>
             </div>
           </div>
@@ -744,6 +808,7 @@
               type="button"
               class="btn btn-secondary"
               data-action="cancel"
+              data-i18n="cancel"
             >
               取消
             </button>
@@ -751,6 +816,7 @@
               type="button"
               class="btn btn-primary"
               id="move-dialog-confirm"
+              data-i18n="move"
             >
               移动
             </button>
@@ -762,11 +828,12 @@
         class="sync-popover hidden"
         role="dialog"
         aria-label="同步与备份状态"
+        data-i18n-aria-label="toolbarSyncStatus"
         hidden
       >
         <div class="sync-popover-header">
-          <strong id="sync-popover-title">数据与同步</strong>
-          <span id="sync-popover-badge" class="sync-pill">正常</span>
+          <strong id="sync-popover-title" data-i18n="syncPopoverTitle">数据与同步</strong>
+          <span id="sync-popover-badge" class="sync-pill" data-i18n="syncOverallOk">正常</span>
         </div>
         <div id="sync-popover-body" class="sync-popover-list"></div>
         <div id="sync-popover-alert" class="sync-popover-alert" hidden></div>
@@ -783,12 +850,13 @@
         <div class="dialog-overlay"></div>
         <div class="dialog-content">
           <div class="dialog-header">
-            <h3 id="sync-dialog-title">同步确认</h3>
+            <h3 id="sync-dialog-title" data-i18n="syncDialogTitle">同步确认</h3>
             <button
               class="dialog-close"
               type="button"
               id="sync-dialog-close"
               aria-label="关闭"
+              data-i18n-aria-label="close"
             >
               <span data-icon="x"></span>
             </button>
@@ -807,12 +875,13 @@
         <div class="dialog-overlay"></div>
         <div class="dialog-content">
           <div class="dialog-header">
-            <h3 id="delete-confirm-dialog-title">确认删除</h3>
+            <h3 id="delete-confirm-dialog-title" data-i18n="deleteDialogTitle">确认删除</h3>
             <button
               class="dialog-close"
               type="button"
               data-action="close"
               aria-label="关闭"
+              data-i18n-aria-label="close"
             >
               <span data-icon="x"></span>
             </button>
@@ -823,6 +892,7 @@
               type="button"
               class="btn btn-secondary"
               data-action="cancel"
+              data-i18n="cancel"
             >
               取消
             </button>
@@ -830,6 +900,7 @@
               type="button"
               class="btn btn-danger"
               id="delete-confirm-btn"
+              data-i18n="actionDelete"
             >
               删除
             </button>

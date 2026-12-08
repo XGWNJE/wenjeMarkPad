@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
+import { formatDateTime, t } from '../core/i18n.js';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 
@@ -218,7 +219,9 @@ async function setupSyncUI(initialStatus = {}) {
     URL,
     alert: (msg) => state.alerts.push(msg),
     SyncManager: mockSyncManager,
-    activateMenu: () => () => {}
+    activateMenu: () => () => {},
+    t,
+    formatDateTime
   });
 
   vm.runInContext(
@@ -301,7 +304,7 @@ test('SyncUI shows summary for configured remote sync and allows editing or disa
   await ids.get('sync-remote-disable').click();
   await new Promise(r => setTimeout(r, 0));
   assert.equal(state.status.provider, 'none');
-  assert.equal(ids.get('sync-remote-status').textContent, '已停用云端同步');
+  assert.equal(ids.get('sync-remote-status').textContent, t('syncStatusDisabled'));
 });
 
 test('SyncUI requires confirmation before overwriting Chrome or independent bookmarks', async () => {
@@ -310,7 +313,7 @@ test('SyncUI requires confirmation before overwriting Chrome or independent book
   ids.get('sync-pull-chrome').click();
   assert.equal(state.calls.length, 0, 'Clicking pull must open confirmation dialog first');
   assert.equal(ids.get('sync-dialog').classList.contains('hidden'), false);
-  assert.equal(ids.get('sync-dialog-title').textContent, '从 Chrome 复制进来');
+  assert.equal(ids.get('sync-dialog-title').textContent, t('syncConfirmPullChromeTitle'));
 
   const confirmPull = ids.get('sync-dialog-footer').children[1];
   await confirmPull.click();
@@ -318,7 +321,7 @@ test('SyncUI requires confirmation before overwriting Chrome or independent book
   assert.deepEqual(state.calls, [['pullFromChromeToIndependent']]);
 
   ids.get('sync-push-chrome').click();
-  assert.equal(ids.get('sync-dialog-title').textContent, '覆盖到 Chrome 书签栏');
+  assert.equal(ids.get('sync-dialog-title').textContent, t('syncConfirmPushChromeTitle'));
   const confirmPush = ids.get('sync-dialog-footer').children[1];
   await confirmPush.click();
   await new Promise(r => setTimeout(r, 0));
@@ -336,7 +339,7 @@ test('SyncUI reports errors inline without calling alert() and updates snapshots
 
   await ids.get('sync-create-snapshot').click();
   await new Promise(r => setTimeout(r, 0));
-  assert.equal(ids.get('sync-snapshots-count').textContent, '1 份');
+  assert.equal(ids.get('sync-snapshots-count').textContent, t('syncSnapshotsCount', { count: 1 }));
   assert.equal(ids.get('sync-snapshots-list').children.length, 1);
 });
 
@@ -351,8 +354,8 @@ test('SyncUI hides bookmark sync mode controls when chromeBookmarksSupported is 
 
   assert.equal(ids.get('sync-mode-group').hidden, true);
   assert.equal(ids.get('sync-chrome-manual-actions').hidden, true);
-  assert.equal(ids.get('sync-mode-badge').textContent, '独立配置');
-  assert.match(ids.get('sync-mode-hint').textContent, /自动关闭书签同步并改用独立配置/);
-  assert.equal(ids.get('sync-shared-badge').textContent, '自动同步');
+  assert.equal(ids.get('sync-mode-badge').textContent, t('syncModeIndependentCardBadge'));
+  assert.match(ids.get('sync-mode-hint').textContent, /independent storage|自动关闭书签同步并改用独立配置/);
+  assert.equal(ids.get('sync-shared-badge').textContent, t('syncSharedBadgeAuto'));
   assert.equal(ids.get('sync-shared-path').hidden, false);
 });

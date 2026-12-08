@@ -40,7 +40,7 @@ test('IconStudio offers only curated candidates and original-file upload control
   assert.match(source, /readIconUpload/);
   assert.match(source, /data-background-mode="raw"/);
   assert.match(source, /data-background-mode="auto"/);
-  assert.match(source, /取色/);
+  assert.match(source, /iconStudioEyedropper|取色/);
   assert.doesNotMatch(source, /IconSourceProvider|iconfont|Iconify|canvas/);
 });
 
@@ -111,7 +111,7 @@ test('website icon cache keeps downloaded bytes permanently and retries failures
   assert.match(cacheBlock, /return \(entry\.retryAt \|\| 0\) > Date\.now\(\) \? entry : null;/);
   assert.match(store, /SITE_ICON_RETRY_DELAYS = \{ unreachable:/);
   assert.match(store, /SITE_ICON_CACHE_MAX_CHARS/);
-  assert.match(studio, /重新获取网站图标/);
+  assert.match(studio, /iconStudioRefreshSite|重新获取网站图标/);
   assert.match(studio, /BookmarkStore\.clearSiteIcon\?\.\(this\.bookmark\.url\)/);
 });
 

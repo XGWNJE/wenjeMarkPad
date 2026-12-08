@@ -4,6 +4,7 @@
 import EventBus from '../core/EventBus.js';
 import BookmarkStore from '../core/BookmarkStore.js';
 import { iconSvg } from '../core/IconLibrary.js';
+import { t } from '../core/i18n.js';
 
 class MoveDialog {
   constructor() {
@@ -100,11 +101,11 @@ class MoveDialog {
     this.setBusy(false);
     this.confirmBtn.disabled = true;
     if (this.subtitle) {
-      this.subtitle.textContent = this.currentIds.length > 1 ? `已选 ${this.currentIds.length} 项` : '';
+      this.subtitle.textContent = this.currentIds.length > 1 ? t('selectionCount', { count: this.currentIds.length }) : '';
     }
     this.treeContainer.textContent = '';
     this.treeContainer.setAttribute('aria-busy', 'true');
-    this.setStatus('正在读取文件夹…');
+    this.setStatus(t('moveStatusLoading'));
     this.dialog.classList.remove('hidden');
     this.dialog.querySelector('[data-action="cancel"]').focus();
 
@@ -116,7 +117,7 @@ class MoveDialog {
       if (request !== this.showRequest) return;
       if (!source) throw new Error('Bookmark no longer exists');
       if (this.subtitle && this.currentIds.length === 1) {
-        this.subtitle.textContent = source.title || '未命名项目';
+        this.subtitle.textContent = source.title || t('unnamedItem');
       }
       this.currentParentId = source.parentId;
       this.selectedTargetId = this.currentParentId;
@@ -126,7 +127,7 @@ class MoveDialog {
       await this.loadPositions();
     } catch (error) {
       if (request !== this.showRequest) return;
-      this.setStatus('文件夹读取失败，请关闭后重试。', true);
+      this.setStatus(t('moveErrorLoadFailed'), true);
       console.error('Failed to load move targets:', error);
     } finally {
       if (request === this.showRequest) this.treeContainer.setAttribute('aria-busy', 'false');
@@ -163,7 +164,7 @@ class MoveDialog {
       if (isCurrent) {
         const position = document.createElement('span');
         position.className = 'folder-current';
-        position.textContent = '当前位置';
+        position.textContent = t('moveCurrentLocation');
         item.appendChild(position);
       }
 
@@ -201,7 +202,7 @@ class MoveDialog {
       const children = await BookmarkStore.getChildren(this.selectedTargetId);
       if (request !== this.positionRequest || session !== this.showRequest) return;
       this.position.innerHTML = '';
-      for (const [value, title] of [['last','放在最后'],['first','放在最前'], ...children.filter(node => !this.currentIds.includes(node.id)).map(node => [node.id, `${node.title} 之前`])]) {
+      for (const [value, title] of [['last', t('movePosLast')], ['first', t('movePosFirst')], ...children.filter(node => !this.currentIds.includes(node.id)).map(node => [node.id, t('movePosBefore', { title: node.title })])]) {
         const option = document.createElement('option'); option.value=value; option.textContent=title; this.position.appendChild(option);
       }
       this.position.value = 'last';
@@ -210,7 +211,7 @@ class MoveDialog {
       this.confirmBtn.disabled = false;
       this.setStatus('');
     } catch {
-      if (request === this.positionRequest && session === this.showRequest) this.setStatus('读取放置位置失败，请重新选择目录重试。', true);
+      if (request === this.positionRequest && session === this.showRequest) this.setStatus(t('moveErrorPositionsFailed'), true);
     }
   }
 
@@ -229,7 +230,7 @@ class MoveDialog {
     const request = this.showRequest;
     const ids = [...this.currentIds], target = this.selectedTargetId, position = this.position.value;
     this.setBusy(true);
-    this.setStatus('正在移动…');
+    this.setStatus(t('moveStatusMoving'));
     try {
       const children = position === 'first' ? await BookmarkStore.getChildren(target) : [];
       const beforeId = position === 'first' ? children.find(node => !ids.includes(node.id))?.id : position === 'last' ? null : position;
@@ -246,7 +247,7 @@ class MoveDialog {
       if (request === this.showRequest) this.hide();
     } catch (error) {
       if (request === this.showRequest) {
-        this.setStatus(this.currentIds.length < ids.length ? `部分项目已移动，剩余 ${this.currentIds.length} 项，请重试。` : '移动失败，请重试。', true);
+        this.setStatus(this.currentIds.length < ids.length ? t('movePartialFailed', { count: this.currentIds.length }) : t('moveFailed'), true);
       }
       console.error('Failed to move bookmark:', error);
     } finally {

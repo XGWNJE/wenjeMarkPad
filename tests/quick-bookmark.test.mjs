@@ -66,8 +66,10 @@ function assertBadge(harness, tabId, text) {
 
 test('the manifest exposes the quick-add toolbar action with packaged icons and no popup', async () => {
   const manifest = JSON.parse(await readFile(new URL('../manifest.json', import.meta.url), 'utf8'));
-  assert.equal(QUICK_BOOKMARK_TITLE, 'MarkPad：点击添加当前页面到书签栏');
-  assert.equal(manifest.action.default_title, QUICK_BOOKMARK_TITLE);
+  const enMessages = JSON.parse(await readFile(new URL('../_locales/en/messages.json', import.meta.url), 'utf8'));
+  assert.equal(manifest.default_locale, 'en');
+  assert.equal(manifest.action.default_title, '__MSG_quickBookmarkTitle__');
+  assert.ok(enMessages.quickBookmarkTitle?.message);
   assert.equal(manifest.action.default_popup, undefined);
   assert.ok(manifest.permissions.includes('bookmarks'));
   const iconPaths = Object.values(manifest.action.default_icon);

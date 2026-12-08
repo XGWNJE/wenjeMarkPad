@@ -80,9 +80,9 @@ test('SyncManager locks independent mode when browser cannot align native bookma
   assert.equal(status.mode, 'independent');
   assert.equal(manager.isIndependentMode(), true);
 
-  await assert.rejects(() => manager.switchMode('chrome'), /不支持调用或对齐原生书签/);
-  await assert.rejects(() => manager.pullFromChromeToIndependent(), /不支持调用或对齐原生书签/);
-  await assert.rejects(() => manager.pushIndependentToChrome(), /不支持调用或对齐原生书签/);
+  await assert.rejects(() => manager.switchMode('chrome'), /does not support native bookmarks|不支持调用或对齐原生书签/);
+  await assert.rejects(() => manager.pullFromChromeToIndependent(), /does not support native bookmarks|不支持调用或对齐原生书签/);
+  await assert.rejects(() => manager.pushIndependentToChrome(), /does not support native bookmarks|不支持调用或对齐原生书签/);
 });
 
 test('QuickBookmark falls back to independent store when chrome.bookmarks is unavailable', async () => {

@@ -33,5 +33,5 @@ test('createBackupPayload includes valid siteIcons, filters failures, and strips
 });
 
 test('validateBackupPayload rejects invalid schema', () => {
-  assert.throws(() => validateBackupPayload({ schema: 'other', version: 1 }), /schema 不匹配/);
+  assert.throws(() => validateBackupPayload({ schema: 'other', version: 1 }), /schema mismatch|schema 不匹配/i);
 });

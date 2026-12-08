@@ -1,6 +1,7 @@
 import { discoverSiteIcons, fetchSiteIconData } from './core/icons/SiteIconDiscovery.js';
 import { createQuickBookmarkAction } from './core/QuickBookmark.js';
 import { createRemoteSyncAdapter } from './core/sync/RemoteSyncAdapter.js';
+import { initI18n, t } from './core/i18n.js';
 
 /** Only our packaged new-tab document may talk to the website-icon endpoints. */
 function isOwnNewTab(runtime, sender) {
@@ -53,6 +54,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (!isOwnNewTab(chrome.runtime, sender)) return false;
 
   (async () => {
+    await initI18n({ storage: null, chromeStorage: chrome.storage?.local });
     const stored = (await chrome.storage?.local?.get?.(['markpad_sync_config_v1', 'markpad_sync_secrets_v1'])) || {};
     const config = message.config || stored.markpad_sync_config_v1 || {};
     const secrets = message.secrets || stored.markpad_sync_secrets_v1 || {};
@@ -73,10 +75,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         force: Boolean(message.force)
       });
     }
-    return { ok: false, error: '未知远程同步指令' };
+    return { ok: false, error: t('bgUnknownRemoteCmd') };
   })()
     .then(result => sendResponse(result))
-    .catch(err => sendResponse({ ok: false, error: err?.message || '远程同步失败' }));
+    .catch(err => sendResponse({ ok: false, error: err?.message || t('bgRemoteSyncFailed') }));
   return true;
 });
 
@@ -90,16 +92,17 @@ const NATIVE_INLINE_WRITE_BYTES = 512 * 1024;
 const NATIVE_CHUNK_CHARS = 256 * 1024;
 
 async function sendNativeHost(req) {
+  await initI18n({ storage: null, chromeStorage: chrome.storage?.local });
   const fn = chrome.runtime?.sendNativeMessage;
   if (typeof fn !== 'function') {
-    const err = new Error('Native Messaging 接口不可用');
+    const err = new Error(t('bgNativeUnavailable'));
     err.unavailable = true;
     throw err;
   }
   try {
     return await fn.call(chrome.runtime, NATIVE_HOST_NAME, req);
   } catch (err) {
-    const wrapped = new Error(err?.message || '无法连接 MarkPad 本机配置桥接');
+    const wrapped = new Error(err?.message || t('bgNativeConnectFailed'));
     wrapped.unavailable = true;
     throw wrapped;
   }
@@ -156,7 +159,8 @@ async function handleNativeSyncMessage(message) {
   if (type === 'sync:native-readSnapshot') {
     return await sendNativeHost({ action: 'readSnapshot', filename: message.filename });
   }
-  return { ok: false, error: '未知本机配置指令' };
+  await initI18n({ storage: null, chromeStorage: chrome.storage?.local });
+  return { ok: false, error: t('bgUnknownNativeCmd') };
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -166,10 +170,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   handleNativeSyncMessage(message)
     .then(result => sendResponse(result))
-    .catch(err => sendResponse({
-      ok: false,
-      unavailable: Boolean(err?.unavailable),
-      error: err?.message || '本机配置桥接通信失败'
-    }));
+    .catch(async err => {
+      await initI18n({ storage: null, chromeStorage: chrome.storage?.local });
+      sendResponse({
+        ok: false,
+        unavailable: Boolean(err?.unavailable),
+        error: err?.message || t('bgNativeCommFailed')
+      });
+    });
   return true;
 });

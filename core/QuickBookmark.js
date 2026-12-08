@@ -1,14 +1,15 @@
 import { appendQuickBookmarkToTree } from './sync/BookmarkTreeModel.js';
 import { INDEPENDENT_TREE_STORAGE_KEY } from './sync/IndependentBookmarkStore.js';
+import { initI18n, t } from './i18n.js';
 
 export const QUICK_BOOKMARK_TITLE = 'MarkPad：点击添加当前页面到书签栏';
 
 const FEEDBACK = {
-  created: { text: '✓', color: '#222222', title: '已添加到书签栏' },
-  exists: { text: '=', color: '#666666', title: '当前页面已是书签，无需重复添加' },
-  unsupported: { text: '?', color: '#666666', title: '此页面不支持快速收藏，请在网页或本地文件页面使用' },
-  loading: { text: '?', color: '#666666', title: '页面正在跳转，请加载完成后重试' },
-  failed: { text: '!', color: '#C43B3B', title: '添加失败，请重试或检查书签栏是否可写' }
+  created: { text: '✓', color: '#222222', key: 'quickBookmarkCreated' },
+  exists: { text: '=', color: '#666666', key: 'quickBookmarkExists' },
+  unsupported: { text: '?', color: '#666666', key: 'quickBookmarkUnsupported' },
+  loading: { text: '?', color: '#666666', key: 'quickBookmarkLoading' },
+  failed: { text: '!', color: '#C43B3B', key: 'quickBookmarkFailed' }
 };
 
 function findBookmarkBar(tree) {
@@ -107,8 +108,9 @@ export function createQuickBookmarkAction(api) {
     }
 
     if (feedbackSessions.get(tabId) === session) {
+      await initI18n({ storage: null, chromeStorage: api.storage?.local });
       const state = FEEDBACK[status];
-      await setFeedback(tabId, { ...state, title: `MarkPad：${state.title}` });
+      await setFeedback(tabId, { text: state.text, color: state.color, title: `MarkPad: ${t(state.key)}` });
     }
     return status;
   }
@@ -116,7 +118,8 @@ export function createQuickBookmarkAction(api) {
   async function handleTabUpdated(tabId, changeInfo) {
     if (changeInfo.url === undefined && changeInfo.status !== 'loading') return;
     feedbackSessions.delete(tabId);
-    await setFeedback(tabId, { text: '', color: '#222222', title: QUICK_BOOKMARK_TITLE });
+    await initI18n({ storage: null, chromeStorage: api.storage?.local });
+    await setFeedback(tabId, { text: '', color: '#222222', title: t('quickBookmarkTitle') });
   }
 
   function handleTabRemoved(tabId) {

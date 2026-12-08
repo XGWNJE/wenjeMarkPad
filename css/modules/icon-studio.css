@@ -64,6 +64,8 @@
 
 .icon-studio-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   gap: 4px;
   padding: 4px;
   margin-bottom: 14px;

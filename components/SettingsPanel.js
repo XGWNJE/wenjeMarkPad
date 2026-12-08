@@ -1,12 +1,13 @@
 import EventBus from '../core/EventBus.js';
 import { BUILTIN_ICON_MATCHING_KEY, isBuiltinIconMatchingEnabled, setBuiltinIconMatchingEnabled } from '../core/icons/IconStyle.js';
+import { LANGUAGE_STORAGE_KEY, getLanguagePreference, setLanguagePreference } from '../core/i18n.js';
 
 const CARD_FONT_FAMILIES = Object.freeze({
-  system: '"Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif',
-  pingfang: '"PingFang SC", "Hiragino Sans GB", system-ui, sans-serif',
-  yahei: '"Microsoft YaHei UI", "Microsoft YaHei", sans-serif',
-  noto: '"Noto Sans SC", "Source Han Sans SC", sans-serif',
-  serif: '"Noto Serif SC", "Songti SC", serif'
+  system: '"Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", "Roboto", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Hiragino Sans", "Malgun Gothic", system-ui, sans-serif',
+  pingfang: '"PingFang SC", "Hiragino Sans GB", "Hiragino Sans", "Apple SD Gothic Neo", -apple-system, system-ui, sans-serif',
+  yahei: '"Microsoft YaHei UI", "Microsoft YaHei", "Yu Gothic UI", "Malgun Gothic", "Segoe UI", sans-serif',
+  noto: '"Noto Sans", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Source Han Sans SC", "Inter", system-ui, sans-serif',
+  serif: '"Noto Serif", "Noto Serif SC", "Noto Serif TC", "Noto Serif JP", "Noto Serif KR", "Songti SC", Georgia, serif'
 });
 
 // 圆角以卡片边长的百分比保存，改卡片尺寸不需要重新调整；上限为 50%。
@@ -43,6 +44,7 @@ class SettingsPanel {
     this.cardTitleTrackingKey = 'cardTitleTracking';
     this.cardGapKey = 'cardGap';
     this.openModeKey = 'openMode';
+    this.languageKey = LANGUAGE_STORAGE_KEY;
     this.cardSizeMin = 80;
     this.cardSizeMax = 200;
     this.cardSizeStep = 4;
@@ -58,6 +60,7 @@ class SettingsPanel {
     this.currentCardTitleTracking = this.readNumber(this.cardTitleTrackingKey, 0, -2, 8);
     this.currentCardGap = this.readNumber(this.cardGapKey, 28, 8, 64);
     this.currentOpenMode = this.readChoice(this.openModeKey, 'current', { new: true, current: true });
+    this.currentLanguage = getLanguagePreference(localStorage);
 
     this.init();
   }
@@ -74,6 +77,7 @@ class SettingsPanel {
     this.bindBuiltinIconControls();
     this.bindCardTransparentControls();
     this.bindOpenModeControls();
+    this.bindLanguageControls();
     this.bindTransparencyControls();
     this.bindCardControls();
     this.applyCardPreferences();
@@ -91,13 +95,34 @@ class SettingsPanel {
     this.currentCardTitleTracking = this.readNumber(this.cardTitleTrackingKey, 0, -2, 8);
     this.currentCardGap = this.readNumber(this.cardGapKey, 28, 8, 64);
     this.currentOpenMode = this.readChoice(this.openModeKey, 'current', { new: true, current: true });
+    this.currentLanguage = getLanguagePreference(localStorage);
     this.applyTheme(this.currentTheme);
     this.applyCardTransparent(this.currentCardTransparent);
     this.applyTransparency();
     this.applyOpenMode(this.currentOpenMode);
+    this.syncLanguageControl();
+    setLanguagePreference?.(this.currentLanguage, { storage: localStorage });
     this.applyCardPreferences();
     this.syncBuiltinIconControls();
     EventBus.emit('icons:styleChanged');
+  }
+
+  syncLanguageControl() {
+    const select = document.getElementById('language-select');
+    if (select) select.value = this.currentLanguage || 'auto';
+  }
+
+  bindLanguageControls() {
+    const select = document.getElementById('language-select');
+    if (!select) return;
+    this.syncLanguageControl();
+    select.addEventListener('change', () => {
+      const next = select.value || 'auto';
+      this.currentLanguage = next;
+      localStorage.setItem(this.languageKey, next);
+      setLanguagePreference?.(next, { storage: localStorage });
+      EventBus.emit('preferences:changed', this.languageKey, next);
+    });
   }
 
   readPercent(key, fallback, min, max) {

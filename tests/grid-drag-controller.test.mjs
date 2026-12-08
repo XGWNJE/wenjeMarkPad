@@ -7,6 +7,7 @@ import { getCentralHoldOrder, getExternalPreviewOrder, getPreviewOrder, hitTestS
 import { DEFAULT_SPRING, stepSpring2D } from '../core/SpringPhysics.js';
 import DragFloatingCard from '../components/DragFloatingCard.js';
 import { Element, deferred } from './helpers/grid-harness.mjs';
+import { t } from '../core/i18n.js';
 
 class FakeClock {
   constructor() { this.now = 0; this.nextId = 1; this.tasks = new Map(); }
@@ -144,7 +145,8 @@ async function setup({ reducedMotion = false, move = async () => true } = {}) {
     }[key] || '') }),
     setTimeout: clock.setTimeout.bind(clock), clearTimeout: clock.clearTimeout.bind(clock),
     requestAnimationFrame: callback => clock.setTimeout(() => callback(clock.now), 16),
-    cancelAnimationFrame: clock.clearTimeout.bind(clock)
+    cancelAnimationFrame: clock.clearTimeout.bind(clock),
+    t
   });
   vm.runInContext(source.replace(/^import .*;\r?\n/gm, '')
     .replace('export default class GridDragController', 'class GridDragController')
@@ -219,11 +221,11 @@ test('folder center needs a continuous 180 ms dwell before into becomes availabl
   assert.equal(h.cards.get('F').element.classList.contains('drop-pending'), true);
   assert.notEqual(h.controller.session.candidate.action, 'into');
   assert.equal(h.overlays('.grid-drop-placeholder').length, 0);
-  assert.equal(h.overlays('.grid-drop-label')[0].textContent, '停留后移入文件夹');
+  assert.equal(h.overlays('.grid-drop-label')[0].textContent, t('dragDropToMovePending'));
   await h.advance(1);
   assert.equal(h.cards.get('F').element.classList.contains('drop-into'), true);
   assert.equal(h.controller.session.candidate.action, 'into');
-  assert.equal(h.overlays('.grid-drop-label')[0].textContent, '移入文件夹');
+  assert.equal(h.overlays('.grid-drop-label')[0].textContent, t('dragDropToMoveReady'));
   await h.document.fire('drop', h.event('F'));
   await h.advance(180);
   assert.deepEqual(h.moves, [{ draggedId: 'A', targetId: 'F', action: 'into' }]);
@@ -237,11 +239,11 @@ test('bookmark center needs a continuous 180 ms dwell before createFolder become
   await h.advance(179);
   assert.equal(h.cards.get('B').element.classList.contains('drop-pending'), true);
   assert.notEqual(h.controller.session.candidate.action, 'createFolder');
-  assert.equal(h.overlays('.grid-drop-label')[0].textContent, '停留后合并为文件夹');
+  assert.equal(h.overlays('.grid-drop-label')[0].textContent, t('dragDropToMergePending'));
   await h.advance(1);
   assert.equal(h.cards.get('B').element.classList.contains('drop-into'), true);
   assert.equal(h.controller.session.candidate.action, 'createFolder');
-  assert.equal(h.overlays('.grid-drop-label')[0].textContent, '松手创建文件夹');
+  assert.equal(h.overlays('.grid-drop-label')[0].textContent, t('dragDropToMergeReady'));
   await h.document.fire('drop', h.event('B'));
   await h.advance(180);
   assert.deepEqual(h.moves, [{ draggedId: 'A', targetId: 'B', action: 'createFolder' }]);

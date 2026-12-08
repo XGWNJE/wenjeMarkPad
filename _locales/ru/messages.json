@@ -1,0 +1,1250 @@
+{
+  "extDescription": {
+    "message": "Сенсорная панель закладок для новой вкладки"
+  },
+  "quickBookmarkTitle": {
+    "message": "MarkPad: Нажмите, чтобы добавить страницу на панель закладок"
+  },
+  "quickBookmarkCreated": {
+    "message": "Добавлено на панель закладок"
+  },
+  "quickBookmarkExists": {
+    "message": "Эта страница уже есть в закладках"
+  },
+  "quickBookmarkUnsupported": {
+    "message": "Быстрое добавление работает только для веб-страниц и локальных файлов"
+  },
+  "quickBookmarkLoading": {
+    "message": "Страница загружается, повторите попытку после загрузки"
+  },
+  "quickBookmarkFailed": {
+    "message": "Не удалось добавить; повторите или проверьте права записи"
+  },
+  "toolbarNewBookmark": {
+    "message": "Новая закладка"
+  },
+  "toolbarOrganize": {
+    "message": "Упорядочить закладки"
+  },
+  "toolbarSyncStatus": {
+    "message": "Состояние синхронизации и копий"
+  },
+  "toolbarSettings": {
+    "message": "Настройки"
+  },
+  "toolbarDone": {
+    "message": "Готово"
+  },
+  "selectionCount": {
+    "message": "Выбрано: {count}"
+  },
+  "actionRename": {
+    "message": "Переименовать"
+  },
+  "actionMove": {
+    "message": "Переместить или упорядочить"
+  },
+  "actionIcon": {
+    "message": "Значок"
+  },
+  "actionDelete": {
+    "message": "Удалить"
+  },
+  "actionMore": {
+    "message": "Другие действия"
+  },
+  "actionSelectAll": {
+    "message": "Выбрать все"
+  },
+  "actionClearSelection": {
+    "message": "Снять выделение"
+  },
+  "bookmarkGridLabel": {
+    "message": "Закладки"
+  },
+  "bookmarkEmpty": {
+    "message": "Здесь пока нет закладок"
+  },
+  "bookmarkLoadError": {
+    "message": "Не удалось загрузить закладки"
+  },
+  "retry": {
+    "message": "Повторить"
+  },
+  "cancel": {
+    "message": "Отмена"
+  },
+  "close": {
+    "message": "Закрыть"
+  },
+  "save": {
+    "message": "Сохранить"
+  },
+  "create": {
+    "message": "Создать"
+  },
+  "move": {
+    "message": "Переместить"
+  },
+  "bookmarkLabel": {
+    "message": "Закладка"
+  },
+  "folderLabel": {
+    "message": "Папка"
+  },
+  "folderItemCount": {
+    "message": "{count} эл."
+  },
+  "unnamedBookmark": {
+    "message": "Закладка без названия"
+  },
+  "unnamedItem": {
+    "message": "Элемент без названия"
+  },
+  "newFolderDefaultName": {
+    "message": "Новая папка"
+  },
+  "folderEmpty": {
+    "message": "Эта папка пуста"
+  },
+  "parentFolder": {
+    "message": "Родительская папка"
+  },
+  "parentDirectory": {
+    "message": "Родительский каталог"
+  },
+  "folderPathLabel": {
+    "message": "Путь к папке"
+  },
+  "clickToRename": {
+    "message": "Нажмите для переименования"
+  },
+  "folderNameLabel": {
+    "message": "Имя папки"
+  },
+  "closeFolder": {
+    "message": "Закрыть папку"
+  },
+  "folderContentsLabel": {
+    "message": "Содержимое папки"
+  },
+  "folderBackLabel": {
+    "message": "Назад"
+  },
+  "dragMoveLabel": {
+    "message": "Переместить закладки"
+  },
+  "dragMoveTo": {
+    "message": "Переместить в"
+  },
+  "dragDeleteZone": {
+    "message": "Область удаления"
+  },
+  "dragDeleteHint": {
+    "message": "Отпустите для подтверждения"
+  },
+  "dragLoading": {
+    "message": "Загрузка…"
+  },
+  "dragLoadFailed": {
+    "message": "Ошибка загрузки"
+  },
+  "dragDropToMovePending": {
+    "message": "Удерживайте для переноса в папку"
+  },
+  "dragDropToMoveReady": {
+    "message": "Переместить в папку"
+  },
+  "dragDropToMergePending": {
+    "message": "Удерживайте для создания папки"
+  },
+  "dragDropToMergeReady": {
+    "message": "Отпустите, чтобы создать папку"
+  },
+  "dragCreateFolderFailed": {
+    "message": "Не удалось создать папку; вид восстановлен, повторите"
+  },
+  "dragMoveFailed": {
+    "message": "Не удалось переместить; вид восстановлен, повторите"
+  },
+  "dragRenameFailed": {
+    "message": "Не удалось переименовать, повторите"
+  },
+  "cardActionsLabel": {
+    "message": "Действия для {title}"
+  },
+  "menuRenameEllipsis": {
+    "message": "Переименовать…"
+  },
+  "menuMoveEllipsis": {
+    "message": "Переместить…"
+  },
+  "menuEditIconEllipsis": {
+    "message": "Изменить значок…"
+  },
+  "menuDeleteEllipsis": {
+    "message": "Удалить…"
+  },
+  "sourceTabMissing": {
+    "message": "Не удалось определить исходную вкладку"
+  },
+  "settingsClose": {
+    "message": "Закрыть настройки"
+  },
+  "settingsTabsLabel": {
+    "message": "Разделы настроек"
+  },
+  "settingsTabAppearance": {
+    "message": "Внешний вид"
+  },
+  "settingsTabText": {
+    "message": "Текст"
+  },
+  "settingsTabBehavior": {
+    "message": "Поведение"
+  },
+  "settingsTabSync": {
+    "message": "Данные и синхронизация"
+  },
+  "settingsTheme": {
+    "message": "Тема"
+  },
+  "settingsThemeLight": {
+    "message": "Светлая"
+  },
+  "settingsThemeDark": {
+    "message": "Тёмная"
+  },
+  "settingsIcons": {
+    "message": "Значки"
+  },
+  "settingsIconsBuiltin": {
+    "message": "Встроенные сначала"
+  },
+  "settingsIconsSiteOnly": {
+    "message": "Только значки сайтов"
+  },
+  "settingsCardSurface": {
+    "message": "Фон карточек"
+  },
+  "settingsCardSurfaceDefault": {
+    "message": "Обычный фон"
+  },
+  "settingsCardSurfaceTransparent": {
+    "message": "Прозрачный"
+  },
+  "settingsCardSize": {
+    "message": "Размер карточек"
+  },
+  "settingsCardRadius": {
+    "message": "Скругление"
+  },
+  "settingsCardGap": {
+    "message": "Интервал"
+  },
+  "settingsHeaderOpacity": {
+    "message": "Прозрачность панели"
+  },
+  "settingsFont": {
+    "message": "Шрифт"
+  },
+  "settingsFontSystem": {
+    "message": "Системный"
+  },
+  "settingsFontPingfang": {
+    "message": "PingFang"
+  },
+  "settingsFontYahei": {
+    "message": "Microsoft YaHei"
+  },
+  "settingsFontNoto": {
+    "message": "Noto Sans"
+  },
+  "settingsFontSerif": {
+    "message": "Noto Serif"
+  },
+  "settingsTitleSize": {
+    "message": "Размер заголовка"
+  },
+  "settingsTitleTracking": {
+    "message": "Межбуквенный интервал"
+  },
+  "settingsOpenBookmark": {
+    "message": "Открывать закладки"
+  },
+  "settingsOpenCurrent": {
+    "message": "Текущая вкладка"
+  },
+  "settingsOpenNewTab": {
+    "message": "Фоновая вкладка"
+  },
+  "settingsLanguage": {
+    "message": "Язык"
+  },
+  "settingsLanguageAuto": {
+    "message": "Как в браузере"
+  },
+  "editDialogNewFolder": {
+    "message": "Новая папка"
+  },
+  "editDialogRenameFolder": {
+    "message": "Переименовать папку"
+  },
+  "editDialogRenameBookmark": {
+    "message": "Переименовать закладку"
+  },
+  "editFieldName": {
+    "message": "Название"
+  },
+  "editFieldUrl": {
+    "message": "URL"
+  },
+  "editErrorMissingName": {
+    "message": "Введите название."
+  },
+  "editErrorInvalidUrl": {
+    "message": "Введите корректный URL."
+  },
+  "editStatusSaving": {
+    "message": "Сохранение…"
+  },
+  "editErrorSaveFailed": {
+    "message": "Ошибка сохранения, повторите."
+  },
+  "moveDialogTitle": {
+    "message": "Переместить"
+  },
+  "moveTargetFolder": {
+    "message": "Целевая папка"
+  },
+  "movePositionLabel": {
+    "message": "Позиция"
+  },
+  "moveQuickPositionsLabel": {
+    "message": "Быстрый выбор позиции"
+  },
+  "movePosFirst": {
+    "message": "В начало"
+  },
+  "movePosLast": {
+    "message": "В конец"
+  },
+  "movePosBefore": {
+    "message": "Перед «{title}»"
+  },
+  "moveStatusLoading": {
+    "message": "Загрузка папок…"
+  },
+  "moveErrorLoadFailed": {
+    "message": "Не удалось загрузить папки, закройте окно и повторите."
+  },
+  "moveCurrentLocation": {
+    "message": "Текущее расположение"
+  },
+  "moveErrorPositionsFailed": {
+    "message": "Не удалось загрузить позиции; выберите папку заново."
+  },
+  "moveStatusMoving": {
+    "message": "Перемещение…"
+  },
+  "movePartialFailed": {
+    "message": "Часть элементов перемещена; осталось {count}, повторите."
+  },
+  "moveFailed": {
+    "message": "Ошибка перемещения, повторите."
+  },
+  "deleteDialogTitle": {
+    "message": "Подтвердите удаление"
+  },
+  "deleteStatusReading": {
+    "message": "Чтение данных закладки…"
+  },
+  "deleteSingleSubject": {
+    "message": "«{title}»"
+  },
+  "deleteMultiSubject": {
+    "message": "выбранные ({count})"
+  },
+  "deleteConfirmMessage": {
+    "message": "Удалить {subject}? {childrenHint}Изменение синхронизируется с закладками."
+  },
+  "deleteFolderChildrenHint": {
+    "message": "Содержит элементов: {count}. "
+  },
+  "deleteErrorUnableToConfirm": {
+    "message": "Не удалось проверить удаляемые элементы."
+  },
+  "deleteErrorReadFailed": {
+    "message": "Не удалось прочитать данные, повторите."
+  },
+  "deleteStatusDeleting": {
+    "message": "Удаление, осталось {count}…"
+  },
+  "deleteRemainingMessage": {
+    "message": "Осталось неудалённых элементов: {count}."
+  },
+  "deleteErrorFailed": {
+    "message": "Ошибка удаления, повторите."
+  },
+  "iconStudioTitle": {
+    "message": "Изменить значок"
+  },
+  "iconStudioRestoreDefault": {
+    "message": "Сбросить значок"
+  },
+  "iconStudioSourceLabel": {
+    "message": "Источник значка"
+  },
+  "iconStudioTabBuiltin": {
+    "message": "Встроенные"
+  },
+  "iconStudioTabSite": {
+    "message": "С сайта"
+  },
+  "iconStudioTabUpload": {
+    "message": "Загрузить"
+  },
+  "iconStudioSearchPlaceholder": {
+    "message": "Поиск встроенных значков"
+  },
+  "iconStudioBrowseAll": {
+    "message": "Все"
+  },
+  "iconStudioRefreshSite": {
+    "message": "Обновить значок сайта"
+  },
+  "iconStudioUploadTitle": {
+    "message": "Нажмите для выбора, перетащите или вставьте (Ctrl+V)"
+  },
+  "iconStudioUploadHint": {
+    "message": "Поддержка SVG, PNG/APNG, GIF, JPG, WebP (от 256×256)"
+  },
+  "iconStudioPromptSummary": {
+    "message": "Шаблон промпта"
+  },
+  "iconStudioPromptLabel": {
+    "message": "Промпт для создания значка"
+  },
+  "iconStudioCopyPrompt": {
+    "message": "Копировать промпт"
+  },
+  "iconStudioBackground": {
+    "message": "Фон"
+  },
+  "iconStudioBgModesLabel": {
+    "message": "Режим фона значка"
+  },
+  "iconStudioBgRaw": {
+    "message": "Оригинал"
+  },
+  "iconStudioBgAuto": {
+    "message": "Автофон"
+  },
+  "iconStudioBgBlack": {
+    "message": "Чёрный"
+  },
+  "iconStudioBgWhite": {
+    "message": "Белый"
+  },
+  "iconStudioBgCustom": {
+    "message": "Свой"
+  },
+  "iconStudioBgColorLabel": {
+    "message": "Цвет фона"
+  },
+  "iconStudioBgHexLabel": {
+    "message": "HEX цвета фона"
+  },
+  "iconStudioEyedropper": {
+    "message": "Пипетка"
+  },
+  "iconStudioScale": {
+    "message": "Масштаб"
+  },
+  "iconStudioResetScale": {
+    "message": "Сброс"
+  },
+  "iconStudioApply": {
+    "message": "Применить"
+  },
+  "iconStudioInvalidHex": {
+    "message": "Введите цвет в формате #RRGGBB."
+  },
+  "iconStudioNoMatches": {
+    "message": "Подходящих значков не найдено"
+  },
+  "iconStudioPromptCopied": {
+    "message": "Промпт скопирован. При генерации приложите чёткий логотип."
+  },
+  "iconStudioPromptCopyManual": {
+    "message": "Скопируйте выделенный промпт вручную."
+  },
+  "iconStudioReading": {
+    "message": "Чтение значка…"
+  },
+  "iconStudioReadFailed": {
+    "message": "Не удалось прочитать значок, выберите другой файл."
+  },
+  "iconStudioRefreshingSite": {
+    "message": "Загрузка значка сайта…"
+  },
+  "iconStudioSiteUpdated": {
+    "message": "Значок сайта обновлён."
+  },
+  "iconStudioSiteUnavailable": {
+    "message": "Подходящий значок сайта не найден."
+  },
+  "iconStudioSiteFailed": {
+    "message": "Не удалось получить значок сайта, повторите позже."
+  },
+  "iconStudioAnalyzingAutoBg": {
+    "message": "Анализ цветов краёв значка…"
+  },
+  "iconStudioAutoBgUnavailable": {
+    "message": "Автофон недоступен: {reason}. Выберите чёрный, белый или свой цвет."
+  },
+  "iconStudioAutoBgGradient": {
+    "message": "Создан многоцветный градиентный фон."
+  },
+  "iconStudioAutoBgSolid": {
+    "message": "Создан однотонный адаптивный фон."
+  },
+  "iconStudioAutoBgFailed": {
+    "message": "Ошибка автофона, выберите другой фон."
+  },
+  "iconStudioEyedropperUnsupported": {
+    "message": "Пипетка не поддерживается; используйте палитру или HEX."
+  },
+  "iconStudioNoUrl": {
+    "message": "У этой закладки нет веб-адреса"
+  },
+  "iconStudioSiteHttpOnly": {
+    "message": "Загрузка значков поддерживается только для HTTP(S)."
+  },
+  "iconStudioSiteCachedHint": {
+    "message": "Значок в кэше; настройте фон, масштаб или обновите."
+  },
+  "iconStudioSiteMissingHint": {
+    "message": "Значок ещё не загружен; нажмите кнопку справа."
+  },
+  "iconStudioKindUpload": {
+    "message": "Загруженный значок"
+  },
+  "iconStudioKindDefault": {
+    "message": "Значок по умолчанию"
+  },
+  "iconStudioKindSite": {
+    "message": "Значок сайта"
+  },
+  "iconStudioKindBuiltin": {
+    "message": "Встроенный значок"
+  },
+  "iconStudioKindCustom": {
+    "message": "Своё изображение"
+  },
+  "iconStudioApplyFailed": {
+    "message": "Не удалось применить значок, повторите."
+  },
+  "syncTimeNever": {
+    "message": "Никогда"
+  },
+  "syncDialogTitle": {
+    "message": "Подтверждение синхронизации"
+  },
+  "syncPopoverTitle": {
+    "message": "Данные и синхронизация"
+  },
+  "syncStatusTitle": {
+    "message": "Данные и синхронизация · {mode}"
+  },
+  "syncModeIndependent": {
+    "message": "Независимо"
+  },
+  "syncModeIndependentNoChrome": {
+    "message": "Независимо (синхр. Chrome выкл.)"
+  },
+  "syncModeChrome": {
+    "message": "Синхронизировать с Chrome"
+  },
+  "syncModeChromeShort": {
+    "message": "Синхр. Chrome"
+  },
+  "syncModeIndependentCardBadge": {
+    "message": "Независимая конф."
+  },
+  "syncModeCardTitle": {
+    "message": "Хранение закладок"
+  },
+  "syncModeHintUnsupported": {
+    "message": "Этот браузер не поддерживает нативные закладки; включено независимое хранение."
+  },
+  "syncModeHintIndependent": {
+    "message": "Закладки хранятся только в MarkPad и не зависят от синхронизации Chrome."
+  },
+  "syncModeHintChrome": {
+    "message": "Использует панель Chrome напрямую с защитой от массовых внешних изменений."
+  },
+  "syncChromeManualLabel": {
+    "message": "Ручная синхронизация с Chrome"
+  },
+  "syncPullChrome": {
+    "message": "Копировать из Chrome"
+  },
+  "syncPushChrome": {
+    "message": "Перезаписать в Chrome"
+  },
+  "syncModeSwitchedIndependent": {
+    "message": "Переключено на независимое хранение"
+  },
+  "syncModeSwitchedChrome": {
+    "message": "Переключено на синхронизацию с Chrome"
+  },
+  "syncModeSwitchFailed": {
+    "message": "Не удалось переключить режим"
+  },
+  "syncAlertChromeDiff": {
+    "message": "Обнаружены внешние изменения Chrome (+{added}, -{removed}, ~{modified}). Локальный снимок сохранён."
+  },
+  "syncBtnRestoreLocal": {
+    "message": "Восстановить локальное"
+  },
+  "syncBtnAcceptChrome": {
+    "message": "Принять Chrome"
+  },
+  "syncAlertRemoteConflict": {
+    "message": "Изменения есть и в облаке, и локально. Выберите версию."
+  },
+  "syncBtnPullOverwriteLocal": {
+    "message": "Скачать из облака"
+  },
+  "syncBtnPushOverwriteRemote": {
+    "message": "Отправить в облако"
+  },
+  "syncAlertRemoteUpdate": {
+    "message": "В облаке доступна более новая копия."
+  },
+  "syncBtnPullUpdate": {
+    "message": "Загрузить"
+  },
+  "syncAlertSharedConflict": {
+    "message": "Изменения есть в общей конфигурации и в браузере. Выберите версию."
+  },
+  "syncBtnUseShared": {
+    "message": "Применить общую"
+  },
+  "syncBtnOverwriteWithCurrent": {
+    "message": "Перезаписать из браузера"
+  },
+  "syncAlertSharedUpdate": {
+    "message": "Общая конфигурация обновлена из другого браузера."
+  },
+  "syncBtnKeepAndOverwrite": {
+    "message": "Оставить текущую и перезаписать"
+  },
+  "syncLabelBookmarkStorage": {
+    "message": "Закладки"
+  },
+  "syncLabelRemoteSync": {
+    "message": "Облачная синхронизация"
+  },
+  "syncLabelSharedConfig": {
+    "message": "Общая конфигурация"
+  },
+  "syncLocalOnlyStorage": {
+    "message": "Только в этом браузере"
+  },
+  "syncSharedStatusConflictShort": {
+    "message": "Общая конфиг. · Конфликт"
+  },
+  "syncSharedStatusUpdateShort": {
+    "message": "Общая конфиг. · Обновление"
+  },
+  "syncSharedStatusErrorShort": {
+    "message": "Общая конфиг. · Ошибка записи"
+  },
+  "syncSharedStatusWithTime": {
+    "message": "Общая конфиг. · {time}"
+  },
+  "syncBtnPushNow": {
+    "message": "Отправить"
+  },
+  "syncBtnCheckUpdate": {
+    "message": "Проверить"
+  },
+  "syncBtnEditConfig": {
+    "message": "Изменить"
+  },
+  "syncBtnOpenSettings": {
+    "message": "Настройки синхронизации"
+  },
+  "syncToastPulledRemote": {
+    "message": "Обновление загружено"
+  },
+  "syncToastPushedRemote": {
+    "message": "Отправлено в облако"
+  },
+  "syncToastUsedShared": {
+    "message": "Общая конфигурация применена"
+  },
+  "syncRemoteCardTitle": {
+    "message": "Облачная синхронизация"
+  },
+  "syncRemoteProviderLabel": {
+    "message": "Сервис синхронизации"
+  },
+  "syncRemoteProviderNone": {
+    "message": "Отключено"
+  },
+  "syncRemoteProviderGist": {
+    "message": "Приватный GitHub Gist"
+  },
+  "syncRemoteWebdavUrl": {
+    "message": "URL WebDAV"
+  },
+  "syncRemoteWebdavUser": {
+    "message": "Имя пользователя"
+  },
+  "syncRemoteWebdavPass": {
+    "message": "Пароль / токен приложения"
+  },
+  "syncRemoteWebdavPassPlaceholder": {
+    "message": "Введите пароль"
+  },
+  "syncRemoteGistToken": {
+    "message": "Токен GitHub (права gist)"
+  },
+  "syncRemoteGistId": {
+    "message": "ID Gist (пусто — создать приватный)"
+  },
+  "syncRemoteGistIdPlaceholder": {
+    "message": "Создать автоматически"
+  },
+  "syncRemoteSaveTest": {
+    "message": "Сохранить и проверить"
+  },
+  "syncRemoteDisable": {
+    "message": "Отключить облако"
+  },
+  "syncRemoteSavedPlaceholder": {
+    "message": "Сохранено (оставьте пустым)"
+  },
+  "syncSharedCardTitle": {
+    "message": "Общая локальная конфигурация"
+  },
+  "syncSharedBadgeLocalOnly": {
+    "message": "Только локально"
+  },
+  "syncSharedBadgeConflict": {
+    "message": "Конфликт"
+  },
+  "syncSharedBadgeError": {
+    "message": "Ошибка синхр."
+  },
+  "syncSharedBadgeUpdate": {
+    "message": "Есть обновление"
+  },
+  "syncSharedBadgeAuto": {
+    "message": "Автосинхр."
+  },
+  "syncSharedChecking": {
+    "message": "Проверка общей конфигурации…"
+  },
+  "syncSharedBtnSyncNow": {
+    "message": "Синхронизировать"
+  },
+  "syncSharedBtnRestore": {
+    "message": "Восстановить"
+  },
+  "syncSharedBtnRetry": {
+    "message": "Проверить снова"
+  },
+  "syncSharedGuideSummary": {
+    "message": "Как включить автообмен между браузерами"
+  },
+  "syncSharedGuideBody": {
+    "message": "Один раз запустите <code>native-host/install.cmd</code> (Windows) или <code>node native-host/install.mjs</code> в папке репозитория. Все браузеры с MarkPad будут автоматически синхронизировать <code>~/.markpad/</code>."
+  },
+  "syncBackupSectionLabel": {
+    "message": "Файл резервной копии"
+  },
+  "syncExportJson": {
+    "message": "Экспорт JSON"
+  },
+  "syncImportJson": {
+    "message": "Импорт JSON"
+  },
+  "syncSnapshotsCardTitle": {
+    "message": "Снимки"
+  },
+  "syncSnapshotsCount": {
+    "message": "{count}"
+  },
+  "syncSnapshotsHint": {
+    "message": "Сохраняется автоматически перед сменой режима или восстановлением"
+  },
+  "syncSnapshotsCreate": {
+    "message": "Сохранить снимок"
+  },
+  "syncSnapshotsEmpty": {
+    "message": "Снимков пока нет. Создаются автоматически перед сменой режима или восстановлением."
+  },
+  "syncSnapshotsRestoreBtn": {
+    "message": "Восстановить"
+  },
+  "syncSnapshotsRestoreTitle": {
+    "message": "Восстановить снимок ({time})"
+  },
+  "syncReasonBeforeModeSwitch": {
+    "message": "Перед сменой режима"
+  },
+  "syncReasonBeforeRestore": {
+    "message": "Перед восстановлением"
+  },
+  "syncReasonBeforeChromeRestore": {
+    "message": "Перед восстановлением Chrome"
+  },
+  "syncReasonBeforeExternalChange": {
+    "message": "Перед внешним изменением"
+  },
+  "syncReasonBeforePullChrome": {
+    "message": "Перед копированием из Chrome"
+  },
+  "syncReasonBeforePushChrome": {
+    "message": "Перед перезаписью Chrome"
+  },
+  "syncReasonBeforeImport": {
+    "message": "Перед импортом копии"
+  },
+  "syncReasonBeforeRemotePull": {
+    "message": "Перед загрузкой из облака"
+  },
+  "syncReasonManual": {
+    "message": "Ручной снимок"
+  },
+  "syncReasonInit": {
+    "message": "Начальный"
+  },
+  "syncStatusUsingShared": {
+    "message": "Применение общей конфигурации…"
+  },
+  "syncStatusSyncingShared": {
+    "message": "Синхронизация с общим путём…"
+  },
+  "syncStatusSharedConflict": {
+    "message": "Есть изменения из другого браузера; выберите действие выше."
+  },
+  "syncStatusSharedSynced": {
+    "message": "Синхронизировано с общей конфигурацией"
+  },
+  "syncStatusCheckingShared": {
+    "message": "Проверка общей конфигурации…"
+  },
+  "syncStatusSharedNotFound": {
+    "message": "Общая конфигурация пока не найдена; нажмите «Синхронизировать»."
+  },
+  "syncStatusSharedUpdateFound": {
+    "message": "Найдено обновление из другого браузера; нажмите «Применить общую»."
+  },
+  "syncStatusSharedInSync": {
+    "message": "Совпадает с общей конфигурацией"
+  },
+  "syncStatusReadingShared": {
+    "message": "Чтение общей конфигурации…"
+  },
+  "syncStatusInvalidSharedFile": {
+    "message": "Не найден корректный файл общей конфигурации"
+  },
+  "syncRestoreFromSharedTitle": {
+    "message": "Восстановить из общей конфигурации"
+  },
+  "syncStatusDetectingBridge": {
+    "message": "Проверка нативного моста…"
+  },
+  "syncStatusBridgeNotFound": {
+    "message": "Нативный мост не найден; сначала запустите native-host/install.cmd"
+  },
+  "syncStatusBridgeConnected": {
+    "message": "Подключено к общей конфигурации"
+  },
+  "syncStatusExporting": {
+    "message": "Экспорт…"
+  },
+  "syncStatusExported": {
+    "message": "Резервная копия JSON сохранена"
+  },
+  "syncImportBackupTitle": {
+    "message": "Импорт резервной копии"
+  },
+  "syncErrorReadBackup": {
+    "message": "Не удалось прочитать файл копии"
+  },
+  "syncStatusDisabling": {
+    "message": "Отключение…"
+  },
+  "syncStatusDisabled": {
+    "message": "Облачная синхронизация отключена"
+  },
+  "syncStatusSaving": {
+    "message": "Сохранение…"
+  },
+  "syncStatusSavingTesting": {
+    "message": "Сохранение и проверка…"
+  },
+  "syncStatusTestPassed": {
+    "message": "Соединение проверено, сохранено"
+  },
+  "syncStatusPushingRemote": {
+    "message": "Отправка в облако…"
+  },
+  "syncStatusRemoteConflict": {
+    "message": "В облаке есть изменения; сначала решите конфликт"
+  },
+  "syncErrorOffline": {
+    "message": "Нет подключения к сети"
+  },
+  "syncStatusCheckingRemote": {
+    "message": "Проверка облачной версии…"
+  },
+  "syncStatusPullingRemote": {
+    "message": "Загрузка из облака…"
+  },
+  "syncStatusPulledRemote": {
+    "message": "Загружено и восстановлено из облака"
+  },
+  "syncSharedStatusUnavailable": {
+    "message": "Нативный мост не обнаружен; используется локальная конфигурация."
+  },
+  "syncSharedStatusConflictDetail": {
+    "message": "Другой браузер изменил общую конфигурацию; выберите версию."
+  },
+  "syncSharedStatusUpdateDetail": {
+    "message": "Доступно обновление из другого браузера."
+  },
+  "syncSharedStatusErrorFallback": {
+    "message": "Ошибка чтения/записи общей конфигурации"
+  },
+  "syncSharedStatusConnectedTime": {
+    "message": "Подключено · Последняя синхр.: {time}"
+  },
+  "syncRemoteSummaryTime": {
+    "message": "{endpoint} · Последняя синхр.: {time}"
+  },
+  "syncModeSwitchTitle": {
+    "message": "Смена режима хранения закладок"
+  },
+  "syncModeSwitchDiffSummary": {
+    "message": "Найдено {total} отличий между MarkPad и Chrome (+{added} · -{removed} · ~{modified})."
+  },
+  "syncModeSwitchHintToIndependent": {
+    "message": "Перед переключением будет автоматически создан снимок."
+  },
+  "syncModeSwitchHintToChrome": {
+    "message": "Перед включением синхронизации с Chrome будет создан снимок."
+  },
+  "syncModeSwitchKeepIndependent": {
+    "message": "Оставить прежнюю библиотеку"
+  },
+  "syncModeSwitchUseChromeCopy": {
+    "message": "Скопировать из Chrome"
+  },
+  "syncModeSwitchUseChromeDirect": {
+    "message": "Использовать закладки Chrome"
+  },
+  "syncModeSwitchPushToChrome": {
+    "message": "Перезаписать Chrome библиотекой"
+  },
+  "syncConfirmPullChrome": {
+    "message": "Перезаписать независимую библиотеку закладками Chrome?"
+  },
+  "syncConfirmPushChrome": {
+    "message": "Перезаписать панель Chrome независимой библиотекой?"
+  },
+  "syncConfirmPullChromeHint": {
+    "message": "Перед операцией автоматически сохраняется снимок."
+  },
+  "syncConfirmPushChromeHint": {
+    "message": "Это действие напрямую изменит вашу панель закладок Chrome."
+  },
+  "syncConfirmPullChromeTitle": {
+    "message": "Копировать из Chrome"
+  },
+  "syncConfirmPushChromeTitle": {
+    "message": "Перезаписать панель Chrome"
+  },
+  "syncConfirmPullChromeBtn": {
+    "message": "Подтвердить копирование"
+  },
+  "syncConfirmPushChromeBtn": {
+    "message": "Подтвердить перезапись"
+  },
+  "syncDonePullChrome": {
+    "message": "Скопировано из Chrome в независимую библиотеку"
+  },
+  "syncDonePushChrome": {
+    "message": "Панель закладок Chrome перезаписана"
+  },
+  "syncErrorSyncFailed": {
+    "message": "Ошибка синхронизации"
+  },
+  "syncRestoreTime": {
+    "message": "Время копии: {time}"
+  },
+  "syncRestoreOptBookmarks": {
+    "message": "Структура закладок"
+  },
+  "syncRestoreOptPrefs": {
+    "message": "Настройки вида и поведения"
+  },
+  "syncRestoreOptIcons": {
+    "message": "Свои значки и кэш сайтов"
+  },
+  "syncRestoreConfirmBtn": {
+    "message": "Подтвердить"
+  },
+  "syncRemoteCheckNone": {
+    "message": "В облаке пока нет копий"
+  },
+  "syncRemoteCheckConflict": {
+    "message": "Конфликт между облаком и локальной версией"
+  },
+  "syncRemoteCheckUpdate": {
+    "message": "Найдена новая версия в облаке; нажмите «Загрузить»"
+  },
+  "syncRemoteCheckLatest": {
+    "message": "В облаке актуальная версия"
+  },
+  "syncErrorActionFailed": {
+    "message": "Ошибка операции"
+  },
+  "syncOverallChromeAlert": {
+    "message": "Внешнее изменение"
+  },
+  "syncOverallRemoteConflict": {
+    "message": "Конфликт облака"
+  },
+  "syncOverallSharedConflict": {
+    "message": "Конфликт общей конфиг."
+  },
+  "syncOverallSharedError": {
+    "message": "Ошибка общей конфиг."
+  },
+  "syncOverallRemoteUpdate": {
+    "message": "Обновление в облаке"
+  },
+  "syncOverallSharedUpdate": {
+    "message": "Обновление общей конфиг."
+  },
+  "syncOverallOffline": {
+    "message": "Не в сети"
+  },
+  "syncOverallPending": {
+    "message": "Ожидает синхр."
+  },
+  "syncOverallOk": {
+    "message": "ОК"
+  },
+  "syncBadgeOff": {
+    "message": "Выкл."
+  },
+  "syncBadgeSyncing": {
+    "message": "Синхронизация"
+  },
+  "syncBadgeConnError": {
+    "message": "Ошибка связи"
+  },
+  "syncBadgePendingPush": {
+    "message": "Ожидает отправки"
+  },
+  "syncBadgeConnected": {
+    "message": "Подключено"
+  },
+  "syncPopoverChromeAlert": {
+    "message": "Обнаружены изменения Chrome. Восстановите локально или примите Chrome."
+  },
+  "syncPopoverRemoteConflict": {
+    "message": "Конфликт с облаком; выберите действие в баннере или настройках."
+  },
+  "syncPopoverSharedConflict": {
+    "message": "Конфликт общей конфигурации; решите в баннере или настройках."
+  },
+  "syncPopoverRemoteUpdate": {
+    "message": "В облаке есть новая копия; нажмите «Загрузить» ниже."
+  },
+  "syncPopoverSharedUpdate": {
+    "message": "Есть обновление общей конфигурации; нажмите «Применить общую» ниже."
+  },
+  "syncPopoverSharedError": {
+    "message": "Ошибка общей конфиг.: {error}"
+  },
+  "syncPopoverRemoteError": {
+    "message": "Ошибка облака: {error}"
+  },
+  "syncGistWithId": {
+    "message": "Приватный GitHub Gist · #{id}"
+  },
+  "syncRemoteShortWithState": {
+    "message": "{name} · {state}"
+  },
+  "syncRemoteStateFailed": {
+    "message": "Ошибка"
+  },
+  "bgUnknownRemoteCmd": {
+    "message": "Неизвестная команда облачной синхронизации"
+  },
+  "bgRemoteSyncFailed": {
+    "message": "Ошибка облачной синхронизации"
+  },
+  "bgNativeUnavailable": {
+    "message": "Интерфейс Native Messaging недоступен"
+  },
+  "bgNativeConnectFailed": {
+    "message": "Не удалось подключиться к нативному мосту MarkPad"
+  },
+  "bgUnknownNativeCmd": {
+    "message": "Неизвестная команда нативной конфигурации"
+  },
+  "bgNativeCommFailed": {
+    "message": "Ошибка связи с нативным мостом"
+  },
+  "errBackupInvalidJson": {
+    "message": "Файл резервной копии не является корректным JSON"
+  },
+  "errBackupInvalidFormat": {
+    "message": "Неверный формат файла резервной копии"
+  },
+  "errBackupSchemaMismatch": {
+    "message": "Это не файл резервной копии MarkPad"
+  },
+  "errBackupVersionTooHigh": {
+    "message": "Версия копии ({version}) новее поддерживаемой ({supported})"
+  },
+  "errTreeBarNotWritable": {
+    "message": "Не найдена доступная для записи панель закладок Chrome"
+  },
+  "errTreeTargetFolderMissing": {
+    "message": "Целевая папка не существует"
+  },
+  "errTreeNodeMissing": {
+    "message": "Закладка или папка не существует"
+  },
+  "errTreeMoveSourceMissing": {
+    "message": "Перемещаемый элемент не существует"
+  },
+  "errTreeMoveIntoSelf": {
+    "message": "Нельзя переместить папку саму в себя или во вложенную папку"
+  },
+  "errTreeDeleteMissing": {
+    "message": "Удаляемый элемент не существует"
+  },
+  "errNativeChannelUnavailable": {
+    "message": "Фоновый канал расширения недоступен"
+  },
+  "errNativeCommFailed": {
+    "message": "Ошибка связи с общей конфигурацией"
+  },
+  "errNativeNotConnected": {
+    "message": "Нет подключения к нативному мосту"
+  },
+  "errBackupFileNotSelected": {
+    "message": "Файл резервной копии не выбран"
+  },
+  "errWebdavUrlRequired": {
+    "message": "Введите URL WebDAV"
+  },
+  "errWebdavHttpOnly": {
+    "message": "WebDAV URL должен использовать HTTP или HTTPS"
+  },
+  "errWebdavAuthFailed": {
+    "message": "Ошибка авторизации WebDAV; проверьте логин или пароль"
+  },
+  "errWebdavConnFailed": {
+    "message": "Ошибка подключения WebDAV ({status})"
+  },
+  "errWebdavCheckFailed": {
+    "message": "Ошибка проверки WebDAV ({status})"
+  },
+  "errWebdavNotFound": {
+    "message": "На сервере не найдена резервная копия MarkPad"
+  },
+  "errWebdavPullFailed": {
+    "message": "Ошибка загрузки с WebDAV ({status})"
+  },
+  "errWebdavPushFailed": {
+    "message": "Ошибка отправки на WebDAV ({status})"
+  },
+  "errGistTokenRequired": {
+    "message": "Введите токен GitHub"
+  },
+  "errGistTokenInvalid": {
+    "message": "Неверный токен GitHub или нет прав gist"
+  },
+  "errGistNotFound": {
+    "message": "Указанный Gist не найден или недоступен"
+  },
+  "errGistConnFailed": {
+    "message": "Ошибка подключения к GitHub Gist ({status})"
+  },
+  "errGithubConnFailed": {
+    "message": "Ошибка подключения к GitHub ({status})"
+  },
+  "errGistCheckFailed": {
+    "message": "Ошибка проверки Gist ({status})"
+  },
+  "errGistIdMissing": {
+    "message": "Gist ID ещё не настроен"
+  },
+  "errGistPullFailed": {
+    "message": "Ошибка загрузки Gist ({status})"
+  },
+  "errGistFileMissing": {
+    "message": "Файл {filename} не найден в Gist"
+  },
+  "errGistRawFailed": {
+    "message": "Ошибка чтения содержимого Gist ({status})"
+  },
+  "errGistCreateFailed": {
+    "message": "Ошибка создания приватного Gist ({status})"
+  },
+  "errGistUpdateFailed": {
+    "message": "Ошибка обновления Gist ({status})"
+  },
+  "errRemoteProviderMissing": {
+    "message": "Не выбран сервис облачной синхронизации"
+  },
+  "errChromeBookmarksLocked": {
+    "message": "Нативные закладки не поддерживаются; включён независимый режим"
+  },
+  "errChromeBookmarksUnsupported": {
+    "message": "Этот браузер не поддерживает нативные закладки"
+  },
+  "errNoLocalBaseline": {
+    "message": "Нет локального базового снимка для восстановления"
+  },
+  "errSnapshotNotFound": {
+    "message": "Указанный снимок не найден"
+  },
+  "errSharedConfigMalformed": {
+    "message": "Некорректный формат файла общей конфигурации"
+  },
+  "errSharedConfigReadFailed": {
+    "message": "Ошибка чтения общей конфигурации"
+  },
+  "errSharedConfigCheckFailed": {
+    "message": "Ошибка проверки общей конфигурации"
+  },
+  "errSharedConfigWriteFailed": {
+    "message": "Ошибка записи общей конфигурации"
+  },
+  "errRemoteNotConfigured": {
+    "message": "Облачная синхронизация не настроена"
+  },
+  "errRemotePushFailed": {
+    "message": "Ошибка отправки"
+  },
+  "errRemoteCheckFailed": {
+    "message": "Ошибка проверки сервера"
+  },
+  "errRemotePullFailed": {
+    "message": "Ошибка загрузки"
+  }
+}

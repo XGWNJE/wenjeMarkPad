@@ -1,0 +1,1250 @@
+{
+  "extDescription": {
+    "message": "Panneau de favoris tactile pour le nouvel onglet"
+  },
+  "quickBookmarkTitle": {
+    "message": "MarkPad : Cliquez pour ajouter cette page à la barre de favoris"
+  },
+  "quickBookmarkCreated": {
+    "message": "Ajouté à la barre de favoris"
+  },
+  "quickBookmarkExists": {
+    "message": "Cette page est déjà dans vos favoris"
+  },
+  "quickBookmarkUnsupported": {
+    "message": "L’ajout rapide est uniquement pris en charge sur les pages web ou fichiers locaux"
+  },
+  "quickBookmarkLoading": {
+    "message": "La page est en cours de chargement, veuillez réessayer"
+  },
+  "quickBookmarkFailed": {
+    "message": "Échec de l’ajout, réessayez ou vérifiez les droits d’écriture"
+  },
+  "toolbarNewBookmark": {
+    "message": "Nouveau favori"
+  },
+  "toolbarOrganize": {
+    "message": "Organiser les favoris"
+  },
+  "toolbarSyncStatus": {
+    "message": "État de synchronisation et sauvegarde"
+  },
+  "toolbarSettings": {
+    "message": "Paramètres"
+  },
+  "toolbarDone": {
+    "message": "Terminé"
+  },
+  "selectionCount": {
+    "message": "{count} sélectionné(s)"
+  },
+  "actionRename": {
+    "message": "Renommer"
+  },
+  "actionMove": {
+    "message": "Déplacer ou réorganiser"
+  },
+  "actionIcon": {
+    "message": "Icône"
+  },
+  "actionDelete": {
+    "message": "Supprimer"
+  },
+  "actionMore": {
+    "message": "Plus d’actions"
+  },
+  "actionSelectAll": {
+    "message": "Tout sélectionner"
+  },
+  "actionClearSelection": {
+    "message": "Tout désélectionner"
+  },
+  "bookmarkGridLabel": {
+    "message": "Favoris"
+  },
+  "bookmarkEmpty": {
+    "message": "Aucun favori ici pour le moment"
+  },
+  "bookmarkLoadError": {
+    "message": "Impossible de charger les favoris pour le moment"
+  },
+  "retry": {
+    "message": "Réessayer"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "close": {
+    "message": "Fermer"
+  },
+  "save": {
+    "message": "Enregistrer"
+  },
+  "create": {
+    "message": "Créer"
+  },
+  "move": {
+    "message": "Déplacer"
+  },
+  "bookmarkLabel": {
+    "message": "Favori"
+  },
+  "folderLabel": {
+    "message": "Dossier"
+  },
+  "folderItemCount": {
+    "message": "{count} éléments"
+  },
+  "unnamedBookmark": {
+    "message": "Favori sans titre"
+  },
+  "unnamedItem": {
+    "message": "Élément sans titre"
+  },
+  "newFolderDefaultName": {
+    "message": "Nouveau dossier"
+  },
+  "folderEmpty": {
+    "message": "Ce dossier est vide"
+  },
+  "parentFolder": {
+    "message": "Dossier parent"
+  },
+  "parentDirectory": {
+    "message": "Répertoire parent"
+  },
+  "folderPathLabel": {
+    "message": "Chemin du dossier"
+  },
+  "clickToRename": {
+    "message": "Cliquer pour renommer"
+  },
+  "folderNameLabel": {
+    "message": "Nom du dossier"
+  },
+  "closeFolder": {
+    "message": "Fermer le dossier"
+  },
+  "folderContentsLabel": {
+    "message": "Contenu du dossier"
+  },
+  "folderBackLabel": {
+    "message": "Retour"
+  },
+  "dragMoveLabel": {
+    "message": "Déplacer des favoris"
+  },
+  "dragMoveTo": {
+    "message": "Déplacer vers"
+  },
+  "dragDeleteZone": {
+    "message": "Zone de suppression"
+  },
+  "dragDeleteHint": {
+    "message": "Relâcher pour confirmer"
+  },
+  "dragLoading": {
+    "message": "Chargement…"
+  },
+  "dragLoadFailed": {
+    "message": "Échec du chargement"
+  },
+  "dragDropToMovePending": {
+    "message": "Maintenir pour déplacer dans le dossier"
+  },
+  "dragDropToMoveReady": {
+    "message": "Déplacer dans le dossier"
+  },
+  "dragDropToMergePending": {
+    "message": "Maintenir pour créer un dossier"
+  },
+  "dragDropToMergeReady": {
+    "message": "Relâcher pour créer un dossier"
+  },
+  "dragCreateFolderFailed": {
+    "message": "Échec de création du dossier ; affichage restauré, réessayez"
+  },
+  "dragMoveFailed": {
+    "message": "Échec du déplacement ; affichage restauré, réessayez"
+  },
+  "dragRenameFailed": {
+    "message": "Échec du renommage, veuillez réessayer"
+  },
+  "cardActionsLabel": {
+    "message": "Actions pour {title}"
+  },
+  "menuRenameEllipsis": {
+    "message": "Renommer…"
+  },
+  "menuMoveEllipsis": {
+    "message": "Déplacer et trier…"
+  },
+  "menuEditIconEllipsis": {
+    "message": "Modifier l’icône…"
+  },
+  "menuDeleteEllipsis": {
+    "message": "Supprimer…"
+  },
+  "sourceTabMissing": {
+    "message": "Impossible d’identifier l’onglet source"
+  },
+  "settingsClose": {
+    "message": "Fermer les paramètres"
+  },
+  "settingsTabsLabel": {
+    "message": "Catégories des paramètres"
+  },
+  "settingsTabAppearance": {
+    "message": "Apparence"
+  },
+  "settingsTabText": {
+    "message": "Texte"
+  },
+  "settingsTabBehavior": {
+    "message": "Comportement"
+  },
+  "settingsTabSync": {
+    "message": "Données et synchro"
+  },
+  "settingsTheme": {
+    "message": "Thème"
+  },
+  "settingsThemeLight": {
+    "message": "Clair"
+  },
+  "settingsThemeDark": {
+    "message": "Sombre"
+  },
+  "settingsIcons": {
+    "message": "Icônes"
+  },
+  "settingsIconsBuiltin": {
+    "message": "Icônes intégrées"
+  },
+  "settingsIconsSiteOnly": {
+    "message": "Icônes des sites"
+  },
+  "settingsCardSurface": {
+    "message": "Fond des cartes"
+  },
+  "settingsCardSurfaceDefault": {
+    "message": "Par défaut"
+  },
+  "settingsCardSurfaceTransparent": {
+    "message": "Transparent"
+  },
+  "settingsCardSize": {
+    "message": "Taille des cartes"
+  },
+  "settingsCardRadius": {
+    "message": "Arrondi"
+  },
+  "settingsCardGap": {
+    "message": "Espacement"
+  },
+  "settingsHeaderOpacity": {
+    "message": "Opacité de la barre"
+  },
+  "settingsFont": {
+    "message": "Police"
+  },
+  "settingsFontSystem": {
+    "message": "Système"
+  },
+  "settingsFontPingfang": {
+    "message": "PingFang"
+  },
+  "settingsFontYahei": {
+    "message": "Microsoft YaHei"
+  },
+  "settingsFontNoto": {
+    "message": "Noto Sans"
+  },
+  "settingsFontSerif": {
+    "message": "Noto Serif"
+  },
+  "settingsTitleSize": {
+    "message": "Taille du titre"
+  },
+  "settingsTitleTracking": {
+    "message": "Espacement des lettres"
+  },
+  "settingsOpenBookmark": {
+    "message": "Ouvrir les favoris dans"
+  },
+  "settingsOpenCurrent": {
+    "message": "Onglet actuel"
+  },
+  "settingsOpenNewTab": {
+    "message": "Onglet en arrière-plan"
+  },
+  "settingsLanguage": {
+    "message": "Langue"
+  },
+  "settingsLanguageAuto": {
+    "message": "Selon le navigateur"
+  },
+  "editDialogNewFolder": {
+    "message": "Nouveau dossier"
+  },
+  "editDialogRenameFolder": {
+    "message": "Renommer le dossier"
+  },
+  "editDialogRenameBookmark": {
+    "message": "Renommer le favori"
+  },
+  "editFieldName": {
+    "message": "Nom"
+  },
+  "editFieldUrl": {
+    "message": "URL"
+  },
+  "editErrorMissingName": {
+    "message": "Veuillez saisir un nom."
+  },
+  "editErrorInvalidUrl": {
+    "message": "Veuillez saisir une URL valide."
+  },
+  "editStatusSaving": {
+    "message": "Enregistrement…"
+  },
+  "editErrorSaveFailed": {
+    "message": "Échec de l’enregistrement, veuillez réessayer."
+  },
+  "moveDialogTitle": {
+    "message": "Déplacer et trier"
+  },
+  "moveTargetFolder": {
+    "message": "Dossier cible"
+  },
+  "movePositionLabel": {
+    "message": "Position"
+  },
+  "moveQuickPositionsLabel": {
+    "message": "Positions rapides"
+  },
+  "movePosFirst": {
+    "message": "Au début"
+  },
+  "movePosLast": {
+    "message": "À la fin"
+  },
+  "movePosBefore": {
+    "message": "Avant {title}"
+  },
+  "moveStatusLoading": {
+    "message": "Chargement des dossiers…"
+  },
+  "moveErrorLoadFailed": {
+    "message": "Échec du chargement des dossiers, fermez et réessayez."
+  },
+  "moveCurrentLocation": {
+    "message": "Emplacement actuel"
+  },
+  "moveErrorPositionsFailed": {
+    "message": "Échec du chargement des positions ; choisissez un autre dossier."
+  },
+  "moveStatusMoving": {
+    "message": "Déplacement…"
+  },
+  "movePartialFailed": {
+    "message": "Certains éléments déplacés ; {count} restant(s), réessayez."
+  },
+  "moveFailed": {
+    "message": "Échec du déplacement, veuillez réessayer."
+  },
+  "deleteDialogTitle": {
+    "message": "Confirmer la suppression"
+  },
+  "deleteStatusReading": {
+    "message": "Lecture des informations…"
+  },
+  "deleteSingleSubject": {
+    "message": "« {title} »"
+  },
+  "deleteMultiSubject": {
+    "message": "{count} éléments sélectionnés"
+  },
+  "deleteConfirmMessage": {
+    "message": "Supprimer {subject} ? {childrenHint}Cette action sera synchronisée avec vos favoris."
+  },
+  "deleteFolderChildrenHint": {
+    "message": "Contient {count} éléments. "
+  },
+  "deleteErrorUnableToConfirm": {
+    "message": "Impossible de vérifier les éléments à supprimer."
+  },
+  "deleteErrorReadFailed": {
+    "message": "Échec de lecture des détails, réessayez."
+  },
+  "deleteStatusDeleting": {
+    "message": "Suppression en cours, {count} restant(s)…"
+  },
+  "deleteRemainingMessage": {
+    "message": "{count} élément(s) non supprimé(s)."
+  },
+  "deleteErrorFailed": {
+    "message": "Échec de la suppression, veuillez réessayer."
+  },
+  "iconStudioTitle": {
+    "message": "Modifier l’icône"
+  },
+  "iconStudioRestoreDefault": {
+    "message": "Rétablir l’icône par défaut"
+  },
+  "iconStudioSourceLabel": {
+    "message": "Source de l’icône"
+  },
+  "iconStudioTabBuiltin": {
+    "message": "Intégrées"
+  },
+  "iconStudioTabSite": {
+    "message": "Site web"
+  },
+  "iconStudioTabUpload": {
+    "message": "Importer"
+  },
+  "iconStudioSearchPlaceholder": {
+    "message": "Rechercher des icônes"
+  },
+  "iconStudioBrowseAll": {
+    "message": "Tout"
+  },
+  "iconStudioRefreshSite": {
+    "message": "Actualiser l’icône"
+  },
+  "iconStudioUploadTitle": {
+    "message": "Cliquez pour choisir, ou glissez / collez (Ctrl+V)"
+  },
+  "iconStudioUploadHint": {
+    "message": "Formats SVG, PNG/APNG, GIF, JPG, WebP (min. 256×256)"
+  },
+  "iconStudioPromptSummary": {
+    "message": "Modèle de prompt"
+  },
+  "iconStudioPromptLabel": {
+    "message": "Prompt de génération d’icône"
+  },
+  "iconStudioCopyPrompt": {
+    "message": "Copier le prompt"
+  },
+  "iconStudioBackground": {
+    "message": "Arrière-plan"
+  },
+  "iconStudioBgModesLabel": {
+    "message": "Mode d’arrière-plan"
+  },
+  "iconStudioBgRaw": {
+    "message": "Original"
+  },
+  "iconStudioBgAuto": {
+    "message": "Fusion"
+  },
+  "iconStudioBgBlack": {
+    "message": "Noir"
+  },
+  "iconStudioBgWhite": {
+    "message": "Blanc"
+  },
+  "iconStudioBgCustom": {
+    "message": "Perso"
+  },
+  "iconStudioBgColorLabel": {
+    "message": "Couleur d’arrière-plan"
+  },
+  "iconStudioBgHexLabel": {
+    "message": "Couleur HEX"
+  },
+  "iconStudioEyedropper": {
+    "message": "Pipette"
+  },
+  "iconStudioScale": {
+    "message": "Échelle"
+  },
+  "iconStudioResetScale": {
+    "message": "Réinitialiser"
+  },
+  "iconStudioApply": {
+    "message": "Appliquer"
+  },
+  "iconStudioInvalidHex": {
+    "message": "Saisissez une couleur au format #RRGGBB."
+  },
+  "iconStudioNoMatches": {
+    "message": "Aucune icône correspondante"
+  },
+  "iconStudioPromptCopied": {
+    "message": "Prompt copié. Joignez un logo net lors de la génération."
+  },
+  "iconStudioPromptCopyManual": {
+    "message": "Veuillez copier manuellement le prompt sélectionné."
+  },
+  "iconStudioReading": {
+    "message": "Lecture de l’icône…"
+  },
+  "iconStudioReadFailed": {
+    "message": "Échec de lecture, choisissez un autre fichier."
+  },
+  "iconStudioRefreshingSite": {
+    "message": "Récupération de l’icône du site…"
+  },
+  "iconStudioSiteUpdated": {
+    "message": "Icône du site mise à jour."
+  },
+  "iconStudioSiteUnavailable": {
+    "message": "Aucune icône utilisable trouvée sur le site."
+  },
+  "iconStudioSiteFailed": {
+    "message": "Échec de récupération de l’icône, réessayez plus tard."
+  },
+  "iconStudioAnalyzingAutoBg": {
+    "message": "Analyse des couleurs du bord…"
+  },
+  "iconStudioAutoBgUnavailable": {
+    "message": "Fusion auto indisponible : {reason}. Choisissez noir, blanc ou personnalisé."
+  },
+  "iconStudioAutoBgGradient": {
+    "message": "Dégradé multicolore généré."
+  },
+  "iconStudioAutoBgSolid": {
+    "message": "Arrière-plan uni fusionné généré."
+  },
+  "iconStudioAutoBgFailed": {
+    "message": "Échec de la fusion auto, choisissez un autre fond."
+  },
+  "iconStudioEyedropperUnsupported": {
+    "message": "Pipette non prise en charge ici ; utilisez le sélecteur ou HEX."
+  },
+  "iconStudioNoUrl": {
+    "message": "Ce favori n’a pas d’adresse web"
+  },
+  "iconStudioSiteHttpOnly": {
+    "message": "Seuls les favoris HTTP(S) prennent en charge la récupération d’icône."
+  },
+  "iconStudioSiteCachedHint": {
+    "message": "Icône en cache ; ajustez le fond, l’échelle ou actualisez."
+  },
+  "iconStudioSiteMissingHint": {
+    "message": "Aucune icône pour l’instant ; cliquez à droite pour la récupérer."
+  },
+  "iconStudioKindUpload": {
+    "message": "Icône importée"
+  },
+  "iconStudioKindDefault": {
+    "message": "Icône par défaut"
+  },
+  "iconStudioKindSite": {
+    "message": "Icône du site"
+  },
+  "iconStudioKindBuiltin": {
+    "message": "Icône intégrée"
+  },
+  "iconStudioKindCustom": {
+    "message": "Image personnalisée"
+  },
+  "iconStudioApplyFailed": {
+    "message": "Échec de l’application de l’icône, réessayez."
+  },
+  "syncTimeNever": {
+    "message": "Jamais"
+  },
+  "syncDialogTitle": {
+    "message": "Confirmation de synchronisation"
+  },
+  "syncPopoverTitle": {
+    "message": "Données et synchro"
+  },
+  "syncStatusTitle": {
+    "message": "Données et synchro · {mode}"
+  },
+  "syncModeIndependent": {
+    "message": "Indépendant"
+  },
+  "syncModeIndependentNoChrome": {
+    "message": "Indépendant (synchro Chrome désactivée)"
+  },
+  "syncModeChrome": {
+    "message": "Synchroniser avec Chrome"
+  },
+  "syncModeChromeShort": {
+    "message": "Synchro Chrome"
+  },
+  "syncModeIndependentCardBadge": {
+    "message": "Config. indépendante"
+  },
+  "syncModeCardTitle": {
+    "message": "Stockage des favoris"
+  },
+  "syncModeHintUnsupported": {
+    "message": "Ce navigateur ne prend pas en charge les favoris natifs ; stockage indépendant activé."
+  },
+  "syncModeHintIndependent": {
+    "message": "Les favoris restent dans MarkPad, à l’abri de la synchronisation Chrome."
+  },
+  "syncModeHintChrome": {
+    "message": "Utilise directement la barre Chrome avec protection contre les écrasements externes."
+  },
+  "syncChromeManualLabel": {
+    "message": "Synchronisation manuelle avec Chrome"
+  },
+  "syncPullChrome": {
+    "message": "Copier depuis Chrome"
+  },
+  "syncPushChrome": {
+    "message": "Écraser dans Chrome"
+  },
+  "syncModeSwitchedIndependent": {
+    "message": "Passé en mode indépendant"
+  },
+  "syncModeSwitchedChrome": {
+    "message": "Passé en synchronisation Chrome"
+  },
+  "syncModeSwitchFailed": {
+    "message": "Échec du changement de mode"
+  },
+  "syncAlertChromeDiff": {
+    "message": "Modifications Chrome externes détectées (+{added}, -{removed}, ~{modified}). Instantané local conservé."
+  },
+  "syncBtnRestoreLocal": {
+    "message": "Restaurer local"
+  },
+  "syncBtnAcceptChrome": {
+    "message": "Accepter Chrome"
+  },
+  "syncAlertRemoteConflict": {
+    "message": "Le cloud et les données locales ont été modifiés. Choisissez lequel garder."
+  },
+  "syncBtnPullOverwriteLocal": {
+    "message": "Télécharger et écraser local"
+  },
+  "syncBtnPushOverwriteRemote": {
+    "message": "Envoyer et écraser le cloud"
+  },
+  "syncAlertRemoteUpdate": {
+    "message": "Une sauvegarde plus récente est disponible dans le cloud."
+  },
+  "syncBtnPullUpdate": {
+    "message": "Récupérer"
+  },
+  "syncAlertSharedConflict": {
+    "message": "La config. partagée et ce navigateur ont des modifications. Choisissez laquelle garder."
+  },
+  "syncBtnUseShared": {
+    "message": "Utiliser config. partagée"
+  },
+  "syncBtnOverwriteWithCurrent": {
+    "message": "Écraser avec ce navigateur"
+  },
+  "syncAlertSharedUpdate": {
+    "message": "La config. partagée contient une mise à jour d’un autre navigateur."
+  },
+  "syncBtnKeepAndOverwrite": {
+    "message": "Garder l’actuel et écraser"
+  },
+  "syncLabelBookmarkStorage": {
+    "message": "Favoris"
+  },
+  "syncLabelRemoteSync": {
+    "message": "Synchro cloud"
+  },
+  "syncLabelSharedConfig": {
+    "message": "Config. partagée"
+  },
+  "syncLocalOnlyStorage": {
+    "message": "Uniquement ce navigateur"
+  },
+  "syncSharedStatusConflictShort": {
+    "message": "Config. partagée · Conflit"
+  },
+  "syncSharedStatusUpdateShort": {
+    "message": "Config. partagée · Mise à jour"
+  },
+  "syncSharedStatusErrorShort": {
+    "message": "Config. partagée · Erreur"
+  },
+  "syncSharedStatusWithTime": {
+    "message": "Config. partagée · {time}"
+  },
+  "syncBtnPushNow": {
+    "message": "Envoyer"
+  },
+  "syncBtnCheckUpdate": {
+    "message": "Vérifier"
+  },
+  "syncBtnEditConfig": {
+    "message": "Modifier"
+  },
+  "syncBtnOpenSettings": {
+    "message": "Paramètres de synchronisation"
+  },
+  "syncToastPulledRemote": {
+    "message": "Mise à jour cloud récupérée"
+  },
+  "syncToastPushedRemote": {
+    "message": "Envoyé vers le cloud"
+  },
+  "syncToastUsedShared": {
+    "message": "Configuration partagée appliquée"
+  },
+  "syncRemoteCardTitle": {
+    "message": "Synchronisation cloud"
+  },
+  "syncRemoteProviderLabel": {
+    "message": "Service de synchro"
+  },
+  "syncRemoteProviderNone": {
+    "message": "Désactivé"
+  },
+  "syncRemoteProviderGist": {
+    "message": "GitHub Gist privé"
+  },
+  "syncRemoteWebdavUrl": {
+    "message": "URL WebDAV"
+  },
+  "syncRemoteWebdavUser": {
+    "message": "Nom d’utilisateur"
+  },
+  "syncRemoteWebdavPass": {
+    "message": "Mot de passe / Jeton"
+  },
+  "syncRemoteWebdavPassPlaceholder": {
+    "message": "Saisir le mot de passe"
+  },
+  "syncRemoteGistToken": {
+    "message": "Jeton GitHub (portée gist)"
+  },
+  "syncRemoteGistId": {
+    "message": "ID Gist (vide pour créer un Gist privé)"
+  },
+  "syncRemoteGistIdPlaceholder": {
+    "message": "Création auto si vide"
+  },
+  "syncRemoteSaveTest": {
+    "message": "Enregistrer et tester"
+  },
+  "syncRemoteDisable": {
+    "message": "Désactiver la synchro"
+  },
+  "syncRemoteSavedPlaceholder": {
+    "message": "Enregistré (laisser vide pour garder)"
+  },
+  "syncSharedCardTitle": {
+    "message": "Configuration locale partagée"
+  },
+  "syncSharedBadgeLocalOnly": {
+    "message": "Local uniquement"
+  },
+  "syncSharedBadgeConflict": {
+    "message": "Conflit"
+  },
+  "syncSharedBadgeError": {
+    "message": "Échec synchro"
+  },
+  "syncSharedBadgeUpdate": {
+    "message": "Mise à jour"
+  },
+  "syncSharedBadgeAuto": {
+    "message": "Synchro auto"
+  },
+  "syncSharedChecking": {
+    "message": "Vérification de la configuration partagée…"
+  },
+  "syncSharedBtnSyncNow": {
+    "message": "Synchroniser"
+  },
+  "syncSharedBtnRestore": {
+    "message": "Restaurer"
+  },
+  "syncSharedBtnRetry": {
+    "message": "Re-vérifier"
+  },
+  "syncSharedGuideSummary": {
+    "message": "Activer le partage automatique entre navigateurs"
+  },
+  "syncSharedGuideBody": {
+    "message": "Exécutez une fois <code>native-host/install.cmd</code> (Windows) ou <code>node native-host/install.mjs</code> dans le dépôt. Tous les navigateurs équipés de MarkPad partageront automatiquement <code>~/.markpad/</code>."
+  },
+  "syncBackupSectionLabel": {
+    "message": "Fichier de sauvegarde"
+  },
+  "syncExportJson": {
+    "message": "Exporter JSON"
+  },
+  "syncImportJson": {
+    "message": "Importer JSON"
+  },
+  "syncSnapshotsCardTitle": {
+    "message": "Instantanés"
+  },
+  "syncSnapshotsCount": {
+    "message": "{count}"
+  },
+  "syncSnapshotsHint": {
+    "message": "Enregistré automatiquement avant un changement ou une restauration"
+  },
+  "syncSnapshotsCreate": {
+    "message": "Créer un instantané"
+  },
+  "syncSnapshotsEmpty": {
+    "message": "Aucun instantané. Créé automatiquement avant changement ou restauration."
+  },
+  "syncSnapshotsRestoreBtn": {
+    "message": "Restaurer"
+  },
+  "syncSnapshotsRestoreTitle": {
+    "message": "Restaurer l’instantané ({time})"
+  },
+  "syncReasonBeforeModeSwitch": {
+    "message": "Avant changement de mode"
+  },
+  "syncReasonBeforeRestore": {
+    "message": "Avant restauration"
+  },
+  "syncReasonBeforeChromeRestore": {
+    "message": "Avant restauration Chrome"
+  },
+  "syncReasonBeforeExternalChange": {
+    "message": "Avant modif. externe"
+  },
+  "syncReasonBeforePullChrome": {
+    "message": "Avant copie depuis Chrome"
+  },
+  "syncReasonBeforePushChrome": {
+    "message": "Avant écrasement Chrome"
+  },
+  "syncReasonBeforeImport": {
+    "message": "Avant importation"
+  },
+  "syncReasonBeforeRemotePull": {
+    "message": "Avant récupération cloud"
+  },
+  "syncReasonManual": {
+    "message": "Instantané manuel"
+  },
+  "syncReasonInit": {
+    "message": "Initial"
+  },
+  "syncStatusUsingShared": {
+    "message": "Application de la config. partagée…"
+  },
+  "syncStatusSyncingShared": {
+    "message": "Synchronisation vers le chemin défini…"
+  },
+  "syncStatusSharedConflict": {
+    "message": "La config. partagée contient d’autres modifications ; résolvez ci-dessus."
+  },
+  "syncStatusSharedSynced": {
+    "message": "Synchronisé avec la configuration partagée"
+  },
+  "syncStatusCheckingShared": {
+    "message": "Vérification de la config. partagée…"
+  },
+  "syncStatusSharedNotFound": {
+    "message": "Aucune config. partagée trouvée ; cliquez sur « Synchroniser »."
+  },
+  "syncStatusSharedUpdateFound": {
+    "message": "Mise à jour d’un autre navigateur trouvée ; cliquez sur « Utiliser config. partagée »."
+  },
+  "syncStatusSharedInSync": {
+    "message": "À jour avec la config. partagée"
+  },
+  "syncStatusReadingShared": {
+    "message": "Lecture de la config. partagée…"
+  },
+  "syncStatusInvalidSharedFile": {
+    "message": "Aucun fichier de config. partagée valide trouvé"
+  },
+  "syncRestoreFromSharedTitle": {
+    "message": "Restaurer depuis config. partagée"
+  },
+  "syncStatusDetectingBridge": {
+    "message": "Détection du pont natif…"
+  },
+  "syncStatusBridgeNotFound": {
+    "message": "Pont natif non détecté ; exécutez d’abord native-host/install.cmd"
+  },
+  "syncStatusBridgeConnected": {
+    "message": "Connecté à la configuration partagée"
+  },
+  "syncStatusExporting": {
+    "message": "Exportation…"
+  },
+  "syncStatusExported": {
+    "message": "Sauvegarde JSON exportée"
+  },
+  "syncImportBackupTitle": {
+    "message": "Importer une sauvegarde"
+  },
+  "syncErrorReadBackup": {
+    "message": "Échec de lecture du fichier de sauvegarde"
+  },
+  "syncStatusDisabling": {
+    "message": "Désactivation…"
+  },
+  "syncStatusDisabled": {
+    "message": "Synchronisation cloud désactivée"
+  },
+  "syncStatusSaving": {
+    "message": "Enregistrement…"
+  },
+  "syncStatusSavingTesting": {
+    "message": "Enregistrement et test…"
+  },
+  "syncStatusTestPassed": {
+    "message": "Test réussi, configuration enregistrée"
+  },
+  "syncStatusPushingRemote": {
+    "message": "Envoi vers le cloud…"
+  },
+  "syncStatusRemoteConflict": {
+    "message": "Le cloud a changé ; résolvez d’abord le conflit"
+  },
+  "syncErrorOffline": {
+    "message": "Actuellement hors ligne"
+  },
+  "syncStatusCheckingRemote": {
+    "message": "Vérification de la version cloud…"
+  },
+  "syncStatusPullingRemote": {
+    "message": "Récupération depuis le cloud…"
+  },
+  "syncStatusPulledRemote": {
+    "message": "Récupéré et restauré depuis le cloud"
+  },
+  "syncSharedStatusUnavailable": {
+    "message": "Pont natif non détecté ; configuration locale du navigateur utilisée."
+  },
+  "syncSharedStatusConflictDetail": {
+    "message": "Un autre navigateur a modifié la config. partagée ; choisissez laquelle garder."
+  },
+  "syncSharedStatusUpdateDetail": {
+    "message": "Mise à jour disponible depuis un autre navigateur."
+  },
+  "syncSharedStatusErrorFallback": {
+    "message": "Échec de lecture/écriture de la config. partagée"
+  },
+  "syncSharedStatusConnectedTime": {
+    "message": "Connecté au chemin · Dernière synchro : {time}"
+  },
+  "syncRemoteSummaryTime": {
+    "message": "{endpoint} · Dernière synchro : {time}"
+  },
+  "syncModeSwitchTitle": {
+    "message": "Changer le stockage des favoris"
+  },
+  "syncModeSwitchDiffSummary": {
+    "message": "{total} différence(s) entre MarkPad et Chrome (+{added} · -{removed} · ~{modified})."
+  },
+  "syncModeSwitchHintToIndependent": {
+    "message": "Un instantané est créé automatiquement avant le basculement."
+  },
+  "syncModeSwitchHintToChrome": {
+    "message": "Un instantané est enregistré avant de repasser à la synchro Chrome."
+  },
+  "syncModeSwitchKeepIndependent": {
+    "message": "Garder la bibliothèque indépendante"
+  },
+  "syncModeSwitchUseChromeCopy": {
+    "message": "Copier depuis Chrome"
+  },
+  "syncModeSwitchUseChromeDirect": {
+    "message": "Utiliser les favoris Chrome"
+  },
+  "syncModeSwitchPushToChrome": {
+    "message": "Écraser Chrome avec la bibliothèque"
+  },
+  "syncConfirmPullChrome": {
+    "message": "Écraser la bibliothèque indépendante avec la barre Chrome ?"
+  },
+  "syncConfirmPushChrome": {
+    "message": "Écraser la barre Chrome avec la bibliothèque indépendante ?"
+  },
+  "syncConfirmPullChromeHint": {
+    "message": "Un instantané est enregistré automatiquement au préalable."
+  },
+  "syncConfirmPushChromeHint": {
+    "message": "Cela modifiera directement votre barre de favoris Chrome."
+  },
+  "syncConfirmPullChromeTitle": {
+    "message": "Copier depuis Chrome"
+  },
+  "syncConfirmPushChromeTitle": {
+    "message": "Écraser la barre Chrome"
+  },
+  "syncConfirmPullChromeBtn": {
+    "message": "Confirmer la copie"
+  },
+  "syncConfirmPushChromeBtn": {
+    "message": "Confirmer l’écrasement"
+  },
+  "syncDonePullChrome": {
+    "message": "Copié depuis Chrome vers la bibliothèque indépendante"
+  },
+  "syncDonePushChrome": {
+    "message": "Barre de favoris Chrome écrasée"
+  },
+  "syncErrorSyncFailed": {
+    "message": "Échec de la synchronisation"
+  },
+  "syncRestoreTime": {
+    "message": "Date de sauvegarde : {time}"
+  },
+  "syncRestoreOptBookmarks": {
+    "message": "Structure des favoris"
+  },
+  "syncRestoreOptPrefs": {
+    "message": "Préférences d’apparence et comportement"
+  },
+  "syncRestoreOptIcons": {
+    "message": "Icônes personnalisées et cache"
+  },
+  "syncRestoreConfirmBtn": {
+    "message": "Confirmer la restauration"
+  },
+  "syncRemoteCheckNone": {
+    "message": "Aucune sauvegarde dans le cloud"
+  },
+  "syncRemoteCheckConflict": {
+    "message": "Conflit entre le cloud et le local ; résolvez d’abord"
+  },
+  "syncRemoteCheckUpdate": {
+    "message": "Nouvelle version dans le cloud ; cliquez sur « Récupérer »"
+  },
+  "syncRemoteCheckLatest": {
+    "message": "Le cloud est déjà à jour"
+  },
+  "syncErrorActionFailed": {
+    "message": "Échec de l’opération"
+  },
+  "syncOverallChromeAlert": {
+    "message": "Modification externe"
+  },
+  "syncOverallRemoteConflict": {
+    "message": "Conflit cloud"
+  },
+  "syncOverallSharedConflict": {
+    "message": "Conflit partagé"
+  },
+  "syncOverallSharedError": {
+    "message": "Erreur partagée"
+  },
+  "syncOverallRemoteUpdate": {
+    "message": "Màj cloud disponible"
+  },
+  "syncOverallSharedUpdate": {
+    "message": "Màj partagée disponible"
+  },
+  "syncOverallOffline": {
+    "message": "Hors ligne"
+  },
+  "syncOverallPending": {
+    "message": "En attente"
+  },
+  "syncOverallOk": {
+    "message": "OK"
+  },
+  "syncBadgeOff": {
+    "message": "Désactivé"
+  },
+  "syncBadgeSyncing": {
+    "message": "Synchro…"
+  },
+  "syncBadgeConnError": {
+    "message": "Échec connexion"
+  },
+  "syncBadgePendingPush": {
+    "message": "Envoi en attente"
+  },
+  "syncBadgeConnected": {
+    "message": "Connecté"
+  },
+  "syncPopoverChromeAlert": {
+    "message": "Modifications Chrome détectées. Restaurez en local ou acceptez Chrome."
+  },
+  "syncPopoverRemoteConflict": {
+    "message": "Cloud et local modifiés ; résolvez le conflit dans la bannière ou les paramètres."
+  },
+  "syncPopoverSharedConflict": {
+    "message": "Config. partagée et navigateur modifiés ; résolvez dans la bannière ou les paramètres."
+  },
+  "syncPopoverRemoteUpdate": {
+    "message": "Sauvegarde cloud plus récente ; cliquez sur « Récupérer » ci-dessous."
+  },
+  "syncPopoverSharedUpdate": {
+    "message": "Mise à jour partagée disponible ; cliquez sur « Utiliser config. partagée »."
+  },
+  "syncPopoverSharedError": {
+    "message": "Erreur config. partagée : {error}"
+  },
+  "syncPopoverRemoteError": {
+    "message": "Erreur cloud : {error}"
+  },
+  "syncGistWithId": {
+    "message": "GitHub Gist privé · #{id}"
+  },
+  "syncRemoteShortWithState": {
+    "message": "{name} · {state}"
+  },
+  "syncRemoteStateFailed": {
+    "message": "Échec"
+  },
+  "bgUnknownRemoteCmd": {
+    "message": "Commande de synchro distante inconnue"
+  },
+  "bgRemoteSyncFailed": {
+    "message": "Échec de la synchronisation distante"
+  },
+  "bgNativeUnavailable": {
+    "message": "L’API Native Messaging est indisponible"
+  },
+  "bgNativeConnectFailed": {
+    "message": "Impossible de se connecter au pont natif MarkPad"
+  },
+  "bgUnknownNativeCmd": {
+    "message": "Commande de configuration native inconnue"
+  },
+  "bgNativeCommFailed": {
+    "message": "Échec de communication avec le pont natif"
+  },
+  "errBackupInvalidJson": {
+    "message": "Le fichier de sauvegarde n’est pas un JSON valide"
+  },
+  "errBackupInvalidFormat": {
+    "message": "Format de sauvegarde invalide"
+  },
+  "errBackupSchemaMismatch": {
+    "message": "Ce n’est pas une sauvegarde MarkPad (schéma incompatible)"
+  },
+  "errBackupVersionTooHigh": {
+    "message": "Version de sauvegarde ({version}) supérieure à celle prise en charge ({supported})"
+  },
+  "errTreeBarNotWritable": {
+    "message": "Aucune barre de favoris Chrome modifiable trouvée"
+  },
+  "errTreeTargetFolderMissing": {
+    "message": "Le dossier cible n’existe pas"
+  },
+  "errTreeNodeMissing": {
+    "message": "Le favori ou dossier n’existe pas"
+  },
+  "errTreeMoveSourceMissing": {
+    "message": "L’élément à déplacer n’existe pas"
+  },
+  "errTreeMoveIntoSelf": {
+    "message": "Impossible de déplacer un dossier dans lui-même ou un sous-dossier"
+  },
+  "errTreeDeleteMissing": {
+    "message": "L’élément à supprimer n’existe pas"
+  },
+  "errNativeChannelUnavailable": {
+    "message": "Canal d’arrière-plan de l’extension indisponible"
+  },
+  "errNativeCommFailed": {
+    "message": "Échec de communication avec la config. partagée"
+  },
+  "errNativeNotConnected": {
+    "message": "Non connecté au pont natif"
+  },
+  "errBackupFileNotSelected": {
+    "message": "Aucun fichier sélectionné"
+  },
+  "errWebdavUrlRequired": {
+    "message": "Saisissez une URL WebDAV"
+  },
+  "errWebdavHttpOnly": {
+    "message": "L’URL WebDAV doit utiliser HTTP ou HTTPS"
+  },
+  "errWebdavAuthFailed": {
+    "message": "Échec d’authentification WebDAV ; vérifiez vos identifiants"
+  },
+  "errWebdavConnFailed": {
+    "message": "Échec de connexion WebDAV ({status})"
+  },
+  "errWebdavCheckFailed": {
+    "message": "Échec de vérification WebDAV ({status})"
+  },
+  "errWebdavNotFound": {
+    "message": "Aucune sauvegarde MarkPad trouvée sur le serveur"
+  },
+  "errWebdavPullFailed": {
+    "message": "Échec de récupération WebDAV ({status})"
+  },
+  "errWebdavPushFailed": {
+    "message": "Échec d’envoi WebDAV ({status})"
+  },
+  "errGistTokenRequired": {
+    "message": "Saisissez un jeton GitHub"
+  },
+  "errGistTokenInvalid": {
+    "message": "Jeton GitHub invalide ou portée gist manquante"
+  },
+  "errGistNotFound": {
+    "message": "Le Gist indiqué n’existe pas ou est inaccessible"
+  },
+  "errGistConnFailed": {
+    "message": "Échec de connexion GitHub Gist ({status})"
+  },
+  "errGithubConnFailed": {
+    "message": "Échec de connexion GitHub ({status})"
+  },
+  "errGistCheckFailed": {
+    "message": "Échec de vérification Gist ({status})"
+  },
+  "errGistIdMissing": {
+    "message": "Aucun ID Gist configuré"
+  },
+  "errGistPullFailed": {
+    "message": "Échec de récupération Gist ({status})"
+  },
+  "errGistFileMissing": {
+    "message": "{filename} introuvable dans le Gist"
+  },
+  "errGistRawFailed": {
+    "message": "Échec de lecture du contenu brut du Gist ({status})"
+  },
+  "errGistCreateFailed": {
+    "message": "Échec de création du Gist privé ({status})"
+  },
+  "errGistUpdateFailed": {
+    "message": "Échec de mise à jour du Gist ({status})"
+  },
+  "errRemoteProviderMissing": {
+    "message": "Aucun fournisseur de synchro sélectionné"
+  },
+  "errChromeBookmarksLocked": {
+    "message": "Favoris natifs non pris en charge ; verrouillé en mode indépendant"
+  },
+  "errChromeBookmarksUnsupported": {
+    "message": "Ce navigateur ne prend pas en charge les favoris natifs"
+  },
+  "errNoLocalBaseline": {
+    "message": "Aucun instantané de référence local disponible"
+  },
+  "errSnapshotNotFound": {
+    "message": "Instantané introuvable"
+  },
+  "errSharedConfigMalformed": {
+    "message": "Format du fichier de configuration partagée invalide"
+  },
+  "errSharedConfigReadFailed": {
+    "message": "Échec de lecture de la config. partagée"
+  },
+  "errSharedConfigCheckFailed": {
+    "message": "Échec de vérification de la config. partagée"
+  },
+  "errSharedConfigWriteFailed": {
+    "message": "Échec d’écriture de la config. partagée"
+  },
+  "errRemoteNotConfigured": {
+    "message": "Synchronisation cloud non configurée"
+  },
+  "errRemotePushFailed": {
+    "message": "Échec de l’envoi"
+  },
+  "errRemoteCheckFailed": {
+    "message": "Échec de vérification distante"
+  },
+  "errRemotePullFailed": {
+    "message": "Échec de récupération"
+  }
+}

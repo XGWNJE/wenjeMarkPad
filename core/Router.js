@@ -2,11 +2,12 @@
  * Router - 导航层：当前路径状态、history 管理
  */
 import EventBus from './EventBus.js';
+import { t } from './i18n.js';
 
 class Router {
   constructor() {
     // 导航栈；根节点 ID 启动时由数据层解析（Chrome 账号书签模式下不固定为 '1'）
-    this.stack = [{ id: null, title: '书签栏' }];
+    this.stack = [{ id: null, title: t('bookmarkLabel') }];
     this.currentIndex = 0;
 
     // 初始化

@@ -6,7 +6,7 @@
 
 把 Chrome 书签栏变成顺手的方形卡片面板，鼠标和触控都能直接打开与整理。
 
-[![版本：0.14.3](https://img.shields.io/badge/version-0.14.3-2da44e?style=flat-square)](manifest.json)
+[![版本：0.15.0](https://img.shields.io/badge/version-0.15.0-2da44e?style=flat-square)](manifest.json)
 [![协议：MIT](https://img.shields.io/badge/license-MIT-2da44e?style=flat-square)](LICENSE)
 [![平台：桌面版 Chrome](https://img.shields.io/badge/platform-Chrome-2563eb?style=flat-square)](#快速开始)
 [![扩展格式：Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df?style=flat-square)](manifest.json)
@@ -48,6 +48,7 @@ MarkPad 直接接管新标签页，把你的书签铺成大卡片。支持**跟 
 - **工具栏一键收藏**：点击 Chrome 工具栏上的 MarkPad 图标，直接把当前网页或本地文件页添加到当前模式对应的书签栏；按完整 URL 查重，并用 `✓` / `=` / `!` / `?` 徽标给出即时反馈。
 - **内置扁平图标与图标工坊**：内置 88 类网站与 3 类文件夹彩色扁平 SVG 图标，支持在设置中切换「优先内置」或「仅网站图标」（关闭自动匹配时保留已手动挑选的图标）；未命中时后台按需抓取网站图标并把字节缓存在本地；也支持上传 PNG/APNG/GIF/JPG/WebP/SVG 或复制提示词生成后自定义背景与缩放，图标配置随 URL / 路径双重指纹保留。
 - **浅深主题与精细排版**：提供浅色／深色双主题与卡片「默认底色 / 无底色透明」切换，可无级调节卡片尺寸、连续圆角比例、间距、字体与底栏背景透明度，在窄窗和触屏下自动适应。
+- **10 种主流语言本地化**：自动跟随浏览器语言（回退英文），并可在「设置 → 操作」中随时手动切换简体中文、繁體中文、English、日本語、한국어、Español、Français、Deutsch、Português (Brasil) 与 Русский。
 
 ## 快速开始
 
@@ -65,7 +66,7 @@ MarkPad 采用原生 JavaScript 模块与 CSS，**无需 Node.js、无需构建�
 
 ### 运行测试
 
-当前版本：`0.14.3`，以 [manifest.json](manifest.json) 为准。如需运行本地自动化行为测试（需 Node.js）：
+当前版本：`0.15.0`，以 [manifest.json](manifest.json) 为准。如需运行本地自动化行为测试（需 Node.js）：
 
 ```bash
 npm test

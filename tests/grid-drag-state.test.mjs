@@ -97,7 +97,7 @@ test('a failed move restores the authoritative order and a later drag still succ
 test('move rejection followed by read rejection shows an error and retry restores authoritative order', async () => {
   const h=await setupGrid();h.model.rejectNextMove();h.model.rejectNextChildren();
   assert.equal(await h.instance.moveCard({draggedId:'A',targetId:'C',action:'after'}),false);
-  await h.settle();assert.deepEqual(h.order(),[]);assert.match(h.instance.stateElement.children[0].textContent,/无法读取/);
+  await h.settle();assert.deepEqual(h.order(),[]);assert.match(h.instance.stateElement.children[0].textContent,/Unable to load bookmarks|无法读取/);
   await h.instance.refresh();assert.deepEqual(h.order(),h.model.order('root'));
 });
 
@@ -170,7 +170,7 @@ test('refresh reuses cards and updates a folder count after an external child mo
 
 test('a failed folder refresh hides old cards and permits retry', async () => {
   const h=await setupGrid();h.model.rejectNextChildren();await h.instance.refresh();
-  assert.deepEqual(h.order(),[]);assert.equal(h.instance.cards.size,0);assert.match(h.instance.stateElement.children[0].textContent,/无法读取/);
+  assert.deepEqual(h.order(),[]);assert.equal(h.instance.cards.size,0);assert.match(h.instance.stateElement.children[0].textContent,/Unable to load bookmarks|无法读取/);
   await h.instance.refresh();assert.deepEqual(h.order(),h.model.order('root'));
 });
 

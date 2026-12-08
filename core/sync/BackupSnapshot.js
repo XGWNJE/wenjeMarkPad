@@ -2,6 +2,7 @@
  * BackupSnapshot - 统一备份包格式、偏好双写与结构校验
  */
 import { createEmptyPortableTree, hashBookmarkTree, normalizePortableTree } from './BookmarkTreeModel.js';
+import { t } from '../i18n.js';
 
 export const BACKUP_SCHEMA = 'markpad-backup';
 export const BACKUP_VERSION = 1;
@@ -18,7 +19,8 @@ export const PREFERENCE_KEYS = Object.freeze([
   'cardTitleSize',
   'cardTitleTracking',
   'headerOpacity',
-  'openMode'
+  'openMode',
+  'language'
 ]);
 
 const FORBIDDEN_SECRET_KEYS = new Set(['password', 'token', 'secret', 'secrets', 'auth', 'authorization']);
@@ -157,17 +159,17 @@ export function validateBackupPayload(raw) {
     try {
       data = JSON.parse(raw);
     } catch {
-      throw new Error('备份文件不是有效的 JSON 格式');
+      throw new Error(t('errBackupInvalidJson'));
     }
   }
   if (!data || typeof data !== 'object') {
-    throw new Error('备份文件格式无效');
+    throw new Error(t('errBackupInvalidFormat'));
   }
   if (data.schema !== BACKUP_SCHEMA) {
-    throw new Error('不是 MarkPad 备份文件（schema 不匹配）');
+    throw new Error(t('errBackupSchemaMismatch'));
   }
   if (Number(data.version) > BACKUP_VERSION) {
-    throw new Error(`备份版本 (${data.version}) 高于当前支持版本 (${BACKUP_VERSION})`);
+    throw new Error(t('errBackupVersionTooHigh', { version: data.version, supported: BACKUP_VERSION }));
   }
 
   const bookmarks = normalizePortableTree(data.bookmarks || createEmptyPortableTree());

@@ -8,6 +8,7 @@ import { analyzeIconBackground } from '../core/icons/IconBackgroundAnalyzer.js';
 import { backgroundCssValue, cloneIconBackground, getIconScale } from '../core/icons/IconBackground.js';
 import { resolveBookmarkIcon } from '../core/icons/IconResolver.js';
 import { isSvgRaw } from '../core/icons/IconSanitizer.js';
+import { applyTranslations, t } from '../core/i18n.js';
 
 const SOURCE_TABS = ['builtin', 'site', 'upload'];
 
@@ -39,6 +40,10 @@ class IconStudio {
     this.createDialog();
     EventBus.on('iconStudio:open', ({ bookmark, returnFocus, initialTab }) => this.show(bookmark, returnFocus, { initialTab }));
     EventBus.on('iconStudio:openSiteBackground', ({ bookmark, returnFocus }) => this.showSiteBackground(bookmark, returnFocus));
+    EventBus.on('i18n:changed', () => {
+      applyTranslations(this.dialog);
+      if (this.bookmark) this.updateAll();
+    });
   }
 
   createDialog() {
@@ -53,10 +58,10 @@ class IconStudio {
       <div class="dialog-content icon-studio-content">
         <div class="dialog-header">
           <div>
-            <h3 id="icon-studio-title">编辑图标</h3>
+            <h3 id="icon-studio-title" data-i18n="iconStudioTitle">${t('iconStudioTitle')}</h3>
             <div class="icon-studio-subtitle"></div>
           </div>
-          <button class="dialog-close" type="button" data-action="close" aria-label="关闭">${iconSvg('x')}</button>
+          <button class="dialog-close" type="button" data-action="close" aria-label="${t('close')}" data-i18n-aria-label="close">${iconSvg('x')}</button>
         </div>
         <div class="icon-studio-body">
           <section class="icon-studio-preview hidden">
@@ -65,19 +70,19 @@ class IconStudio {
               <div class="card-info"><div class="card-title"></div><div class="card-meta"></div></div>
             </div>
             <div class="icon-studio-preview-source"></div>
-            <button type="button" class="text-button icon-restore-default hidden" data-action="restore-default">恢复默认图标</button>
+            <button type="button" class="text-button icon-restore-default hidden" data-action="restore-default" data-i18n="iconStudioRestoreDefault">${t('iconStudioRestoreDefault')}</button>
           </section>
           <div class="icon-studio-editor">
-            <div class="icon-studio-tabs" role="tablist" aria-label="图标来源">
-              <button type="button" class="icon-studio-tab" role="tab" data-source-tab="builtin" aria-selected="true">内置图标</button>
-              <button type="button" class="icon-studio-tab" role="tab" data-source-tab="site" aria-selected="false">网站图标</button>
-              <button type="button" class="icon-studio-tab" role="tab" data-source-tab="upload" aria-selected="false">本地上传</button>
+            <div class="icon-studio-tabs" role="tablist" aria-label="${t('iconStudioSourceLabel')}" data-i18n-aria-label="iconStudioSourceLabel">
+              <button type="button" class="icon-studio-tab" role="tab" data-source-tab="builtin" aria-selected="true" data-i18n="iconStudioTabBuiltin">${t('iconStudioTabBuiltin')}</button>
+              <button type="button" class="icon-studio-tab" role="tab" data-source-tab="site" aria-selected="false" data-i18n="iconStudioTabSite">${t('iconStudioTabSite')}</button>
+              <button type="button" class="icon-studio-tab" role="tab" data-source-tab="upload" aria-selected="false" data-i18n="iconStudioTabUpload">${t('iconStudioTabUpload')}</button>
             </div>
 
             <section class="icon-studio-section icon-library-section" data-tab-panel="builtin" role="tabpanel">
               <div class="icon-studio-search-row">
-                <input id="icon-library-search" type="search" placeholder="搜索内置图标" aria-label="搜索内置图标" autocomplete="off">
-                <button type="button" class="text-button" data-action="browse-icons">全部</button>
+                <input id="icon-library-search" type="search" placeholder="${t('iconStudioSearchPlaceholder')}" aria-label="${t('iconStudioSearchPlaceholder')}" data-i18n-placeholder="iconStudioSearchPlaceholder" data-i18n-aria-label="iconStudioSearchPlaceholder" autocomplete="off">
+                <button type="button" class="text-button" data-action="browse-icons" data-i18n="iconStudioBrowseAll">${t('iconStudioBrowseAll')}</button>
               </div>
               <div class="icon-studio-local-context" role="status" aria-live="polite"></div>
               <div class="icon-studio-results"></div>
@@ -89,7 +94,7 @@ class IconStudio {
                   <div class="icon-site-domain"></div>
                   <div class="icon-site-state"></div>
                 </div>
-                <button type="button" class="btn btn-secondary btn-sm" data-action="refresh-site-icon">重新获取网站图标</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-action="refresh-site-icon" data-i18n="iconStudioRefreshSite">${t('iconStudioRefreshSite')}</button>
               </div>
             </section>
 
@@ -97,40 +102,40 @@ class IconStudio {
               <input id="icon-upload-input" class="icon-upload-input hidden" type="file" accept="image/svg+xml,image/png,image/jpeg,image/webp,image/gif">
               <button type="button" class="icon-upload-dropzone" data-action="upload">
                 <span class="icon-upload-dropzone-icon">${iconSvg('arrow-up-from-line')}</span>
-                <span class="icon-upload-dropzone-title">点击选择图片，或直接拖拽 / Ctrl+V 粘贴</span>
-                <span class="icon-upload-dropzone-hint">支持 SVG、PNG/APNG、GIF、JPG、WebP（位图至少 256×256）</span>
+                <span class="icon-upload-dropzone-title" data-i18n="iconStudioUploadTitle">${t('iconStudioUploadTitle')}</span>
+                <span class="icon-upload-dropzone-hint" data-i18n="iconStudioUploadHint">${t('iconStudioUploadHint')}</span>
               </button>
               <details class="icon-prompt-details">
-                <summary>生成提示词模板</summary>
+                <summary data-i18n="iconStudioPromptSummary">${t('iconStudioPromptSummary')}</summary>
                 <div class="icon-prompt-section">
-                  <textarea class="icon-prompt-text" readonly rows="6" aria-label="单枚图标生成提示词"></textarea>
-                  <button type="button" class="btn btn-secondary btn-sm" data-action="copy-prompt">复制提示词</button>
+                  <textarea class="icon-prompt-text" readonly rows="6" aria-label="${t('iconStudioPromptLabel')}" data-i18n-aria-label="iconStudioPromptLabel"></textarea>
+                  <button type="button" class="btn btn-secondary btn-sm" data-action="copy-prompt" data-i18n="iconStudioCopyPrompt">${t('iconStudioCopyPrompt')}</button>
                 </div>
               </details>
             </section>
 
             <section class="icon-background-composer">
-              <div class="icon-studio-label">背景</div>
-              <div class="icon-background-modes" role="group" aria-label="图标背景模式">
-                <button type="button" class="btn btn-secondary" data-background-mode="raw">原样</button>
-                <button type="button" class="btn btn-secondary" data-background-mode="auto">融合</button>
-                <button type="button" class="btn btn-secondary" data-background-mode="black">黑</button>
-                <button type="button" class="btn btn-secondary" data-background-mode="white">白</button>
-                <button type="button" class="btn btn-secondary" data-background-mode="custom">自选</button>
+              <div class="icon-studio-label" data-i18n="iconStudioBackground">${t('iconStudioBackground')}</div>
+              <div class="icon-background-modes" role="group" aria-label="${t('iconStudioBgModesLabel')}" data-i18n-aria-label="iconStudioBgModesLabel">
+                <button type="button" class="btn btn-secondary" data-background-mode="raw" data-i18n="iconStudioBgRaw">${t('iconStudioBgRaw')}</button>
+                <button type="button" class="btn btn-secondary" data-background-mode="auto" data-i18n="iconStudioBgAuto">${t('iconStudioBgAuto')}</button>
+                <button type="button" class="btn btn-secondary" data-background-mode="black" data-i18n="iconStudioBgBlack">${t('iconStudioBgBlack')}</button>
+                <button type="button" class="btn btn-secondary" data-background-mode="white" data-i18n="iconStudioBgWhite">${t('iconStudioBgWhite')}</button>
+                <button type="button" class="btn btn-secondary" data-background-mode="custom" data-i18n="iconStudioBgCustom">${t('iconStudioBgCustom')}</button>
               </div>
               <div class="icon-custom-color hidden">
                 <div class="icon-color-inputs">
-                  <input class="icon-color-native" type="color" value="#ffffff" aria-label="背景颜色">
-                  <input class="icon-color-hex" type="text" value="#ffffff" maxlength="7" spellcheck="false" aria-label="背景色 HEX">
-                  <button type="button" class="btn btn-secondary icon-eyedropper">取色</button>
+                  <input class="icon-color-native" type="color" value="#ffffff" aria-label="${t('iconStudioBgColorLabel')}" data-i18n-aria-label="iconStudioBgColorLabel">
+                  <input class="icon-color-hex" type="text" value="#ffffff" maxlength="7" spellcheck="false" aria-label="${t('iconStudioBgHexLabel')}" data-i18n-aria-label="iconStudioBgHexLabel">
+                  <button type="button" class="btn btn-secondary icon-eyedropper" data-i18n="iconStudioEyedropper">${t('iconStudioEyedropper')}</button>
                 </div>
               </div>
             </section>
 
             <label class="icon-scale-control">
               <span>
-                缩放 <strong class="icon-scale-value">100%</strong>
-                <button type="button" class="text-button icon-scale-reset" data-action="reset-scale">重置</button>
+                <span data-i18n="iconStudioScale">${t('iconStudioScale')}</span> <strong class="icon-scale-value">100%</strong>
+                <button type="button" class="text-button icon-scale-reset" data-action="reset-scale" data-i18n="iconStudioResetScale">${t('iconStudioResetScale')}</button>
               </span>
               <input class="icon-scale-input" type="range" min="40" max="400" step="5" value="100">
             </label>
@@ -139,8 +144,8 @@ class IconStudio {
         <div class="dialog-footer icon-studio-footer">
           <div class="dialog-status icon-studio-status" role="status" aria-live="polite"></div>
           <div class="dialog-actions">
-            <button type="button" class="btn btn-secondary" data-action="close">取消</button>
-            <button type="button" class="btn btn-primary" data-action="apply" disabled>应用图标</button>
+            <button type="button" class="btn btn-secondary" data-action="close" data-i18n="cancel">${t('cancel')}</button>
+            <button type="button" class="btn btn-primary" data-action="apply" disabled data-i18n="iconStudioApply">${t('iconStudioApply')}</button>
           </div>
         </div>
       </div>`;
@@ -180,7 +185,7 @@ class IconStudio {
     this.dialog.querySelector('.icon-color-hex').addEventListener('change', event => {
       if (!isValidHexColor(event.target.value)) {
         event.target.setAttribute('aria-invalid', 'true');
-        this.setStatus('请输入 #RRGGBB 格式的颜色。', true);
+        this.setStatus(t('iconStudioInvalidHex'), true);
       }
     });
     this.dialog.querySelector('.icon-color-native').addEventListener('input', event => this.setCustomColor(event.target.value));
@@ -266,8 +271,8 @@ class IconStudio {
     }
 
     this.dialog.querySelector('#icon-upload-input').value = '';
-    this.dialog.querySelector('.icon-studio-subtitle').textContent = bookmark.title || '未命名书签';
-    this.dialog.querySelector('.dialog-header h3').textContent = '编辑图标';
+    this.dialog.querySelector('.icon-studio-subtitle').textContent = bookmark.title || t('unnamedBookmark');
+    this.dialog.querySelector('.dialog-header h3').textContent = t('iconStudioTitle');
     this.dialog.querySelector('#icon-library-search').value = '';
     const promptDetails = this.dialog.querySelector('.icon-prompt-details');
     if (promptDetails) promptDetails.open = false;
@@ -355,7 +360,7 @@ class IconStudio {
       : getLibraryIconCandidates(this.bookmark, { limit: 48, kind: this.bookmark?.url ? 'website' : 'folder' }).candidates;
     const container = this.dialog.querySelector('.icon-studio-results');
     container.classList.add('local-candidates');
-    this.dialog.querySelector('.icon-studio-local-context').textContent = candidates.length ? '' : '没有匹配的图标';
+    this.dialog.querySelector('.icon-studio-local-context').textContent = candidates.length ? '' : t('iconStudioNoMatches');
     container.innerHTML = '';
     container.classList.toggle('hidden', !candidates.length);
     candidates.forEach(icon => {
@@ -398,11 +403,11 @@ class IconStudio {
     const field = this.dialog.querySelector('.icon-prompt-text');
     try {
       await navigator.clipboard.writeText(field.value);
-      this.setStatus('提示词已复制，生成时请附上清晰品牌标识。');
+      this.setStatus(t('iconStudioPromptCopied'));
     } catch {
       field.focus();
       field.select();
-      this.setStatus('请手动复制已选中的提示词。');
+      this.setStatus(t('iconStudioPromptCopyManual'));
     }
   }
 
@@ -428,7 +433,7 @@ class IconStudio {
     this.backgroundRequest++;
     this.backgroundBusy = false;
     this.uploadBusy = true;
-    this.setStatus('正在读取图标…');
+    this.setStatus(t('iconStudioReading'));
     this.updateBusyState();
     try {
       const result = await readIconUpload(file);
@@ -447,7 +452,7 @@ class IconStudio {
     } catch {
       if (this.isCurrentRequest(session, request, 'uploadRequest')) {
         clearInput?.();
-        this.setStatus('图标读取失败，请重新选择文件。', true);
+        this.setStatus(t('iconStudioReadFailed'), true);
       }
     } finally {
       if (this.isCurrentRequest(session, request, 'uploadRequest')) {
@@ -462,7 +467,7 @@ class IconStudio {
     const session = this.sessionId;
     const request = ++this.siteRefreshRequest;
     this.siteRefreshBusy = true;
-    this.setStatus('正在重新获取网站图标…');
+    this.setStatus(t('iconStudioRefreshingSite'));
     this.updateBusyState();
     try {
       BookmarkStore.clearSiteIcon?.(this.bookmark.url);
@@ -471,14 +476,14 @@ class IconStudio {
       this.siteIcon = model || BookmarkStore.getSiteIcon?.(this.bookmark.url) || null;
       this.activeTab = 'site';
       if (this.siteIcon) {
-        this.setStatus('已获取最新网站图标。');
+        this.setStatus(t('iconStudioSiteUpdated'));
       } else {
-        this.setStatus('暂未获取到可用网站图标。', true);
+        this.setStatus(t('iconStudioSiteUnavailable'), true);
       }
       this.updateAll();
     } catch {
       if (this.isCurrentRequest(session, request, 'siteRefreshRequest')) {
-        this.setStatus('重新获取网站图标失败，请稍后重试。', true);
+        this.setStatus(t('iconStudioSiteFailed'), true);
       }
     } finally {
       if (this.isCurrentRequest(session, request, 'siteRefreshRequest')) {
@@ -537,22 +542,22 @@ class IconStudio {
     const session = this.sessionId;
     const request = ++this.backgroundRequest;
     this.backgroundBusy = true;
-    this.setStatus('正在分析图标第一帧边缘颜色…');
+    this.setStatus(t('iconStudioAnalyzingAutoBg'));
     this.updateBusyState();
     try {
       const analysis = await analyzeIconBackground(source);
       if (!this.isCurrentRequest(session, request, 'backgroundRequest') || source.value !== this.currentIcon()?.value) return;
       if (!analysis.ok) {
         this.background = { mode: 'raw' };
-        this.setStatus(`自动融合不可用：${analysis.reason}。请选择黑色、白色或自定义颜色。`, true);
+        this.setStatus(t('iconStudioAutoBgUnavailable', { reason: analysis.reason }), true);
       } else {
         this.background = { mode: 'auto', result: analysis.result };
-        this.setStatus(analysis.result.type === 'gradient' ? '已生成多色融合渐变。' : '已生成融合纯色背景。');
+        this.setStatus(t(analysis.result.type === 'gradient' ? 'iconStudioAutoBgGradient' : 'iconStudioAutoBgSolid'));
       }
       this.updateAll();
     } catch {
       if (this.isCurrentRequest(session, request, 'backgroundRequest')) {
-        this.setStatus('自动融合失败，请重试或选择其他背景。', true);
+        this.setStatus(t('iconStudioAutoBgFailed'), true);
       }
     } finally {
       if (this.isCurrentRequest(session, request, 'backgroundRequest')) {
@@ -581,7 +586,7 @@ class IconStudio {
 
   async pickScreenColor() {
     if (!('EyeDropper' in window)) {
-      return this.setStatus('当前 Chrome 不支持屏幕取色，请用颜色控件或 HEX 输入。', true);
+      return this.setStatus(t('iconStudioEyedropperUnsupported'), true);
     }
     const session = this.sessionId;
     try {
@@ -626,12 +631,12 @@ class IconStudio {
     });
 
     const canFetchSite = Boolean(this.bookmark?.url && /^https?:\/\//i.test(this.bookmark.url));
-    this.dialog.querySelector('.icon-site-domain').textContent = this.domain() || '当前书签无网页地址';
+    this.dialog.querySelector('.icon-site-domain').textContent = this.domain() || t('iconStudioNoUrl');
     this.dialog.querySelector('.icon-site-state').textContent = !canFetchSite
-      ? '仅 HTTP(S) 书签支持抓取网站图标。'
+      ? t('iconStudioSiteHttpOnly')
       : this.siteIcon
-        ? '已缓存网站图标，可直接调整背景与缩放或重新获取。'
-        : '暂未获取到网站图标，可点击右侧按钮重新获取。';
+        ? t('iconStudioSiteCachedHint')
+        : t('iconStudioSiteMissingHint');
 
     const current = this.currentIcon();
     const restoreBtn = this.dialog.querySelector('[data-action="restore-default"]');
@@ -718,19 +723,19 @@ class IconStudio {
       icon.appendChild(image);
     }
 
-    card.querySelector('.card-title').textContent = this.bookmark?.title || '未命名书签';
+    card.querySelector('.card-title').textContent = this.bookmark?.title || t('unnamedBookmark');
     card.querySelector('.card-meta').textContent = this.activeTab === 'site'
       ? this.domain()
       : this.activeTab === 'builtin' && this.selectedIcon
         ? this.selectedIcon.title
-        : '上传图标';
+        : t('iconStudioKindUpload');
     preview.querySelector('.icon-studio-preview-source').textContent = !current
-      ? '默认图标'
+      ? t('iconStudioKindDefault')
       : this.activeTab === 'site'
-        ? '网站图标'
+        ? t('iconStudioKindSite')
         : this.activeTab === 'builtin'
-          ? '内置图标'
-          : '自定义图片';
+          ? t('iconStudioKindBuiltin')
+          : t('iconStudioKindCustom');
   }
 
   domain() {
@@ -767,7 +772,7 @@ class IconStudio {
       EventBus.emit('icon:applied', { id: this.bookmark.id, iconData: record });
       this.hide();
     } catch {
-      this.setStatus('图标应用失败，请重试。', true);
+      this.setStatus(t('iconStudioApplyFailed'), true);
     }
   }
 

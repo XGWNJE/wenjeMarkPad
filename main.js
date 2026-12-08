@@ -17,6 +17,7 @@ import DeleteDialog from './components/DeleteDialog.js';
 import SyncManager from './core/sync/SyncManager.js';
 import SyncUI from './components/SyncUI.js';
 import { closeMenus } from './core/MenuInteraction.js';
+import { applyTranslations, initI18n, t } from './core/i18n.js';
 
 class App {
   constructor() {
@@ -30,6 +31,9 @@ class App {
   async init() {
     await BookmarkStore.initStorage();
     await SyncManager.init();
+    await initI18n();
+    applyTranslations(document);
+    EventBus.on('i18n:changed', () => applyTranslations(document));
 
     // Chrome 账号书签模式下根文件夹 ID 动态分配，先解析再初始化导航
     const { bookmarkBar } = await BookmarkStore.getRootFolderIds();
@@ -552,7 +556,11 @@ class App {
     const request = (folderTree._loadVersion || 0) + 1;
     folderTree._loadVersion = request;
     folderTree.dataset.loadedFor = excludeId;
-    folderTree.innerHTML = '<div class="drag-panel-status" role="status">加载中…</div>';
+    const loadingEl = document.createElement('div');
+    loadingEl.className = 'drag-panel-status';
+    loadingEl.setAttribute('role', 'status');
+    loadingEl.textContent = t('dragLoading');
+    folderTree.replaceChildren(loadingEl);
 
     try {
       const tree = await BookmarkStore.getTree();
@@ -563,7 +571,11 @@ class App {
       this._renderDragFolderTree(tree[0]?.children || [], folderTree, 0, excludeId, otherBookmarksId);
     } catch {
       if (folderTree._loadVersion === request && folderTree.dataset.loadedFor === excludeId) {
-        folderTree.innerHTML = '<div class="drag-panel-status drag-panel-status-error" role="status">加载失败</div>';
+        const errorEl = document.createElement('div');
+        errorEl.className = 'drag-panel-status drag-panel-status-error';
+        errorEl.setAttribute('role', 'status');
+        errorEl.textContent = t('dragLoadFailed');
+        folderTree.replaceChildren(errorEl);
       }
     }
   }

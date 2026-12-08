@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { bookmark, setupGrid } from './helpers/grid-harness.mjs';
+import { t } from '../core/i18n.js';
 test('the grid contains bookmarks only; creation has one fixed toolbar entry', async () => {
   const h = await setupGrid({ folders: { root: [bookmark('a'), bookmark('b')] } });
   assert.deepEqual(h.fullOrder(), ['a', 'b']);
@@ -13,7 +14,7 @@ test('empty folders have one status and repeated refresh does not duplicate it',
   await h.navigate('empty');
   await h.instance.refresh();
   assert.equal(h.grid.children.length, 1);
-  assert.equal(h.instance.stateElement.children[0].textContent, '这里还没有书签');
+  assert.equal(h.instance.stateElement.children[0].textContent, t('bookmarkEmpty'));
   assert.deepEqual(h.fullOrder(), []);
 });
 test('reordering never creates extra toolbar actions in the grid', async () => {

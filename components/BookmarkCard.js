@@ -12,6 +12,7 @@ import { normalizeIconScale } from '../core/icons/IconUploadProcessor.js';
 import { analyzeIconBackground } from '../core/icons/IconBackgroundAnalyzer.js';
 import CardEffects from './CardEffects.js';
 import CardNavigation from './CardNavigation.js';
+import { t } from '../core/i18n.js';
 
 /** 将原始 SVG 文本应用到容器元素（注入 DOM，绕过 CSP） */
 function applySvgToElement(el, svgText) {
@@ -115,7 +116,7 @@ class BookmarkCard {
     this.element = document.createElement(this.isFolder ? 'button' : 'a');
     if (this.isFolder) this.element.type = 'button';
     else this.element.setAttribute('href', this.data.url);
-    this.element.setAttribute('aria-label', this.data.title || (this.isFolder ? '文件夹' : '书签'));
+    this.element.setAttribute('aria-label', this.data.title || t(this.isFolder ? 'folderLabel' : 'bookmarkLabel'));
     this.element.className = 'bookmark-card';
     this.element.setAttribute('tabindex', '0');
     this.element.setAttribute('data-id', this.data.id);
@@ -158,7 +159,7 @@ class BookmarkCard {
     meta.className = 'card-meta';
     if (this.isFolder) {
       const count = this.childCount;
-      meta.textContent = `${count} 项`;
+      meta.textContent = t('folderItemCount', { count });
     } else {
       meta.textContent = this.getDomain(this.data.url);
     }
@@ -554,7 +555,7 @@ class BookmarkCard {
           mode: 'current',
           prepare: () => chrome.tabs.getCurrent(),
           navigate: tab => {
-            if (!Number.isInteger(tab?.id)) throw new Error('无法确定来源标签页');
+            if (!Number.isInteger(tab?.id)) throw new Error(t('sourceTabMissing'));
             return chrome.tabs.update(tab.id, { url });
           }
         });
@@ -611,7 +612,7 @@ class BookmarkCard {
     const titleEl = this.element.querySelector('.card-title');
     titleEl.textContent = this.data.title;
     titleEl.title = this.data.title;
-    this.element.setAttribute('aria-label', this.data.title || (this.isFolder ? '文件夹' : '书签'));
+    this.element.setAttribute('aria-label', this.data.title || t(this.isFolder ? 'folderLabel' : 'bookmarkLabel'));
     if (!this.isFolder) this.element.setAttribute('href', this.data.url);
 
     const metaEl = this.element.querySelector('.card-meta');
@@ -628,7 +629,7 @@ class BookmarkCard {
         this.childCount = children.length;
         if (!previewChanged) this.previewItems = children.slice(0, 4);
       }
-      metaEl.textContent = `${this.childCount} 项`;
+      metaEl.textContent = t('folderItemCount', { count: this.childCount });
       if (previousTitle !== this.data.title || previewChanged) this.updateIcon(null);
     } else {
       metaEl.textContent = this.getDomain(this.data.url);
@@ -657,32 +658,32 @@ class BookmarkCard {
     const menu = document.createElement('div');
     menu.className = 'context-menu';
     menu.setAttribute('role', 'menu');
-    menu.setAttribute('aria-label', `${this.data.title || '书签'}的操作`);
+    menu.setAttribute('aria-label', t('cardActionsLabel', { title: this.data.title || t('bookmarkLabel') }));
     this.contextMenu = menu;
     activeMenuOwner = this;
 
     const heading = document.createElement('div');
     heading.className = 'context-menu-title';
-    heading.textContent = this.data.title || (this.isFolder ? '文件夹' : '书签');
+    heading.textContent = this.data.title || t(this.isFolder ? 'folderLabel' : 'bookmarkLabel');
     heading.title = heading.textContent;
     heading.setAttribute('aria-hidden', 'true');
     menu.appendChild(heading);
 
     const items = [
       {
-        label: '重命名…',
+        label: t('menuRenameEllipsis'),
         icon: 'pencil',
         shortcut: 'F2',
         action: () => this.startEdit()
       },
       {
-        label: '移动与排序…',
+        label: t('menuMoveEllipsis'),
         icon: 'folder-input',
         action: () => EventBus.emit('card:move', { id: this.data.id, returnFocus: this.element })
       },
       { type: 'separator' },
       {
-        label: '编辑图标…',
+        label: t('menuEditIconEllipsis'),
         icon: 'image',
         action: () => EventBus.emit('iconStudio:open', {
           bookmark: this.data,
@@ -691,7 +692,7 @@ class BookmarkCard {
       },
       { type: 'separator' },
       {
-        label: '删除',
+        label: t('actionDelete'),
         icon: 'trash',
         className: 'danger',
         action: () => EventBus.emit('card:requestDelete', {

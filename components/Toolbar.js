@@ -1,6 +1,7 @@
 import EventBus from '../core/EventBus.js';
 import BookmarkStore from '../core/BookmarkStore.js';
 import { showActionMenu } from '../core/ActionMenu.js';
+import { t } from '../core/i18n.js';
 
 export default class Toolbar {
   constructor(grid, getActiveGrid = () => grid) {
@@ -47,20 +48,21 @@ export default class Toolbar {
       const one = selected().length === 1 ? selected()[0] : null;
       const rows = [];
       const overflow = [
-        ['action-rename', 'pencil', '重命名…', Boolean(one)],
-        ['action-move', 'folder-input', '移动与排序…', active.selectedCards.size > 0],
-        ['action-icon', 'image', '编辑图标…', Boolean(one)],
-        ['action-delete', 'trash', '删除…', active.selectedCards.size > 0]
+        ['action-rename', 'pencil', t('menuRenameEllipsis'), Boolean(one)],
+        ['action-move', 'folder-input', t('menuMoveEllipsis'), active.selectedCards.size > 0],
+        ['action-icon', 'image', t('menuEditIconEllipsis'), Boolean(one)],
+        ['action-delete', 'trash', t('menuDeleteEllipsis'), active.selectedCards.size > 0]
       ];
       for (const [id, icon, label, enabled] of overflow)
         if (byId(id).hidden && enabled)
           rows.push({ icon, label, className: id === 'action-delete' ? 'danger' : '', action: () => byId(id).onclick() });
-      rows.push({ icon: 'square-check', label: '全选', action: () => active.selectAll() });
+      rows.push({ icon: 'square-check', label: t('actionSelectAll'), action: () => active.selectAll() });
       if (active.selectedCards.size)
-        rows.push({ icon: 'square-check', label: '取消选择', action: () => active.clearSelection() });
+        rows.push({ icon: 'square-check', label: t('actionClearSelection'), action: () => active.clearSelection() });
       showActionMenu(event.currentTarget, rows);
     };
     EventBus.on('selection:changed', () => this.update());
+    EventBus.on('i18n:changed', () => this.update());
     this.update();
     new ResizeObserver(() =>
       document.documentElement.style.setProperty(
@@ -79,7 +81,7 @@ export default class Toolbar {
     document
       .getElementById('organize-trigger')
       .setAttribute('aria-pressed', String(active.organizing));
-    document.getElementById('selection-count').textContent = `已选 ${count} 项`;
+    document.getElementById('selection-count').textContent = t('selectionCount', { count });
     document.body.classList.toggle('is-organizing', active.organizing);
     for (const id of ['action-rename', 'action-icon'])
       document.getElementById(id).disabled = count !== 1;

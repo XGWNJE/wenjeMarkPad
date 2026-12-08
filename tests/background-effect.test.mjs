@@ -3,6 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
 import { Element } from './helpers/grid-harness.mjs';
+import { LANGUAGE_STORAGE_KEY, getLanguagePreference, setLanguagePreference } from '../core/i18n.js';
 
 const read = path => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -61,6 +62,9 @@ async function setupSettings(legacy = {}, { reducedMotion = false } = {}) {
     window, document, localStorage, console, requestAnimationFrame, cancelAnimationFrame,
     ResizeObserver: Observer, IntersectionObserver: Observer,
     BUILTIN_ICON_MATCHING_KEY: 'useBuiltinIcons',
+    LANGUAGE_STORAGE_KEY,
+    getLanguagePreference,
+    setLanguagePreference,
     isBuiltinIconMatchingEnabled: () => stored.get('useBuiltinIcons') !== 'off',
     setBuiltinIconMatchingEnabled: value => { stored.set('useBuiltinIcons', String(value)); return true; },
     setTimeout() { activity.timers++; return 1; }, clearTimeout() {}

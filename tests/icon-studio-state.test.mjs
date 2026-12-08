@@ -88,7 +88,7 @@ test('analysis rejection leaves the current display usable and reports retry out
   instance.showSiteBackground(bookmark); instance.setIconScale(2);
   await instance.applyAutoBackground();
   assert.equal(find('[data-action="apply"]').disabled, false);
-  assert.equal(find('[data-action="apply"]').textContent, '应用图标');
+  assert.match(find('[data-action="apply"]').textContent, /Apply icon|应用图标/);
   assert.equal(find('.icon-studio-status').classList.contains('error'), true);
   instance.applySelectedIcon();
   assert.equal(writes[0][0], 'background');

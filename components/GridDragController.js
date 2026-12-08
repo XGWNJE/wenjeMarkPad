@@ -2,6 +2,7 @@ import EventBus from '../core/EventBus.js';
 import { getCentralHoldOrder, getExternalPreviewOrder, getPreviewOrder, hitTestSlots } from '../core/DragOrder.js';
 import { DEFAULT_SPRING, stepSpring2D } from '../core/SpringPhysics.js';
 import DragFloatingCard from './DragFloatingCard.js';
+import { t } from '../core/i18n.js';
 
 function getSurfaceBox(cardElement, cardRect) {
   const surface = cardElement?.querySelector?.('.card-surface');
@@ -350,8 +351,8 @@ export default class GridDragController {
       if (candidate?.central) {
         const card = this.owner.cards.get(candidate.targetId);
         const isFolder = Boolean(card?.isFolder);
-        const pendingText = isFolder ? '停留后移入文件夹' : '停留后合并为文件夹';
-        const readyText = isFolder ? '移入文件夹' : '松手创建文件夹';
+        const pendingText = t(isFolder ? 'dragDropToMovePending' : 'dragDropToMergePending');
+        const readyText = t(isFolder ? 'dragDropToMoveReady' : 'dragDropToMergeReady');
         const readyAction = isFolder ? 'into' : 'createFolder';
         card.element.classList.add('drop-pending');
         this.setLabel(card.element.getBoundingClientRect(), pendingText);
@@ -499,13 +500,13 @@ export default class GridDragController {
     if (isDwellReady) {
       this.removePlaceholder();
       const isFolder = Boolean(this.owner.cards.get(candidate.targetId)?.isFolder);
-      this.setLabel(original.get(candidate.targetId), isFolder ? '移入文件夹' : '松手创建文件夹');
+      this.setLabel(original.get(candidate.targetId), t(isFolder ? 'dragDropToMoveReady' : 'dragDropToMergeReady'));
       return;
     }
     if (candidate?.central) {
       this.removePlaceholder();
       const isFolder = Boolean(this.owner.cards.get(candidate.targetId)?.isFolder);
-      this.setLabel(original.get(candidate.targetId), isFolder ? '停留后移入文件夹' : '停留后合并为文件夹');
+      this.setLabel(original.get(candidate.targetId), t(isFolder ? 'dragDropToMovePending' : 'dragDropToMergePending'));
       return;
     }
 

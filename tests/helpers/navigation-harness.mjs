@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { t } from '../../core/i18n.js';
 import { Element as BaseElement, deferred } from './grid-harness.mjs';
 
 class Clock {
@@ -76,7 +77,7 @@ export async function setupNavigation({ reducedMotion = false, mode = 'new', tab
     EventBus: { emit: (name, payload) => events.push([name, payload]) },
     CardEffects: { attach: () => effects, detach() {} },
     releaseMenu() {}, activateMenu() {}, bindMenuKeyboard() {},
-    BookmarkStore: {}, URL
+    BookmarkStore: {}, URL, t
   });
   const source = (await readFile(new URL('../../components/CardNavigation.js', import.meta.url), 'utf8'))
     .replace(/^import .*;\r?\n/gm, '').replace(/^export default (.+);\s*$/m, 'globalThis.CardNavigation = $1;');

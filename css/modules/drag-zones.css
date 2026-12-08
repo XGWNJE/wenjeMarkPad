@@ -200,7 +200,9 @@
 .drag-delete-copy {
   display: grid;
   gap: var(--space-1);
+  min-width: 0;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .drag-delete-title {

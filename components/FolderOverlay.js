@@ -8,6 +8,7 @@ import BookmarkCard from './BookmarkCard.js';
 import GridDragController from './GridDragController.js';
 import { getMoveDestination, getPreviewOrder } from '../core/DragOrder.js';
 import { resolveBookmarkIcon } from '../core/icons/IconResolver.js';
+import { t } from '../core/i18n.js';
 
 function reducedMotion() {
   return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
@@ -144,8 +145,15 @@ export default class FolderOverlay {
       if (this.isOpen && (this.cards.has(id) || id === this.currentFolderId)) {
         BookmarkStore.update(id, title).catch((err) => {
           console.error('Rename failed:', err);
-          this.dragController.showStatus('重命名失败，请重试');
+          this.dragController.showStatus(t('dragRenameFailed'));
         });
+      }
+    });
+
+    EventBus.on('i18n:changed', () => {
+      if (this.isOpen && !this.isLoading) {
+        this.updateHeader();
+        void this.refresh();
       }
     });
 
@@ -283,7 +291,7 @@ export default class FolderOverlay {
     this.setOrganizing(false);
     this.isOpen = true;
     this.currentFolderId = id;
-    this.currentTitle = title || '文件夹';
+    this.currentTitle = title || t('folderLabel');
 
     this.panelAnimation?.cancel();
     this.overlay.classList.remove('hidden', 'drag-out-hidden');
@@ -413,7 +421,7 @@ export default class FolderOverlay {
       else this.breadcrumbEl.replaceChildren();
     }
     if (this.titleBtn && !this.editingTitle) {
-      this.titleBtn.textContent = this.currentTitle || '文件夹';
+      this.titleBtn.textContent = this.currentTitle || t('folderLabel');
     }
   }
 
@@ -433,7 +441,7 @@ export default class FolderOverlay {
       more.type = 'button';
       more.className = 'folder-overlay-crumb-more';
       more.innerHTML = iconSvg('ellipsis');
-      more.setAttribute('aria-label', '上级文件夹');
+      more.setAttribute('aria-label', t('parentFolder'));
       more.setAttribute('aria-haspopup', 'menu');
       more.setAttribute('aria-expanded', 'false');
       more.onclick = () => showActionMenu(
@@ -443,7 +451,7 @@ export default class FolderOverlay {
           label: item.title,
           action: () => Router.goToIndex(index + 1)
         })),
-        '上级目录'
+        t('parentDirectory')
       );
       this.breadcrumbEl.appendChild(more);
       return;
@@ -485,7 +493,7 @@ export default class FolderOverlay {
     }
     if (this.titleBtn) {
       this.titleBtn.hidden = false;
-      this.titleBtn.textContent = this.currentTitle || '文件夹';
+      this.titleBtn.textContent = this.currentTitle || t('folderLabel');
       this.titleBtn.focus?.();
     }
   }
@@ -500,7 +508,7 @@ export default class FolderOverlay {
     if (this.titleBtn) this.titleBtn.hidden = false;
 
     if (!nextTitle || nextTitle === prevTitle || !folderId) {
-      if (this.titleBtn) this.titleBtn.textContent = prevTitle || '文件夹';
+      if (this.titleBtn) this.titleBtn.textContent = prevTitle || t('folderLabel');
       return;
     }
 
@@ -514,9 +522,9 @@ export default class FolderOverlay {
     } catch (err) {
       console.error('Folder title rename failed:', err);
       this.currentTitle = prevTitle;
-      if (this.titleBtn) this.titleBtn.textContent = prevTitle || '文件夹';
+      if (this.titleBtn) this.titleBtn.textContent = prevTitle || t('folderLabel');
       Router.updateTitle(folderId, prevTitle);
-      this.dragController.showStatus('重命名失败，请重试');
+      this.dragController.showStatus(t('dragRenameFailed'));
     }
   }
 
@@ -594,7 +602,7 @@ export default class FolderOverlay {
       }
       const cols = Math.min(6, Math.max(3, children.length || 3));
       this.panel?.style.setProperty('--folder-panel-cols', String(cols));
-      if (!children.length) this.renderState('这个文件夹还是空的');
+      if (!children.length) this.renderState(t('folderEmpty'));
       EventBus.emit('selection:changed');
       this.currentFolderId = folderId;
       this.dragController.animateLayout(previous);
@@ -604,7 +612,7 @@ export default class FolderOverlay {
       if (generation === this.loadGeneration) {
         this.dragController.cancel();
         this.destroyCards();
-        this.renderState('暂时无法读取书签', true);
+        this.renderState(t('bookmarkLoadError'), true);
       }
     } finally {
       if (generation === this.loadGeneration) {
@@ -640,7 +648,7 @@ export default class FolderOverlay {
       if (action === 'createFolder') {
         if (!source?.url || !target?.url) return false;
         const sourceParentId = source.parentId;
-        const folder = await BookmarkStore.create(target.parentId, '新建文件夹');
+        const folder = await BookmarkStore.create(target.parentId, t('newFolderDefaultName'));
         if (target.index !== undefined) {
           await BookmarkStore.move(folder.id, target.parentId, target.index);
         }
@@ -662,7 +670,7 @@ export default class FolderOverlay {
     } catch (err) {
       console.error('FolderOverlay Move failed:', err);
       if (previousFolderId === this.currentFolderId) this.applyOrder(previousOrder);
-      this.dragController.showStatus(action === 'createFolder' ? '创建文件夹失败，已恢复书签显示，请重试' : '移动失败，已恢复书签显示，请重试');
+      this.dragController.showStatus(t(action === 'createFolder' ? 'dragCreateFolderFailed' : 'dragMoveFailed'));
       await this.refresh();
       return false;
     } finally {
@@ -682,7 +690,7 @@ export default class FolderOverlay {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'btn btn-secondary';
-      button.textContent = '重试';
+      button.textContent = t('retry');
       button.addEventListener('click', () => this.refresh());
       state.appendChild(button);
     }

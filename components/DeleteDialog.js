@@ -1,5 +1,6 @@
 import EventBus from '../core/EventBus.js';
 import BookmarkStore from '../core/BookmarkStore.js';
+import { t } from '../core/i18n.js';
 
 class DeleteDialog {
   constructor(grid, getActiveGrid = () => grid) {
@@ -16,7 +17,7 @@ class DeleteDialog {
     this.retry = document.createElement('button');
     this.retry.type = 'button';
     this.retry.className = 'btn btn-secondary hidden';
-    this.retry.textContent = '重试';
+    this.retry.textContent = t('retry');
     const footer = this.dialog.querySelector('.dialog-footer');
     footer.prepend(this.status);
     footer.insertBefore(this.retry, this.confirm);
@@ -36,7 +37,7 @@ class DeleteDialog {
       return {
         id,
         isFolder: card?.isFolder ?? isFolder,
-        title: card?.data.title || title || '书签'
+        title: card?.data.title || title || t('bookmarkLabel')
       };
     });
     this.returnFocus = returnFocus || active.cards.get(id)?.element || document.activeElement;
@@ -52,7 +53,7 @@ class DeleteDialog {
     this.retry.classList.add('hidden');
     this.status.textContent = '';
     this.status.classList.remove('error');
-    this.message.textContent = '正在读取书签信息…';
+    this.message.textContent = t('deleteStatusReading');
     try {
       const counts = await Promise.all(
         this.items.map(async (item) => {
@@ -66,14 +67,19 @@ class DeleteDialog {
       if (request !== this.request) return;
       const count = counts.reduce((sum, n) => sum + n, 0),
         subject =
-          this.items.length === 1 ? `“${this.items[0].title}”` : `所选 ${this.items.length} 项`;
-      this.message.textContent = `删除${subject}？${this.items.some(item => item.isFolder) ? `包含 ${count} 个子项。` : ''}此操作会同步到浏览器书签。`;
+          this.items.length === 1
+            ? t('deleteSingleSubject', { title: this.items[0].title })
+            : t('deleteMultiSubject', { count: this.items.length });
+      const childrenHint = this.items.some(item => item.isFolder)
+        ? t('deleteFolderChildrenHint', { count })
+        : '';
+      this.message.textContent = t('deleteConfirmMessage', { subject, childrenHint });
       this.ready = true;
       this.confirm.disabled = false;
     } catch {
       if (request !== this.request) return;
-      this.message.textContent = '暂时无法确认要删除的项目。';
-      this.status.textContent = '信息读取失败，请重试。';
+      this.message.textContent = t('deleteErrorUnableToConfirm');
+      this.status.textContent = t('deleteErrorReadFailed');
       this.status.classList.add('error');
       this.retry.classList.remove('hidden');
     }
@@ -89,7 +95,7 @@ class DeleteDialog {
     this.status.classList.remove('error');
     try {
       while (items.length && request === this.request) {
-        this.status.textContent = `正在删除，剩余 ${items.length} 项…`;
+        this.status.textContent = t('deleteStatusDeleting', { count: items.length });
         if (!(await active.deleteCard(items[0].id, items[0].isFolder)))
           throw Error('Delete failed');
         items.shift();
@@ -100,8 +106,8 @@ class DeleteDialog {
       }
     } catch {
       if (request === this.request) {
-        this.message.textContent = `剩余 ${items.length} 项尚未删除。`;
-        this.status.textContent = '删除失败，请重试。';
+        this.message.textContent = t('deleteRemainingMessage', { count: items.length });
+        this.status.textContent = t('deleteErrorFailed');
         this.status.classList.add('error');
         this.confirm.disabled = false;
       }

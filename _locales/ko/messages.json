@@ -1,0 +1,1250 @@
+{
+  "extDescription": {
+    "message": "터치 조작에 최적화된 새 탭 북마크 보드"
+  },
+  "quickBookmarkTitle": {
+    "message": "MarkPad: 클릭하여 현재 페이지를 북마크바에 추가"
+  },
+  "quickBookmarkCreated": {
+    "message": "북마크바에 추가됨"
+  },
+  "quickBookmarkExists": {
+    "message": "이미 북마크된 페이지입니다"
+  },
+  "quickBookmarkUnsupported": {
+    "message": "이 페이지는 빠른 북마크를 지원하지 않습니다. 웹 또는 로컬 파일 페이지에서 사용해 주세요."
+  },
+  "quickBookmarkLoading": {
+    "message": "페이지를 불러오는 중입니다. 완료 후 다시 시도해 주세요."
+  },
+  "quickBookmarkFailed": {
+    "message": "추가에 실패했습니다. 다시 시도하거나 북마크바 쓰기 권한을 확인해 주세요."
+  },
+  "toolbarNewBookmark": {
+    "message": "새 북마크"
+  },
+  "toolbarOrganize": {
+    "message": "북마크 정리"
+  },
+  "toolbarSyncStatus": {
+    "message": "동기화 및 백업 상태"
+  },
+  "toolbarSettings": {
+    "message": "설정"
+  },
+  "toolbarDone": {
+    "message": "완료"
+  },
+  "selectionCount": {
+    "message": "{count}개 선택됨"
+  },
+  "actionRename": {
+    "message": "이름 바꾸기"
+  },
+  "actionMove": {
+    "message": "이동 또는 정렬"
+  },
+  "actionIcon": {
+    "message": "아이콘"
+  },
+  "actionDelete": {
+    "message": "삭제"
+  },
+  "actionMore": {
+    "message": "더 보기"
+  },
+  "actionSelectAll": {
+    "message": "모두 선택"
+  },
+  "actionClearSelection": {
+    "message": "선택 해제"
+  },
+  "bookmarkGridLabel": {
+    "message": "북마크"
+  },
+  "bookmarkEmpty": {
+    "message": "여기에 아직 북마크가 없습니다"
+  },
+  "bookmarkLoadError": {
+    "message": "북마크를 불러올 수 없습니다"
+  },
+  "retry": {
+    "message": "다시 시도"
+  },
+  "cancel": {
+    "message": "취소"
+  },
+  "close": {
+    "message": "닫기"
+  },
+  "save": {
+    "message": "저장"
+  },
+  "create": {
+    "message": "만들기"
+  },
+  "move": {
+    "message": "이동"
+  },
+  "bookmarkLabel": {
+    "message": "북마크"
+  },
+  "folderLabel": {
+    "message": "폴더"
+  },
+  "folderItemCount": {
+    "message": "{count}개"
+  },
+  "unnamedBookmark": {
+    "message": "제목 없는 북마크"
+  },
+  "unnamedItem": {
+    "message": "제목 없는 항목"
+  },
+  "newFolderDefaultName": {
+    "message": "새 폴더"
+  },
+  "folderEmpty": {
+    "message": "이 폴더가 비어 있습니다"
+  },
+  "parentFolder": {
+    "message": "상위 폴더"
+  },
+  "parentDirectory": {
+    "message": "상위 디렉터리"
+  },
+  "folderPathLabel": {
+    "message": "폴더 경로"
+  },
+  "clickToRename": {
+    "message": "클릭하여 이름 변경"
+  },
+  "folderNameLabel": {
+    "message": "폴더 이름"
+  },
+  "closeFolder": {
+    "message": "폴더 닫기"
+  },
+  "folderContentsLabel": {
+    "message": "폴더 내용"
+  },
+  "folderBackLabel": {
+    "message": "뒤로 가기"
+  },
+  "dragMoveLabel": {
+    "message": "북마크 이동"
+  },
+  "dragMoveTo": {
+    "message": "이동 대상"
+  },
+  "dragDeleteZone": {
+    "message": "삭제 영역"
+  },
+  "dragDeleteHint": {
+    "message": "놓아서 확인"
+  },
+  "dragLoading": {
+    "message": "불러오는 중…"
+  },
+  "dragLoadFailed": {
+    "message": "불러오기 실패"
+  },
+  "dragDropToMovePending": {
+    "message": "잠시 머물면 폴더로 이동"
+  },
+  "dragDropToMoveReady": {
+    "message": "폴더로 이동"
+  },
+  "dragDropToMergePending": {
+    "message": "잠시 머물면 폴더로 합치기"
+  },
+  "dragDropToMergeReady": {
+    "message": "놓아서 폴더 만들기"
+  },
+  "dragCreateFolderFailed": {
+    "message": "폴더 생성에 실패하여 원래 표시로 복원했습니다. 다시 시도해 주세요."
+  },
+  "dragMoveFailed": {
+    "message": "이동에 실패하여 원래 표시로 복원했습니다. 다시 시도해 주세요."
+  },
+  "dragRenameFailed": {
+    "message": "이름 변경에 실패했습니다. 다시 시도해 주세요."
+  },
+  "cardActionsLabel": {
+    "message": "{title} 작업"
+  },
+  "menuRenameEllipsis": {
+    "message": "이름 바꾸기…"
+  },
+  "menuMoveEllipsis": {
+    "message": "이동 및 정렬…"
+  },
+  "menuEditIconEllipsis": {
+    "message": "아이콘 편집…"
+  },
+  "menuDeleteEllipsis": {
+    "message": "삭제…"
+  },
+  "sourceTabMissing": {
+    "message": "원본 탭을 확인할 수 없습니다"
+  },
+  "settingsClose": {
+    "message": "설정 닫기"
+  },
+  "settingsTabsLabel": {
+    "message": "설정 분류"
+  },
+  "settingsTabAppearance": {
+    "message": "모양"
+  },
+  "settingsTabText": {
+    "message": "텍스트"
+  },
+  "settingsTabBehavior": {
+    "message": "동작"
+  },
+  "settingsTabSync": {
+    "message": "데이터 및 동기화"
+  },
+  "settingsTheme": {
+    "message": "테마"
+  },
+  "settingsThemeLight": {
+    "message": "라이트"
+  },
+  "settingsThemeDark": {
+    "message": "다크"
+  },
+  "settingsIcons": {
+    "message": "아이콘"
+  },
+  "settingsIconsBuiltin": {
+    "message": "내장 아이콘 우선"
+  },
+  "settingsIconsSiteOnly": {
+    "message": "웹사이트 아이콘만"
+  },
+  "settingsCardSurface": {
+    "message": "카드 배경"
+  },
+  "settingsCardSurfaceDefault": {
+    "message": "기본 배경"
+  },
+  "settingsCardSurfaceTransparent": {
+    "message": "투명 배경"
+  },
+  "settingsCardSize": {
+    "message": "카드 크기"
+  },
+  "settingsCardRadius": {
+    "message": "모서리 둥글기"
+  },
+  "settingsCardGap": {
+    "message": "간격"
+  },
+  "settingsHeaderOpacity": {
+    "message": "하단 바 불투명도"
+  },
+  "settingsFont": {
+    "message": "글꼴"
+  },
+  "settingsFontSystem": {
+    "message": "시스템 기본"
+  },
+  "settingsFontPingfang": {
+    "message": "PingFang"
+  },
+  "settingsFontYahei": {
+    "message": "Microsoft YaHei"
+  },
+  "settingsFontNoto": {
+    "message": "Noto Sans"
+  },
+  "settingsFontSerif": {
+    "message": "Noto Serif"
+  },
+  "settingsTitleSize": {
+    "message": "제목 글자 크기"
+  },
+  "settingsTitleTracking": {
+    "message": "자간"
+  },
+  "settingsOpenBookmark": {
+    "message": "북마크 열기"
+  },
+  "settingsOpenCurrent": {
+    "message": "현재 탭"
+  },
+  "settingsOpenNewTab": {
+    "message": "백그라운드 새 탭"
+  },
+  "settingsLanguage": {
+    "message": "언어"
+  },
+  "settingsLanguageAuto": {
+    "message": "브라우저 설정 따르기"
+  },
+  "editDialogNewFolder": {
+    "message": "새 폴더"
+  },
+  "editDialogRenameFolder": {
+    "message": "폴더 이름 수정"
+  },
+  "editDialogRenameBookmark": {
+    "message": "북마크 이름 수정"
+  },
+  "editFieldName": {
+    "message": "이름"
+  },
+  "editFieldUrl": {
+    "message": "URL"
+  },
+  "editErrorMissingName": {
+    "message": "이름을 입력해 주세요."
+  },
+  "editErrorInvalidUrl": {
+    "message": "유효한 URL을 입력해 주세요."
+  },
+  "editStatusSaving": {
+    "message": "저장 중…"
+  },
+  "editErrorSaveFailed": {
+    "message": "저장에 실패했습니다. 다시 시도해 주세요."
+  },
+  "moveDialogTitle": {
+    "message": "이동 및 정렬"
+  },
+  "moveTargetFolder": {
+    "message": "대상 폴더"
+  },
+  "movePositionLabel": {
+    "message": "배치 위치"
+  },
+  "moveQuickPositionsLabel": {
+    "message": "빠른 위치"
+  },
+  "movePosFirst": {
+    "message": "맨 앞에 놓기"
+  },
+  "movePosLast": {
+    "message": "맨 뒤에 놓기"
+  },
+  "movePosBefore": {
+    "message": "{title} 앞"
+  },
+  "moveStatusLoading": {
+    "message": "폴더를 불러오는 중…"
+  },
+  "moveErrorLoadFailed": {
+    "message": "폴더를 불러오지 못했습니다. 닫은 후 다시 시도해 주세요."
+  },
+  "moveCurrentLocation": {
+    "message": "현재 위치"
+  },
+  "moveErrorPositionsFailed": {
+    "message": "배치 위치를 불러오지 못했습니다. 폴더를 다시 선택해 주세요."
+  },
+  "moveStatusMoving": {
+    "message": "이동 중…"
+  },
+  "movePartialFailed": {
+    "message": "일부 항목이 이동되었으며 {count}개 남았습니다. 다시 시도해 주세요."
+  },
+  "moveFailed": {
+    "message": "이동에 실패했습니다. 다시 시도해 주세요."
+  },
+  "deleteDialogTitle": {
+    "message": "삭제 확인"
+  },
+  "deleteStatusReading": {
+    "message": "북마크 정보를 읽는 중…"
+  },
+  "deleteSingleSubject": {
+    "message": "‘{title}’"
+  },
+  "deleteMultiSubject": {
+    "message": "선택한 {count}개"
+  },
+  "deleteConfirmMessage": {
+    "message": "{subject}을(를) 삭제하시겠습니까? {childrenHint}이 작업은 브라우저 북마크에 동기화됩니다."
+  },
+  "deleteFolderChildrenHint": {
+    "message": "하위 항목 {count}개가 포함되어 있습니다. "
+  },
+  "deleteErrorUnableToConfirm": {
+    "message": "삭제할 항목을 확인할 수 없습니다."
+  },
+  "deleteErrorReadFailed": {
+    "message": "정보를 읽지 못했습니다. 다시 시도해 주세요."
+  },
+  "deleteStatusDeleting": {
+    "message": "삭제 중, {count}개 남음…"
+  },
+  "deleteRemainingMessage": {
+    "message": "{count}개 항목이 아직 삭제되지 않았습니다."
+  },
+  "deleteErrorFailed": {
+    "message": "삭제에 실패했습니다. 다시 시도해 주세요."
+  },
+  "iconStudioTitle": {
+    "message": "아이콘 편집"
+  },
+  "iconStudioRestoreDefault": {
+    "message": "기본 아이콘 복원"
+  },
+  "iconStudioSourceLabel": {
+    "message": "아이콘 소스"
+  },
+  "iconStudioTabBuiltin": {
+    "message": "내장 아이콘"
+  },
+  "iconStudioTabSite": {
+    "message": "웹사이트"
+  },
+  "iconStudioTabUpload": {
+    "message": "업로드"
+  },
+  "iconStudioSearchPlaceholder": {
+    "message": "내장 아이콘 검색"
+  },
+  "iconStudioBrowseAll": {
+    "message": "전체"
+  },
+  "iconStudioRefreshSite": {
+    "message": "웹사이트 아이콘 다시 가져오기"
+  },
+  "iconStudioUploadTitle": {
+    "message": "이미지를 선택하거나 드래그 / Ctrl+V로 붙여넣으세요"
+  },
+  "iconStudioUploadHint": {
+    "message": "SVG, PNG/APNG, GIF, JPG, WebP 지원 (비트맵 최소 256×256)"
+  },
+  "iconStudioPromptSummary": {
+    "message": "아이콘 생성 프롬프트 템플릿"
+  },
+  "iconStudioPromptLabel": {
+    "message": "단일 아이콘 생성 프롬프트"
+  },
+  "iconStudioCopyPrompt": {
+    "message": "프롬프트 복사"
+  },
+  "iconStudioBackground": {
+    "message": "배경"
+  },
+  "iconStudioBgModesLabel": {
+    "message": "아이콘 배경 모드"
+  },
+  "iconStudioBgRaw": {
+    "message": "원본"
+  },
+  "iconStudioBgAuto": {
+    "message": "블렌드"
+  },
+  "iconStudioBgBlack": {
+    "message": "검정"
+  },
+  "iconStudioBgWhite": {
+    "message": "흰색"
+  },
+  "iconStudioBgCustom": {
+    "message": "사용자 지정"
+  },
+  "iconStudioBgColorLabel": {
+    "message": "배경 색상"
+  },
+  "iconStudioBgHexLabel": {
+    "message": "배경색 HEX"
+  },
+  "iconStudioEyedropper": {
+    "message": "색상 추출"
+  },
+  "iconStudioScale": {
+    "message": "크기 비율"
+  },
+  "iconStudioResetScale": {
+    "message": "초기화"
+  },
+  "iconStudioApply": {
+    "message": "아이콘 적용"
+  },
+  "iconStudioInvalidHex": {
+    "message": "#RRGGBB 형식의 색상을 입력해 주세요."
+  },
+  "iconStudioNoMatches": {
+    "message": "일치하는 아이콘이 없습니다"
+  },
+  "iconStudioPromptCopied": {
+    "message": "프롬프트가 복사되었습니다. 생성 시 선명한 브랜드 로고를 첨부하세요."
+  },
+  "iconStudioPromptCopyManual": {
+    "message": "선택된 프롬프트를 수동으로 복사해 주세요."
+  },
+  "iconStudioReading": {
+    "message": "아이콘 읽는 중…"
+  },
+  "iconStudioReadFailed": {
+    "message": "아이콘을 읽지 못했습니다. 다른 파일을 선택해 주세요."
+  },
+  "iconStudioRefreshingSite": {
+    "message": "웹사이트 아이콘 가져오는 중…"
+  },
+  "iconStudioSiteUpdated": {
+    "message": "최신 웹사이트 아이콘을 가져왔습니다."
+  },
+  "iconStudioSiteUnavailable": {
+    "message": "사용 가능한 웹사이트 아이콘을 찾지 못했습니다."
+  },
+  "iconStudioSiteFailed": {
+    "message": "웹사이트 아이콘 가져오기에 실패했습니다. 잠시 후 다시 시도해 주세요."
+  },
+  "iconStudioAnalyzingAutoBg": {
+    "message": "아이콘 테두리 색상을 분석하는 중…"
+  },
+  "iconStudioAutoBgUnavailable": {
+    "message": "자동 블렌드를 사용할 수 없습니다: {reason}. 검정, 흰색 또는 사용자 지정 색상을 선택하세요."
+  },
+  "iconStudioAutoBgGradient": {
+    "message": "다색 그라데이션 배경을 생성했습니다."
+  },
+  "iconStudioAutoBgSolid": {
+    "message": "단색 블렌드 배경을 생성했습니다."
+  },
+  "iconStudioAutoBgFailed": {
+    "message": "자동 블렌드에 실패했습니다. 다시 시도하거나 다른 배경을 선택하세요."
+  },
+  "iconStudioEyedropperUnsupported": {
+    "message": "화면 색상 추출이 지원되지 않습니다. 색상 선택기나 HEX 입력을 사용해 주세요."
+  },
+  "iconStudioNoUrl": {
+    "message": "이 북마크에는 웹 주소가 없습니다"
+  },
+  "iconStudioSiteHttpOnly": {
+    "message": "HTTP(S) 북마크만 웹사이트 아이콘을 가져올 수 있습니다."
+  },
+  "iconStudioSiteCachedHint": {
+    "message": "웹사이트 아이콘이 캐시되어 있습니다. 배경/비율을 조정하거나 다시 가져올 수 있습니다."
+  },
+  "iconStudioSiteMissingHint": {
+    "message": "가져온 웹사이트 아이콘이 없습니다. 오른쪽 버튼을 눌러 가져오세요."
+  },
+  "iconStudioKindUpload": {
+    "message": "업로드된 아이콘"
+  },
+  "iconStudioKindDefault": {
+    "message": "기본 아이콘"
+  },
+  "iconStudioKindSite": {
+    "message": "웹사이트 아이콘"
+  },
+  "iconStudioKindBuiltin": {
+    "message": "내장 아이콘"
+  },
+  "iconStudioKindCustom": {
+    "message": "사용자 지정 이미지"
+  },
+  "iconStudioApplyFailed": {
+    "message": "아이콘 적용에 실패했습니다. 다시 시도해 주세요."
+  },
+  "syncTimeNever": {
+    "message": "없음"
+  },
+  "syncDialogTitle": {
+    "message": "동기화 확인"
+  },
+  "syncPopoverTitle": {
+    "message": "데이터 및 동기화"
+  },
+  "syncStatusTitle": {
+    "message": "데이터 및 동기화 · {mode}"
+  },
+  "syncModeIndependent": {
+    "message": "독립 저장"
+  },
+  "syncModeIndependentNoChrome": {
+    "message": "독립 설정 (Chrome 동기화 꺼짐)"
+  },
+  "syncModeChrome": {
+    "message": "Chrome과 동기화"
+  },
+  "syncModeChromeShort": {
+    "message": "Chrome 동기화"
+  },
+  "syncModeIndependentCardBadge": {
+    "message": "독립 설정"
+  },
+  "syncModeCardTitle": {
+    "message": "북마크 저장 방식"
+  },
+  "syncModeHintUnsupported": {
+    "message": "이 브라우저는 기본 북마크 연동을 지원하지 않아 독립 저장으로 전환되었습니다."
+  },
+  "syncModeHintIndependent": {
+    "message": "북마크는 MarkPad 내부에만 저장되며 Chrome 계정 동기화의 영향을 받지 않습니다."
+  },
+  "syncModeHintChrome": {
+    "message": "Chrome 북마크바를 직접 사용하며 외부 동기화로 인한 대량 변경 시 자동으로 보호합니다."
+  },
+  "syncChromeManualLabel": {
+    "message": "Chrome과 수동 동기화"
+  },
+  "syncPullChrome": {
+    "message": "Chrome에서 복사"
+  },
+  "syncPushChrome": {
+    "message": "Chrome에 덮어쓰기"
+  },
+  "syncModeSwitchedIndependent": {
+    "message": "독립 저장 모드로 전환되었습니다"
+  },
+  "syncModeSwitchedChrome": {
+    "message": "Chrome 동기화 모드로 전환되었습니다"
+  },
+  "syncModeSwitchFailed": {
+    "message": "모드 전환에 실패했습니다"
+  },
+  "syncAlertChromeDiff": {
+    "message": "외부 Chrome 동기화 변경 감지(추가 {added}, 삭제 {removed}, 수정 {modified}). 로컬 기준 스냅샷이 보존되었습니다."
+  },
+  "syncBtnRestoreLocal": {
+    "message": "로컬 복원"
+  },
+  "syncBtnAcceptChrome": {
+    "message": "Chrome 수락"
+  },
+  "syncAlertRemoteConflict": {
+    "message": "클라우드 백업과 로컬 모두에 새 변경 사항이 있습니다. 유지할 쪽을 선택하세요."
+  },
+  "syncBtnPullOverwriteLocal": {
+    "message": "클라우드 가져와 로컬 덮어쓰기"
+  },
+  "syncBtnPushOverwriteRemote": {
+    "message": "로컬 푸시하여 클라우드 덮어쓰기"
+  },
+  "syncAlertRemoteUpdate": {
+    "message": "클라우드에 더 새로운 백업이 있습니다."
+  },
+  "syncBtnPullUpdate": {
+    "message": "업데이트 가져오기"
+  },
+  "syncAlertSharedConflict": {
+    "message": "로컬 통합 설정과 현재 브라우저 모두에 새 변경 사항이 있습니다. 유지할 쪽을 선택하세요."
+  },
+  "syncBtnUseShared": {
+    "message": "통합 설정 사용"
+  },
+  "syncBtnOverwriteWithCurrent": {
+    "message": "이 브라우저로 덮어쓰기"
+  },
+  "syncAlertSharedUpdate": {
+    "message": "다른 브라우저에서 업데이트된 로컬 통합 설정이 있습니다."
+  },
+  "syncBtnKeepAndOverwrite": {
+    "message": "현재 상태 유지 및 덮어쓰기"
+  },
+  "syncLabelBookmarkStorage": {
+    "message": "북마크 저장"
+  },
+  "syncLabelRemoteSync": {
+    "message": "클라우드 동기화"
+  },
+  "syncLabelSharedConfig": {
+    "message": "통합 설정"
+  },
+  "syncLocalOnlyStorage": {
+    "message": "이 브라우저에만 독립 저장"
+  },
+  "syncSharedStatusConflictShort": {
+    "message": "통합 설정 · 충돌"
+  },
+  "syncSharedStatusUpdateShort": {
+    "message": "통합 설정 · 업데이트"
+  },
+  "syncSharedStatusErrorShort": {
+    "message": "통합 설정 · 쓰기 실패"
+  },
+  "syncSharedStatusWithTime": {
+    "message": "통합 설정 · {time}"
+  },
+  "syncBtnPushNow": {
+    "message": "지금 푸시"
+  },
+  "syncBtnCheckUpdate": {
+    "message": "업데이트 확인"
+  },
+  "syncBtnEditConfig": {
+    "message": "설정 수정"
+  },
+  "syncBtnOpenSettings": {
+    "message": "데이터 및 동기화 설정"
+  },
+  "syncToastPulledRemote": {
+    "message": "클라우드 업데이트를 가져왔습니다"
+  },
+  "syncToastPushedRemote": {
+    "message": "클라우드에 푸시되었습니다"
+  },
+  "syncToastUsedShared": {
+    "message": "로컬 통합 설정을 적용했습니다"
+  },
+  "syncRemoteCardTitle": {
+    "message": "클라우드 동기화"
+  },
+  "syncRemoteProviderLabel": {
+    "message": "동기화 서비스"
+  },
+  "syncRemoteProviderNone": {
+    "message": "사용 안 함"
+  },
+  "syncRemoteProviderGist": {
+    "message": "GitHub 비공개 Gist"
+  },
+  "syncRemoteWebdavUrl": {
+    "message": "WebDAV 주소"
+  },
+  "syncRemoteWebdavUser": {
+    "message": "사용자 이름"
+  },
+  "syncRemoteWebdavPass": {
+    "message": "비밀번호 / 앱 토큰"
+  },
+  "syncRemoteWebdavPassPlaceholder": {
+    "message": "비밀번호 입력"
+  },
+  "syncRemoteGistToken": {
+    "message": "GitHub 토큰 (gist 권한 필요)"
+  },
+  "syncRemoteGistId": {
+    "message": "Gist ID (비워 두면 비공개 Gist 자동 생성)"
+  },
+  "syncRemoteGistIdPlaceholder": {
+    "message": "비워 두면 자동 생성"
+  },
+  "syncRemoteSaveTest": {
+    "message": "저장 및 테스트"
+  },
+  "syncRemoteDisable": {
+    "message": "클라우드 동기화 비활성화"
+  },
+  "syncRemoteSavedPlaceholder": {
+    "message": "저장됨 (비워 두면 유지)"
+  },
+  "syncSharedCardTitle": {
+    "message": "로컬 통합 설정"
+  },
+  "syncSharedBadgeLocalOnly": {
+    "message": "이 기기만"
+  },
+  "syncSharedBadgeConflict": {
+    "message": "충돌"
+  },
+  "syncSharedBadgeError": {
+    "message": "동기화 실패"
+  },
+  "syncSharedBadgeUpdate": {
+    "message": "업데이트 있음"
+  },
+  "syncSharedBadgeAuto": {
+    "message": "자동 동기화"
+  },
+  "syncSharedChecking": {
+    "message": "기본 경로의 통합 설정을 확인하는 중…"
+  },
+  "syncSharedBtnSyncNow": {
+    "message": "지금 동기화"
+  },
+  "syncSharedBtnRestore": {
+    "message": "설정 복원"
+  },
+  "syncSharedBtnRetry": {
+    "message": "다시 확인"
+  },
+  "syncSharedGuideSummary": {
+    "message": "브라우저 간 자동 공유 사용 방법"
+  },
+  "syncSharedGuideBody": {
+    "message": "저장소 폴더에서 <code>native-host/install.cmd</code>(Windows) 또는 <code>node native-host/install.mjs</code>를 한 번 실행하면, 이후 MarkPad가 설치된 모든 브라우저가 <code>~/.markpad/</code>의 통합 설정을 자동으로 읽고 씁니다."
+  },
+  "syncBackupSectionLabel": {
+    "message": "수동 백업 파일"
+  },
+  "syncExportJson": {
+    "message": "JSON 내보내기"
+  },
+  "syncImportJson": {
+    "message": "JSON 가져오기"
+  },
+  "syncSnapshotsCardTitle": {
+    "message": "스냅샷 기록"
+  },
+  "syncSnapshotsCount": {
+    "message": "{count}개"
+  },
+  "syncSnapshotsHint": {
+    "message": "모드 전환 또는 복원 전에 자동으로 저장됩니다"
+  },
+  "syncSnapshotsCreate": {
+    "message": "지금 스냅샷 저장"
+  },
+  "syncSnapshotsEmpty": {
+    "message": "스냅샷이 없습니다. 모드 전환 또는 복원 전에 자동으로 생성됩니다."
+  },
+  "syncSnapshotsRestoreBtn": {
+    "message": "복원"
+  },
+  "syncSnapshotsRestoreTitle": {
+    "message": "스냅샷 복원 ({time})"
+  },
+  "syncReasonBeforeModeSwitch": {
+    "message": "모드 전환 전"
+  },
+  "syncReasonBeforeRestore": {
+    "message": "복원 전"
+  },
+  "syncReasonBeforeChromeRestore": {
+    "message": "Chrome 복원 전"
+  },
+  "syncReasonBeforeExternalChange": {
+    "message": "외부 변경 전"
+  },
+  "syncReasonBeforePullChrome": {
+    "message": "Chrome 복사 전"
+  },
+  "syncReasonBeforePushChrome": {
+    "message": "Chrome 덮어쓰기 전"
+  },
+  "syncReasonBeforeImport": {
+    "message": "백업 가져오기 전"
+  },
+  "syncReasonBeforeRemotePull": {
+    "message": "클라우드 가져오기 전"
+  },
+  "syncReasonManual": {
+    "message": "수동 스냅샷"
+  },
+  "syncReasonInit": {
+    "message": "초기화"
+  },
+  "syncStatusUsingShared": {
+    "message": "통합 설정 적용 중…"
+  },
+  "syncStatusSyncingShared": {
+    "message": "기본 경로에 동기화 중…"
+  },
+  "syncStatusSharedConflict": {
+    "message": "다른 브라우저의 새 변경 사항이 있습니다. 위에서 먼저 해결해 주세요."
+  },
+  "syncStatusSharedSynced": {
+    "message": "로컬 통합 설정에 동기화되었습니다"
+  },
+  "syncStatusCheckingShared": {
+    "message": "통합 설정 확인 중…"
+  },
+  "syncStatusSharedNotFound": {
+    "message": "기본 경로에 통합 설정이 없습니다. ‘지금 동기화’를 눌러 보세요."
+  },
+  "syncStatusSharedUpdateFound": {
+    "message": "다른 브라우저의 업데이트가 있습니다. ‘통합 설정 사용’을 누르세요."
+  },
+  "syncStatusSharedInSync": {
+    "message": "로컬 통합 설정과 일치합니다"
+  },
+  "syncStatusReadingShared": {
+    "message": "통합 설정 읽는 중…"
+  },
+  "syncStatusInvalidSharedFile": {
+    "message": "유효한 통합 설정 파일을 찾을 수 없습니다"
+  },
+  "syncRestoreFromSharedTitle": {
+    "message": "로컬 통합 설정에서 복원"
+  },
+  "syncStatusDetectingBridge": {
+    "message": "네이티브 설정 브리지 확인 중…"
+  },
+  "syncStatusBridgeNotFound": {
+    "message": "네이티브 설정 브리지가 감지되지 않았습니다. 먼저 native-host/install.cmd를 실행하세요"
+  },
+  "syncStatusBridgeConnected": {
+    "message": "로컬 통합 설정에 자동 연결됨"
+  },
+  "syncStatusExporting": {
+    "message": "내보내는 중…"
+  },
+  "syncStatusExported": {
+    "message": "JSON 백업 파일을 내보냈습니다"
+  },
+  "syncImportBackupTitle": {
+    "message": "백업 파일 가져오기"
+  },
+  "syncErrorReadBackup": {
+    "message": "백업 파일을 읽지 못했습니다"
+  },
+  "syncStatusDisabling": {
+    "message": "비활성화 중…"
+  },
+  "syncStatusDisabled": {
+    "message": "클라우드 동기화가 비활성화되었습니다"
+  },
+  "syncStatusSaving": {
+    "message": "저장 중…"
+  },
+  "syncStatusSavingTesting": {
+    "message": "저장 및 연결 테스트 중…"
+  },
+  "syncStatusTestPassed": {
+    "message": "연결 테스트 성공, 설정이 저장되었습니다"
+  },
+  "syncStatusPushingRemote": {
+    "message": "클라우드에 푸시 중…"
+  },
+  "syncStatusRemoteConflict": {
+    "message": "클라우드에 새 변경이 있습니다. 먼저 충돌을 해결해 주세요"
+  },
+  "syncErrorOffline": {
+    "message": "현재 오프라인 상태입니다"
+  },
+  "syncStatusCheckingRemote": {
+    "message": "클라우드 버전 확인 중…"
+  },
+  "syncStatusPullingRemote": {
+    "message": "클라우드에서 가져오는 중…"
+  },
+  "syncStatusPulledRemote": {
+    "message": "클라우드에서 가져와 복원했습니다"
+  },
+  "syncSharedStatusUnavailable": {
+    "message": "네이티브 브리지가 없어 브라우저 독립 설정을 사용 중입니다."
+  },
+  "syncSharedStatusConflictDetail": {
+    "message": "다른 브라우저에서도 통합 설정을 수정했습니다. 유지할 쪽을 선택하세요."
+  },
+  "syncSharedStatusUpdateDetail": {
+    "message": "다른 브라우저에서 온 통합 설정 업데이트가 감지되었습니다."
+  },
+  "syncSharedStatusErrorFallback": {
+    "message": "통합 설정 읽기/쓰기 실패"
+  },
+  "syncSharedStatusConnectedTime": {
+    "message": "기본 경로 자동 연결됨 · 마지막 동기화: {time}"
+  },
+  "syncRemoteSummaryTime": {
+    "message": "{endpoint} · 마지막 동기화: {time}"
+  },
+  "syncModeSwitchTitle": {
+    "message": "북마크 저장 방식 전환"
+  },
+  "syncModeSwitchDiffSummary": {
+    "message": "독립 북마크와 Chrome 북마크바 사이에 {total}개 차이가 있습니다 (추가 {added} · 삭제 {removed} · 수정 {modified})."
+  },
+  "syncModeSwitchHintToIndependent": {
+    "message": "전환 전 스냅샷이 자동 저장되므로 언제든 되돌릴 수 있습니다."
+  },
+  "syncModeSwitchHintToChrome": {
+    "message": "Chrome 동기화로 전환하기 전에 스냅샷이 자동 저장됩니다."
+  },
+  "syncModeSwitchKeepIndependent": {
+    "message": "이전 독립 라이브러리 유지"
+  },
+  "syncModeSwitchUseChromeCopy": {
+    "message": "Chrome에서 복사"
+  },
+  "syncModeSwitchUseChromeDirect": {
+    "message": "Chrome 북마크 직접 사용"
+  },
+  "syncModeSwitchPushToChrome": {
+    "message": "독립 라이브러리로 Chrome 덮어쓰기"
+  },
+  "syncConfirmPullChrome": {
+    "message": "Chrome 북마크바로 현재 독립 북마크 라이브러리를 덮어쓰시겠습니까?"
+  },
+  "syncConfirmPushChrome": {
+    "message": "현재 독립 북마크 라이브러리로 Chrome 북마크바를 덮어쓰시겠습니까?"
+  },
+  "syncConfirmPullChromeHint": {
+    "message": "작업 전에 스냅샷이 자동 저장되어 언제든 복원할 수 있습니다."
+  },
+  "syncConfirmPushChromeHint": {
+    "message": "이 작업은 Chrome 북마크바를 직접 수정합니다. 확인 후 진행하세요."
+  },
+  "syncConfirmPullChromeTitle": {
+    "message": "Chrome에서 복사"
+  },
+  "syncConfirmPushChromeTitle": {
+    "message": "Chrome 북마크바 덮어쓰기"
+  },
+  "syncConfirmPullChromeBtn": {
+    "message": "복사 및 덮어쓰기 확인"
+  },
+  "syncConfirmPushChromeBtn": {
+    "message": "Chrome 덮어쓰기 확인"
+  },
+  "syncDonePullChrome": {
+    "message": "Chrome에서 독립 북마크로 복사했습니다"
+  },
+  "syncDonePushChrome": {
+    "message": "Chrome 북마크바에 동기화 덮어쓰기 완료"
+  },
+  "syncErrorSyncFailed": {
+    "message": "동기화 실패"
+  },
+  "syncRestoreTime": {
+    "message": "백업 시간: {time}"
+  },
+  "syncRestoreOptBookmarks": {
+    "message": "북마크 구조"
+  },
+  "syncRestoreOptPrefs": {
+    "message": "모양 및 동작 설정"
+  },
+  "syncRestoreOptIcons": {
+    "message": "사용자 지정 아이콘 및 사이트 아이콘 캐시"
+  },
+  "syncRestoreConfirmBtn": {
+    "message": "복원 확인"
+  },
+  "syncRemoteCheckNone": {
+    "message": "클라우드에 백업이 없습니다"
+  },
+  "syncRemoteCheckConflict": {
+    "message": "클라우드와 로컬 모두에 변경이 있습니다. 먼저 충돌을 해결하세요"
+  },
+  "syncRemoteCheckUpdate": {
+    "message": "클라우드에 새 버전이 있습니다. ‘업데이트 가져오기’를 누르세요"
+  },
+  "syncRemoteCheckLatest": {
+    "message": "클라우드가 이미 최신 상태입니다"
+  },
+  "syncErrorActionFailed": {
+    "message": "작업 실패"
+  },
+  "syncOverallChromeAlert": {
+    "message": "외부 변경 대기 중"
+  },
+  "syncOverallRemoteConflict": {
+    "message": "클라우드 충돌"
+  },
+  "syncOverallSharedConflict": {
+    "message": "통합 설정 충돌"
+  },
+  "syncOverallSharedError": {
+    "message": "통합 설정 실패"
+  },
+  "syncOverallRemoteUpdate": {
+    "message": "클라우드 업데이트"
+  },
+  "syncOverallSharedUpdate": {
+    "message": "통합 설정 업데이트"
+  },
+  "syncOverallOffline": {
+    "message": "오프라인"
+  },
+  "syncOverallPending": {
+    "message": "동기화 대기"
+  },
+  "syncOverallOk": {
+    "message": "정상"
+  },
+  "syncBadgeOff": {
+    "message": "꺼짐"
+  },
+  "syncBadgeSyncing": {
+    "message": "동기화 중"
+  },
+  "syncBadgeConnError": {
+    "message": "연결 실패"
+  },
+  "syncBadgePendingPush": {
+    "message": "푸시 대기"
+  },
+  "syncBadgeConnected": {
+    "message": "연결됨"
+  },
+  "syncPopoverChromeAlert": {
+    "message": "외부 Chrome 동기화 변경이 감지되었습니다. 로컬 유지 또는 Chrome 수락을 선택하세요."
+  },
+  "syncPopoverRemoteConflict": {
+    "message": "클라우드와 로컬 모두 변경되었습니다. 상단 배너 또는 설정에서 해결하세요."
+  },
+  "syncPopoverSharedConflict": {
+    "message": "통합 설정과 이 브라우저 모두 변경되었습니다. 배너 또는 설정에서 해결하세요."
+  },
+  "syncPopoverRemoteUpdate": {
+    "message": "클라우드에 새 백업이 있습니다. 아래 ‘업데이트 가져오기’를 누르세요."
+  },
+  "syncPopoverSharedUpdate": {
+    "message": "다른 브라우저의 업데이트가 있습니다. 아래 ‘통합 설정 사용’을 누르세요."
+  },
+  "syncPopoverSharedError": {
+    "message": "통합 설정 오류: {error}"
+  },
+  "syncPopoverRemoteError": {
+    "message": "클라우드 오류: {error}"
+  },
+  "syncGistWithId": {
+    "message": "GitHub 비공개 Gist · #{id}"
+  },
+  "syncRemoteShortWithState": {
+    "message": "{name} · {state}"
+  },
+  "syncRemoteStateFailed": {
+    "message": "실패"
+  },
+  "bgUnknownRemoteCmd": {
+    "message": "알 수 없는 원격 동기화 명령입니다"
+  },
+  "bgRemoteSyncFailed": {
+    "message": "원격 동기화에 실패했습니다"
+  },
+  "bgNativeUnavailable": {
+    "message": "Native Messaging 인터페이스를 사용할 수 없습니다"
+  },
+  "bgNativeConnectFailed": {
+    "message": "MarkPad 네이티브 설정 브리지에 연결할 수 없습니다"
+  },
+  "bgUnknownNativeCmd": {
+    "message": "알 수 없는 네이티브 설정 명령입니다"
+  },
+  "bgNativeCommFailed": {
+    "message": "네이티브 설정 브리지 통신 실패"
+  },
+  "errBackupInvalidJson": {
+    "message": "백업 파일이 유효한 JSON 형식이 아닙니다"
+  },
+  "errBackupInvalidFormat": {
+    "message": "백업 파일 형식이 올바르지 않습니다"
+  },
+  "errBackupSchemaMismatch": {
+    "message": "MarkPad 백업 파일이 아닙니다 (스키마 불일치)"
+  },
+  "errBackupVersionTooHigh": {
+    "message": "백업 버전({version})이 지원 버전({supported})보다 높습니다"
+  },
+  "errTreeBarNotWritable": {
+    "message": "쓰기 가능한 Chrome 북마크바를 찾을 수 없습니다"
+  },
+  "errTreeTargetFolderMissing": {
+    "message": "대상 폴더가 존재하지 않습니다"
+  },
+  "errTreeNodeMissing": {
+    "message": "북마크 또는 폴더가 존재하지 않습니다"
+  },
+  "errTreeMoveSourceMissing": {
+    "message": "이동할 항목이 존재하지 않습니다"
+  },
+  "errTreeMoveIntoSelf": {
+    "message": "폴더를 자기 자신이나 하위 폴더로 이동할 수 없습니다"
+  },
+  "errTreeDeleteMissing": {
+    "message": "삭제할 항목이 존재하지 않습니다"
+  },
+  "errNativeChannelUnavailable": {
+    "message": "확장 프로그램 백그라운드 채널을 사용할 수 없습니다"
+  },
+  "errNativeCommFailed": {
+    "message": "로컬 통합 설정 통신 실패"
+  },
+  "errNativeNotConnected": {
+    "message": "네이티브 설정 브리지에 연결되지 않았습니다"
+  },
+  "errBackupFileNotSelected": {
+    "message": "백업 파일이 선택되지 않았습니다"
+  },
+  "errWebdavUrlRequired": {
+    "message": "WebDAV 주소를 입력해 주세요"
+  },
+  "errWebdavHttpOnly": {
+    "message": "WebDAV 주소는 HTTP 또는 HTTPS만 지원합니다"
+  },
+  "errWebdavAuthFailed": {
+    "message": "WebDAV 인증에 실패했습니다. 사용자 이름 또는 비밀번호를 확인하세요"
+  },
+  "errWebdavConnFailed": {
+    "message": "WebDAV 연결 실패 ({status})"
+  },
+  "errWebdavCheckFailed": {
+    "message": "WebDAV 확인 실패 ({status})"
+  },
+  "errWebdavNotFound": {
+    "message": "원격에 MarkPad 백업 파일이 없습니다"
+  },
+  "errWebdavPullFailed": {
+    "message": "WebDAV 가져오기 실패 ({status})"
+  },
+  "errWebdavPushFailed": {
+    "message": "WebDAV 푸시 실패 ({status})"
+  },
+  "errGistTokenRequired": {
+    "message": "GitHub 토큰을 입력해 주세요"
+  },
+  "errGistTokenInvalid": {
+    "message": "GitHub 토큰이 유효하지 않거나 gist 권한이 없습니다"
+  },
+  "errGistNotFound": {
+    "message": "지정한 Gist가 없거나 접근 권한이 없습니다"
+  },
+  "errGistConnFailed": {
+    "message": "GitHub Gist 연결 실패 ({status})"
+  },
+  "errGithubConnFailed": {
+    "message": "GitHub 연결 실패 ({status})"
+  },
+  "errGistCheckFailed": {
+    "message": "Gist 확인 실패 ({status})"
+  },
+  "errGistIdMissing": {
+    "message": "Gist ID가 아직 설정되지 않았습니다"
+  },
+  "errGistPullFailed": {
+    "message": "Gist 가져오기 실패 ({status})"
+  },
+  "errGistFileMissing": {
+    "message": "Gist에서 {filename}을(를) 찾을 수 없습니다"
+  },
+  "errGistRawFailed": {
+    "message": "Gist 원본 내용 읽기 실패 ({status})"
+  },
+  "errGistCreateFailed": {
+    "message": "비공개 Gist 생성 실패 ({status})"
+  },
+  "errGistUpdateFailed": {
+    "message": "Gist 업데이트 실패 ({status})"
+  },
+  "errRemoteProviderMissing": {
+    "message": "원격 동기화 방식이 선택되지 않았습니다"
+  },
+  "errChromeBookmarksLocked": {
+    "message": "기본 북마크를 지원하지 않아 독립 설정으로 잠겨 있습니다"
+  },
+  "errChromeBookmarksUnsupported": {
+    "message": "이 브라우저는 기본 북마크를 지원하지 않습니다"
+  },
+  "errNoLocalBaseline": {
+    "message": "복원할 수 있는 로컬 기준 스냅샷이 없습니다"
+  },
+  "errSnapshotNotFound": {
+    "message": "지정한 스냅샷을 찾을 수 없습니다"
+  },
+  "errSharedConfigMalformed": {
+    "message": "통합 설정 파일 형식이 올바르지 않습니다"
+  },
+  "errSharedConfigReadFailed": {
+    "message": "통합 설정 읽기 실패"
+  },
+  "errSharedConfigCheckFailed": {
+    "message": "통합 설정 확인 실패"
+  },
+  "errSharedConfigWriteFailed": {
+    "message": "통합 설정 쓰기 실패"
+  },
+  "errRemoteNotConfigured": {
+    "message": "클라우드 동기화가 설정되지 않았습니다"
+  },
+  "errRemotePushFailed": {
+    "message": "푸시 실패"
+  },
+  "errRemoteCheckFailed": {
+    "message": "원격 확인 실패"
+  },
+  "errRemotePullFailed": {
+    "message": "가져오기 실패"
+  }
+}

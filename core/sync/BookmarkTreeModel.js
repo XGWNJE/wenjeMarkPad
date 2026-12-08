@@ -2,6 +2,7 @@
  * BookmarkTreeModel - 便携书签树模型、哈希、差异对比、Chrome 写回与独立树操作
  */
 import { computeBookmarkFingerprint, normalizeBookmarkUrl } from './BookmarkFingerprint.js';
+import { t } from '../i18n.js';
 
 export const PORTABLE_ROOT_ID = 'mp-root';
 export const PORTABLE_ROOT_TITLE = '书签栏';
@@ -245,7 +246,7 @@ export function diffBookmarkTrees(baseTree, nextTree) {
 export async function applyTreeToChromeBookmarkBar(chromeBookmarksApi, portableTree) {
   const tree = await chromeBookmarksApi.getTree();
   const bar = findChromeBookmarkBar(tree);
-  if (!bar) throw new Error('未找到可写的 Chrome 书签栏');
+  if (!bar) throw new Error(t('errTreeBarNotWritable'));
 
   const existing = await chromeBookmarksApi.getChildren(bar.id);
   for (const child of existing) {
@@ -328,7 +329,7 @@ export function getChildrenInTree(tree, parentId) {
 export function createInTree(tree, parentId, title, url) {
   const next = cloneTree(tree || createEmptyPortableTree());
   const parent = findNodeInTree(next, parentId || PORTABLE_ROOT_ID);
-  if (!parent || parent.url) throw new Error('目标文件夹不存在');
+  if (!parent || parent.url) throw new Error(t('errTreeTargetFolderMissing'));
   const node = url
     ? { id: generatePortableId(), title: String(title ?? ''), url: String(url) }
     : { id: generatePortableId(), title: String(title ?? ''), children: [] };
@@ -342,7 +343,7 @@ export function createInTree(tree, parentId, title, url) {
 export function updateInTree(tree, id, title, url) {
   const next = cloneTree(tree || createEmptyPortableTree());
   const node = findNodeInTree(next, id);
-  if (!node) throw new Error('书签或文件夹不存在');
+  if (!node) throw new Error(t('errTreeNodeMissing'));
   node.title = String(title ?? '');
   if (url !== undefined && node.url !== undefined) {
     node.url = String(url);
@@ -353,11 +354,11 @@ export function updateInTree(tree, id, title, url) {
 export function moveInTree(tree, id, parentId, index) {
   const next = cloneTree(tree || createEmptyPortableTree());
   const source = findParentInTree(next, id);
-  if (!source) throw new Error('要移动的节点不存在');
+  if (!source) throw new Error(t('errTreeMoveSourceMissing'));
   const targetParent = findNodeInTree(next, parentId);
-  if (!targetParent || targetParent.url) throw new Error('目标文件夹不存在');
+  if (!targetParent || targetParent.url) throw new Error(t('errTreeTargetFolderMissing'));
   if (String(source.node.id) === String(targetParent.id) || findNodeInTree(source.node, targetParent.id)) {
-    throw new Error('不能将文件夹移动到自身或子文件夹中');
+    throw new Error(t('errTreeMoveIntoSelf'));
   }
 
   const oldParentId = String(source.parent.id);
@@ -383,7 +384,7 @@ export function moveInTree(tree, id, parentId, index) {
 export function removeInTree(tree, id) {
   const next = cloneTree(tree || createEmptyPortableTree());
   const found = findParentInTree(next, id);
-  if (!found) throw new Error('要删除的节点不存在');
+  if (!found) throw new Error(t('errTreeDeleteMissing'));
   found.parent.children.splice(found.index, 1);
   return {
     tree: next,

@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { t } from '../../core/i18n.js';
 import { getMoveDestination, getPreviewOrder } from '../../core/DragOrder.js';
 import { resolveBookmarkIcon } from '../../core/icons/IconResolver.js';
 
@@ -249,6 +250,7 @@ export async function setupGrid({ folders = defaultFolders(), rootId = 'root', e
     document, EventBus, BookmarkStore, Router, BookmarkCard, GridDragController, CardNavigation,
     getMoveDestination, getPreviewOrder, resolveBookmarkIcon, chrome,
     iconSvg: name => `<svg data-icon="${name}"></svg>`,
+    t,
     console: { error: (...args) => errors.push(args), warn: (...args) => errors.push(args), log() {} },
     requestAnimationFrame: callback => { callback(0); return 1; }, cancelAnimationFrame() {},
     setTimeout, clearTimeout, queueMicrotask,

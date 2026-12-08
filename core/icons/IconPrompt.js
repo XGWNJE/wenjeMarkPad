@@ -1,6 +1,6 @@
 export function buildIconPrompt(title, styleOrKind = 'website', kindArg = 'website') {
   const kind = styleOrKind === 'folder' || styleOrKind === 'website' ? styleOrKind : kindArg;
-  const name = String(title || '新网站').trim().replace(/(?:https?|file):\/\/\S+/gi, 'new website');
+  const name = String(title || 'new website').trim().replace(/(?:https?|file):\/\/\S+/gi, 'new website');
   const material = 'Clean flat color artwork, preferably editable SVG; a 256 × 256 PNG is acceptable when the tool only supports images. Preserve the supplied silhouette and original colors. Use solid flat fills, no gradients, extrusion, texture, lighting or shadow. Place the mark on a full square #f5f3ed background. For SVG: no external references, scripts, embedded images, fonts, filters or animation; convert lettering to paths.';
   const identity = kind === 'folder'
     ? 'Use the attached MarkPad folder icon as the silhouette reference: a rounded gray-green #7c8b88 folder with one simple warm-sand #e6c58e badge that represents this folder name. Preserve the same folder body, tab, proportions and front view. Change only the badge; avoid added lettering.'

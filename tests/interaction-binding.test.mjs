@@ -4,6 +4,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 import { activateMenu, bindMenuKeyboard, closeMenus, releaseMenu, setPanelVisible } from '../core/MenuInteraction.js';
 import { Element } from './helpers/grid-harness.mjs';
+import { t } from '../core/i18n.js';
 
 class InteractiveElement extends Element {
   constructor(tag = 'div', document) {
@@ -151,7 +152,8 @@ async function setup({ tabs = false } = {}) {
     BookmarkStore: { getCustomIcon: () => null }, iconSvg: () => '<svg></svg>',
     Router: { canBack: () => false }, EventBus,
     CardNavigation: { cancel() {} },
-    requestAnimationFrame: callback => setTimeout(callback, 16), cancelAnimationFrame: clearTimeout
+    requestAnimationFrame: callback => setTimeout(callback, 16), cancelAnimationFrame: clearTimeout,
+    t, applyTranslations() {}, initI18n: async () => 'en'
   });
   const [appSource, cardSource] = await Promise.all([
     readFile(new URL('../main.js', import.meta.url), 'utf8'),
