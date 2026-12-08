@@ -22,11 +22,15 @@
 > 深色模式 · 彩色扁平图标（默认 50% 连续圆角、常显标题与底部居中毛玻璃 Dock 栏）。按当前界面 1:1 制作，演示悬停微倾、拖拽让位排序与居中毛玻璃文件夹浮层；浅深主题、卡片透明底色与图标匹配策略可分别切换。
 
 <details>
-<summary>查看浅色界面与图标工坊预览</summary>
+<summary>查看浅色界面、图标工坊与设置面板预览</summary>
 
-![MarkPad 浅色界面：彩色扁平图标与大连续圆角](assets/readme/markpad-light-preview.png)
+![MarkPad 浅色界面：50% 连续圆角、2×2 文件夹缩略图与居中毛玻璃 Dock](assets/readme/markpad-light-preview.png)
 
 ![图标工坊：编辑图标、预览背景融合与缩放效果](assets/readme/markpad-icon-studio.png)
+
+![外观设置：浅深主题、图标策略、卡片底色、尺寸与连续圆角调节](assets/readme/markpad-settings-panel.png)
+
+![数据与同步设置：独立保存 / Chrome 同步切换、云端同步与本机统一配置](assets/readme/markpad-sync-panel.png)
 
 </details>
 

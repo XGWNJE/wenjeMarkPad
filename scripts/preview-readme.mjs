@@ -31,7 +31,9 @@ const examples = [
 ];
 
 function installFixture(examples) {
-  const defaults = { themeMode: 'dark', useBuiltinIcons: 'on', cardTransparent: 'off', cardSize: '88', cardGap: '28', cardRadiusPercent: '32', cardFontFamily: 'system', cardTitleSize: '14', cardTitleTracking: '0', headerOpacity: '94' };
+  const queryTheme = new URLSearchParams(location.search).get('theme');
+  const themeMode = queryTheme === 'light' || queryTheme === 'dark' ? queryTheme : 'dark';
+  const defaults = { themeMode, useBuiltinIcons: 'on', cardTransparent: 'off', cardSize: '88', cardGap: '28', cardRadiusPercent: '50', cardFontFamily: 'system', cardTitleSize: '14', cardTitleTracking: '0', headerOpacity: '94' };
   for (const [key, value] of Object.entries(defaults)) localStorage.setItem(key, value);
   // Reset icon overrides on this local sample origin so screenshots use the bundled assets.
   for (const key of ['custom_icon_cache', 'site_icon_background_cache_v1']) localStorage.setItem(key, '{}');
@@ -39,11 +41,21 @@ function installFixture(examples) {
   const folders = [['archive', '长期留存', [0, 1, 2, 3, 4, 5]], ['share', '分享', [14, 15, 16, 17]], ['visual', '视觉', [7, 8, 9, 10]]]
     .map(([id, title, entries], index) => ({ id, title, index, parentId: '1', children: entries.map((entry, index) => ({ ...sites[entry], id: `${id}-${sites[entry].id}`, parentId: id, index })) }));
   const tree = [{ id: '0', children: [{ id: '1', title: '书签栏', folderType: 'bookmarks-bar', children: [...folders, ...sites] }, { id: '2', title: '其他书签', folderType: 'other', children: [] }] }];
+  const portableTree = {
+    id: 'mp-root',
+    title: '书签栏',
+    children: [...folders, ...sites].map(node => node.children
+      ? { id: node.id, title: node.title, children: node.children.map(child => ({ id: child.id, title: child.title, url: child.url })) }
+      : { id: node.id, title: node.title, url: node.url })
+  };
   const nodes = new Map();
   const indexNodes = node => { nodes.set(node.id, node); node.children?.forEach(indexNodes); };
   tree.forEach(indexNodes);
   const event = { addListener() {} };
-  const stored = {};
+  const stored = {
+    markpad_sync_config_v1: { mode: 'independent', provider: 'none' },
+    markpad_independent_tree_v1: portableTree
+  };
   const forbidden = async () => { throw new Error('README preview: bookmark writes and navigation are disabled.'); };
   globalThis.chrome = {
     bookmarks: {
@@ -53,11 +65,14 @@ function installFixture(examples) {
       get: async ids => [].concat(ids).map(id => nodes.get(id)).filter(Boolean),
       create: forbidden, update: forbidden, move: forbidden, remove: forbidden, removeTree: forbidden
     },
-    storage: { local: {
-      get: async keys => Object.fromEntries([].concat(keys).filter(key => key in stored).map(key => [key, stored[key]])),
-      set: async values => Object.assign(stored, values),
-      remove: async keys => [].concat(keys).forEach(key => { delete stored[key]; })
-    } },
+    storage: {
+      onChanged: event,
+      local: {
+        get: async keys => Object.fromEntries([].concat(keys).filter(key => key in stored).map(key => [key, stored[key]])),
+        set: async values => Object.assign(stored, values),
+        remove: async keys => [].concat(keys).forEach(key => { delete stored[key]; })
+      }
+    },
     runtime: { sendMessage: async () => ({ ok: false, reason: 'readme-preview' }) },
     tabs: { getCurrent: async () => ({ id: 1 }), create: forbidden, update: forbidden }
   };

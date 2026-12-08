@@ -22,11 +22,15 @@ Turn your Chrome bookmarks bar into a clean, touch-friendly card pad on every ne
 > Dark mode · Colorful flat icons (default 50% continuous corners, persistent labels, and bottom-centered frosted-glass Dock). Built 1:1 to match the live UI, demonstrating tactile hover tilt, spring drag-reorder, and the centered frosted-glass folder overlay; theme, transparent card background, and icon matching can be switched independently.
 
 <details>
-<summary>View light mode and Icon Studio previews</summary>
+<summary>View light mode, Icon Studio, and settings previews</summary>
 
-![MarkPad light mode: colorful flat icons and continuous rounded corners](assets/readme/markpad-light-preview.png)
+![MarkPad light mode: 50% continuous corners, 2×2 folder thumbnails, and centered frosted-glass Dock](assets/readme/markpad-light-preview.png)
 
 ![Icon Studio: editing an icon and previewing background fill and scale](assets/readme/markpad-icon-studio.png)
+
+![Appearance settings: theme, icon matching, card background, size, and continuous corner radius](assets/readme/markpad-settings-panel.png)
+
+![Data & Sync settings: Independent vs Chrome Sync modes, cloud sync, and unified local config](assets/readme/markpad-sync-panel.png)
 
 </details>
 
