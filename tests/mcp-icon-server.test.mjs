@@ -13,6 +13,7 @@ import {
 } from '../mcp/icon-mcp-core.mjs';
 import {
   auditBookmarks,
+  backupToGithubGist,
   batchOrganizeBookmarks,
   createBookmark,
   createFolder,
@@ -22,6 +23,7 @@ import {
   listBookmarks,
   listSnapshots,
   moveBookmark,
+  restoreFromGithubGist,
   restoreSnapshot,
   searchBookmarks,
   updateBookmark,
@@ -151,6 +153,7 @@ test('mcp/server.mjs responds to stdio JSON-RPC initialize, tools/list, and tool
     assert.equal(responses[1].result.tools.some(t => t.name === 'audit_bookmarks'), true);
     assert.equal(responses[1].result.tools.some(t => t.name === 'update_preferences'), true);
     assert.equal(responses[1].result.tools.some(t => t.name === 'restore_snapshot'), true);
+    assert.equal(responses[1].result.tools.some(t => t.name === 'backup_to_github_gist'), true);
     const toolPayload = JSON.parse(responses[2].result.content[0].text);
     assert.equal(toolPayload.uncoveredCount, 1);
     assert.equal(toolPayload.uncovered[0].id, 'b-site');
@@ -229,6 +232,40 @@ test('full MCP core handles bookmark CRUD, batch organize, audit, 12 preferences
     assert.equal(restored.ok, true);
     const searchAfterRestore = searchBookmarks({ configPath, query: 'GitHub Dup' });
     assert.equal(searchAfterRestore.count, 1);
+
+    // 4. GitHub Gist backup & restore (mock fetch, no real network in unit test)
+    let storedGistContent = null;
+    const mockFetch = async (url, init = {}) => {
+      if (url === 'https://api.github.com/gists' && init.method === 'POST') {
+        const body = JSON.parse(init.body);
+        assert.equal(body.public, false);
+        storedGistContent = body.files['markpad-backup.json'].content;
+        return new Response(JSON.stringify({ id: 'gist-mock-1', updated_at: '2026-12-10T00:00:00Z' }), { status: 201 });
+      }
+      if (url === 'https://api.github.com/gists/gist-mock-1' && (!init.method || init.method === 'GET')) {
+        return new Response(JSON.stringify({
+          id: 'gist-mock-1',
+          updated_at: '2026-12-10T00:00:00Z',
+          files: { 'markpad-backup.json': { content: storedGistContent } }
+        }), { status: 200 });
+      }
+      return new Response('{}', { status: 404 });
+    };
+
+    const backupRes = await backupToGithubGist({ configPath, baseDir: dir, token: 'test-token-only', fetchImpl: mockFetch });
+    assert.equal(backupRes.ok, true);
+    assert.equal(backupRes.gistId, 'gist-mock-1');
+    assert.equal(backupRes.visibility, 'secret');
+
+    const metaText = await fs.readFile(path.join(dir, 'mcp-remote.json'), 'utf8');
+    assert.doesNotMatch(metaText, /test-token-only/);
+    assert.equal(JSON.parse(metaText).gistId, 'gist-mock-1');
+
+    // Delete a bookmark locally, then restore from Gist without specifying gistId (reads mcp-remote.json)
+    await deleteBookmark({ configPath, snapshotsDir, id: createdDup.node.id });
+    const restoredGist = await restoreFromGithubGist({ configPath, snapshotsDir, baseDir: dir, token: 'test-token-only', fetchImpl: mockFetch });
+    assert.equal(restoredGist.ok, true);
+    assert.equal(searchBookmarks({ configPath, query: 'GitHub Dup' }).count, 1);
   } finally {
     await fs.rm(dir, { recursive: true, force: true });
   }

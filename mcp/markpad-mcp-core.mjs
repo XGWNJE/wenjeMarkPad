@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import {
   PORTABLE_ROOT_ID,
   countTreeStats,
@@ -10,6 +11,7 @@ import {
   updateInTree
 } from '../core/sync/BookmarkTreeModel.js';
 import { createBackupPayload, validateBackupPayload } from '../core/sync/BackupSnapshot.js';
+import { createRemoteSyncAdapter } from '../core/sync/RemoteSyncAdapter.js';
 import { normalizeIconBackground } from '../core/icons/IconBackground.js';
 import { normalizeIconScale } from '../core/icons/IconUploadProcessor.js';
 import { SUPPORTED_LOCALES } from '../core/i18n.js';
@@ -654,6 +656,147 @@ export async function restoreSnapshot({
   return {
     ok: true,
     restoredFrom: name,
+    selection: sel,
+    revisionId: next.revisionId,
+    contentHash: next.contentHash,
+    configPath
+  };
+}
+
+// ========== 模块 6：GitHub 私有 Gist 云端备份与恢复 ==========
+
+const REMOTE_META_FILENAME = 'mcp-remote.json';
+
+function resolveGithubToken({ token, env = process.env } = {}) {
+  const direct = typeof token === 'string' && token.trim() ? token.trim() : '';
+  if (direct) return direct;
+  const fromEnv = (env?.GITHUB_TOKEN || env?.GH_TOKEN || '').trim();
+  if (fromEnv) return fromEnv;
+  try {
+    const cliToken = execFileSync('gh', ['auth', 'token'], { encoding: 'utf8', timeout: 5000 }).trim();
+    if (cliToken) return cliToken;
+  } catch {}
+  return '';
+}
+
+function readRemoteMeta(baseDir) {
+  const metaPath = path.join(baseDir, REMOTE_META_FILENAME);
+  if (!fs.existsSync(metaPath)) return {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+async function writeRemoteMeta(baseDir, meta) {
+  const metaPath = path.join(baseDir, REMOTE_META_FILENAME);
+  const safeMeta = {
+    gistId: typeof meta?.gistId === 'string' ? meta.gistId : '',
+    lastBackupAt: typeof meta?.lastBackupAt === 'string' ? meta.lastBackupAt : ''
+  };
+  await atomicWriteText(metaPath, JSON.stringify(safeMeta, null, 2));
+}
+
+export async function backupToGithubGist({
+  configPath = getMarkPadConfigPaths().configPath,
+  baseDir = getMarkPadConfigPaths().baseDir,
+  gistId,
+  token,
+  fetchImpl = globalThis.fetch
+} = {}) {
+  const loaded = readAndValidateConfig(configPath);
+  if (!loaded.ok) return loaded;
+
+  const resolvedToken = resolveGithubToken({ token });
+  if (!resolvedToken) {
+    return {
+      ok: false,
+      error: '未获取到 GitHub Token。请先运行 `gh auth login`（需 gist 权限）或设置 GITHUB_TOKEN 环境变量。'
+    };
+  }
+
+  const meta = readRemoteMeta(baseDir);
+  const targetGistId = (typeof gistId === 'string' && gistId.trim()) ? gistId.trim() : (meta.gistId || '');
+  const adapter = createRemoteSyncAdapter(fetchImpl);
+  const pushRes = await adapter.push(
+    { provider: 'gist', gistId: targetGistId },
+    { token: resolvedToken },
+    { payload: loaded.payload, force: true }
+  );
+
+  const now = new Date().toISOString();
+  await writeRemoteMeta(baseDir, { gistId: pushRes.gistId, lastBackupAt: now });
+
+  const stats = countTreeStats(loaded.payload.bookmarks);
+  return {
+    ok: true,
+    gistId: pushRes.gistId,
+    gistUrl: `https://gist.github.com/${pushRes.gistId}`,
+    visibility: 'secret',
+    remoteRev: pushRes.remoteRev,
+    bookmarkCount: stats.bookmarkCount,
+    folderCount: stats.folderCount,
+    customIconCount: Object.keys(loaded.payload.icons?.customIcons || {}).length,
+    revisionId: loaded.payload.revisionId,
+    contentHash: loaded.payload.contentHash,
+    updatedAt: now
+  };
+}
+
+export async function restoreFromGithubGist({
+  configPath = getMarkPadConfigPaths().configPath,
+  snapshotsDir = getMarkPadConfigPaths().snapshotsDir,
+  baseDir = getMarkPadConfigPaths().baseDir,
+  gistId,
+  token,
+  selection = { bookmarks: true, preferences: true, icons: true },
+  fetchImpl = globalThis.fetch
+} = {}) {
+  const resolvedToken = resolveGithubToken({ token });
+  if (!resolvedToken) {
+    return {
+      ok: false,
+      error: '未获取到 GitHub Token。请先运行 `gh auth login`（需 gist 权限）或设置 GITHUB_TOKEN 环境变量。'
+    };
+  }
+
+  const meta = readRemoteMeta(baseDir);
+  const targetGistId = (typeof gistId === 'string' && gistId.trim()) ? gistId.trim() : (meta.gistId || '');
+  if (!targetGistId) {
+    return { ok: false, error: '未指定 gistId，且本地 mcp-remote.json 中也没有已记录的 Gist ID。' };
+  }
+
+  const adapter = createRemoteSyncAdapter(fetchImpl);
+  const pullRes = await adapter.pull(
+    { provider: 'gist', gistId: targetGistId },
+    { token: resolvedToken }
+  );
+
+  const remotePayload = pullRes.payload;
+  const currentLoaded = readAndValidateConfig(configPath);
+  const basePayload = currentLoaded.ok ? currentLoaded.payload : remotePayload;
+  const sel = {
+    bookmarks: selection?.bookmarks !== false,
+    preferences: selection?.preferences !== false,
+    icons: selection?.icons !== false
+  };
+
+  const next = await saveUpdatedPayload({
+    configPath,
+    snapshotsDir,
+    payload: basePayload,
+    bookmarks: sel.bookmarks ? remotePayload.bookmarks : basePayload.bookmarks,
+    preferences: sel.preferences ? remotePayload.preferences : basePayload.preferences,
+    icons: sel.icons ? remotePayload.icons : basePayload.icons,
+    createSnapshot: currentLoaded.ok
+  });
+
+  return {
+    ok: true,
+    gistId: targetGistId,
+    gistUrl: `https://gist.github.com/${targetGistId}`,
     selection: sel,
     revisionId: next.revisionId,
     contentHash: next.contentHash,

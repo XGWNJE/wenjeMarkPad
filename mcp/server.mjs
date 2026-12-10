@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import {
   applyBookmarkIcons,
   auditBookmarks,
+  backupToGithubGist,
   batchOrganizeBookmarks,
   createBookmark,
   createFolder,
@@ -18,6 +19,7 @@ import {
   listUncoveredBookmarks,
   moveBookmark,
   removeCustomIcon,
+  restoreFromGithubGist,
   restoreSnapshot,
   searchBookmarks,
   setSiteIconBackground,
@@ -28,7 +30,7 @@ import {
 
 const REPO_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const PROTOCOL_VERSION = '2024-11-05';
-const SERVER_INFO = { name: 'markpad', version: '0.17.0' };
+const SERVER_INFO = { name: 'markpad', version: '0.18.0' };
 
 const TOOLS = [
   // 模块 1：书签与文件夹管理
@@ -281,6 +283,31 @@ const TOOLS = [
         }
       }
     }
+  },
+  // 模块 6：GitHub 私有 Gist 云端备份与恢复
+  {
+    name: 'backup_to_github_gist',
+    description: '将当前 MarkPad 最新配置（书签、偏好、图标）备份到 GitHub 私有 Gist（自动复用 gh CLI 登录态或 GITHUB_TOKEN，并记住 gistId）。',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        gistId: { type: 'string', description: '可选已有 Gist ID；首次留空会自动创建私有 Gist 并记住。' }
+      }
+    }
+  },
+  {
+    name: 'restore_from_github_gist',
+    description: '从 GitHub 私有 Gist 拉取备份并恢复到本地 MarkPad 配置（恢复前自动留存本地快照）。',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        gistId: { type: 'string', description: '可选 Gist ID；留空使用上次备份记住的 Gist。' },
+        selection: {
+          type: 'object',
+          description: '可选恢复范围：{ bookmarks: true, preferences: true, icons: true }。'
+        }
+      }
+    }
   }
 ];
 
@@ -293,7 +320,7 @@ function readGuideText() {
 }
 
 async function callTool(name, args = {}) {
-  const { configPath, snapshotsDir } = getMarkPadConfigPaths();
+  const { baseDir, configPath, snapshotsDir } = getMarkPadConfigPaths();
   switch (name) {
     case 'list_bookmarks': {
       const res = listBookmarks({ configPath, folderId: args.folderId, maxDepth: args.maxDepth });
@@ -381,6 +408,14 @@ async function callTool(name, args = {}) {
     }
     case 'restore_snapshot': {
       const res = await restoreSnapshot({ configPath, snapshotsDir, filename: args.filename, selection: args.selection });
+      return { result: res, isError: !res.ok };
+    }
+    case 'backup_to_github_gist': {
+      const res = await backupToGithubGist({ configPath, baseDir, gistId: args.gistId });
+      return { result: res, isError: !res.ok };
+    }
+    case 'restore_from_github_gist': {
+      const res = await restoreFromGithubGist({ configPath, snapshotsDir, baseDir, gistId: args.gistId, selection: args.selection });
       return { result: res, isError: !res.ok };
     }
     default:

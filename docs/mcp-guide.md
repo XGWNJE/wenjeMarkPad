@@ -85,13 +85,15 @@ Windows 路径示例（建议使用正斜杠 `/`）：
 | `get_preferences` | 读取主题、字体、字号、字距、底栏透明度等全部 12 项偏好 |
 | `update_preferences` | 修改任意外观与行为参数（包括设置 UI 已精简的字体、字号、字距、底栏透明度） |
 
-### 模块 5：快照与安全恢复
+### 模块 5：快照与云端备份恢复
 
 | 工具名 | 作用 |
 | --- | --- |
 | `list_snapshots` | 列出 `~/.markpad/snapshots/` 下的磁盘备份快照与摘要 |
 | `create_snapshot` | 立即创建一份磁盘快照 |
 | `restore_snapshot` | 按模块（书签 / 偏好 / 图标）从指定快照恢复 |
+| `backup_to_github_gist` | 将当前最新配置（书签、偏好、图标）备份到 GitHub 私有 Gist（复用 `gh` 登录态或 `GITHUB_TOKEN`） |
+| `restore_from_github_gist` | 从 GitHub 私有 Gist 拉取备份并恢复到本地配置（恢复前自动留存本地快照） |
 
 ---
 
