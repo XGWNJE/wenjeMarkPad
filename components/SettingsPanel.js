@@ -82,6 +82,14 @@ class SettingsPanel {
     this.bindCardControls();
     this.applyCardPreferences();
     EventBus.on('preferences:reloaded', () => this.reloadFromStorage());
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('storage', (event) => {
+        if (event?.key === BUILTIN_ICON_MATCHING_KEY) {
+          this.syncBuiltinIconControls();
+          EventBus.emit('icons:styleChanged');
+        }
+      });
+    }
   }
 
   reloadFromStorage() {

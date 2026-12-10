@@ -321,7 +321,7 @@ class IconStudio {
     this.customEditing = false;
   }
 
-  hide() {
+  hide({ skipPreviewReset = false } = {}) {
     this.sessionId++;
     this.uploadRequest++;
     this.backgroundRequest++;
@@ -329,7 +329,7 @@ class IconStudio {
     this.uploadBusy = false;
     this.backgroundBusy = false;
     this.siteRefreshBusy = false;
-    if (this.bookmark) EventBus.emit('siteIcon:backgroundPreview', { id: this.bookmark.id, background: null });
+    if (!skipPreviewReset && this.bookmark) EventBus.emit('siteIcon:backgroundPreview', { id: this.bookmark.id, background: null });
     this.dialog.classList.add('hidden');
     if (this.returnFocus?.isConnected && !this.returnFocus.disabled && this.returnFocus.tabIndex !== -1 && !this.returnFocus.closest?.('[inert], [hidden], .hidden')) {
       this.returnFocus.focus();
@@ -495,13 +495,13 @@ class IconStudio {
 
   restoreDefaultIcon() {
     if (!this.bookmark || this.uploadBusy || this.backgroundBusy || this.siteRefreshBusy) return;
-    BookmarkStore.removeCustomIcon?.(this.bookmark.id);
+    BookmarkStore.removeCustomIcon?.(this.bookmark.id, this.bookmark);
     if (this.bookmark.url) {
-      BookmarkStore.setSiteIconBackground?.(this.bookmark.id, { mode: 'raw' });
+      BookmarkStore.setSiteIconBackground?.(this.bookmark.id, { mode: 'raw' }, this.bookmark);
       EventBus.emit('siteIcon:backgroundApplied', { id: this.bookmark.id });
     }
     EventBus.emit('icon:applied', { id: this.bookmark.id, iconData: null });
-    this.hide();
+    this.hide({ skipPreviewReset: true });
   }
 
   isCurrentRequest(session, request, key) {
@@ -756,21 +756,21 @@ class IconStudio {
 
       if (this.activeTab === 'site') {
         if (BookmarkStore.getCustomIcon(this.bookmark.id)) {
-          BookmarkStore.removeCustomIcon?.(this.bookmark.id);
+          BookmarkStore.removeCustomIcon?.(this.bookmark.id, this.bookmark);
           EventBus.emit('icon:applied', { id: this.bookmark.id, iconData: null });
         }
-        BookmarkStore.setSiteIconBackground(this.bookmark.id, { ...background, scale: this.iconScale });
+        BookmarkStore.setSiteIconBackground(this.bookmark.id, { ...background, scale: this.iconScale }, this.bookmark);
         EventBus.emit('siteIcon:backgroundApplied', { id: this.bookmark.id });
-        this.hide();
+        this.hide({ skipPreviewReset: true });
         return;
       }
 
       const record = this.activeTab === 'builtin'
         ? { version: 4, kind: 'builtin', iconId: this.selectedIcon.id, background, scale: this.iconScale }
         : createCustomIconRecord({ kind: current.kind, data: current.value, background: this.background, scale: this.iconScale });
-      BookmarkStore.setCustomIcon(this.bookmark.id, record);
+      BookmarkStore.setCustomIcon(this.bookmark.id, record, this.bookmark);
       EventBus.emit('icon:applied', { id: this.bookmark.id, iconData: record });
-      this.hide();
+      this.hide({ skipPreviewReset: true });
     } catch {
       this.setStatus(t('iconStudioApplyFailed'), true);
     }

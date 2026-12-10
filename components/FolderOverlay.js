@@ -160,11 +160,16 @@ export default class FolderOverlay {
     EventBus.on('icon:applied', ({ id, iconData }) => {
       const card = this.cards.get(id);
       if (card) card.updateIcon(iconData);
+      this.refreshFolderPreviewsFor({ id });
     });
 
     EventBus.on('icons:styleChanged', () => {
       if (!this.isOpen) return;
       for (const card of this.cards.values()) {
+        if (card.isFolder) {
+          card.updateIcon(null);
+          continue;
+        }
         const local = resolveBookmarkIcon(card.data, { storage: BookmarkStore });
         if (local) {
           card.updateIcon(local);
@@ -180,17 +185,51 @@ export default class FolderOverlay {
 
     EventBus.on('siteIcon:backgroundApplied', ({ id }) => {
       const card = this.cards.get(id);
-      if (card?.siteIconModel) {
+      if (card) {
         card.siteBackgroundPreview = null;
-        card.updateIcon(card.siteIconModel);
+        if (card.isFolder) {
+          card.updateIcon(null);
+        } else {
+          const local = resolveBookmarkIcon(card.data, { storage: BookmarkStore });
+          const siteIcon = local ? null : (BookmarkStore.getSiteIcon?.(card.data.url) ?? null);
+          card.updateIcon(local || siteIcon);
+          if (!local && !siteIcon) card.resolveSiteIconWhenVisible?.();
+        }
       }
+      this.refreshFolderPreviewsFor({ id });
     });
 
     EventBus.on('siteIcon:backgroundPreview', ({ id, background }) => {
       const card = this.cards.get(id);
-      if (!card?.siteIconModel) return;
+      if (!card || card.isFolder) return;
+      if (background === null) {
+        card.siteBackgroundPreview = null;
+        if (resolveBookmarkIcon(card.data, { storage: BookmarkStore })) return;
+        const siteIcon = card.siteIconModel || BookmarkStore.getSiteIcon?.(card.data.url);
+        if (siteIcon) card.updateIcon(siteIcon);
+        return;
+      }
+      const siteIcon = card.siteIconModel || BookmarkStore.getSiteIcon?.(card.data.url);
+      if (!siteIcon) return;
       card.siteBackgroundPreview = background;
-      card.updateIcon(card.siteIconModel);
+      card.updateIcon(siteIcon);
+    });
+
+    EventBus.on('siteIcon:updated', ({ url, model } = {}) => {
+      if (!this.isOpen || !url) return;
+      for (const card of this.cards.values()) {
+        if (card.isFolder || !card.data?.url) continue;
+        if (BookmarkStore.getSiteIconCacheKey?.(card.data.url) !== url) continue;
+        if (resolveBookmarkIcon(card.data, { storage: BookmarkStore })) continue;
+        if (model) {
+          card.updateIcon(model);
+        } else {
+          card.siteIconModel = null;
+          card.updateIcon(null);
+          card.resolveSiteIconWhenVisible?.({ force: true });
+        }
+      }
+      this.refreshFolderPreviewsFor({ url });
     });
 
     EventBus.on('card:select', ({ id, selected }) => {
@@ -619,6 +658,19 @@ export default class FolderOverlay {
         this.isLoading = false;
         this.grid.inert = false;
         this.grid.setAttribute('aria-busy', 'false');
+      }
+    }
+  }
+
+  refreshFolderPreviewsFor({ id, url } = {}) {
+    for (const card of this.cards.values()) {
+      if (!card.isFolder || card.hasManualCustomIcon?.() || !card.previewItems?.length) continue;
+      const hitById = id && card.previewItems.some(item => item?.id === id);
+      const hitByUrl = url && card.previewItems.some(
+        item => item?.url && BookmarkStore.getSiteIconCacheKey?.(item.url) === url
+      );
+      if (hitById || hitByUrl) {
+        card.updateIcon(null);
       }
     }
   }

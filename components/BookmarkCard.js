@@ -193,11 +193,48 @@ class BookmarkCard {
     }
   }
 
-  resolveSiteIconWhenVisible() {
+  resolveSiteIconWhenVisible({ force = false } = {}) {
     // 只能在卡片挂入页面后观察；在 render() 内观察脱离文档的节点，
     // Chrome 不会稳定地产生首个可见性交叉事件，结果就是网站图标永远不请求。
-    if (this.destroyed || !this.element?.isConnected || this.isFolder || !this.data.url || this.siteIconObserver || (this.siteIconLoading && this.siteIconRequestedUrl === this.data.url)) return;
+    if (this.destroyed || !this.element?.isConnected) return;
+    if (this.isFolder) {
+      if (this.hasManualCustomIcon() || !this.previewItems.length) return;
+      const missingUrls = this.previewItems.slice(0, 4)
+        .filter(child => child?.url
+          && !resolveBookmarkIcon(child, { storage: BookmarkStore })
+          && !BookmarkStore.getSiteIcon?.(child.url))
+        .map(child => child.url);
+      if (!missingUrls.length) return;
+      const signature = missingUrls.join('\n');
+      if (!force && this.previewIconSignature === signature) return;
+      this.previewIconSignature = signature;
+      const loadPreviewIcons = () => {
+        missingUrls.forEach(url => {
+          Promise.resolve(BookmarkStore.resolveSiteIcon?.(url)).catch(() => {});
+        });
+      };
+      if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+        loadPreviewIcons();
+        return;
+      }
+      this.siteIconObserver?.disconnect();
+      this.siteIconObserver = new IntersectionObserver(entries => {
+        if (this.destroyed || !entries.some(entry => entry.isIntersecting)) return;
+        this.siteIconObserver?.disconnect();
+        this.siteIconObserver = null;
+        loadPreviewIcons();
+      }, { rootMargin: '160px' });
+      this.siteIconObserver.observe(this.element);
+      return;
+    }
+    if (force) {
+      this.siteIconObserver?.disconnect();
+      this.siteIconObserver = null;
+      this.siteIconLoading = false;
+    }
+    if (!this.data.url || this.siteIconObserver || (this.siteIconLoading && this.siteIconRequestedUrl === this.data.url)) return;
     const load = async () => {
+      if (typeof BookmarkStore.resolveSiteIcon !== 'function') return;
       this.siteIconLoading = true;
       const requestedUrl = this.data.url;
       this.siteIconRequestedUrl = requestedUrl;
@@ -215,7 +252,7 @@ class BookmarkCard {
       }
     };
 
-    if (!('IntersectionObserver' in window)) {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
       void load();
       return;
     }
@@ -766,7 +803,7 @@ class BookmarkCard {
    * 移除自定义图标，恢复默认
    */
   removeCustomIcon() {
-    BookmarkStore.removeCustomIcon(this.data.id);
+    BookmarkStore.removeCustomIcon(this.data.id, this.data);
     if (this.isFolder) {
       // 文件夹：恢复默认 SVG
       this.updateIcon(null);
@@ -775,6 +812,22 @@ class BookmarkCard {
       this.updateIcon(iconModel);
       if (!iconModel) this.resolveSiteIconWhenVisible();
     }
+  }
+
+  refreshIcon() {
+    if (this.destroyed) return;
+    if (this.isFolder) {
+      this.updateIcon(null);
+      return;
+    }
+    const local = resolveBookmarkIcon(this.data, { storage: BookmarkStore });
+    if (local) {
+      this.updateIcon(local);
+      return;
+    }
+    const siteIcon = BookmarkStore.getSiteIcon?.(this.data.url) ?? null;
+    this.updateIcon(siteIcon);
+    if (!siteIcon) this.resolveSiteIconWhenVisible();
   }
 
   async refreshWebsiteIcon() {
@@ -815,7 +868,12 @@ class BookmarkCard {
       const displayIcon = isSiteIcon
         ? { ...iconData, background: this.siteBackgroundPreview || BookmarkStore.getSiteIconBackground(this.data.id) }
         : iconData;
-      if (isSiteIcon) this.siteIconModel = iconData;
+      if (isSiteIcon) {
+        this.siteIconModel = iconData;
+      } else {
+        this.siteIconModel = null;
+        this.siteBackgroundPreview = null;
+      }
       this.setIconAvailable(true);
       if (this.isFolder && iconData.type === 'initial') {
         iconEl.classList.add('folder-default');
@@ -833,6 +891,8 @@ class BookmarkCard {
     }
 
     if (this.isFolder) {
+      this.siteIconModel = null;
+      this.siteBackgroundPreview = null;
       this.setIconAvailable(true);
       if (iconData) {
         iconEl.classList.remove('folder-default', 'folder-preview');
@@ -845,17 +905,35 @@ class BookmarkCard {
         this.applyFolderVisual(iconEl);
       }
     } else {
-      const fallbackIcon = iconData || resolveBookmarkIcon(this.data, { storage: BookmarkStore });
       if (iconData) {
+        this.siteIconModel = null;
+        this.siteBackgroundPreview = null;
         if (isSvgRaw(iconData)) {
           applySvgToElement(iconEl, iconData);
         } else {
           applyImageToElement(iconEl, iconData);
         }
+        this.setIconAvailable(true);
       } else {
-        applyIconModelToElement(iconEl, fallbackIcon);
+        const localIcon = resolveBookmarkIcon(this.data, { storage: BookmarkStore });
+        if (localIcon) {
+          this.siteIconModel = null;
+          this.siteBackgroundPreview = null;
+          applyIconModelToElement(iconEl, localIcon);
+          this.setIconAvailable(true);
+          return;
+        }
+        const siteIcon = BookmarkStore.getSiteIcon?.(this.data.url) ?? null;
+        if (siteIcon) {
+          this.updateIcon(siteIcon);
+          return;
+        }
+        this.siteIconModel = null;
+        this.siteBackgroundPreview = null;
+        applyIconModelToElement(iconEl, null);
+        this.setIconAvailable(false);
+        if (this.element?.isConnected) this.resolveSiteIconWhenVisible();
       }
-      this.setIconAvailable(Boolean(fallbackIcon));
     }
   }
 
@@ -902,9 +980,11 @@ class BookmarkCard {
         cell.classList.add('is-subfolder');
         cell.innerHTML = iconSvg('folder', { className: 'app-icon' });
       } else {
-        const model = resolveBookmarkIcon(child, { storage: BookmarkStore })
-          || BookmarkStore.getSiteIcon?.(child.url)
-          || null;
+        const localModel = resolveBookmarkIcon(child, { storage: BookmarkStore });
+        const siteModel = localModel ? null : BookmarkStore.getSiteIcon?.(child.url) || null;
+        const model = localModel || (siteModel
+          ? { ...siteModel, background: BookmarkStore.getSiteIconBackground?.(child.id) }
+          : null);
         if (model) {
           applyIconModelToElement(cell, model);
         } else {

@@ -48,6 +48,7 @@ class BookmarkStore {
     this.siteIconEpochs = new Map();
     this.siteIconSaveTimer = null;
     this.siteIconBudget = SITE_ICON_CACHE_MAX_CHARS;
+    this._pendingStorageWrites = new Map();
     this.flushSiteIconsOnHide();
 
     // 监听 Chrome 书签变更
@@ -90,11 +91,28 @@ class BookmarkStore {
 
     try {
       chrome.storage?.onChanged?.addListener?.((changes, areaName) => {
-        if (areaName !== 'local') return;
+        if (areaName !== 'local' || !changes) return;
         if (changes?.markpad_independent_tree_v1 && this.syncBridge?.isIndependentMode?.()) {
           this.syncBridge.independentStore?.invalidateCache?.();
           this.invalidateCache();
           EventBus.emit('created', { fromStorage: true });
+        }
+        const iconStorageTargets = [
+          [this.customIconStorageKey, 'customIcons'],
+          [this.customIconFingerprintKey, 'customIconFingerprints'],
+          [this.siteIconBackgroundStorageKey, 'siteIconBackgrounds'],
+          [this.siteIconBgFingerprintKey, 'siteIconBackgroundFingerprints'],
+          [this.siteIconStorageKey, 'siteIcons']
+        ];
+        let iconDataUpdated = false;
+        for (const [key, prop] of iconStorageTargets) {
+          if (!Object.hasOwn(changes, key)) continue;
+          if (this._consumePendingStorageWrite(key)) continue;
+          this[prop] = new Map(Object.entries(changes[key]?.newValue || {}));
+          iconDataUpdated = true;
+        }
+        if (iconDataUpdated) {
+          EventBus.emit('icons:styleChanged');
         }
       });
     } catch {}
@@ -168,7 +186,35 @@ class BookmarkStore {
     }
   }
 
+  _isWatchedIconStorageKey(key) {
+    return key === this.customIconStorageKey
+      || key === this.customIconFingerprintKey
+      || key === this.siteIconBackgroundStorageKey
+      || key === this.siteIconBgFingerprintKey
+      || key === this.siteIconStorageKey;
+  }
+
+  _markPendingStorageWrite(key) {
+    if (!this._isWatchedIconStorageKey(key)) return;
+    const count = (this._pendingStorageWrites.get(key) || 0) + 1;
+    this._pendingStorageWrites.set(key, count);
+    setTimeout(() => {
+      const current = this._pendingStorageWrites.get(key) || 0;
+      if (current <= 1) this._pendingStorageWrites.delete(key);
+      else this._pendingStorageWrites.set(key, current - 1);
+    }, 2000);
+  }
+
+  _consumePendingStorageWrite(key) {
+    const count = this._pendingStorageWrites.get(key) || 0;
+    if (count <= 0) return false;
+    if (count === 1) this._pendingStorageWrites.delete(key);
+    else this._pendingStorageWrites.set(key, count - 1);
+    return true;
+  }
+
   _writeChromeStorageObject(key, value) {
+    this._markPendingStorageWrite(key);
     try {
       const result = chrome.storage.local.set({ [key]: value });
       if (result?.catch) {
@@ -643,6 +689,9 @@ class BookmarkStore {
       this._writeLocalStorageObject(this.customIconStorageKey, obj);
     }
     if (bgChanged) this._saveSiteIconBackgrounds();
+    if (customChanged || bgChanged) {
+      EventBus.emit('icons:styleChanged');
+    }
   }
 
   exportIconData() {
@@ -681,6 +730,7 @@ class BookmarkStore {
       }
       this._flushSiteIcons();
     }
+    EventBus.emit('icons:styleChanged');
   }
 
   clearSiteIcon(url) {
@@ -692,6 +742,7 @@ class BookmarkStore {
     this.siteIconPending.delete(key);
     this.siteIconEpochs.set(key, (this.siteIconEpochs.get(key) || 0) + 1);
     this._saveSiteIcons();
+    EventBus.emit('siteIcon:updated', { url: key, model: null });
   }
 
   async resolveSiteIcon(url) {
@@ -708,6 +759,9 @@ class BookmarkStore {
       const entry = this._createSiteIconEntry(key, result);
       this.siteIcons.set(key, entry);
       this._saveSiteIcons();
+      if (entry.model) {
+        EventBus.emit('siteIcon:updated', { url: key, model: entry.model });
+      }
       return entry.model || null;
     }).finally(() => {
       if ((this.siteIconEpochs.get(key) || 0) === epoch) this.siteIconPending.delete(key);
