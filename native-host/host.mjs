@@ -10,6 +10,7 @@ import crypto from 'node:crypto';
 
 const PROTOCOL_VERSION = 1;
 const CONFIG_FILENAME = 'markpad-config.json';
+const REMOTE_META_FILENAME = 'mcp-remote.json';
 const SNAPSHOTS_DIRNAME = 'snapshots';
 const INLINE_READ_LIMIT_BYTES = 512 * 1024;
 const READ_CHUNK_CHARS = 256 * 1024;
@@ -86,6 +87,22 @@ async function commitConfigWrite(text, { createSnapshot = false, maxSnapshots = 
   return { ok: true, configPath };
 }
 
+function readMcpRemoteMeta(baseDir) {
+  try {
+    const raw = fs.readFileSync(path.join(baseDir, REMOTE_META_FILENAME), 'utf8');
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || typeof parsed.gistId !== 'string' || !parsed.gistId.trim()) {
+      return null;
+    }
+    return {
+      gistId: parsed.gistId.trim(),
+      lastBackupAt: typeof parsed.lastBackupAt === 'string' ? parsed.lastBackupAt : ''
+    };
+  } catch {
+    return null;
+  }
+}
+
 async function handleRequest(req) {
   const baseDir = getBaseDir();
   const configPath = path.join(baseDir, CONFIG_FILENAME);
@@ -97,11 +114,13 @@ async function handleRequest(req) {
       ok: true,
       configPath,
       snapshotsDir,
-      protocolVersion: PROTOCOL_VERSION
+      protocolVersion: PROTOCOL_VERSION,
+      mcpRemote: readMcpRemoteMeta(baseDir)
     };
   }
 
   if (action === 'stat') {
+    const mcpRemote = readMcpRemoteMeta(baseDir);
     try {
       const text = fs.readFileSync(configPath, 'utf8');
       try {
@@ -112,7 +131,8 @@ async function handleRequest(req) {
           revisionId: typeof parsed.revisionId === 'string' ? parsed.revisionId : '',
           contentHash: typeof parsed.contentHash === 'string' ? parsed.contentHash : '',
           exportedAt: typeof parsed.exportedAt === 'string' ? parsed.exportedAt : '',
-          configPath
+          configPath,
+          mcpRemote
         };
       } catch (parseErr) {
         return {
@@ -120,12 +140,13 @@ async function handleRequest(req) {
           exists: true,
           corrupted: true,
           error: parseErr?.message || '配置文件 JSON 解析失败',
-          configPath
+          configPath,
+          mcpRemote
         };
       }
     } catch (err) {
       if (err?.code === 'ENOENT') {
-        return { ok: true, exists: false, configPath };
+        return { ok: true, exists: false, configPath, mcpRemote };
       }
       throw err;
     }

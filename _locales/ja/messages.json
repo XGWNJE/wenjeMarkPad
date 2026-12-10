@@ -1330,5 +1330,14 @@
   },
   "settingsMcpCapSnapshotsDesc": {
     "message": "変更前の自動スナップショットと項目別ロールバック"
+  },
+  "syncRemoteBadgeMcp": {
+    "message": "MCP でバックアップ済み"
+  },
+  "syncRemoteShortMcp": {
+    "message": "GitHub Gist（MCP · {time}）"
+  },
+  "syncRemoteMcpSummary": {
+    "message": "MCP により GitHub 非公開 Gist（{id}… · {time}）へバックアップ済みです。ブラウザ自動同期にはトークンを設定してください。"
   }
 }

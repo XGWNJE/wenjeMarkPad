@@ -1330,5 +1330,14 @@
   },
   "settingsMcpCapSnapshotsDesc": {
     "message": "Auto-snapshot before writes with selective restore anytime"
+  },
+  "syncRemoteBadgeMcp": {
+    "message": "Backed up via MCP"
+  },
+  "syncRemoteShortMcp": {
+    "message": "GitHub Gist (MCP · {time})"
+  },
+  "syncRemoteMcpSummary": {
+    "message": "Backed up to GitHub private Gist via MCP ({id}… · {time}). Select GitHub Private Gist with a token to enable in-browser auto-push."
   }
 }

@@ -1330,5 +1330,14 @@
   },
   "settingsMcpCapSnapshotsDesc": {
     "message": "Автосохранение перед правками и выборочное восстановление"
+  },
+  "syncRemoteBadgeMcp": {
+    "message": "Сохранено через MCP"
+  },
+  "syncRemoteShortMcp": {
+    "message": "GitHub Gist (MCP · {time})"
+  },
+  "syncRemoteMcpSummary": {
+    "message": "Сохранено через MCP в приватный GitHub Gist ({id}… · {time}). Укажите токен для автосинхронизации."
   }
 }

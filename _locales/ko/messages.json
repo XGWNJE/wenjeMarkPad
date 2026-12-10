@@ -1330,5 +1330,14 @@
   },
   "settingsMcpCapSnapshotsDesc": {
     "message": "변경 전 자동 스냅샷 저장 및 선택 복구 지원"
+  },
+  "syncRemoteBadgeMcp": {
+    "message": "MCP로 백업됨"
+  },
+  "syncRemoteShortMcp": {
+    "message": "GitHub Gist (MCP · {time})"
+  },
+  "syncRemoteMcpSummary": {
+    "message": "MCP로 GitHub 비공개 Gist({id}… · {time})에 백업되었습니다. 브라우저 자동 동기화를 쓰려면 토큰을 입력하세요."
   }
 }

@@ -354,3 +354,18 @@ test('SyncUI hides bookmark sync mode controls when chromeBookmarksSupported is 
   assert.equal(ids.get('sync-shared-badge').textContent, t('syncSharedBadgeAuto'));
   assert.equal(ids.get('sync-shared-path').hidden, false);
 });
+
+test('SyncUI shows MCP Gist backup status and prefills gistId when browser remote provider is none', async () => {
+  const { ids } = await setupSyncUI({
+    provider: 'none',
+    mcpRemote: {
+      gistId: 'eac68e93efef1ca470eabf87a26b89fa',
+      lastBackupAt: '2026-12-10T14:48:11.384Z'
+    }
+  });
+
+  assert.equal(ids.get('sync-remote-badge').textContent, t('syncRemoteBadgeMcp'));
+  assert.equal(ids.get('sync-remote-badge').dataset.tone, 'ok');
+  assert.equal(ids.get('sync-gist-id').value, 'eac68e93efef1ca470eabf87a26b89fa');
+  assert.match(ids.get('sync-remote-status').textContent, /eac68e9/);
+});

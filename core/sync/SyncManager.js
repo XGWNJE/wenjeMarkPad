@@ -26,6 +26,7 @@ export const SYNC_SECRETS_KEY = 'markpad_sync_secrets_v1';
 export const SNAPSHOTS_STORAGE_KEY = 'markpad_snapshots_v1';
 const MAX_INTERNAL_SNAPSHOTS = 20;
 const SHARED_SYNC_DEBOUNCE_MS = 2500;
+const SHARED_POLL_INTERVAL_MS = 2500;
 const REMOTE_PUSH_DEBOUNCE_MS = 5000;
 const REMOTE_CHECK_COOLDOWN_MS = 5 * 60 * 1000;
 
@@ -59,6 +60,9 @@ export class SyncManager {
     this.initialized = false;
     this.sharedSyncTimer = null;
     this.remotePushTimer = null;
+    this._sharedPollTimer = null;
+    this._sharedPollInFlight = false;
+    this.mcpRemote = null;
 
     this.chromeBookmarksSupported = true;
     this.chromeBookmarksUnsupportedReason = '';
@@ -182,10 +186,14 @@ export class SyncManager {
     }
     if (typeof globalThis.document?.addEventListener === 'function') {
       globalThis.document.addEventListener('visibilitychange', () => {
-        if (globalThis.document.visibilityState !== 'visible') return;
+        if (globalThis.document.visibilityState !== 'visible') {
+          this.stopSharedConfigPolling();
+          return;
+        }
         if (this.sharedConfigState !== 'connected') return;
+        this._startSharedConfigPolling();
         if (Date.now() - this._lastSharedCheckAt < 3000) return;
-        this.checkSharedConfigNow({ silent: true, autoPullIfClean: true }).catch(() => {});
+        this.pollSharedConfigOnce().catch(() => {});
       });
     }
   }
@@ -423,6 +431,56 @@ export class SyncManager {
 
   // ========== 第二层：预设路径统一配置与手动导出导入 ==========
 
+  _updateMcpRemote(nextRemote) {
+    const normalized = nextRemote && typeof nextRemote === 'object' && typeof nextRemote.gistId === 'string' && nextRemote.gistId.trim()
+      ? {
+          gistId: nextRemote.gistId.trim(),
+          lastBackupAt: typeof nextRemote.lastBackupAt === 'string' ? nextRemote.lastBackupAt : ''
+        }
+      : null;
+    const prevKey = this.mcpRemote ? `${this.mcpRemote.gistId}|${this.mcpRemote.lastBackupAt}` : '';
+    const nextKey = normalized ? `${normalized.gistId}|${normalized.lastBackupAt}` : '';
+    if (prevKey === nextKey) return false;
+    this.mcpRemote = normalized;
+    this._emitStatus();
+    return true;
+  }
+
+  _startSharedConfigPolling() {
+    if (this.sharedConfigState !== 'connected') return;
+    if (typeof globalThis.document?.visibilityState === 'string' && globalThis.document.visibilityState === 'hidden') return;
+    if (this._sharedPollTimer) return;
+    this._sharedPollTimer = setInterval(() => {
+      this.pollSharedConfigOnce().catch(() => {});
+    }, SHARED_POLL_INTERVAL_MS);
+    this._sharedPollTimer?.unref?.();
+  }
+
+  stopSharedConfigPolling() {
+    if (this._sharedPollTimer) {
+      clearInterval(this._sharedPollTimer);
+      this._sharedPollTimer = null;
+    }
+  }
+
+  async pollSharedConfigOnce() {
+    if (this._sharedPollInFlight || this.sharedConfigState !== 'connected') return { ok: false, skipped: true };
+    if (typeof this.sharedConfig?.stat !== 'function') return { ok: false, skipped: true };
+    this._sharedPollInFlight = true;
+    try {
+      const stat = await this.sharedConfig.stat();
+      if (stat && Object.hasOwn(stat, 'mcpRemote')) {
+        this._updateMcpRemote(stat.mcpRemote);
+      }
+      if (stat?.exists && !stat?.corrupted && stat.revisionId && stat.revisionId !== this.config.lastSharedConfigRev) {
+        return await this.checkSharedConfigNow({ silent: true, autoPullIfClean: true });
+      }
+      return { ok: true, status: 'unchanged' };
+    } finally {
+      this._sharedPollInFlight = false;
+    }
+  }
+
   async connectSharedConfig({ autoAdopt = false } = {}) {
     const ping = await this.sharedConfig.ping();
     if (!ping.available) {
@@ -431,6 +489,7 @@ export class SyncManager {
       this.sharedConfigSyncState = 'idle';
       this.sharedConfigError = '';
       this.pendingSharedPayload = null;
+      this.stopSharedConfigPolling();
       this._emitStatus();
       return { available: false, error: ping.error || '' };
     }
@@ -438,10 +497,16 @@ export class SyncManager {
     this.sharedConfigState = 'connected';
     this.sharedConfigPath = ping.configPath || '';
     this.sharedConfigError = '';
+    if (Object.hasOwn(ping, 'mcpRemote')) {
+      this._updateMcpRemote(ping.mcpRemote);
+    }
 
     if (autoAdopt) {
       try {
         const stat = await this.sharedConfig.stat();
+        if (stat && Object.hasOwn(stat, 'mcpRemote')) {
+          this._updateMcpRemote(stat.mcpRemote);
+        }
         if (!stat.exists) {
           await this.syncToSharedConfigNow({ createDiskSnapshot: true, force: true });
         } else if (stat.corrupted) {
@@ -473,6 +538,7 @@ export class SyncManager {
       }
     }
 
+    this._startSharedConfigPolling();
     this._emitStatus();
     return { available: true, configPath: this.sharedConfigPath };
   }
@@ -794,7 +860,9 @@ export class SyncManager {
   getStatus() {
     const alert = this.chromeBookmarksSupported ? this.guard.state.activeAlert : null;
     const mode = this.isIndependentMode() ? 'independent' : 'chrome';
-    const hasAutoBackupTarget = this.config.provider !== 'none' || this.sharedConfigState === 'connected';
+    const hasAutoBackupTarget = this.config.provider !== 'none'
+      || this.sharedConfigState === 'connected'
+      || Boolean(this.mcpRemote?.gistId);
     const hasPendingRemote = this.config.provider !== 'none' && this.config.localDirty;
     const hasPendingShared = this.sharedConfigState === 'connected' && this.config.sharedConfigDirty;
     let health = 'ok';
@@ -833,6 +901,7 @@ export class SyncManager {
       sharedConfigError: this.sharedConfigError,
       hasPassword: Boolean(this.secrets.password),
       hasToken: Boolean(this.secrets.token),
+      mcpRemote: this.mcpRemote,
       config: this.config
     };
   }

@@ -1330,5 +1330,14 @@
   },
   "settingsMcpCapSnapshotsDesc": {
     "message": "改动前自动留存磁盘快照，支持随时按模块恢复"
+  },
+  "syncRemoteBadgeMcp": {
+    "message": "已由 MCP 备份"
+  },
+  "syncRemoteShortMcp": {
+    "message": "GitHub Gist（MCP · {time}）"
+  },
+  "syncRemoteMcpSummary": {
+    "message": "已由 MCP 备份到 GitHub 私有 Gist（{id}… · {time}）。如需浏览器自动推送，可选择「GitHub 私有 Gist」并填入 Token。"
   }
 }

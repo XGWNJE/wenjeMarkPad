@@ -1330,5 +1330,14 @@
   },
   "settingsMcpCapSnapshotsDesc": {
     "message": "Sauvegarde auto avant écriture et restauration sélective"
+  },
+  "syncRemoteBadgeMcp": {
+    "message": "Sauvegardé via MCP"
+  },
+  "syncRemoteShortMcp": {
+    "message": "GitHub Gist (MCP · {time})"
+  },
+  "syncRemoteMcpSummary": {
+    "message": "Sauvegardé via MCP sur un Gist privé GitHub ({id}… · {time}). Ajoutez un jeton pour la synchro auto."
   }
 }

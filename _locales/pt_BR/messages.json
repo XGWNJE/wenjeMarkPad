@@ -1330,5 +1330,14 @@
   },
   "settingsMcpCapSnapshotsDesc": {
     "message": "Backup automático antes de gravar com restauração seletiva"
+  },
+  "syncRemoteBadgeMcp": {
+    "message": "Backup via MCP"
+  },
+  "syncRemoteShortMcp": {
+    "message": "GitHub Gist (MCP · {time})"
+  },
+  "syncRemoteMcpSummary": {
+    "message": "Backup feito via MCP no Gist privado do GitHub ({id}… · {time}). Informe um token para envio automático."
   }
 }

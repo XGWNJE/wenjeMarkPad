@@ -1330,5 +1330,14 @@
   },
   "settingsMcpCapSnapshotsDesc": {
     "message": "Copia automática antes de editar con restauración selectiva"
+  },
+  "syncRemoteBadgeMcp": {
+    "message": "Respaldado vía MCP"
+  },
+  "syncRemoteShortMcp": {
+    "message": "GitHub Gist (MCP · {time})"
+  },
+  "syncRemoteMcpSummary": {
+    "message": "Respaldado vía MCP en Gist privado de GitHub ({id}… · {time}). Añade un token para sincronización automática."
   }
 }

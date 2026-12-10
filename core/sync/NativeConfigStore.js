@@ -46,7 +46,8 @@ export class NativeConfigStore {
         available: true,
         configPath: res.configPath || '',
         snapshotsDir: res.snapshotsDir || '',
-        protocolVersion: res.protocolVersion || 1
+        protocolVersion: res.protocolVersion || 1,
+        mcpRemote: res.mcpRemote ?? null
       };
     } catch (err) {
       return {

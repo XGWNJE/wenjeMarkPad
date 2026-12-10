@@ -190,3 +190,42 @@ test('SyncManager degrades silently when native host is unavailable', async () =
   assert.equal(manager.sharedConfigState, 'unavailable');
   assert.equal(manager.getStatus().health, 'ok');
 });
+
+test('SyncManager.pollSharedConfigOnce auto-pulls MCP config changes and updates mcpRemote status', async () => {
+  const { sharedDisk } = setupChromeEnv({ withNativeHost: true });
+  const { SyncManager } = await import('../core/sync/SyncManager.js');
+  const manager = new SyncManager();
+  manager.config.mode = 'independent';
+  await manager.independentStore.replaceTree({
+    id: 'mp-root',
+    title: '书签栏',
+    children: [{ id: '1', title: 'Initial', url: 'https://init.example.com' }]
+  });
+
+  await manager.init();
+
+  // Simulate MCP writing a new bookmark AND updating mcp-remote.json
+  const mcpUpdate = createBackupPayload({
+    mode: 'independent',
+    bookmarks: {
+      id: 'mp-root',
+      title: '书签栏',
+      children: [{ id: 'mcp-1', title: 'FromMCP', url: 'https://mcp.example.com' }]
+    }
+  });
+  mcpUpdate.revisionId = 'rev-from-mcp-1';
+  sharedDisk.text = JSON.stringify(mcpUpdate);
+
+  const origStat = manager.sharedConfig.stat.bind(manager.sharedConfig);
+  manager.sharedConfig.stat = async () => ({
+    ...(await origStat()),
+    mcpRemote: { gistId: 'eac68e93efef1ca470eabf87a26b89fa', lastBackupAt: '2026-12-10T14:48:11.384Z' }
+  });
+
+  const pollRes = await manager.pollSharedConfigOnce();
+  assert.equal(pollRes.status, 'auto-pulled');
+  assert.equal((await manager.independentStore.load()).children[0].url, 'https://mcp.example.com');
+  assert.equal(manager.getStatus().mcpRemote?.gistId, 'eac68e93efef1ca470eabf87a26b89fa');
+  assert.equal(manager.getStatus().hasBackupProtection, true);
+  manager.stopSharedConfigPolling();
+});

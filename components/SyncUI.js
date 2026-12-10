@@ -631,7 +631,24 @@ export default class SyncUI {
     const tokenInput = document.getElementById('sync-gist-token');
     if (tokenInput) tokenInput.placeholder = status.hasToken ? t('syncRemoteSavedPlaceholder') : 'ghp_...';
     const gistIdInput = document.getElementById('sync-gist-id');
-    if (gistIdInput && !gistIdInput.value && status.config.gistId) gistIdInput.value = status.config.gistId;
+    const prefillGistId = status.config.gistId || status.mcpRemote?.gistId || '';
+    if (gistIdInput && !gistIdInput.value && prefillGistId) gistIdInput.value = prefillGistId;
+
+    const remoteStatusEl = document.getElementById('sync-remote-status');
+    if (remoteStatusEl) {
+      if (status.provider === 'none' && status.mcpRemote?.gistId) {
+        if (!remoteStatusEl.textContent || remoteStatusEl.dataset.source === 'mcp') {
+          remoteStatusEl.dataset.source = 'mcp';
+          this._setFeedback(remoteStatusEl, t('syncRemoteMcpSummary', {
+            id: status.mcpRemote.gistId.slice(0, 7),
+            time: formatTime(status.mcpRemote.lastBackupAt)
+          }), 'success');
+        }
+      } else if (remoteStatusEl.dataset.source === 'mcp') {
+        delete remoteStatusEl.dataset.source;
+        this._setFeedback(remoteStatusEl, '', 'neutral');
+      }
+    }
 
     this.renderSnapshotsList();
   }
@@ -818,7 +835,10 @@ export default class SyncUI {
   }
 
   _getRemoteBadge(status) {
-    if (status.provider === 'none') return { label: t('syncBadgeOff'), tone: 'neutral' };
+    if (status.provider === 'none') {
+      if (status.mcpRemote?.gistId) return { label: t('syncRemoteBadgeMcp'), tone: 'ok' };
+      return { label: t('syncBadgeOff'), tone: 'neutral' };
+    }
     if (!status.online) return { label: t('syncOverallOffline'), tone: 'neutral' };
     if (status.remoteState === 'syncing') return { label: t('syncBadgeSyncing'), tone: 'info' };
     if (status.remoteState === 'conflict') return { label: t('syncSharedBadgeConflict'), tone: 'danger' };
@@ -855,7 +875,12 @@ export default class SyncUI {
   }
 
   _formatRemoteShort(status) {
-    if (status.provider === 'none') return t('syncBadgeOff');
+    if (status.provider === 'none') {
+      if (status.mcpRemote?.gistId) {
+        return t('syncRemoteShortMcp', { time: formatTime(status.mcpRemote.lastBackupAt) });
+      }
+      return t('syncBadgeOff');
+    }
     const name = status.provider === 'webdav' ? 'WebDAV' : 'Gist';
     if (status.remoteState === 'syncing') return t('syncRemoteShortWithState', { name, state: t('syncBadgeSyncing') });
     if (status.remoteState === 'conflict') return t('syncRemoteShortWithState', { name, state: t('syncSharedBadgeConflict') });
