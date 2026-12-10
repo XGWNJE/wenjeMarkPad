@@ -1246,5 +1246,23 @@
   },
   "errRemotePullFailed": {
     "message": "Abruf fehlgeschlagen"
+  },
+  "iconStudioMcpTitle": {
+    "message": "Empfohlen: Mit MarkPad-Icon-MCP generieren"
+  },
+  "iconStudioMcpDesc": {
+    "message": "Verbinde deinen KI-Agenten, um fehlende Lesezeichen zu scannen, flache SVGs zu erzeugen und direkt lokal zu speichern."
+  },
+  "iconStudioMcpGuide": {
+    "message": "MCP-Anleitung öffnen"
+  },
+  "iconStudioMcpCopyConfig": {
+    "message": "MCP-Konfig kopieren"
+  },
+  "iconStudioMcpCopied": {
+    "message": "MCP-Konfiguration kopiert. Ersetze den Pfad durch dein lokales mcp/server.mjs."
+  },
+  "iconStudioMcpCopyFailed": {
+    "message": "Kopieren fehlgeschlagen. Öffne die Anleitung zum manuellen Kopieren."
   }
 }

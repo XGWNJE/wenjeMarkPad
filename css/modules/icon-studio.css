@@ -371,22 +371,43 @@
   flex-wrap: wrap;
 }
 
-.icon-prompt-section {
-  margin-top: 22px;
-}
-
-.icon-prompt-text {
-  width: 100%;
-  min-height: 200px;
-  max-height: 40vh;
-  resize: vertical;
-  border: 1px solid var(--color-border);
+.icon-mcp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px 16px;
   border-radius: 12px;
-  background: var(--color-bg);
-  padding: 12px;
-  font: 12px/1.6 var(--font-family);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-soft);
 }
 
-.icon-prompt-section .btn {
-  margin-top: 10px;
+.icon-mcp-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.icon-mcp-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.icon-mcp-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.icon-mcp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.icon-mcp-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }

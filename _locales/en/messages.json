@@ -1246,5 +1246,23 @@
   },
   "errRemotePullFailed": {
     "message": "Pull failed"
+  },
+  "iconStudioMcpTitle": {
+    "message": "Recommended: Generate with MarkPad Icon MCP"
+  },
+  "iconStudioMcpDesc": {
+    "message": "Connect your AI Agent to scan uncovered bookmarks, craft flat SVGs, and write directly to your local config."
+  },
+  "iconStudioMcpGuide": {
+    "message": "View MCP guide"
+  },
+  "iconStudioMcpCopyConfig": {
+    "message": "Copy MCP config"
+  },
+  "iconStudioMcpCopied": {
+    "message": "MCP config copied. Replace the path with your local mcp/server.mjs."
+  },
+  "iconStudioMcpCopyFailed": {
+    "message": "Copy failed. Open the MCP guide to copy the config manually."
   }
 }

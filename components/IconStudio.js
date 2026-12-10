@@ -2,7 +2,6 @@ import EventBus from '../core/EventBus.js';
 import BookmarkStore from '../core/BookmarkStore.js';
 import { iconSvg } from '../core/IconLibrary.js';
 import { getLibraryIconCandidates, getLibraryIconById, searchLibraryIcons } from '../core/icons/IconLibraryProvider.js';
-import { buildIconPrompt } from '../core/icons/IconPrompt.js';
 import { createCustomIconRecord, isValidHexColor, normalizeIconScale, readIconUpload } from '../core/icons/IconUploadProcessor.js';
 import { analyzeIconBackground } from '../core/icons/IconBackgroundAnalyzer.js';
 import { backgroundCssValue, cloneIconBackground, getIconScale } from '../core/icons/IconBackground.js';
@@ -105,13 +104,16 @@ class IconStudio {
                 <span class="icon-upload-dropzone-title" data-i18n="iconStudioUploadTitle">${t('iconStudioUploadTitle')}</span>
                 <span class="icon-upload-dropzone-hint" data-i18n="iconStudioUploadHint">${t('iconStudioUploadHint')}</span>
               </button>
-              <details class="icon-prompt-details">
-                <summary data-i18n="iconStudioPromptSummary">${t('iconStudioPromptSummary')}</summary>
-                <div class="icon-prompt-section">
-                  <textarea class="icon-prompt-text" readonly rows="6" aria-label="${t('iconStudioPromptLabel')}" data-i18n-aria-label="iconStudioPromptLabel"></textarea>
-                  <button type="button" class="btn btn-secondary btn-sm" data-action="copy-prompt" data-i18n="iconStudioCopyPrompt">${t('iconStudioCopyPrompt')}</button>
+              <div class="icon-mcp-card">
+                <div class="icon-mcp-meta">
+                  <div class="icon-mcp-title" data-i18n="iconStudioMcpTitle">${t('iconStudioMcpTitle')}</div>
+                  <div class="icon-mcp-desc" data-i18n="iconStudioMcpDesc">${t('iconStudioMcpDesc')}</div>
                 </div>
-              </details>
+                <div class="icon-mcp-actions">
+                  <a class="btn btn-secondary btn-sm icon-mcp-link" href="https://github.com/XGWNJE/wenjeMarkPad/blob/master/docs/mcp-icon-guide.md" target="_blank" rel="noopener noreferrer" data-i18n="iconStudioMcpGuide">${t('iconStudioMcpGuide')}</a>
+                  <button type="button" class="btn btn-secondary btn-sm" data-action="copy-mcp-config" data-i18n="iconStudioMcpCopyConfig">${t('iconStudioMcpCopyConfig')}</button>
+                </div>
+              </div>
             </section>
 
             <section class="icon-background-composer">
@@ -166,7 +168,7 @@ class IconStudio {
       this.dialog.querySelector('#icon-library-search').value = '';
       this.renderLibraryCandidates();
     });
-    this.dialog.querySelector('[data-action="copy-prompt"]').addEventListener('click', () => this.copyPrompt());
+    this.dialog.querySelector('[data-action="copy-mcp-config"]').addEventListener('click', () => this.copyMcpConfig());
     this.dialog.querySelectorAll('[data-source-tab]').forEach(tab => {
       tab.addEventListener('click', () => this.setActiveTab(tab.dataset.sourceTab));
     });
@@ -278,10 +280,7 @@ class IconStudio {
     this.dialog.querySelector('.icon-studio-subtitle').textContent = bookmark.title || t('unnamedBookmark');
     this.dialog.querySelector('.dialog-header h3').textContent = t('iconStudioTitle');
     this.dialog.querySelector('#icon-library-search').value = '';
-    const promptDetails = this.dialog.querySelector('.icon-prompt-details');
-    if (promptDetails) promptDetails.open = false;
 
-    this.updatePrompt();
     this.setStatus('');
     this.renderLibraryCandidates();
     this.updateAll();
@@ -352,7 +351,6 @@ class IconStudio {
       EventBus.emit('siteIcon:backgroundPreview', { id: this.bookmark.id, background: null });
     }
     this.setStatus('');
-    this.updatePrompt();
     this.updateAll();
   }
 
@@ -396,30 +394,31 @@ class IconStudio {
         });
         button.classList.add('selected');
         button.setAttribute('aria-pressed', 'true');
-        this.updatePrompt();
         this.updateAll();
       });
       container.appendChild(button);
     });
   }
 
-  async copyPrompt() {
-    const field = this.dialog.querySelector('.icon-prompt-text');
-    try {
-      await navigator.clipboard.writeText(field.value);
-      this.setStatus(t('iconStudioPromptCopied'));
-    } catch {
-      field.focus();
-      field.select();
-      this.setStatus(t('iconStudioPromptCopyManual'));
-    }
+  buildMcpConfigSnippet() {
+    return JSON.stringify({
+      mcpServers: {
+        'markpad-icons': {
+          command: 'node',
+          args: ['/path/to/wenjeMarkPad/mcp/server.mjs']
+        }
+      }
+    }, null, 2);
   }
 
-  updatePrompt() {
-    this.dialog.querySelector('.icon-prompt-text').value = buildIconPrompt(
-      this.selectedIcon?.title || this.bookmark?.title || '',
-      this.bookmark?.url ? 'website' : 'folder'
-    );
+  async copyMcpConfig() {
+    const snippet = this.buildMcpConfigSnippet();
+    try {
+      await navigator.clipboard.writeText(snippet);
+      this.setStatus(t('iconStudioMcpCopied'));
+    } catch {
+      this.setStatus(t('iconStudioMcpCopyFailed'), true);
+    }
   }
 
   async handleUpload(event) {

@@ -1246,5 +1246,23 @@
   },
   "errRemotePullFailed": {
     "message": "Ошибка загрузки"
+  },
+  "iconStudioMcpTitle": {
+    "message": "Рекомендуется: генерация через MarkPad Icon MCP"
+  },
+  "iconStudioMcpDesc": {
+    "message": "Подключите ИИ-агента, чтобы находить закладки без иконок, создавать плоские SVG и записывать их в локальный конфиг."
+  },
+  "iconStudioMcpGuide": {
+    "message": "Открыть гайд MCP"
+  },
+  "iconStudioMcpCopyConfig": {
+    "message": "Копировать конфиг MCP"
+  },
+  "iconStudioMcpCopied": {
+    "message": "Конфиг MCP скопирован. Замените путь на локальный mcp/server.mjs."
+  },
+  "iconStudioMcpCopyFailed": {
+    "message": "Не удалось скопировать. Откройте гайд MCP и скопируйте вручную."
   }
 }

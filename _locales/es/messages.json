@@ -1246,5 +1246,23 @@
   },
   "errRemotePullFailed": {
     "message": "Error al descargar"
+  },
+  "iconStudioMcpTitle": {
+    "message": "Recomendado: generar con MarkPad Icon MCP"
+  },
+  "iconStudioMcpDesc": {
+    "message": "Conecta tu agente de IA para detectar marcadores sin icono, crear SVG planos y guardarlos en tu configuración local."
+  },
+  "iconStudioMcpGuide": {
+    "message": "Ver guía MCP"
+  },
+  "iconStudioMcpCopyConfig": {
+    "message": "Copiar config MCP"
+  },
+  "iconStudioMcpCopied": {
+    "message": "Configuración MCP copiada. Reemplaza la ruta por tu mcp/server.mjs local."
+  },
+  "iconStudioMcpCopyFailed": {
+    "message": "Error al copiar. Abre la guía MCP para copiarla manualmente."
   }
 }

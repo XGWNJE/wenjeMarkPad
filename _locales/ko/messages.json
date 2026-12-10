@@ -1246,5 +1246,23 @@
   },
   "errRemotePullFailed": {
     "message": "가져오기 실패"
+  },
+  "iconStudioMcpTitle": {
+    "message": "추천: MarkPad 아이콘 MCP로 자동 생성"
+  },
+  "iconStudioMcpDesc": {
+    "message": "AI 에이전트를 연결하면 미지원 북마크를 스캔하고 플랫 SVG를 생성해 로컬 설정에 바로 저장할 수 있습니다."
+  },
+  "iconStudioMcpGuide": {
+    "message": "MCP 연결 가이드 보기"
+  },
+  "iconStudioMcpCopyConfig": {
+    "message": "MCP 설정 복사"
+  },
+  "iconStudioMcpCopied": {
+    "message": "MCP 설정이 복사되었습니다. 경로를 로컬 mcp/server.mjs로 변경하세요."
+  },
+  "iconStudioMcpCopyFailed": {
+    "message": "복사에 실패했습니다. 가이드를 열어 수동으로 복사하세요."
   }
 }

@@ -1246,5 +1246,23 @@
   },
   "errRemotePullFailed": {
     "message": "取得に失敗しました"
+  },
+  "iconStudioMcpTitle": {
+    "message": "おすすめ：MarkPad アイコン MCP で自動生成"
+  },
+  "iconStudioMcpDesc": {
+    "message": "AI エージェントを接続すると、未対応のブックマークを走査し、フラット SVG を生成してローカル設定に直接書き込めます。"
+  },
+  "iconStudioMcpGuide": {
+    "message": "MCP 接続ガイドを見る"
+  },
+  "iconStudioMcpCopyConfig": {
+    "message": "MCP 設定をコピー"
+  },
+  "iconStudioMcpCopied": {
+    "message": "MCP 設定をコピーしました。パスをローカルの mcp/server.mjs に置き換えてください。"
+  },
+  "iconStudioMcpCopyFailed": {
+    "message": "コピーに失敗しました。接続ガイドから手動でコピーしてください。"
   }
 }

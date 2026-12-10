@@ -121,7 +121,8 @@ test('reopening a built-in selection restores its preview, scale and generation 
   assert.equal(instance.upload, null);
   assert.equal(instance.currentIcon().kind, 'image');
   assert.equal(instance.iconScale, 1.2);
-  assert.match(find('.icon-prompt-text').value, /ONE MarkPad/);
+  assert.match(find('.icon-mcp-link').getAttribute('href'), /docs\/mcp-icon-guide\.md$/);
+  assert.ok(find('[data-action="copy-mcp-config"]'));
   instance.applySelectedIcon();
   assert.equal(writes[0][2].iconId, 'github');
 });

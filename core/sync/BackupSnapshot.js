@@ -97,6 +97,18 @@ function stripForbiddenFields(obj) {
   return clean;
 }
 
+function hashSortedObject(obj = {}) {
+  const keys = Object.keys(obj || {}).sort();
+  const entries = keys.map(key => [key, obj[key]]);
+  const raw = JSON.stringify(entries);
+  let hashNum = 0x811c9dc5;
+  for (let i = 0; i < raw.length; i++) {
+    hashNum ^= raw.charCodeAt(i);
+    hashNum = Math.imul(hashNum, 0x01000193) >>> 0;
+  }
+  return hashNum.toString(16).padStart(8, '0');
+}
+
 export function createBackupPayload({
   mode = 'independent',
   bookmarks,
@@ -118,12 +130,20 @@ export function createBackupPayload({
 
   const validSiteIcons = includeSiteIcons ? filterValidSiteIcons(siteIcons) : {};
   const bookmarkHash = hashBookmarkTree(normalizedBookmarks);
+  const cleanCustomIcons = stripForbiddenFields({ ...(customIcons || {}) });
+  const cleanCustomFps = stripForbiddenFields({ ...(customIconFingerprints || {}) });
+  const cleanSiteBgs = stripForbiddenFields({ ...(siteIconBackgrounds || {}) });
+  const cleanSiteBgFps = stripForbiddenFields({ ...(siteIconBackgroundFingerprints || {}) });
   const metaSeed = JSON.stringify({
     bookmarkHash,
     prefs: cleanPrefs,
-    customCount: Object.keys(customIcons || {}).length,
-    bgCount: Object.keys(siteIconBackgrounds || {}).length,
-    siteCount: Object.keys(validSiteIcons).length
+    customCount: Object.keys(cleanCustomIcons).length,
+    bgCount: Object.keys(cleanSiteBgs).length,
+    siteCount: Object.keys(validSiteIcons).length,
+    customHash: hashSortedObject(cleanCustomIcons),
+    customFpHash: hashSortedObject(cleanCustomFps),
+    bgHash: hashSortedObject(cleanSiteBgs),
+    bgFpHash: hashSortedObject(cleanSiteBgFps)
   });
 
   let hashNum = 0x811c9dc5;
@@ -144,10 +164,10 @@ export function createBackupPayload({
     bookmarks: normalizedBookmarks,
     preferences: cleanPrefs,
     icons: {
-      customIcons: stripForbiddenFields({ ...(customIcons || {}) }),
-      customIconFingerprints: stripForbiddenFields({ ...(customIconFingerprints || {}) }),
-      siteIconBackgrounds: stripForbiddenFields({ ...(siteIconBackgrounds || {}) }),
-      siteIconBackgroundFingerprints: stripForbiddenFields({ ...(siteIconBackgroundFingerprints || {}) }),
+      customIcons: cleanCustomIcons,
+      customIconFingerprints: cleanCustomFps,
+      siteIconBackgrounds: cleanSiteBgs,
+      siteIconBackgroundFingerprints: cleanSiteBgFps,
       siteIcons: validSiteIcons
     }
   };

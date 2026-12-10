@@ -26,6 +26,7 @@ MarkPad 的 Agent 协作入口。先遵循用户全局规则，再遵循本文�
 | [浏览器兼容性](docs/browser-compatibility.md) | 浏览器支持范围、限制与核对依据 |
 | [工程指南](docs/engineering-guide.md) | 架构、存储、工程约束与验证命令 |
 | [触控与图标说明](docs/touch-icon-guide.md) | 卡片交互、图标来源与图标工坊 |
+| [图标 MCP 接入指南](docs/mcp-icon-guide.md) | 通过 MCP 让 Agent 自动扫描并写入缺失书签图标 |
 | [品牌与视觉规范](docs/markpad-brand-visual-guide.md) | 品牌、配色、样式模块与动效边界 |
 | [CLAUDE.md](CLAUDE.md) | 指向本文件的工具兼容入口 |
 

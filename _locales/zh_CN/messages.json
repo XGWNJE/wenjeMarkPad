@@ -1246,5 +1246,23 @@
   },
   "errRemotePullFailed": {
     "message": "拉取失败"
+  },
+  "iconStudioMcpTitle": {
+    "message": "推荐：使用 MarkPad 图标 MCP 自动生成"
+  },
+  "iconStudioMcpDesc": {
+    "message": "接入 AI Agent 后可扫描未覆盖书签、生成扁平 SVG 并直写本机配置。"
+  },
+  "iconStudioMcpGuide": {
+    "message": "查看 MCP 接入指南"
+  },
+  "iconStudioMcpCopyConfig": {
+    "message": "复制 MCP 配置"
+  },
+  "iconStudioMcpCopied": {
+    "message": "MCP 配置已复制，请将路径替换为本地仓库的 mcp/server.mjs。"
+  },
+  "iconStudioMcpCopyFailed": {
+    "message": "复制失败，请点击接入指南手动复制配置。"
   }
 }
