@@ -12,15 +12,15 @@ import {
 } from '../core/icons/IconLibraryProvider.js';
 
 test('flat icon library covers the reviewed website and folder catalog', () => {
-  assert.equal(CURATED_ICONS.length, 91);
-  assert.equal(iconLibraryStats.count, 91);
-  assert.equal(new Set(CURATED_ICONS.map(icon => icon.id)).size, 91);
-  assert.equal(CURATED_ICONS.filter(icon => icon.kind === 'website').length, 88);
+  assert.equal(CURATED_ICONS.length, 99);
+  assert.equal(iconLibraryStats.count, 99);
+  assert.equal(new Set(CURATED_ICONS.map(icon => icon.id)).size, 99);
+  assert.equal(CURATED_ICONS.filter(icon => icon.kind === 'website').length, 94);
   for (const item of CURATED_ICONS) {
     const flat = getLibraryIconById(item.id);
     assert.equal(flat.type, 'image');
     assert.equal(flat.style, 'flat');
-    assert.ok(flat.value.endsWith(`/flat/${item.id}.svg`));
+    assert.ok(flat.value.endsWith(`/flat/${item.id}.${item.format || 'svg'}`));
     assert.equal(flat.fallbackValue, undefined);
   }
   assert.equal(searchLibraryIcons('github')[0].id, 'github');
@@ -32,6 +32,8 @@ test('brand aliases share one identity while generic console names require manua
   assert.equal(findLibraryIcon(website('Recientes – Figma')).id, 'figma');
   assert.equal(findLibraryIcon(website('VisionGuard · 统一入口')).id, 'visionguard');
   assert.equal(findLibraryIcon(website('RunningHub云端ComfyUI')).id, 'runninghub');
+  assert.equal(findLibraryIcon(website('闪光代理')).id, 'superflash');
+  assert.equal(findLibraryIcon(website('Antigravity')).id, 'antigravity');
   assert.deepEqual(getLibraryIconCandidates(website('RunningHub云端ComfyUI')).candidates.map(icon => icon.id), ['runninghub', 'comfyui']);
   assert.equal(findLibraryIcon(website('控制台')), null);
   assert.equal(findLibraryIcon(website('服务器 - 轻量云 - 控制台')), null);
@@ -42,9 +44,11 @@ test('brand aliases share one identity while generic console names require manua
 test('folder names match exactly and never match website titles', () => {
   assert.equal(findLibraryIcon({ title: '长期留存' }, { kind: 'folder' }).id, 'archive');
   assert.equal(findLibraryIcon({ title: '分享' }, { kind: 'folder' }).id, 'share');
+  assert.equal(findLibraryIcon({ title: 'VPN' }, { kind: 'folder' }).id, 'vpn');
+  assert.equal(findLibraryIcon({ title: 'VPS' }, { kind: 'folder' }).id, 'vps');
   assert.equal(findLibraryIcon({ title: '分享资源' }, { kind: 'folder' }), null);
   assert.equal(findLibraryIcon({ title: '分享', url: 'https://example.test' }), null);
-  assert.equal(searchLibraryIcons('', { kind: 'folder' }).length, 3);
+  assert.equal(searchLibraryIcons('', { kind: 'folder' }).length, 5);
 });
 
 test('automatic built-in matching does not inspect a bookmark URL', () => {

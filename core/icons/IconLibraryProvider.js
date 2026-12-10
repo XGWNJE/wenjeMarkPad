@@ -29,12 +29,14 @@ function matchingIcons(icons, title) {
 }
 
 function toCandidate(icon, matchedTerm) {
-  const flatValue = new URL(`../../assets/bookmark-icons/flat/${icon.id}.svg`, import.meta.url).href;
+  const format = icon.format || 'svg';
+  const flatValue = new URL(`../../assets/bookmark-icons/flat/${icon.id}.${format}`, import.meta.url).href;
   return {
     id: icon.id,
     slug: icon.slug || icon.id,
     title: icon.title,
     type: icon.svg ? 'svg' : 'image',
+    format,
     svg: icon.svg,
     value: icon.svg || flatValue,
     style: 'flat',

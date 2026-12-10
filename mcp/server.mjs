@@ -33,7 +33,7 @@ import {
 
 const REPO_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const PROTOCOL_VERSION = '2024-11-05';
-const SERVER_INFO = { name: 'markpad', version: '0.20.0' };
+const SERVER_INFO = { name: 'markpad', version: '0.21.0' };
 
 const TOOLS = [
   // 模块 1：书签与文件夹管理

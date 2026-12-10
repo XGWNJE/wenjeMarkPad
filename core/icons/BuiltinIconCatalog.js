@@ -76,7 +76,7 @@ const websites = [
   ['visionguard', 'VisionGuard', []],
   ['pornhub', 'Pornhub', []],
   ['pandascrcpy', 'PANDASCRCPY', []],
-  ['superflash', '超级闪光', ['x-superflash']],
+  ['superflash', '超级闪光', ['x-superflash', '闪光代理']],
   ['tencentcloud', '腾讯云', ['Tencent Cloud']],
   ['aliyun', '阿里云', ['Aliyun']],
   ['okx', 'OKX', []],
@@ -88,17 +88,29 @@ const websites = [
   ['grok', 'Grok', []],
   ['gemini', 'Gemini', []],
   ['meiguodizhi', '漂亮国生成器', ['meiguodizhi']],
+  ['antigravity', 'Antigravity', []],
+  ['telegram', 'Telegram', []],
+  ['tirnvpn', 'tirn vpn', ['Tirn VPN', 'tirn']],
+  ['wenjerelay', 'WenjeRelay', []],
+  ['dogyun', '狗云', ['Dogyun']],
+  ['oilbook', 'Oil Book', ['Postiz']],
 ];
 
 const initialIds = new Set([
-  '123community', 'ghxi', 'ipastore', 'macked', 'c4dsky', 'wszyk', 'aigei', 'heiliaowang',
-  'missav', 'redcap', 'sefan', 'huaban', 'wallhaven', 'funletu', 'ps6b', 'aiart',
-  'xgwnje', 'novixlink', 'iproyal', 'meiguodizhi'
+  '123community', 'ghxi', 'ipastore', 'macked', 'c4dsky', 'wszyk', 'heiliaowang',
+  'missav', 'redcap', 'sefan', 'huaban', 'funletu', 'ps6b', 'aiart',
+  'xgwnje', 'iproyal', 'meiguodizhi'
+]);
+
+const pngIds = new Set([
+  'antigravity', 'telegram', 'tirnvpn', 'wenjerelay', 'dogyun', 'oilbook',
+  'novixlink', 'wallhaven', 'aigei', 'vpn', 'vps'
 ]);
 
 export const BUILTIN_ICON_CATALOG = Object.freeze([
-  ...websites.map(([id, title, terms]) => Object.freeze({ id, title, terms: Object.freeze(terms), kind: 'website', initialOnly: initialIds.has(id) })),
+  ...websites.map(([id, title, terms]) => Object.freeze({ id, title, terms: Object.freeze(terms), kind: 'website', format: pngIds.has(id) ? 'png' : 'svg', initialOnly: initialIds.has(id) })),
   ...[
-    ['archive', '长期留存'], ['share', '分享'], ['visual', '视觉']
-  ].map(([id, title]) => Object.freeze({ id, title, terms: Object.freeze([]), kind: 'folder' }))
+    ['archive', '长期留存'], ['share', '分享'], ['visual', '视觉'],
+    ['vpn', 'VPN'], ['vps', 'VPS']
+  ].map(([id, title]) => Object.freeze({ id, title, terms: Object.freeze([]), kind: 'folder', format: pngIds.has(id) ? 'png' : 'svg' }))
 ]);

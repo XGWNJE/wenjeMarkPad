@@ -6,7 +6,7 @@
 
 Turn your Chrome bookmarks bar into a clean, touch-friendly card pad on every new tab.
 
-[![Version: 0.20.0](https://img.shields.io/badge/version-0.20.0-2da44e?style=flat-square)](manifest.json)
+[![Version: 0.21.0](https://img.shields.io/badge/version-0.21.0-2da44e?style=flat-square)](manifest.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2da44e?style=flat-square)](LICENSE)
 [![Platform: Desktop Chrome](https://img.shields.io/badge/platform-Chrome-2563eb?style=flat-square)](#quick-start)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-8250df?style=flat-square)](manifest.json)
@@ -66,7 +66,7 @@ MarkPad uses native ES modules and CSS—**no Node.js, no build step, and no run
 
 ### Run Tests
 
-Current version: `0.20.0` (defined in [manifest.json](manifest.json)). See the [MarkPad MCP Guide](docs/mcp-guide.md) to let your AI Agent organize bookmarks, audit duplicates, generate icons, fine-tune typography, and manage snapshots. To run the automated behavior test suite locally (requires Node.js):
+Current version: `0.21.0` (defined in [manifest.json](manifest.json)). See the [MarkPad MCP Guide](docs/mcp-guide.md) to let your AI Agent organize bookmarks, audit duplicates, generate icons, fine-tune typography, and manage snapshots. To run the automated behavior test suite locally (requires Node.js):
 
 ```bash
 npm test
