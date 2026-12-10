@@ -1339,5 +1339,11 @@
   },
   "syncRemoteMcpSummary": {
     "message": "MCP により GitHub 非公開 Gist（{id}… · {time}）へバックアップ済みです。ブラウザ自動同期にはトークンを設定してください。"
+  },
+  "mcpLockBannerText": {
+    "message": "AI (MCP) が編集中です。変更操作は一時ロック中ですが、ブックマークは通常通り開けます。"
+  },
+  "errMcpEditingLocked": {
+    "message": "AI (MCP) が編集中のため変更操作はロックされています。しばらくしてから再試行してください。"
   }
 }

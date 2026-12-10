@@ -514,6 +514,7 @@ export default class FolderOverlay {
 
   startTitleEdit() {
     if (!this.isOpen || !this.titleBtn || !this.titleInput || this.editingTitle) return;
+    if (BookmarkStore.isMcpEditing?.() || (typeof document !== 'undefined' && document.body?.classList?.contains('mcp-editing-locked'))) return;
     closeMenus();
     this.editingTitle = true;
     this.titleBtn.hidden = true;

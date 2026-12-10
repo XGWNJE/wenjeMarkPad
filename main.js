@@ -68,7 +68,31 @@ class App {
     // 拖拽侧边区域
     this.bindDragZones();
 
+    // MCP 编辑互斥锁同步
+    this.bindMcpLock();
+
     await this.grid.ready;
+  }
+
+  bindMcpLock() {
+    const applyLock = (lock) => {
+      const locked = Boolean(lock?.locked);
+      document.body.classList.toggle('mcp-editing-locked', locked);
+      const banner = document.getElementById('mcp-lock-banner');
+      if (banner) banner.hidden = !locked;
+      if (locked) {
+        closeMenus();
+        EventBus.emit('grid:organize', false);
+        EventBus.emit('drag:sessionEnd');
+        this.editDialog?.hide?.();
+        this.moveDialog?.hide?.();
+        this.iconStudio?.hide?.();
+        this.hideDeleteConfirmation?.();
+        this.setMenuVisible?.(false);
+      }
+    };
+    EventBus.on('mcp:lockChanged', applyLock);
+    applyLock({ locked: typeof SyncManager !== 'undefined' ? SyncManager.isMcpEditing?.() : false });
   }
 
   bindKeyboardShortcuts() {
@@ -127,8 +151,13 @@ class App {
 
       const activeGrid = this.getActiveGrid?.() || this.grid;
       const ctrl = e.ctrlKey || e.metaKey;
-      if (ctrl && key === 'a' && activeGrid.organizing) { e.preventDefault(); activeGrid.selectAll(); return; }
+      const mcpLocked = Boolean((typeof SyncManager !== 'undefined' && SyncManager.isMcpEditing?.()) || document.body?.classList?.contains('mcp-editing-locked'));
+      if (ctrl && key === 'a' && activeGrid.organizing) {
+        if (mcpLocked) { e.preventDefault(); return; }
+        e.preventDefault(); activeGrid.selectAll(); return;
+      }
       if (key === 'delete' && activeGrid.organizing && activeGrid.selectedCards.size) {
+        if (mcpLocked) { e.preventDefault(); return; }
         e.preventDefault(); e.stopImmediatePropagation(); EventBus.emit('selection:delete'); return;
       }
       const shift = e.shiftKey;
@@ -136,13 +165,13 @@ class App {
       // N - 新建书签
       if (key === 'n' && !ctrl && !shift) {
         e.preventDefault();
-        EventBus.emit('toolbar:newBookmark');
+        if (!mcpLocked) EventBus.emit('toolbar:newBookmark');
       }
 
       // Shift+N - 新建文件夹
       if (key === 'n' && !ctrl && shift) {
         e.preventDefault();
-        EventBus.emit('toolbar:newFolder');
+        if (!mcpLocked) EventBus.emit('toolbar:newFolder');
       }
 
       // Backspace 或 Alt+← - 返回
@@ -156,11 +185,11 @@ class App {
       // = / + 放大卡片，- 缩小卡片（不与 Ctrl+滚轮冲突）
       if ((key === '=' || key === '+') && !ctrl) {
         e.preventDefault();
-        this.resizeCards(1);
+        if (!mcpLocked) this.resizeCards(1);
       }
       if (key === '-' && !ctrl) {
         e.preventDefault();
-        this.resizeCards(-1);
+        if (!mcpLocked) this.resizeCards(-1);
       }
 
       // 方向键导航仅作用于卡片区域，不接管设置面板。

@@ -1339,5 +1339,11 @@
   },
   "syncRemoteMcpSummary": {
     "message": "已由 MCP 備份到 GitHub 私有 Gist（{id}… · {time}）。如需瀏覽器自動推送，可選擇「GitHub 私有 Gist」並填入 Token。"
+  },
+  "mcpLockBannerText": {
+    "message": "AI (MCP) 正在編輯中，變更操作已暫時鎖定，仍可正常開啟書籤"
+  },
+  "errMcpEditingLocked": {
+    "message": "AI (MCP) 正在編輯中，變更操作已暫時鎖定，請稍後再試。"
   }
 }

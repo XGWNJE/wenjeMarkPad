@@ -354,6 +354,10 @@ class BookmarkCard {
     }
   }
 
+  isMcpLocked() {
+    return Boolean(BookmarkStore.isMcpEditing?.() || (typeof document !== 'undefined' && document.body?.classList?.contains('mcp-editing-locked')));
+  }
+
   bindEvents() {
     this.eventAbortController = new AbortController();
     const listenerOptions = { signal: this.eventAbortController.signal };
@@ -370,7 +374,7 @@ class BookmarkCard {
         return;
       }
       e.preventDefault();
-      if (this.organizing || e.ctrlKey || e.metaKey) {
+      if (!this.isMcpLocked() && (this.organizing || e.ctrlKey || e.metaKey)) {
         EventBus.emit('grid:organize', true);
         this.toggleSelect();
       } else {
@@ -389,6 +393,8 @@ class BookmarkCard {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         this.element.click();
+      } else if (this.isMcpLocked()) {
+        return;
       } else if (e.key === 'Delete') {
         if (this.organizing) {
           e.preventDefault();
@@ -413,6 +419,7 @@ class BookmarkCard {
     // 右键菜单
     this.element.addEventListener('contextmenu', (e) => {
       e.preventDefault();
+      if (this.isMcpLocked()) return;
       this.showContextMenu(e.clientX, e.clientY);
     }, listenerOptions);
 
@@ -432,7 +439,7 @@ class BookmarkCard {
   }
 
   startPointerDrag(e) {
-    if (this.destroyed || this.interactionPaused || this.opening || this.organizing) return;
+    if (this.destroyed || this.interactionPaused || this.opening || this.organizing || this.isMcpLocked()) return;
     if (e.button !== 0 || e.pointerType !== 'mouse') return;
     this.cancelPointerDrag(false);
 
@@ -540,7 +547,7 @@ class BookmarkCard {
   }
 
   startLongPress(e) {
-    if (this.destroyed || this.interactionPaused) return;
+    if (this.destroyed || this.interactionPaused || this.isMcpLocked()) return;
     if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
     this.cancelLongPress();
     this.longPressStart = { x: e.clientX, y: e.clientY };

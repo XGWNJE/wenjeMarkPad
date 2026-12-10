@@ -229,3 +229,63 @@ test('SyncManager.pollSharedConfigOnce auto-pulls MCP config changes and updates
   assert.equal(manager.getStatus().hasBackupProtection, true);
   manager.stopSharedConfigPolling();
 });
+
+test('SyncManager emits mcp:lockChanged and blocks BookmarkStore writes while MCP lock is active, then auto-pulls on unlock', async () => {
+  const { sharedDisk } = setupChromeEnv({ withNativeHost: true });
+  const [{ SyncManager }, { default: EventBus }, { default: BookmarkStore }] = await Promise.all([
+    import('../core/sync/SyncManager.js'),
+    import('../core/EventBus.js'),
+    import('../core/BookmarkStore.js')
+  ]);
+  const manager = new SyncManager();
+  manager.config.mode = 'independent';
+  await manager.independentStore.replaceTree({
+    id: 'mp-root',
+    title: '书签栏',
+    children: [{ id: '1', title: 'Initial', url: 'https://init.example.com' }]
+  });
+  await manager.init();
+
+  const lockEvents = [];
+  const off = EventBus.on('mcp:lockChanged', payload => lockEvents.push(payload.locked));
+
+  try {
+    let currentLock = { locked: true, operation: 'batch_organize', expiresAt: Date.now() + 10000 };
+    const origStat = manager.sharedConfig.stat.bind(manager.sharedConfig);
+    manager.sharedConfig.stat = async () => ({
+      ...(await origStat()),
+      mcpLock: currentLock
+    });
+
+    await manager.pollSharedConfigOnce();
+    assert.equal(manager.isMcpEditing(), true);
+    assert.equal(BookmarkStore.isMcpEditing(), true);
+    assert.deepEqual(lockEvents, [true]);
+
+    // BookmarkStore mutations must be blocked while MCP lock is active
+    await assert.rejects(() => BookmarkStore.create('mp-root', 'Blocked', 'https://blocked.test/'));
+
+    // Unlock + new config written by MCP
+    const updatedByMcp = createBackupPayload({
+      mode: 'independent',
+      bookmarks: {
+        id: 'mp-root',
+        title: '书签栏',
+        children: [{ id: '2', title: 'AfterUnlock', url: 'https://unlocked.example.com' }]
+      }
+    });
+    updatedByMcp.revisionId = 'rev-unlocked-1';
+    sharedDisk.text = JSON.stringify(updatedByMcp);
+    currentLock = { locked: false };
+
+    const unlockRes = await manager.pollSharedConfigOnce();
+    assert.equal(unlockRes.status, 'auto-pulled');
+    assert.equal(manager.isMcpEditing(), false);
+    assert.equal(BookmarkStore.isMcpEditing(), false);
+    assert.deepEqual(lockEvents, [true, false]);
+    assert.equal((await manager.independentStore.load()).children[0].url, 'https://unlocked.example.com');
+  } finally {
+    off?.();
+    manager.stopSharedConfigPolling();
+  }
+});

@@ -1339,5 +1339,11 @@
   },
   "syncRemoteMcpSummary": {
     "message": "MCP로 GitHub 비공개 Gist({id}… · {time})에 백업되었습니다. 브라우저 자동 동기화를 쓰려면 토큰을 입력하세요."
+  },
+  "mcpLockBannerText": {
+    "message": "AI (MCP)가 편집 중입니다. 변경 작업은 일시 잠금되며 북마크 열기는 정상 작동합니다."
+  },
+  "errMcpEditingLocked": {
+    "message": "AI (MCP)가 편집 중이라 변경 작업이 일시 잠겼습니다. 잠시 후 다시 시도하세요."
   }
 }

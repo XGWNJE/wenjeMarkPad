@@ -1339,5 +1339,11 @@
   },
   "syncRemoteMcpSummary": {
     "message": "Sauvegardé via MCP sur un Gist privé GitHub ({id}… · {time}). Ajoutez un jeton pour la synchro auto."
+  },
+  "mcpLockBannerText": {
+    "message": "IA (MCP) modifie les données : les changements sont verrouillés, mais vous pouvez ouvrir vos favoris."
+  },
+  "errMcpEditingLocked": {
+    "message": "IA (MCP) modifie les données. Modifications temporairement verrouillées ; réessayez bientôt."
   }
 }

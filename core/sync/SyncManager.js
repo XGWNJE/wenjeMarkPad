@@ -27,6 +27,7 @@ export const SNAPSHOTS_STORAGE_KEY = 'markpad_snapshots_v1';
 const MAX_INTERNAL_SNAPSHOTS = 20;
 const SHARED_SYNC_DEBOUNCE_MS = 2500;
 const SHARED_POLL_INTERVAL_MS = 2500;
+const SHARED_LOCKED_POLL_INTERVAL_MS = 1000;
 const REMOTE_PUSH_DEBOUNCE_MS = 5000;
 const REMOTE_CHECK_COOLDOWN_MS = 5 * 60 * 1000;
 
@@ -61,8 +62,10 @@ export class SyncManager {
     this.sharedSyncTimer = null;
     this.remotePushTimer = null;
     this._sharedPollTimer = null;
+    this._sharedPollIntervalMs = SHARED_POLL_INTERVAL_MS;
     this._sharedPollInFlight = false;
     this.mcpRemote = null;
+    this.mcpLock = { locked: false };
 
     this.chromeBookmarksSupported = true;
     this.chromeBookmarksUnsupportedReason = '';
@@ -85,6 +88,10 @@ export class SyncManager {
 
   isIndependentMode() {
     return !this.chromeBookmarksSupported || this.config.mode === 'independent';
+  }
+
+  isMcpEditing() {
+    return Boolean(this.mcpLock?.locked);
   }
 
   async init() {
@@ -123,6 +130,7 @@ export class SyncManager {
 
     BookmarkStore.setSyncBridge({
       isIndependentMode: () => this.isIndependentMode(),
+      isMcpEditing: () => this.isMcpEditing(),
       independentStore: this.independentStore,
       beginLocalWrite: () => this.guard.beginLocalWrite(),
       endLocalWrite: (meta) => {
@@ -446,13 +454,45 @@ export class SyncManager {
     return true;
   }
 
+  _updateMcpLock(nextLock) {
+    const normalized = nextLock && typeof nextLock === 'object' && nextLock.locked
+      ? {
+          locked: true,
+          owner: String(nextLock.owner || 'markpad-mcp'),
+          operation: String(nextLock.operation || ''),
+          startedAt: String(nextLock.startedAt || ''),
+          expiresAt: Number(nextLock.expiresAt) || 0,
+          session: Boolean(nextLock.session)
+        }
+      : { locked: false };
+    const wasLocked = Boolean(this.mcpLock?.locked);
+    const prevKey = wasLocked ? `${this.mcpLock.operation}|${this.mcpLock.expiresAt}` : '0';
+    const nextKey = normalized.locked ? `${normalized.operation}|${normalized.expiresAt}` : '0';
+    if (prevKey === nextKey && wasLocked === normalized.locked) return false;
+    this.mcpLock = normalized;
+    if (wasLocked !== normalized.locked) {
+      EventBus.emit('mcp:lockChanged', normalized);
+      this._restartPollingIfConnected();
+    }
+    this._emitStatus();
+    return true;
+  }
+
+  _restartPollingIfConnected() {
+    if (this.sharedConfigState !== 'connected') return;
+    this.stopSharedConfigPolling();
+    this._startSharedConfigPolling();
+  }
+
   _startSharedConfigPolling() {
     if (this.sharedConfigState !== 'connected') return;
     if (typeof globalThis.document?.visibilityState === 'string' && globalThis.document.visibilityState === 'hidden') return;
     if (this._sharedPollTimer) return;
+    const interval = this.isMcpEditing() ? SHARED_LOCKED_POLL_INTERVAL_MS : SHARED_POLL_INTERVAL_MS;
+    this._sharedPollIntervalMs = interval;
     this._sharedPollTimer = setInterval(() => {
       this.pollSharedConfigOnce().catch(() => {});
-    }, SHARED_POLL_INTERVAL_MS);
+    }, interval);
     this._sharedPollTimer?.unref?.();
   }
 
@@ -468,11 +508,16 @@ export class SyncManager {
     if (typeof this.sharedConfig?.stat !== 'function') return { ok: false, skipped: true };
     this._sharedPollInFlight = true;
     try {
+      const wasLocked = this.isMcpEditing();
       const stat = await this.sharedConfig.stat();
       if (stat && Object.hasOwn(stat, 'mcpRemote')) {
         this._updateMcpRemote(stat.mcpRemote);
       }
-      if (stat?.exists && !stat?.corrupted && stat.revisionId && stat.revisionId !== this.config.lastSharedConfigRev) {
+      if (stat && Object.hasOwn(stat, 'mcpLock')) {
+        this._updateMcpLock(stat.mcpLock);
+      }
+      const justUnlocked = wasLocked && !this.isMcpEditing();
+      if ((justUnlocked || (stat?.exists && !stat?.corrupted && stat.revisionId && stat.revisionId !== this.config.lastSharedConfigRev))) {
         return await this.checkSharedConfigNow({ silent: true, autoPullIfClean: true });
       }
       return { ok: true, status: 'unchanged' };
@@ -490,6 +535,7 @@ export class SyncManager {
       this.sharedConfigError = '';
       this.pendingSharedPayload = null;
       this.stopSharedConfigPolling();
+      this._updateMcpLock({ locked: false });
       this._emitStatus();
       return { available: false, error: ping.error || '' };
     }
@@ -500,12 +546,18 @@ export class SyncManager {
     if (Object.hasOwn(ping, 'mcpRemote')) {
       this._updateMcpRemote(ping.mcpRemote);
     }
+    if (Object.hasOwn(ping, 'mcpLock')) {
+      this._updateMcpLock(ping.mcpLock);
+    }
 
     if (autoAdopt) {
       try {
         const stat = await this.sharedConfig.stat();
         if (stat && Object.hasOwn(stat, 'mcpRemote')) {
           this._updateMcpRemote(stat.mcpRemote);
+        }
+        if (stat && Object.hasOwn(stat, 'mcpLock')) {
+          this._updateMcpLock(stat.mcpLock);
         }
         if (!stat.exists) {
           await this.syncToSharedConfigNow({ createDiskSnapshot: true, force: true });
@@ -902,6 +954,7 @@ export class SyncManager {
       hasPassword: Boolean(this.secrets.password),
       hasToken: Boolean(this.secrets.token),
       mcpRemote: this.mcpRemote,
+      mcpLock: this.mcpLock,
       config: this.config
     };
   }

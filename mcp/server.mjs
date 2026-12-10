@@ -7,10 +7,12 @@ import {
   auditBookmarks,
   backupToGithubGist,
   batchOrganizeBookmarks,
+  beginEditSession,
   createBookmark,
   createFolder,
   createSnapshot,
   deleteBookmark,
+  endEditSession,
   getIconDesignSpec,
   getMarkPadConfigPaths,
   getPreferences,
@@ -18,6 +20,7 @@ import {
   listSnapshots,
   listUncoveredBookmarks,
   moveBookmark,
+  releaseEditLock,
   removeCustomIcon,
   restoreFromGithubGist,
   restoreSnapshot,
@@ -30,7 +33,7 @@ import {
 
 const REPO_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const PROTOCOL_VERSION = '2024-11-05';
-const SERVER_INFO = { name: 'markpad', version: '0.19.0' };
+const SERVER_INFO = { name: 'markpad', version: '0.20.0' };
 
 const TOOLS = [
   // 模块 1：书签与文件夹管理
@@ -308,6 +311,25 @@ const TOOLS = [
         }
       }
     }
+  },
+  {
+    name: 'begin_edit_session',
+    description: '开启连续编辑互斥锁（锁定期间浏览器 UI 禁止变更操作，仅允许打开书签）；全部编辑完成后请调用 end_edit_session。',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        operation: { type: 'string', description: '当前批量编辑说明，默认 mcp-session。' },
+        ttlMs: { type: 'number', description: '锁超时毫秒数，默认 60000。' }
+      }
+    }
+  },
+  {
+    name: 'end_edit_session',
+    description: '释放当前 MCP 编辑会话互斥锁，恢复浏览器 UI 编辑能力并触发自动刷新。',
+    inputSchema: {
+      type: 'object',
+      properties: {}
+    }
   }
 ];
 
@@ -416,6 +438,14 @@ async function callTool(name, args = {}) {
     }
     case 'restore_from_github_gist': {
       const res = await restoreFromGithubGist({ configPath, snapshotsDir, baseDir, gistId: args.gistId, selection: args.selection });
+      return { result: res, isError: !res.ok };
+    }
+    case 'begin_edit_session': {
+      const res = await beginEditSession({ baseDir, operation: args.operation, ttlMs: args.ttlMs });
+      return { result: res, isError: !res.ok };
+    }
+    case 'end_edit_session': {
+      const res = endEditSession({ baseDir });
       return { result: res, isError: !res.ok };
     }
     default:
@@ -574,6 +604,17 @@ process.stdin.on('data', (chunk) => {
   processBuffer();
 });
 
+const cleanupLockOnExit = () => {
+  try { releaseEditLock(getMarkPadConfigPaths().baseDir); } catch {}
+};
+
+process.on('exit', cleanupLockOnExit);
+process.on('SIGINT', () => { cleanupLockOnExit(); process.exit(0); });
+process.on('SIGTERM', () => { cleanupLockOnExit(); process.exit(0); });
+
 process.stdin.on('end', () => {
-  queue.finally(() => process.exit(0));
+  queue.finally(() => {
+    cleanupLockOnExit();
+    process.exit(0);
+  });
 });

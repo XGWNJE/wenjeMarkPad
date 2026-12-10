@@ -11,6 +11,7 @@ import crypto from 'node:crypto';
 const PROTOCOL_VERSION = 1;
 const CONFIG_FILENAME = 'markpad-config.json';
 const REMOTE_META_FILENAME = 'mcp-remote.json';
+const EDIT_LOCK_FILENAME = 'mcp-edit.lock';
 const SNAPSHOTS_DIRNAME = 'snapshots';
 const INLINE_READ_LIMIT_BYTES = 512 * 1024;
 const READ_CHUNK_CHARS = 256 * 1024;
@@ -103,6 +104,44 @@ function readMcpRemoteMeta(baseDir) {
   }
 }
 
+function isPidAlive(pid) {
+  const num = Number(pid);
+  if (!Number.isInteger(num) || num <= 0) return false;
+  try {
+    process.kill(num, 0);
+    return true;
+  } catch (err) {
+    return err?.code === 'EPERM';
+  }
+}
+
+function readMcpLockState(baseDir) {
+  const lockPath = path.join(baseDir, EDIT_LOCK_FILENAME);
+  if (!fs.existsSync(lockPath)) return { locked: false };
+  try {
+    const parsed = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+    if (!parsed || typeof parsed !== 'object') {
+      try { fs.unlinkSync(lockPath); } catch {}
+      return { locked: false };
+    }
+    const expiresAt = Number(parsed.expiresAt) || 0;
+    if (expiresAt <= Date.now() || !isPidAlive(parsed.pid)) {
+      try { fs.unlinkSync(lockPath); } catch {}
+      return { locked: false };
+    }
+    return {
+      locked: true,
+      owner: String(parsed.owner || 'markpad-mcp'),
+      operation: String(parsed.operation || ''),
+      startedAt: String(parsed.startedAt || ''),
+      expiresAt,
+      session: Boolean(parsed.session)
+    };
+  } catch {
+    return { locked: false };
+  }
+}
+
 async function handleRequest(req) {
   const baseDir = getBaseDir();
   const configPath = path.join(baseDir, CONFIG_FILENAME);
@@ -115,12 +154,14 @@ async function handleRequest(req) {
       configPath,
       snapshotsDir,
       protocolVersion: PROTOCOL_VERSION,
-      mcpRemote: readMcpRemoteMeta(baseDir)
+      mcpRemote: readMcpRemoteMeta(baseDir),
+      mcpLock: readMcpLockState(baseDir)
     };
   }
 
   if (action === 'stat') {
     const mcpRemote = readMcpRemoteMeta(baseDir);
+    const mcpLock = readMcpLockState(baseDir);
     try {
       const text = fs.readFileSync(configPath, 'utf8');
       try {
@@ -132,7 +173,8 @@ async function handleRequest(req) {
           contentHash: typeof parsed.contentHash === 'string' ? parsed.contentHash : '',
           exportedAt: typeof parsed.exportedAt === 'string' ? parsed.exportedAt : '',
           configPath,
-          mcpRemote
+          mcpRemote,
+          mcpLock
         };
       } catch (parseErr) {
         return {
@@ -141,12 +183,13 @@ async function handleRequest(req) {
           corrupted: true,
           error: parseErr?.message || '配置文件 JSON 解析失败',
           configPath,
-          mcpRemote
+          mcpRemote,
+          mcpLock
         };
       }
     } catch (err) {
       if (err?.code === 'ENOENT') {
-        return { ok: true, exists: false, configPath, mcpRemote };
+        return { ok: true, exists: false, configPath, mcpRemote, mcpLock };
       }
       throw err;
     }

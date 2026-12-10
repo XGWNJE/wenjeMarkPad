@@ -16,7 +16,10 @@ import { createBackupPayload, validateBackupPayload } from '../core/sync/BackupS
 
 const REPO_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const CONFIG_FILENAME = 'markpad-config.json';
+const EDIT_LOCK_FILENAME = 'mcp-edit.lock';
 const SNAPSHOTS_DIRNAME = 'snapshots';
+const DEFAULT_OP_LOCK_TTL_MS = 30_000;
+const DEFAULT_SESSION_LOCK_TTL_MS = 60_000;
 export const SNAPSHOT_NAME_RE = /^markpad-[\w.-]+\.json$/;
 const LOCK_ERROR_CODES = new Set(['EBUSY', 'EPERM', 'EACCES']);
 const IMAGE_DATA_URL_RE = /^data:image\/(png|jpeg|webp|gif|svg\+xml);base64,[A-Za-z0-9+/=\s]+$/i;
@@ -305,111 +308,212 @@ export async function createSnapshotIfExists(configPath, snapshotsDir, maxSnapsh
   return { filename: snapName, path: snapPath };
 }
 
+export function isPidAlive(pid) {
+  const num = Number(pid);
+  if (!Number.isInteger(num) || num <= 0) return false;
+  try {
+    process.kill(num, 0);
+    return true;
+  } catch (err) {
+    return err?.code === 'EPERM';
+  }
+}
+
+export function readEditLock(baseDir = getMarkPadConfigPaths().baseDir) {
+  const lockPath = path.join(baseDir, EDIT_LOCK_FILENAME);
+  if (!fs.existsSync(lockPath)) return { locked: false };
+  try {
+    const parsed = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+    if (!parsed || typeof parsed !== 'object') {
+      try { fs.unlinkSync(lockPath); } catch {}
+      return { locked: false };
+    }
+    const expiresAt = Number(parsed.expiresAt) || 0;
+    const expired = expiresAt <= Date.now();
+    const alive = isPidAlive(parsed.pid);
+    if (expired || !alive) {
+      try { fs.unlinkSync(lockPath); } catch {}
+      return { locked: false };
+    }
+    return {
+      locked: true,
+      owner: String(parsed.owner || 'markpad-mcp'),
+      pid: Number(parsed.pid),
+      operation: String(parsed.operation || ''),
+      startedAt: String(parsed.startedAt || ''),
+      expiresAt,
+      session: Boolean(parsed.session)
+    };
+  } catch {
+    return { locked: false };
+  }
+}
+
+export async function acquireEditLock(
+  baseDir = getMarkPadConfigPaths().baseDir,
+  { operation = 'edit', ttlMs = DEFAULT_OP_LOCK_TTL_MS, session = false } = {}
+) {
+  const current = readEditLock(baseDir);
+  if (current.locked && current.pid !== process.pid) {
+    return { ok: false, error: '当前有其他 MCP 编辑会话正在进行，请稍后重试。', lock: current };
+  }
+  const now = Date.now();
+  const effectiveTtl = Math.max(1000, Number(ttlMs) || (session ? DEFAULT_SESSION_LOCK_TTL_MS : DEFAULT_OP_LOCK_TTL_MS));
+  const payload = {
+    owner: 'markpad-mcp',
+    pid: process.pid,
+    operation: String(operation || 'edit'),
+    startedAt: current.locked && current.pid === process.pid ? current.startedAt : new Date(now).toISOString(),
+    expiresAt: now + effectiveTtl,
+    session: Boolean(session || (current.locked && current.pid === process.pid && current.session))
+  };
+  await atomicWriteText(path.join(baseDir, EDIT_LOCK_FILENAME), JSON.stringify(payload, null, 2));
+  return { ok: true, lock: { locked: true, ...payload } };
+}
+
+export function releaseEditLock(baseDir = getMarkPadConfigPaths().baseDir, { force = false } = {}) {
+  const lockPath = path.join(baseDir, EDIT_LOCK_FILENAME);
+  if (!fs.existsSync(lockPath)) return { ok: true, released: false };
+  try {
+    if (!force) {
+      const parsed = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+      if (parsed && Number(parsed.pid) !== process.pid && isPidAlive(parsed.pid)) {
+        return { ok: false, error: '无法释放其他存活进程持有的锁。' };
+      }
+    }
+    fs.unlinkSync(lockPath);
+    return { ok: true, released: true };
+  } catch {
+    return { ok: true, released: false };
+  }
+}
+
+export async function withMcpEditLock(baseDir, operation, fn) {
+  const resolvedBase = baseDir || getMarkPadConfigPaths().baseDir;
+  const existing = readEditLock(resolvedBase);
+  const keepSession = Boolean(existing.locked && existing.pid === process.pid && existing.session);
+  const acquired = await acquireEditLock(resolvedBase, {
+    operation,
+    ttlMs: keepSession ? DEFAULT_SESSION_LOCK_TTL_MS : DEFAULT_OP_LOCK_TTL_MS,
+    session: keepSession
+  });
+  if (!acquired.ok) return acquired;
+  try {
+    return await fn();
+  } finally {
+    if (!keepSession) {
+      releaseEditLock(resolvedBase);
+    }
+  }
+}
+
 export async function applyBookmarkIcons({
   configPath = getMarkPadConfigPaths().configPath,
   snapshotsDir = getMarkPadConfigPaths().snapshotsDir,
   items = [],
   createSnapshot = true
 } = {}) {
-  const loaded = readAndValidateConfig(configPath);
-  if (!loaded.ok) return loaded;
+  return await withMcpEditLock(path.dirname(configPath), 'apply_bookmark_icons', async () => {
+    const loaded = readAndValidateConfig(configPath);
+    if (!loaded.ok) return loaded;
 
-  const list = Array.isArray(items) ? items : [];
-  if (!list.length) {
-    return { ok: false, error: 'items 不能为空。' };
-  }
-
-  const { payload } = loaded;
-  const nodes = collectNodes(payload.bookmarks).map(entry => entry.node);
-  const byId = new Map(nodes.map(node => [String(node.id), node]));
-  const byUrl = new Map();
-  for (const node of nodes) {
-    if (!node.url) continue;
-    const norm = normalizeUrlForMatch(node.url);
-    if (!byUrl.has(norm)) byUrl.set(norm, []);
-    byUrl.get(norm).push(node);
-  }
-
-  const customIcons = { ...(payload.icons?.customIcons || {}) };
-  const customFps = { ...(payload.icons?.customIconFingerprints || {}) };
-  const updatedIds = [];
-  const failed = [];
-
-  for (const item of list) {
-    if (!item || typeof item !== 'object') {
-      failed.push({ item, reason: '无效条目' });
-      continue;
+    const list = Array.isArray(items) ? items : [];
+    if (!list.length) {
+      return { ok: false, error: 'items 不能为空。' };
     }
 
-    let targets = [];
-    if (item.bookmarkId && byId.has(String(item.bookmarkId))) {
-      targets = [byId.get(String(item.bookmarkId))];
-    } else if (item.url) {
-      targets = byUrl.get(normalizeUrlForMatch(item.url)) || [];
+    const { payload } = loaded;
+    const nodes = collectNodes(payload.bookmarks).map(entry => entry.node);
+    const byId = new Map(nodes.map(node => [String(node.id), node]));
+    const byUrl = new Map();
+    for (const node of nodes) {
+      if (!node.url) continue;
+      const norm = normalizeUrlForMatch(node.url);
+      if (!byUrl.has(norm)) byUrl.set(norm, []);
+      byUrl.get(norm).push(node);
     }
 
-    if (!targets.length) {
-      failed.push({
-        bookmarkId: item.bookmarkId || null,
-        url: item.url || null,
-        reason: '在 MarkPad 配置中未找到匹配的书签或文件夹。'
-      });
-      continue;
+    const customIcons = { ...(payload.icons?.customIcons || {}) };
+    const customFps = { ...(payload.icons?.customIconFingerprints || {}) };
+    const updatedIds = [];
+    const failed = [];
+
+    for (const item of list) {
+      if (!item || typeof item !== 'object') {
+        failed.push({ item, reason: '无效条目' });
+        continue;
+      }
+
+      let targets = [];
+      if (item.bookmarkId && byId.has(String(item.bookmarkId))) {
+        targets = [byId.get(String(item.bookmarkId))];
+      } else if (item.url) {
+        targets = byUrl.get(normalizeUrlForMatch(item.url)) || [];
+      }
+
+      if (!targets.length) {
+        failed.push({
+          bookmarkId: item.bookmarkId || null,
+          url: item.url || null,
+          reason: '在 MarkPad 配置中未找到匹配的书签或文件夹。'
+        });
+        continue;
+      }
+
+      const built = buildCustomIconEntry(item);
+      if (!built.ok) {
+        failed.push({
+          bookmarkId: item.bookmarkId || targets[0].id,
+          url: item.url || targets[0].url || null,
+          reason: built.reason
+        });
+        continue;
+      }
+
+      for (const target of targets) {
+        customIcons[target.id] = built.record;
+        const fp = computeBookmarkFingerprint(target);
+        if (fp) customFps[fp] = built.record;
+        updatedIds.push(target.id);
+      }
     }
 
-    const built = buildCustomIconEntry(item);
-    if (!built.ok) {
-      failed.push({
-        bookmarkId: item.bookmarkId || targets[0].id,
-        url: item.url || targets[0].url || null,
-        reason: built.reason
-      });
-      continue;
+    if (!updatedIds.length) {
+      return {
+        ok: false,
+        updatedCount: 0,
+        updatedIds: [],
+        failed,
+        error: failed[0]?.reason || '没有任何图标写入成功。'
+      };
     }
 
-    for (const target of targets) {
-      customIcons[target.id] = built.record;
-      const fp = computeBookmarkFingerprint(target);
-      if (fp) customFps[fp] = built.record;
-      updatedIds.push(target.id);
+    if (createSnapshot) {
+      await createSnapshotIfExists(configPath, snapshotsDir);
     }
-  }
 
-  if (!updatedIds.length) {
+    const nextPayload = createBackupPayload({
+      mode: payload.mode,
+      bookmarks: payload.bookmarks,
+      preferences: payload.preferences,
+      customIcons,
+      customIconFingerprints: customFps,
+      siteIconBackgrounds: payload.icons?.siteIconBackgrounds || {},
+      siteIconBackgroundFingerprints: payload.icons?.siteIconBackgroundFingerprints || {},
+      siteIcons: payload.icons?.siteIcons || {},
+      includeSiteIcons: true
+    });
+
+    await atomicWriteText(configPath, JSON.stringify(nextPayload, null, 2));
+
     return {
-      ok: false,
-      updatedCount: 0,
-      updatedIds: [],
+      ok: true,
+      updatedCount: updatedIds.length,
+      updatedIds,
       failed,
-      error: failed[0]?.reason || '没有任何图标写入成功。'
+      revisionId: nextPayload.revisionId,
+      contentHash: nextPayload.contentHash,
+      configPath
     };
-  }
-
-  if (createSnapshot) {
-    await createSnapshotIfExists(configPath, snapshotsDir);
-  }
-
-  const nextPayload = createBackupPayload({
-    mode: payload.mode,
-    bookmarks: payload.bookmarks,
-    preferences: payload.preferences,
-    customIcons,
-    customIconFingerprints: customFps,
-    siteIconBackgrounds: payload.icons?.siteIconBackgrounds || {},
-    siteIconBackgroundFingerprints: payload.icons?.siteIconBackgroundFingerprints || {},
-    siteIcons: payload.icons?.siteIcons || {},
-    includeSiteIcons: true
   });
-
-  await atomicWriteText(configPath, JSON.stringify(nextPayload, null, 2));
-
-  return {
-    ok: true,
-    updatedCount: updatedIds.length,
-    updatedIds,
-    failed,
-    revisionId: nextPayload.revisionId,
-    contentHash: nextPayload.contentHash,
-    configPath
-  };
 }

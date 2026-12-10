@@ -145,6 +145,39 @@
   background: var(--color-bg-soft);
 }
 
+.mcp-lock-banner {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 420;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(520px, calc(100vw - 32px));
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-action) 40%, var(--color-border));
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+  backdrop-filter: blur(14px);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+}
+
+.mcp-lock-banner svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--color-action);
+}
+
+body.mcp-editing-locked .toolbar-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
 [hidden] {
   display: none !important;
 }

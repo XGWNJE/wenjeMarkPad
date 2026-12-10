@@ -4,6 +4,7 @@
 import EventBus from './EventBus.js';
 import { resolveSiteIcon as resolveSiteIconResource } from './icons/SiteIconResolver.js';
 import { normalizeIconBackground } from './icons/IconBackground.js';
+import { t } from './i18n.js';
 
 const CUSTOM_ICON_STORAGE_KEY = 'custom_icon_cache';
 const CUSTOM_ICON_FINGERPRINT_KEY = 'custom_icon_fingerprints_v1';
@@ -58,6 +59,10 @@ class BookmarkStore {
   setSyncBridge(bridge) {
     this.syncBridge = bridge || null;
     this.invalidateCache();
+  }
+
+  isMcpEditing() {
+    return Boolean(this.syncBridge?.isMcpEditing?.());
   }
 
   _computeFingerprint(bookmark) {
@@ -438,6 +443,7 @@ class BookmarkStore {
    * @param {string|object} iconData - 原始 SVG/图片，或包含纯色背景的图标记录
    */
   setCustomIcon(bookmarkId, iconData, bookmark = null) {
+    if (this.isMcpEditing()) return;
     this._loadCustomIcons();
     this.customIcons.set(bookmarkId, iconData);
     const obj = Object.fromEntries(this.customIcons);
@@ -458,6 +464,7 @@ class BookmarkStore {
    * @param {string} bookmarkId - 书签 ID
    */
   removeCustomIcon(bookmarkId, bookmark = null) {
+    if (this.isMcpEditing()) return;
     this._loadCustomIcons();
     this.customIcons.delete(bookmarkId);
     const obj = Object.fromEntries(this.customIcons);
@@ -635,7 +642,7 @@ class BookmarkStore {
   }
 
   setSiteIconBackground(bookmarkId, background, bookmark = null) {
-    if (!bookmarkId) return;
+    if (!bookmarkId || this.isMcpEditing()) return;
     this._loadSiteIconBackgrounds();
     const normalized = normalizeIconBackground(background);
     const fp = this._computeFingerprint(bookmark);
@@ -777,6 +784,7 @@ class BookmarkStore {
    * @param {string} [url] - 网址（无则为文件夹）
    */
   async create(parentId, title, url) {
+    if (this.isMcpEditing()) throw new Error(t('errMcpEditingLocked'));
     if (this.syncBridge?.isIndependentMode?.()) {
       const bookmark = await this.syncBridge.independentStore.create(parentId, title, url);
       this.invalidateCache();
@@ -808,6 +816,7 @@ class BookmarkStore {
    * @param {string} [url] - 新网址
    */
   async update(id, title, url) {
+    if (this.isMcpEditing()) throw new Error(t('errMcpEditingLocked'));
     if (this.syncBridge?.isIndependentMode?.()) {
       const bookmark = await this.syncBridge.independentStore.update(id, title, url);
       this.invalidateCache();
@@ -837,6 +846,7 @@ class BookmarkStore {
    * @param {number} [index] - 新位置
    */
   async move(id, parentId, index) {
+    if (this.isMcpEditing()) throw new Error(t('errMcpEditingLocked'));
     if (this.syncBridge?.isIndependentMode?.()) {
       const { node, moveInfo } = await this.syncBridge.independentStore.move(id, parentId, index);
       this.invalidateCache();
@@ -865,6 +875,7 @@ class BookmarkStore {
    * @param {boolean} isFolder - 是否为文件夹
    */
   async remove(id, isFolder) {
+    if (this.isMcpEditing()) throw new Error(t('errMcpEditingLocked'));
     if (this.syncBridge?.isIndependentMode?.()) {
       const removeInfo = await this.syncBridge.independentStore.remove(id);
       this.invalidateCache();

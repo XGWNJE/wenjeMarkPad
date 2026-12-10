@@ -8,8 +8,10 @@ export default class Toolbar {
     this.grid = grid;
     this.getActiveGrid = getActiveGrid;
     const byId = (id) => document.getElementById(id);
-    byId('new-trigger').onclick = () => EventBus.emit('toolbar:newBookmark');
+    const isLocked = () => Boolean(BookmarkStore.isMcpEditing?.() || document.body?.classList?.contains('mcp-editing-locked'));
+    byId('new-trigger').onclick = () => { if (!isLocked()) EventBus.emit('toolbar:newBookmark'); };
     byId('organize-trigger').onclick = () => {
+      if (isLocked()) return;
       const active = this.getActiveGrid();
       active.setOrganizing(!active.organizing);
     };
@@ -17,7 +19,7 @@ export default class Toolbar {
       this.getActiveGrid().setOrganizing(false);
       byId('organize-trigger').focus();
     };
-    byId('settings-trigger').onclick = () => EventBus.emit('settings:open');
+    byId('settings-trigger').onclick = () => { if (!isLocked()) EventBus.emit('settings:open'); };
     const selected = () => {
       const active = this.getActiveGrid();
       return [...active.cards.values()].filter((card) => active.selectedCards.has(card.data.id));
@@ -62,6 +64,7 @@ export default class Toolbar {
       showActionMenu(event.currentTarget, rows);
     };
     EventBus.on('selection:changed', () => this.update());
+    EventBus.on('mcp:lockChanged', () => this.update());
     EventBus.on('i18n:changed', () => this.update());
     this.update();
     new ResizeObserver(() =>
@@ -76,8 +79,13 @@ export default class Toolbar {
 
   update() {
     const active = this.getActiveGrid();
+    const locked = Boolean(BookmarkStore.isMcpEditing?.() || document.body?.classList?.contains('mcp-editing-locked'));
     const count = active.selectedCards.size;
-    document.getElementById('selection-bar').hidden = !active.organizing;
+    for (const id of ['new-trigger', 'organize-trigger', 'settings-trigger']) {
+      const btn = document.getElementById(id);
+      if (btn) btn.disabled = locked;
+    }
+    document.getElementById('selection-bar').hidden = locked || !active.organizing;
     document
       .getElementById('organize-trigger')
       .setAttribute('aria-pressed', String(active.organizing));

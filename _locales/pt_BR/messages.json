@@ -1339,5 +1339,11 @@
   },
   "syncRemoteMcpSummary": {
     "message": "Backup feito via MCP no Gist privado do GitHub ({id}… · {time}). Informe um token para envio automático."
+  },
+  "mcpLockBannerText": {
+    "message": "IA (MCP) está editando — alterações bloqueadas temporariamente; abrir favoritos continua normal."
+  },
+  "errMcpEditingLocked": {
+    "message": "IA (MCP) está editando. Alterações temporariamente bloqueadas; tente novamente em instantes."
   }
 }

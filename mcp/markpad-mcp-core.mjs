@@ -17,6 +17,7 @@ import { normalizeIconScale } from '../core/icons/IconUploadProcessor.js';
 import { SUPPORTED_LOCALES } from '../core/i18n.js';
 import {
   SNAPSHOT_NAME_RE,
+  acquireEditLock,
   applyBookmarkIcons,
   atomicWriteText,
   collectNodes,
@@ -27,16 +28,37 @@ import {
   listUncoveredBookmarks,
   normalizeUrlForMatch,
   readAndValidateConfig,
-  validateSvgIcon
+  readEditLock,
+  releaseEditLock,
+  validateSvgIcon,
+  withMcpEditLock
 } from './icon-mcp-core.mjs';
 
 export {
+  acquireEditLock,
   applyBookmarkIcons,
   getIconDesignSpec,
   getMarkPadConfigPaths,
   listUncoveredBookmarks,
-  validateSvgIcon
+  readEditLock,
+  releaseEditLock,
+  validateSvgIcon,
+  withMcpEditLock
 };
+
+export async function beginEditSession({
+  baseDir = getMarkPadConfigPaths().baseDir,
+  operation = 'mcp-session',
+  ttlMs = 60_000
+} = {}) {
+  return await acquireEditLock(baseDir, { operation, ttlMs, session: true });
+}
+
+export function endEditSession({
+  baseDir = getMarkPadConfigPaths().baseDir
+} = {}) {
+  return releaseEditLock(baseDir);
+}
 
 const DEFAULT_PREFERENCES = Object.freeze({
   themeMode: 'dark',
@@ -79,24 +101,27 @@ async function saveUpdatedPayload({
   bookmarks = payload.bookmarks,
   preferences = payload.preferences,
   icons = payload.icons,
-  createSnapshot = true
+  createSnapshot = true,
+  operation = 'edit'
 }) {
-  if (createSnapshot) {
-    await createSnapshotIfExists(configPath, snapshotsDir);
-  }
-  const nextPayload = createBackupPayload({
-    mode: payload.mode,
-    bookmarks,
-    preferences,
-    customIcons: icons?.customIcons || {},
-    customIconFingerprints: icons?.customIconFingerprints || {},
-    siteIconBackgrounds: icons?.siteIconBackgrounds || {},
-    siteIconBackgroundFingerprints: icons?.siteIconBackgroundFingerprints || {},
-    siteIcons: icons?.siteIcons || {},
-    includeSiteIcons: true
+  return await withMcpEditLock(path.dirname(configPath), operation, async () => {
+    if (createSnapshot) {
+      await createSnapshotIfExists(configPath, snapshotsDir);
+    }
+    const nextPayload = createBackupPayload({
+      mode: payload.mode,
+      bookmarks,
+      preferences,
+      customIcons: icons?.customIcons || {},
+      customIconFingerprints: icons?.customIconFingerprints || {},
+      siteIconBackgrounds: icons?.siteIconBackgrounds || {},
+      siteIconBackgroundFingerprints: icons?.siteIconBackgroundFingerprints || {},
+      siteIcons: icons?.siteIcons || {},
+      includeSiteIcons: true
+    });
+    await atomicWriteText(configPath, JSON.stringify(nextPayload, null, 2));
+    return nextPayload;
   });
-  await atomicWriteText(configPath, JSON.stringify(nextPayload, null, 2));
-  return nextPayload;
 }
 
 function pruneTreeView(node, maxDepth = Infinity, depth = 0) {
@@ -612,10 +637,12 @@ export async function createSnapshot({
   configPath = getMarkPadConfigPaths().configPath,
   snapshotsDir = getMarkPadConfigPaths().snapshotsDir
 } = {}) {
-  const loaded = readAndValidateConfig(configPath);
-  if (!loaded.ok) return loaded;
-  const created = await createSnapshotIfExists(configPath, snapshotsDir);
-  return { ok: true, ...created };
+  return await withMcpEditLock(path.dirname(configPath), 'create_snapshot', async () => {
+    const loaded = readAndValidateConfig(configPath);
+    if (!loaded.ok) return loaded;
+    const created = await createSnapshotIfExists(configPath, snapshotsDir);
+    return { ok: true, ...created };
+  });
 }
 
 export async function restoreSnapshot({
@@ -706,43 +733,45 @@ export async function backupToGithubGist({
   token,
   fetchImpl = globalThis.fetch
 } = {}) {
-  const loaded = readAndValidateConfig(configPath);
-  if (!loaded.ok) return loaded;
+  return await withMcpEditLock(baseDir, 'backup_to_github_gist', async () => {
+    const loaded = readAndValidateConfig(configPath);
+    if (!loaded.ok) return loaded;
 
-  const resolvedToken = resolveGithubToken({ token });
-  if (!resolvedToken) {
+    const resolvedToken = resolveGithubToken({ token });
+    if (!resolvedToken) {
+      return {
+        ok: false,
+        error: '未获取到 GitHub Token。请先运行 `gh auth login`（需 gist 权限）或设置 GITHUB_TOKEN 环境变量。'
+      };
+    }
+
+    const meta = readRemoteMeta(baseDir);
+    const targetGistId = (typeof gistId === 'string' && gistId.trim()) ? gistId.trim() : (meta.gistId || '');
+    const adapter = createRemoteSyncAdapter(fetchImpl);
+    const pushRes = await adapter.push(
+      { provider: 'gist', gistId: targetGistId },
+      { token: resolvedToken },
+      { payload: loaded.payload, force: true }
+    );
+
+    const now = new Date().toISOString();
+    await writeRemoteMeta(baseDir, { gistId: pushRes.gistId, lastBackupAt: now });
+
+    const stats = countTreeStats(loaded.payload.bookmarks);
     return {
-      ok: false,
-      error: '未获取到 GitHub Token。请先运行 `gh auth login`（需 gist 权限）或设置 GITHUB_TOKEN 环境变量。'
+      ok: true,
+      gistId: pushRes.gistId,
+      gistUrl: `https://gist.github.com/${pushRes.gistId}`,
+      visibility: 'secret',
+      remoteRev: pushRes.remoteRev,
+      bookmarkCount: stats.bookmarkCount,
+      folderCount: stats.folderCount,
+      customIconCount: Object.keys(loaded.payload.icons?.customIcons || {}).length,
+      revisionId: loaded.payload.revisionId,
+      contentHash: loaded.payload.contentHash,
+      updatedAt: now
     };
-  }
-
-  const meta = readRemoteMeta(baseDir);
-  const targetGistId = (typeof gistId === 'string' && gistId.trim()) ? gistId.trim() : (meta.gistId || '');
-  const adapter = createRemoteSyncAdapter(fetchImpl);
-  const pushRes = await adapter.push(
-    { provider: 'gist', gistId: targetGistId },
-    { token: resolvedToken },
-    { payload: loaded.payload, force: true }
-  );
-
-  const now = new Date().toISOString();
-  await writeRemoteMeta(baseDir, { gistId: pushRes.gistId, lastBackupAt: now });
-
-  const stats = countTreeStats(loaded.payload.bookmarks);
-  return {
-    ok: true,
-    gistId: pushRes.gistId,
-    gistUrl: `https://gist.github.com/${pushRes.gistId}`,
-    visibility: 'secret',
-    remoteRev: pushRes.remoteRev,
-    bookmarkCount: stats.bookmarkCount,
-    folderCount: stats.folderCount,
-    customIconCount: Object.keys(loaded.payload.icons?.customIcons || {}).length,
-    revisionId: loaded.payload.revisionId,
-    contentHash: loaded.payload.contentHash,
-    updatedAt: now
-  };
+  });
 }
 
 export async function restoreFromGithubGist({
@@ -754,52 +783,55 @@ export async function restoreFromGithubGist({
   selection = { bookmarks: true, preferences: true, icons: true },
   fetchImpl = globalThis.fetch
 } = {}) {
-  const resolvedToken = resolveGithubToken({ token });
-  if (!resolvedToken) {
-    return {
-      ok: false,
-      error: '未获取到 GitHub Token。请先运行 `gh auth login`（需 gist 权限）或设置 GITHUB_TOKEN 环境变量。'
+  return await withMcpEditLock(baseDir, 'restore_from_github_gist', async () => {
+    const resolvedToken = resolveGithubToken({ token });
+    if (!resolvedToken) {
+      return {
+        ok: false,
+        error: '未获取到 GitHub Token。请先运行 `gh auth login`（需 gist 权限）或设置 GITHUB_TOKEN 环境变量。'
+      };
+    }
+
+    const meta = readRemoteMeta(baseDir);
+    const targetGistId = (typeof gistId === 'string' && gistId.trim()) ? gistId.trim() : (meta.gistId || '');
+    if (!targetGistId) {
+      return { ok: false, error: '未指定 gistId，且本地 mcp-remote.json 中也没有已记录的 Gist ID。' };
+    }
+
+    const adapter = createRemoteSyncAdapter(fetchImpl);
+    const pullRes = await adapter.pull(
+      { provider: 'gist', gistId: targetGistId },
+      { token: resolvedToken }
+    );
+
+    const remotePayload = pullRes.payload;
+    const currentLoaded = readAndValidateConfig(configPath);
+    const basePayload = currentLoaded.ok ? currentLoaded.payload : remotePayload;
+    const sel = {
+      bookmarks: selection?.bookmarks !== false,
+      preferences: selection?.preferences !== false,
+      icons: selection?.icons !== false
     };
-  }
 
-  const meta = readRemoteMeta(baseDir);
-  const targetGistId = (typeof gistId === 'string' && gistId.trim()) ? gistId.trim() : (meta.gistId || '');
-  if (!targetGistId) {
-    return { ok: false, error: '未指定 gistId，且本地 mcp-remote.json 中也没有已记录的 Gist ID。' };
-  }
+    const next = await saveUpdatedPayload({
+      configPath,
+      snapshotsDir,
+      payload: basePayload,
+      bookmarks: sel.bookmarks ? remotePayload.bookmarks : basePayload.bookmarks,
+      preferences: sel.preferences ? remotePayload.preferences : basePayload.preferences,
+      icons: sel.icons ? remotePayload.icons : basePayload.icons,
+      createSnapshot: currentLoaded.ok,
+      operation: 'restore_from_github_gist'
+    });
 
-  const adapter = createRemoteSyncAdapter(fetchImpl);
-  const pullRes = await adapter.pull(
-    { provider: 'gist', gistId: targetGistId },
-    { token: resolvedToken }
-  );
-
-  const remotePayload = pullRes.payload;
-  const currentLoaded = readAndValidateConfig(configPath);
-  const basePayload = currentLoaded.ok ? currentLoaded.payload : remotePayload;
-  const sel = {
-    bookmarks: selection?.bookmarks !== false,
-    preferences: selection?.preferences !== false,
-    icons: selection?.icons !== false
-  };
-
-  const next = await saveUpdatedPayload({
-    configPath,
-    snapshotsDir,
-    payload: basePayload,
-    bookmarks: sel.bookmarks ? remotePayload.bookmarks : basePayload.bookmarks,
-    preferences: sel.preferences ? remotePayload.preferences : basePayload.preferences,
-    icons: sel.icons ? remotePayload.icons : basePayload.icons,
-    createSnapshot: currentLoaded.ok
+    return {
+      ok: true,
+      gistId: targetGistId,
+      gistUrl: `https://gist.github.com/${targetGistId}`,
+      selection: sel,
+      revisionId: next.revisionId,
+      contentHash: next.contentHash,
+      configPath
+    };
   });
-
-  return {
-    ok: true,
-    gistId: targetGistId,
-    gistUrl: `https://gist.github.com/${targetGistId}`,
-    selection: sel,
-    revisionId: next.revisionId,
-    contentHash: next.contentHash,
-    configPath
-  };
 }

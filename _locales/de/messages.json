@@ -1339,5 +1339,11 @@
   },
   "syncRemoteMcpSummary": {
     "message": "Über MCP in privatem GitHub Gist ({id}… · {time}) gesichert. Für Browser-Auto-Sync Token hinterlegen."
+  },
+  "mcpLockBannerText": {
+    "message": "KI (MCP) bearbeitet gerade — Änderungen sind vorübergehend gesperrt, Lesezeichen lassen sich weiterhin öffnen."
+  },
+  "errMcpEditingLocked": {
+    "message": "KI (MCP) bearbeitet gerade. Änderungen sind vorübergehend gesperrt; bitte gleich erneut versuchen."
   }
 }

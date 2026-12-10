@@ -15,14 +15,17 @@ import {
   auditBookmarks,
   backupToGithubGist,
   batchOrganizeBookmarks,
+  beginEditSession,
   createBookmark,
   createFolder,
   createSnapshot,
   deleteBookmark,
+  endEditSession,
   getPreferences,
   listBookmarks,
   listSnapshots,
   moveBookmark,
+  readEditLock,
   restoreFromGithubGist,
   restoreSnapshot,
   searchBookmarks,
@@ -266,6 +269,30 @@ test('full MCP core handles bookmark CRUD, batch organize, audit, 12 preferences
     const restoredGist = await restoreFromGithubGist({ configPath, snapshotsDir, baseDir: dir, token: 'test-token-only', fetchImpl: mockFetch });
     assert.equal(restoredGist.ok, true);
     assert.equal(searchBookmarks({ configPath, query: 'GitHub Dup' }).count, 1);
+
+    // 5. Edit mutex lock: single write auto-locks & releases, session lock stays active until endEditSession, stale/dead locks auto-clean
+    assert.equal(readEditLock(dir).locked, false);
+    const sessionRes = await beginEditSession({ baseDir: dir, operation: 'batch-organize', ttlMs: 10000 });
+    assert.equal(sessionRes.ok, true);
+    assert.equal(readEditLock(dir).locked, true);
+    assert.equal(readEditLock(dir).session, true);
+
+    await createBookmark({ configPath, snapshotsDir, title: 'During Session', url: 'https://session.test/' });
+    // Session lock remains held across individual writes until explicitly ended
+    assert.equal(readEditLock(dir).locked, true);
+
+    endEditSession({ baseDir: dir });
+    assert.equal(readEditLock(dir).locked, false);
+
+    // Stale/expired lock from dead PID is automatically cleared
+    await fs.writeFile(path.join(dir, 'mcp-edit.lock'), JSON.stringify({
+      owner: 'markpad-mcp',
+      pid: 999999,
+      operation: 'crashed',
+      startedAt: '2026-01-01T00:00:00Z',
+      expiresAt: Date.now() - 1000
+    }), 'utf8');
+    assert.equal(readEditLock(dir).locked, false);
   } finally {
     await fs.rm(dir, { recursive: true, force: true });
   }

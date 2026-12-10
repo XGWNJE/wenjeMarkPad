@@ -1339,5 +1339,11 @@
   },
   "syncRemoteMcpSummary": {
     "message": "Backed up to GitHub private Gist via MCP ({id}… · {time}). Select GitHub Private Gist with a token to enable in-browser auto-push."
+  },
+  "mcpLockBannerText": {
+    "message": "AI (MCP) is editing — changes are temporarily locked; opening bookmarks still works."
+  },
+  "errMcpEditingLocked": {
+    "message": "AI (MCP) is editing. Changes are temporarily locked; please try again shortly."
   }
 }
