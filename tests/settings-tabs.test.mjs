@@ -12,7 +12,7 @@ import {
 import { LANGUAGE_STORAGE_KEY, getLanguagePreference, setLanguagePreference } from '../core/i18n.js';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const pages = ['appearance', 'text', 'behavior', 'sync'];
+const pages = ['appearance', 'sync', 'mcp'];
 
 class SettingsElement extends Element {
   get hidden() { return this.attributes.has('hidden'); }
@@ -181,9 +181,9 @@ test('built-in icon matching defaults to enabled and switches without changing t
   assert.deepEqual(events, ['changed']);
 });
 
-test('settings group all existing controls into four linked panes while keeping header and tabs outside the scroll region', async () => {
+test('settings group streamlined controls into three linked panes while keeping header and tabs outside the scroll region', async () => {
   const h = await setupSettings();
-  assert.deepEqual(pages.map(page => h.tab(page).textContent), ['外观', '文字', '操作', '数据与同步']);
+  assert.deepEqual(pages.map(page => h.tab(page).textContent), ['外观与操作', '数据与同步', 'AI 与 MCP']);
   assert.equal(h.menu.getAttribute('role'), 'dialog');
   assert.equal(h.menu.getAttribute('aria-labelledby'), h.ids.get('settings-title').getAttribute('id'));
   assert.equal(h.menu.getAttribute('aria-modal'), 'true');
@@ -194,12 +194,10 @@ test('settings group all existing controls into four linked panes while keeping 
     assert.equal(h.tab(page).getAttribute('role'), 'tab');
     assert.equal(h.pane(page).getAttribute('role'), 'tabpanel');
   }
-  for (const id of ['theme-group', 'card-transparent-group', 'card-size', 'card-radius', 'card-gap', 'header-opacity']) assert.ok(h.pane('appearance').contains(h.ids.get(id)));
-  assert.doesNotMatch(h.html, /grid-page-margin|more-appearance|help\.html/);
-  for (const id of ['card-font-family', 'card-title-size', 'card-title-tracking']) assert.ok(h.pane('text').contains(h.ids.get(id)));
-  assert.ok(h.pane('behavior').contains(h.ids.get('open-mode-group')));
-  assert.equal(h.pane('behavior').querySelector('a'), null);
-  assert.equal(h.pane('behavior').querySelector('.shortcuts-list'), null);
+  for (const id of ['theme-group', 'builtin-icons-group', 'card-transparent-group', 'card-size', 'card-radius', 'card-gap', 'open-mode-group', 'language-select']) assert.ok(h.pane('appearance').contains(h.ids.get(id)));
+  assert.doesNotMatch(h.html, /grid-page-margin|more-appearance|help\.html|header-opacity|card-font-family|card-title-size|card-title-tracking/);
+  assert.ok(h.pane('mcp').contains(h.ids.get('settings-copy-mcp-config')));
+  assert.ok(h.pane('mcp').contains(h.ids.get('settings-copy-mcp-prompt')));
   const content = h.ids.get('settings-content');
   assert.equal(content.contains(h.ids.get('settings-tabs')), false);
   assert.equal(content.contains(h.ids.get('settings-close')), false);
@@ -213,25 +211,25 @@ test('clicking tabs changes the active pane and focus without mutating any prefe
   const before = new Map(h.stored);
   const writes = h.writes.length;
   h.ids.get('settings-content').scrollTop = 300;
-  for (const page of ['text', 'behavior', 'appearance']) {
+  for (const page of ['sync', 'mcp', 'appearance']) {
     h.dispatch(h.tab(page), 'click');
     assertPage(h, page);
     assert.equal(h.document.activeElement, h.tab(page));
     assert.equal(h.ids.get('settings-content').scrollTop, 0);
   }
-  h.dispatch(h.tab('text'), 'click');
+  h.dispatch(h.tab('sync'), 'click');
   h.ids.get('card-size').focus();
-  assert.equal(h.document.activeElement, h.tab('text'), 'Hidden controls cannot receive focus');
+  assert.equal(h.document.activeElement, h.tab('sync'), 'Hidden controls cannot receive focus');
   assert.deepEqual(h.stored, before);
   assert.equal(h.writes.length, writes, 'Page selection must not create a storage key');
 });
 
-test('left/right arrows wrap and Home/End switch tabs with one focusable tab', async () => {
+test('arrow keys wrap and Home/End switch tabs with one focusable tab', async () => {
   const h = await setupSettings();
   let current = 'appearance';
   for (const [key, expected] of [
-    ['ArrowRight', 'text'], ['ArrowRight', 'behavior'], ['ArrowRight', 'sync'], ['ArrowRight', 'appearance'],
-    ['ArrowLeft', 'sync'], ['Home', 'appearance'], ['End', 'sync']
+    ['ArrowDown', 'sync'], ['ArrowRight', 'mcp'], ['ArrowDown', 'appearance'],
+    ['ArrowUp', 'mcp'], ['ArrowLeft', 'sync'], ['Home', 'appearance'], ['End', 'mcp']
   ]) {
     const event = h.dispatch(h.tab(current), 'keydown', { key });
     assert.equal(event.defaultPrevented, true);
@@ -248,33 +246,31 @@ test('left/right arrows wrap and Home/End switch tabs with one focusable tab', a
   }
 });
 
-test('appearance and text values survive repeated page switches and update the same existing preference keys', async () => {
+test('appearance values survive repeated page switches and MCP-synced typography/opacity preferences still apply', async () => {
   const h = await setupSettings();
   h.input('card-size', '180');
   h.input('card-radius', '24');
-  h.input('header-opacity', '90');
-  h.dispatch(h.tab('text'), 'click');
-  h.input('card-font-family', 'serif', 'change');
-  h.input('card-title-size', '18');
-  h.input('card-title-tracking', '2');
-  h.dispatch(h.tab('behavior'), 'click');
   h.dispatch(h.ids.get('open-mode-new'), 'click');
+  h.dispatch(h.tab('sync'), 'click');
+  h.dispatch(h.tab('mcp'), 'click');
   h.dispatch(h.tab('appearance'), 'click');
   assert.equal(h.ids.get('card-size').value, '180');
   assert.equal(h.ids.get('card-radius').value, '24');
-  assert.equal(h.ids.get('header-opacity').value, '90');
-  h.dispatch(h.tab('text'), 'click');
-  assert.equal(h.ids.get('card-font-family').value, 'serif');
-  assert.equal(h.ids.get('card-title-size').value, '18');
-  assert.equal(h.ids.get('card-title-tracking').value, '2');
   assert.equal(h.stored.get('cardSize'), '180');
   assert.equal(h.stored.get('cardRadiusPercent'), '24');
-  assert.equal(h.stored.get('cardTitleSize'), '18');
   assert.equal(h.stored.get('openMode'), 'new');
   assert.equal(h.stored.get('backgroundEffect'), 'on');
   assert.equal(h.stored.get('backgroundEffectStrength'), '85');
   assert.equal(h.stored.get('custom_icon_cache'), '{"keep":"custom"}');
-  assert.equal(h.document.documentElement.style.getPropertyValue('--card-title-size'), '18px');
+  assert.equal(h.document.documentElement.style.getPropertyValue('--card-title-size'), '20px');
+  assert.equal(h.document.documentElement.style.getPropertyValue('--toolbar-opacity'), '82%');
+
+  // Simulate MCP updating preferences in storage and reloading
+  h.stored.set('cardTitleSize', '17');
+  h.stored.set('headerOpacity', '76');
+  h.bus.emit('preferences:reloaded');
+  assert.equal(h.document.documentElement.style.getPropertyValue('--card-title-size'), '17px');
+  assert.equal(h.document.documentElement.style.getPropertyValue('--toolbar-opacity'), '76%');
 });
 
 test('card transparent toggle persists and updates dataset attribute', async () => {
@@ -353,7 +349,6 @@ test('theme and open behavior choices synchronize visual and pressed state from 
   assertChoice('theme-', ['light', 'dark'], 'light');
   assert.equal(h.document.documentElement.dataset.theme, 'light');
   assert.equal(h.stored.get('themeMode'), 'light');
-  h.dispatch(h.tab('behavior'), 'click');
   h.dispatch(h.ids.get('open-mode-new'), 'click');
   assertChoice('open-mode-', ['new', 'current'], 'new');
   assert.equal(h.stored.get('openMode'), 'new');
@@ -367,7 +362,7 @@ test('the close button emits one close request and the existing visibility contr
     closes++;
     setPanelVisible(h.menu, h.trigger, false, { returnFocus: true });
   });
-  h.dispatch(h.tab('text'), 'click');
+  h.dispatch(h.tab('sync'), 'click');
   h.dispatch(h.ids.get('settings-close'), 'click');
   assert.equal(closes, 1);
   assert.equal(h.menu.inert, true);
@@ -381,13 +376,12 @@ test('the close button emits one close request and the existing visibility contr
 test('language selector defaults to auto and persists manual locale switches without disturbing other preferences', async () => {
   const h = await setupSettings();
   const select = h.ids.get('language-select');
-  assert.ok(select, 'language-select should exist in behavior pane');
+  assert.ok(select, 'language-select should exist in appearance pane');
   assert.equal(select.value, 'auto');
 
   const changed = [];
   h.bus.on('preferences:changed', key => changed.push(key));
 
-  h.dispatch(h.tab('behavior'), 'click');
   h.input('language-select', 'ja', 'change');
   assert.equal(h.stored.get('language'), 'ja');
   assert.equal(h.stored.get('themeMode'), 'dark');

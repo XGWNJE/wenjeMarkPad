@@ -1,6 +1,6 @@
 import EventBus from '../core/EventBus.js';
 import { BUILTIN_ICON_MATCHING_KEY, isBuiltinIconMatchingEnabled, setBuiltinIconMatchingEnabled } from '../core/icons/IconStyle.js';
-import { LANGUAGE_STORAGE_KEY, getLanguagePreference, setLanguagePreference } from '../core/i18n.js';
+import { LANGUAGE_STORAGE_KEY, getLanguagePreference, setLanguagePreference, t } from '../core/i18n.js';
 
 const CARD_FONT_FAMILIES = Object.freeze({
   system: '"Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", "Roboto", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Hiragino Sans", "Malgun Gothic", system-ui, sans-serif',
@@ -80,6 +80,7 @@ class SettingsPanel {
     this.bindLanguageControls();
     this.bindTransparencyControls();
     this.bindCardControls();
+    this.bindMcpControls();
     this.applyCardPreferences();
     EventBus.on('preferences:reloaded', () => this.reloadFromStorage());
     if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
@@ -229,8 +230,8 @@ class SettingsPanel {
       tab.addEventListener('keydown', event => {
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         let next;
-        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-        else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index + tabs.length - 1) % tabs.length;
         else if (event.key === 'Home') next = 0;
         else if (event.key === 'End') next = tabs.length - 1;
         else return;
@@ -412,6 +413,40 @@ class SettingsPanel {
     }
     this.bindTypographyRange({ input: size, value: sizeValue, current: () => this.currentCardTitleSize, set: next => { this.currentCardTitleSize = next; }, storageKey: this.cardTitleSizeKey, format: next => `${next}px` });
     this.bindTypographyRange({ input: tracking, value: trackingValue, current: () => this.currentCardTitleTracking, set: next => { this.currentCardTitleTracking = next; }, storageKey: this.cardTitleTrackingKey, format: next => `${(next / 100).toFixed(2)}em` });
+  }
+
+  bindMcpControls() {
+    const configBtn = document.getElementById('settings-copy-mcp-config');
+    const promptBtn = document.getElementById('settings-copy-mcp-prompt');
+    const statusEl = document.getElementById('settings-mcp-status');
+    const setStatus = (msg, isError = false) => {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.dataset.tone = isError ? 'error' : 'success';
+    };
+    const copyText = async (text, okKey) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        setStatus(t(okKey));
+      } catch {
+        setStatus(t('settingsMcpCopyFailed'), true);
+      }
+    };
+    configBtn?.addEventListener('click', () => {
+      const snippet = JSON.stringify({
+        mcpServers: {
+          markpad: {
+            command: 'node',
+            args: ['/path/to/wenjeMarkPad/mcp/server.mjs']
+          }
+        }
+      }, null, 2);
+      void copyText(snippet, 'settingsMcpCopied');
+    });
+    promptBtn?.addEventListener('click', () => {
+      const prompt = '用 markpad MCP 帮我体检书签库（查重与归类建议），并为还没覆盖图标的书签生成扁平 SVG 图标写入配置。';
+      void copyText(prompt, 'settingsMcpPromptCopied');
+    });
   }
 
   bindTypographyRange({ input, value, current, set, storageKey, format }) {

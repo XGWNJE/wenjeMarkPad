@@ -1264,5 +1264,71 @@
   },
   "iconStudioMcpCopyFailed": {
     "message": "Kopieren fehlgeschlagen. Öffne die Anleitung zum manuellen Kopieren."
+  },
+  "settingsTabGeneral": {
+    "message": "Allgemein"
+  },
+  "settingsTabMcp": {
+    "message": "KI & MCP"
+  },
+  "settingsAdvancedHint": {
+    "message": "Feinabstimmungen wie Schriftart, Titelgröße, Laufweite und Dock-Deckkraft lassen sich über KI & MCP anpassen."
+  },
+  "settingsSnapshotsMcpHint": {
+    "message": "Snapshots und Wiederherstellung werden über KI & MCP verwaltet; vor jeder MCP-Änderung erfolgt ein Auto-Snapshot."
+  },
+  "settingsMcpTitle": {
+    "message": "MarkPad Vollfunktions-MCP-Server"
+  },
+  "settingsMcpDesc": {
+    "message": "Verbinde deinen KI-Agenten für Lesezeichen-Organisation, Duplikat-Audit, SVG-Icons, Typografie und Snapshots."
+  },
+  "settingsMcpGuide": {
+    "message": "Vollständige MCP-Anleitung"
+  },
+  "settingsMcpCopyConfig": {
+    "message": "MCP-Konfig kopieren"
+  },
+  "settingsMcpCopyPrompt": {
+    "message": "Beispiel-Prompt kopieren"
+  },
+  "settingsMcpCopied": {
+    "message": "MCP-Konfiguration kopiert. Ersetze den Pfad durch dein lokales mcp/server.mjs."
+  },
+  "settingsMcpPromptCopied": {
+    "message": "Beispiel-Prompt kopiert. Sende ihn an deinen KI-Agenten."
+  },
+  "settingsMcpCopyFailed": {
+    "message": "Kopieren fehlgeschlagen. Öffne die MCP-Anleitung zum manuellen Kopieren."
+  },
+  "settingsMcpCapBookmarks": {
+    "message": "Lesezeichen & Stapel-Ordnung"
+  },
+  "settingsMcpCapBookmarksDesc": {
+    "message": "Erstellen, bearbeiten, verschieben, löschen und gruppieren"
+  },
+  "settingsMcpCapAudit": {
+    "message": "Lesezeichen-Audit & Vorschläge"
+  },
+  "settingsMcpCapAuditDesc": {
+    "message": "Duplikate, leere Ordner, Domain-Statistik und Gruppierung"
+  },
+  "settingsMcpCapIcons": {
+    "message": "Icon-Erstellung & Direkt-Speichern"
+  },
+  "settingsMcpCapIconsDesc": {
+    "message": "Fehlende Icons finden, SVG prüfen und lokal speichern"
+  },
+  "settingsMcpCapPrefs": {
+    "message": "Alle 12 Design- & Text-Optionen"
+  },
+  "settingsMcpCapPrefsDesc": {
+    "message": "Schriftart, Größe, Laufweite, Dock-Deckkraft u. v. m. steuern"
+  },
+  "settingsMcpCapSnapshots": {
+    "message": "Snapshots & Rollback"
+  },
+  "settingsMcpCapSnapshotsDesc": {
+    "message": "Automatische Backups vor Schreibvorgängen mit gezieltem Restore"
   }
 }

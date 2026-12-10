@@ -1264,5 +1264,71 @@
   },
   "iconStudioMcpCopyFailed": {
     "message": "コピーに失敗しました。接続ガイドから手動でコピーしてください。"
+  },
+  "settingsTabGeneral": {
+    "message": "外観と操作"
+  },
+  "settingsTabMcp": {
+    "message": "AI と MCP"
+  },
+  "settingsAdvancedHint": {
+    "message": "フォント、文字サイズ、字間、ドック透明度などの詳細調整は「AI と MCP」から行えます。"
+  },
+  "settingsSnapshotsMcpHint": {
+    "message": "スナップショットと復元は「AI と MCP」で管理され、MCP 変更前にも自動保存されます。"
+  },
+  "settingsMcpTitle": {
+    "message": "MarkPad フル機能 MCP サーバー"
+  },
+  "settingsMcpDesc": {
+    "message": "AI エージェントを接続し、ブックマーク整理、重複診断、アイコン生成、詳細設定、スナップショット復元を行えます。"
+  },
+  "settingsMcpGuide": {
+    "message": "MCP ガイドを見る"
+  },
+  "settingsMcpCopyConfig": {
+    "message": "MCP 設定をコピー"
+  },
+  "settingsMcpCopyPrompt": {
+    "message": "プロンプトをコピー"
+  },
+  "settingsMcpCopied": {
+    "message": "MCP 設定をコピーしました。パスをローカルの mcp/server.mjs に置き換えてください。"
+  },
+  "settingsMcpPromptCopied": {
+    "message": "プロンプトをコピーしました。AI エージェントに送信してください。"
+  },
+  "settingsMcpCopyFailed": {
+    "message": "コピーに失敗しました。MCP ガイドから手動でコピーしてください。"
+  },
+  "settingsMcpCapBookmarks": {
+    "message": "ブックマークと一括整理"
+  },
+  "settingsMcpCapBookmarksDesc": {
+    "message": "作成・編集・移動・削除と一括フォルダ整理"
+  },
+  "settingsMcpCapAudit": {
+    "message": "診断と分類提案"
+  },
+  "settingsMcpCapAuditDesc": {
+    "message": "URL 重複検出、空フォルダ確認、ドメイン統計と分類提案"
+  },
+  "settingsMcpCapIcons": {
+    "message": "アイコン生成と直接書込"
+  },
+  "settingsMcpCapIconsDesc": {
+    "message": "未対応ブックマークの走査、SVG 検証と設定書込"
+  },
+  "settingsMcpCapPrefs": {
+    "message": "全 12 項目の外観・文字調整"
+  },
+  "settingsMcpCapPrefsDesc": {
+    "message": "フォント、文字サイズ、字間、ドック透明度などを一括調整"
+  },
+  "settingsMcpCapSnapshots": {
+    "message": "スナップショットと復元"
+  },
+  "settingsMcpCapSnapshotsDesc": {
+    "message": "変更前の自動スナップショットと項目別ロールバック"
   }
 }

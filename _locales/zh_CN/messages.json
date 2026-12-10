@@ -1264,5 +1264,71 @@
   },
   "iconStudioMcpCopyFailed": {
     "message": "复制失败，请点击接入指南手动复制配置。"
+  },
+  "settingsTabGeneral": {
+    "message": "外观与操作"
+  },
+  "settingsTabMcp": {
+    "message": "AI 与 MCP"
+  },
+  "settingsAdvancedHint": {
+    "message": "字体、字号、字距与底栏透明度等精细参数可在「AI 与 MCP」中通过 Agent 直接调整。"
+  },
+  "settingsSnapshotsMcpHint": {
+    "message": "历史快照与恢复由「AI 与 MCP」统一管理，每次 MCP 改动前也会自动留存快照。"
+  },
+  "settingsMcpTitle": {
+    "message": "MarkPad 全业务 MCP 服务"
+  },
+  "settingsMcpDesc": {
+    "message": "接入 AI Agent 后，可直接管理书签、查重归类、生成图标、微调字体与透明度，并管理快照回滚。"
+  },
+  "settingsMcpGuide": {
+    "message": "查看完整 MCP 指南"
+  },
+  "settingsMcpCopyConfig": {
+    "message": "复制 MCP 配置"
+  },
+  "settingsMcpCopyPrompt": {
+    "message": "复制常用指令"
+  },
+  "settingsMcpCopied": {
+    "message": "MCP 配置已复制，请将路径替换为本地仓库的 mcp/server.mjs。"
+  },
+  "settingsMcpPromptCopied": {
+    "message": "常用指令已复制，可直接发送给你的 AI Agent。"
+  },
+  "settingsMcpCopyFailed": {
+    "message": "复制失败，请打开 MCP 指南手动复制。"
+  },
+  "settingsMcpCapBookmarks": {
+    "message": "书签与批量整理"
+  },
+  "settingsMcpCapBookmarksDesc": {
+    "message": "增删改查、移动排序与一次性批量归类"
+  },
+  "settingsMcpCapAudit": {
+    "message": "书签体检与归类建议"
+  },
+  "settingsMcpCapAuditDesc": {
+    "message": "URL 查重、空文件夹清理、域名统计与分组建议"
+  },
+  "settingsMcpCapIcons": {
+    "message": "图标生成与直写"
+  },
+  "settingsMcpCapIconsDesc": {
+    "message": "扫描缺图标书签、校验扁平 SVG 并写回配置"
+  },
+  "settingsMcpCapPrefs": {
+    "message": "全部外观与文字精调"
+  },
+  "settingsMcpCapPrefsDesc": {
+    "message": "读写字体、字号、字距、底栏透明度等全部 12 项参数"
+  },
+  "settingsMcpCapSnapshots": {
+    "message": "快照与安全回滚"
+  },
+  "settingsMcpCapSnapshotsDesc": {
+    "message": "改动前自动留存磁盘快照，支持随时按模块恢复"
   }
 }

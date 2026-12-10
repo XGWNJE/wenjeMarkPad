@@ -328,7 +328,7 @@ test('SyncUI requires confirmation before overwriting Chrome or independent book
   assert.deepEqual(state.calls, [['pullFromChromeToIndependent'], ['pushIndependentToChrome']]);
 });
 
-test('SyncUI reports errors inline without calling alert() and updates snapshots on manual save', async () => {
+test('SyncUI reports errors inline without calling alert()', async () => {
   const { ids, state } = await setupSyncUI();
 
   await ids.get('sync-shared-retry').click();
@@ -336,11 +336,6 @@ test('SyncUI reports errors inline without calling alert() and updates snapshots
   assert.equal(state.alerts.length, 0);
   assert.equal(ids.get('sync-local-feedback').textContent, '测试桥接未连接');
   assert.equal(ids.get('sync-local-feedback').dataset.tone, 'error');
-
-  await ids.get('sync-create-snapshot').click();
-  await new Promise(r => setTimeout(r, 0));
-  assert.equal(ids.get('sync-snapshots-count').textContent, t('syncSnapshotsCount', { count: 1 }));
-  assert.equal(ids.get('sync-snapshots-list').children.length, 1);
 });
 
 test('SyncUI hides bookmark sync mode controls when chromeBookmarksSupported is false', async () => {

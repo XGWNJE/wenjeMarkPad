@@ -1264,5 +1264,71 @@
   },
   "iconStudioMcpCopyFailed": {
     "message": "Copy failed. Open the MCP guide to copy the config manually."
+  },
+  "settingsTabGeneral": {
+    "message": "General"
+  },
+  "settingsTabMcp": {
+    "message": "AI & MCP"
+  },
+  "settingsAdvancedHint": {
+    "message": "Fine-tuning options like font, title size, tracking, and dock opacity can be adjusted via AI & MCP."
+  },
+  "settingsSnapshotsMcpHint": {
+    "message": "Snapshots and rollbacks are managed via AI & MCP; automatic snapshots are saved before every MCP edit."
+  },
+  "settingsMcpTitle": {
+    "message": "MarkPad Full-Capability MCP Server"
+  },
+  "settingsMcpDesc": {
+    "message": "Connect your AI Agent to organize bookmarks, audit duplicates, generate flat SVG icons, tune typography, and restore snapshots."
+  },
+  "settingsMcpGuide": {
+    "message": "View full MCP guide"
+  },
+  "settingsMcpCopyConfig": {
+    "message": "Copy MCP config"
+  },
+  "settingsMcpCopyPrompt": {
+    "message": "Copy sample prompt"
+  },
+  "settingsMcpCopied": {
+    "message": "MCP config copied. Replace the path with your local mcp/server.mjs."
+  },
+  "settingsMcpPromptCopied": {
+    "message": "Sample prompt copied. Paste it to your AI Agent."
+  },
+  "settingsMcpCopyFailed": {
+    "message": "Copy failed. Open the MCP guide to copy manually."
+  },
+  "settingsMcpCapBookmarks": {
+    "message": "Bookmarks & Batch Organize"
+  },
+  "settingsMcpCapBookmarksDesc": {
+    "message": "Create, edit, move, delete, and batch-organize folders"
+  },
+  "settingsMcpCapAudit": {
+    "message": "Bookmark Audit & Grouping"
+  },
+  "settingsMcpCapAuditDesc": {
+    "message": "Find duplicate URLs, empty folders, domain stats, and grouping ideas"
+  },
+  "settingsMcpCapIcons": {
+    "message": "Icon Crafting & Direct Write"
+  },
+  "settingsMcpCapIconsDesc": {
+    "message": "Scan uncovered bookmarks, sanitize flat SVGs, and write config"
+  },
+  "settingsMcpCapPrefs": {
+    "message": "All 12 Appearance & Text Controls"
+  },
+  "settingsMcpCapPrefsDesc": {
+    "message": "Read and tune font, title size, tracking, dock opacity, and more"
+  },
+  "settingsMcpCapSnapshots": {
+    "message": "Snapshots & Safe Rollback"
+  },
+  "settingsMcpCapSnapshotsDesc": {
+    "message": "Auto-snapshot before writes with selective restore anytime"
   }
 }

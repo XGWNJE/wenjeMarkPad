@@ -1264,5 +1264,71 @@
   },
   "iconStudioMcpCopyFailed": {
     "message": "Falha ao copiar. Abra o guia MCP para copiar manualmente."
+  },
+  "settingsTabGeneral": {
+    "message": "Geral"
+  },
+  "settingsTabMcp": {
+    "message": "IA e MCP"
+  },
+  "settingsAdvancedHint": {
+    "message": "Ajustes finos como fonte, tamanho, espaçamento e opacidade do dock podem ser feitos via IA e MCP."
+  },
+  "settingsSnapshotsMcpHint": {
+    "message": "Snapshots e restaurações são gerenciados via IA e MCP; um snapshot automático é salvo antes de cada edição."
+  },
+  "settingsMcpTitle": {
+    "message": "Servidor MCP completo do MarkPad"
+  },
+  "settingsMcpDesc": {
+    "message": "Conecte seu agente de IA para organizar favoritos, auditar duplicados, criar SVGs, ajustar tipografia e restaurar."
+  },
+  "settingsMcpGuide": {
+    "message": "Ver guia MCP completo"
+  },
+  "settingsMcpCopyConfig": {
+    "message": "Copiar config MCP"
+  },
+  "settingsMcpCopyPrompt": {
+    "message": "Copiar comando"
+  },
+  "settingsMcpCopied": {
+    "message": "Config MCP copiada. Substitua o caminho pelo seu mcp/server.mjs local."
+  },
+  "settingsMcpPromptCopied": {
+    "message": "Comando copiado. Envie para o seu agente de IA."
+  },
+  "settingsMcpCopyFailed": {
+    "message": "Falha ao copiar. Abra o guia MCP para copiar manualmente."
+  },
+  "settingsMcpCapBookmarks": {
+    "message": "Favoritos e organização em lote"
+  },
+  "settingsMcpCapBookmarksDesc": {
+    "message": "Criar, editar, mover, excluir e agrupar pastas"
+  },
+  "settingsMcpCapAudit": {
+    "message": "Auditoria e sugestões"
+  },
+  "settingsMcpCapAuditDesc": {
+    "message": "Encontrar duplicados, pastas vazias e estatísticas por domínio"
+  },
+  "settingsMcpCapIcons": {
+    "message": "Geração e gravação de ícones"
+  },
+  "settingsMcpCapIconsDesc": {
+    "message": "Detectar faltantes, validar SVG plano e salvar localmente"
+  },
+  "settingsMcpCapPrefs": {
+    "message": "Todos os 12 ajustes visuais"
+  },
+  "settingsMcpCapPrefsDesc": {
+    "message": "Controlar fonte, tamanho, espaçamento, opacidade do dock e mais"
+  },
+  "settingsMcpCapSnapshots": {
+    "message": "Snapshots e restauração"
+  },
+  "settingsMcpCapSnapshotsDesc": {
+    "message": "Backup automático antes de gravar com restauração seletiva"
   }
 }

@@ -17,7 +17,7 @@ import { createBackupPayload, validateBackupPayload } from '../core/sync/BackupS
 const REPO_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const CONFIG_FILENAME = 'markpad-config.json';
 const SNAPSHOTS_DIRNAME = 'snapshots';
-const SNAPSHOT_NAME_RE = /^markpad-[\w.-]+\.json$/;
+export const SNAPSHOT_NAME_RE = /^markpad-[\w.-]+\.json$/;
 const LOCK_ERROR_CODES = new Set(['EBUSY', 'EPERM', 'EACCES']);
 const IMAGE_DATA_URL_RE = /^data:image\/(png|jpeg|webp|gif|svg\+xml);base64,[A-Za-z0-9+/=\s]+$/i;
 
@@ -51,7 +51,7 @@ export function computeBookmarkFingerprint(bookmark) {
   return title ? `folder:${title}` : null;
 }
 
-function normalizeUrlForMatch(url) {
+export function normalizeUrlForMatch(url) {
   try {
     const parsed = new URL(String(url).trim());
     if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
@@ -72,7 +72,7 @@ function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-async function atomicWriteText(targetPath, text, maxAttempts = 5) {
+export async function atomicWriteText(targetPath, text, maxAttempts = 5) {
   const dir = path.dirname(targetPath);
   fs.mkdirSync(dir, { recursive: true });
   const tmpPath = `${targetPath}.tmp.${process.pid}.${crypto.randomBytes(4).toString('hex')}`;
@@ -96,7 +96,7 @@ async function atomicWriteText(targetPath, text, maxAttempts = 5) {
   }
 }
 
-function readAndValidateConfig(configPath) {
+export function readAndValidateConfig(configPath) {
   if (!fs.existsSync(configPath)) {
     return {
       ok: false,
@@ -110,7 +110,7 @@ function readAndValidateConfig(configPath) {
   return { ok: true, payload };
 }
 
-function collectNodes(rootNode) {
+export function collectNodes(rootNode) {
   const items = [];
   const walk = (node, trail = []) => {
     if (!node) return;
@@ -285,6 +285,26 @@ function buildCustomIconEntry(item) {
   return { ok: false, reason: '必须提供 svg、imageDataUrl 或 builtinIconId 之一。' };
 }
 
+export async function createSnapshotIfExists(configPath, snapshotsDir, maxSnapshots = 10) {
+  if (!fs.existsSync(configPath)) return null;
+  fs.mkdirSync(snapshotsDir, { recursive: true });
+  const prevText = fs.readFileSync(configPath, 'utf8');
+  const rand = crypto.randomBytes(2).toString('hex');
+  const snapName = `markpad-${formatSnapshotTimestamp()}-${rand}.json`;
+  const snapPath = path.join(snapshotsDir, snapName);
+  await atomicWriteText(snapPath, prevText);
+  const names = fs.readdirSync(snapshotsDir)
+    .filter(name => SNAPSHOT_NAME_RE.test(name))
+    .sort()
+    .reverse();
+  for (const oldName of names.slice(maxSnapshots)) {
+    try {
+      fs.unlinkSync(path.join(snapshotsDir, oldName));
+    } catch {}
+  }
+  return { filename: snapName, path: snapPath };
+}
+
 export async function applyBookmarkIcons({
   configPath = getMarkPadConfigPaths().configPath,
   snapshotsDir = getMarkPadConfigPaths().snapshotsDir,
@@ -365,21 +385,8 @@ export async function applyBookmarkIcons({
     };
   }
 
-  if (createSnapshot && fs.existsSync(configPath)) {
-    fs.mkdirSync(snapshotsDir, { recursive: true });
-    const prevText = fs.readFileSync(configPath, 'utf8');
-    const rand = crypto.randomBytes(2).toString('hex');
-    const snapName = `markpad-${formatSnapshotTimestamp()}-${rand}.json`;
-    await atomicWriteText(path.join(snapshotsDir, snapName), prevText);
-    const names = fs.readdirSync(snapshotsDir)
-      .filter(name => SNAPSHOT_NAME_RE.test(name))
-      .sort()
-      .reverse();
-    for (const oldName of names.slice(10)) {
-      try {
-        fs.unlinkSync(path.join(snapshotsDir, oldName));
-      } catch {}
-    }
+  if (createSnapshot) {
+    await createSnapshotIfExists(configPath, snapshotsDir);
   }
 
   const nextPayload = createBackupPayload({

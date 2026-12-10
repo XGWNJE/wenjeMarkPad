@@ -1264,5 +1264,71 @@
   },
   "iconStudioMcpCopyFailed": {
     "message": "Error al copiar. Abre la guía MCP para copiarla manualmente."
+  },
+  "settingsTabGeneral": {
+    "message": "General"
+  },
+  "settingsTabMcp": {
+    "message": "IA y MCP"
+  },
+  "settingsAdvancedHint": {
+    "message": "Ajustes finos como fuente, tamaño, espaciado y opacidad del dock se pueden cambiar mediante IA y MCP."
+  },
+  "settingsSnapshotsMcpHint": {
+    "message": "Las instantáneas y restauraciones se gestionan en IA y MCP; se guarda una copia antes de cada cambio MCP."
+  },
+  "settingsMcpTitle": {
+    "message": "Servidor MCP completo de MarkPad"
+  },
+  "settingsMcpDesc": {
+    "message": "Conecta tu agente de IA para organizar marcadores, auditar duplicados, crear SVG, ajustar tipografía y restaurar copias."
+  },
+  "settingsMcpGuide": {
+    "message": "Ver guía MCP completa"
+  },
+  "settingsMcpCopyConfig": {
+    "message": "Copiar config MCP"
+  },
+  "settingsMcpCopyPrompt": {
+    "message": "Copiar instrucción"
+  },
+  "settingsMcpCopied": {
+    "message": "Configuración MCP copiada. Reemplaza la ruta por tu mcp/server.mjs local."
+  },
+  "settingsMcpPromptCopied": {
+    "message": "Instrucción copiada. Envíala a tu agente de IA."
+  },
+  "settingsMcpCopyFailed": {
+    "message": "Error al copiar. Abre la guía MCP para copiar manualmente."
+  },
+  "settingsMcpCapBookmarks": {
+    "message": "Marcadores y organización por lotes"
+  },
+  "settingsMcpCapBookmarksDesc": {
+    "message": "Crear, editar, mover, eliminar y agrupar carpetas"
+  },
+  "settingsMcpCapAudit": {
+    "message": "Auditoría y sugerencias"
+  },
+  "settingsMcpCapAuditDesc": {
+    "message": "Detectar duplicados, carpetas vacías y estadísticas de dominio"
+  },
+  "settingsMcpCapIcons": {
+    "message": "Generación y guardado de iconos"
+  },
+  "settingsMcpCapIconsDesc": {
+    "message": "Detectar faltantes, validar SVG plano y guardar en local"
+  },
+  "settingsMcpCapPrefs": {
+    "message": "Los 12 ajustes de apariencia y texto"
+  },
+  "settingsMcpCapPrefsDesc": {
+    "message": "Controlar fuente, tamaño, espaciado, opacidad del dock y más"
+  },
+  "settingsMcpCapSnapshots": {
+    "message": "Instantáneas y restauración"
+  },
+  "settingsMcpCapSnapshotsDesc": {
+    "message": "Copia automática antes de editar con restauración selectiva"
   }
 }

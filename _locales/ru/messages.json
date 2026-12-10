@@ -1264,5 +1264,71 @@
   },
   "iconStudioMcpCopyFailed": {
     "message": "Не удалось скопировать. Откройте гайд MCP и скопируйте вручную."
+  },
+  "settingsTabGeneral": {
+    "message": "Общие"
+  },
+  "settingsTabMcp": {
+    "message": "ИИ и MCP"
+  },
+  "settingsAdvancedHint": {
+    "message": "Тонкие параметры (шрифт, размер, интервал, прозрачность дока) можно настроить через ИИ и MCP."
+  },
+  "settingsSnapshotsMcpHint": {
+    "message": "Снимки и восстановление управляются через ИИ и MCP; автоснимок создаётся перед каждым изменением."
+  },
+  "settingsMcpTitle": {
+    "message": "Полнофункциональный MCP-сервер MarkPad"
+  },
+  "settingsMcpDesc": {
+    "message": "Подключите ИИ-агента для сортировки закладок, поиска дублей, создания SVG, настройки шрифтов и отката снимков."
+  },
+  "settingsMcpGuide": {
+    "message": "Открыть полный гайд MCP"
+  },
+  "settingsMcpCopyConfig": {
+    "message": "Копировать конфиг MCP"
+  },
+  "settingsMcpCopyPrompt": {
+    "message": "Копировать промпт"
+  },
+  "settingsMcpCopied": {
+    "message": "Конфиг MCP скопирован. Замените путь на локальный mcp/server.mjs."
+  },
+  "settingsMcpPromptCopied": {
+    "message": "Промпт скопирован. Отправьте его вашему ИИ-агенту."
+  },
+  "settingsMcpCopyFailed": {
+    "message": "Не удалось скопировать. Откройте гайд MCP вручную."
+  },
+  "settingsMcpCapBookmarks": {
+    "message": "Закладки и пакетная сортировка"
+  },
+  "settingsMcpCapBookmarksDesc": {
+    "message": "Создание, правка, перемещение, удаление и группировка"
+  },
+  "settingsMcpCapAudit": {
+    "message": "Аудит и рекомендации"
+  },
+  "settingsMcpCapAuditDesc": {
+    "message": "Поиск дублей URL, пустых папок и статистика доменов"
+  },
+  "settingsMcpCapIcons": {
+    "message": "Генерация и запись иконок"
+  },
+  "settingsMcpCapIconsDesc": {
+    "message": "Поиск пропусков, проверка плоских SVG и запись в конфиг"
+  },
+  "settingsMcpCapPrefs": {
+    "message": "Все 12 настроек вида и текста"
+  },
+  "settingsMcpCapPrefsDesc": {
+    "message": "Управление шрифтом, размером, интервалом, прозрачностью дока"
+  },
+  "settingsMcpCapSnapshots": {
+    "message": "Снимки и безопасный откат"
+  },
+  "settingsMcpCapSnapshotsDesc": {
+    "message": "Автосохранение перед правками и выборочное восстановление"
   }
 }

@@ -1264,5 +1264,71 @@
   },
   "iconStudioMcpCopyFailed": {
     "message": "복사에 실패했습니다. 가이드를 열어 수동으로 복사하세요."
+  },
+  "settingsTabGeneral": {
+    "message": "외관 및 동작"
+  },
+  "settingsTabMcp": {
+    "message": "AI 및 MCP"
+  },
+  "settingsAdvancedHint": {
+    "message": "글꼴, 제목 크기, 자간, 독 투명도 등 세부 설정은 「AI 및 MCP」에서 에이전트로 조정할 수 있습니다."
+  },
+  "settingsSnapshotsMcpHint": {
+    "message": "스냅샷과 복원은 「AI 및 MCP」에서 관리되며 MCP 변경 전에도 자동 저장됩니다."
+  },
+  "settingsMcpTitle": {
+    "message": "MarkPad 전체 기능 MCP 서버"
+  },
+  "settingsMcpDesc": {
+    "message": "AI 에이전트를 연결해 북마크 정리, 중복 점검, 아이콘 생성, 세부 디자인 조정 및 스냅샷 복원을 실행하세요."
+  },
+  "settingsMcpGuide": {
+    "message": "전체 MCP 가이드 보기"
+  },
+  "settingsMcpCopyConfig": {
+    "message": "MCP 설정 복사"
+  },
+  "settingsMcpCopyPrompt": {
+    "message": "추천 명령 복사"
+  },
+  "settingsMcpCopied": {
+    "message": "MCP 설정이 복사되었습니다. 경로를 로컬 mcp/server.mjs로 변경하세요."
+  },
+  "settingsMcpPromptCopied": {
+    "message": "명령이 복사되었습니다. AI 에이전트에 붙여넣으세요."
+  },
+  "settingsMcpCopyFailed": {
+    "message": "복사에 실패했습니다. MCP 가이드에서 수동으로 복사하세요."
+  },
+  "settingsMcpCapBookmarks": {
+    "message": "북마크 및 일괄 정리"
+  },
+  "settingsMcpCapBookmarksDesc": {
+    "message": "생성, 수정, 이동, 삭제 및 일괄 폴더 정리"
+  },
+  "settingsMcpCapAudit": {
+    "message": "북마크 점검 및 분류 제안"
+  },
+  "settingsMcpCapAuditDesc": {
+    "message": "중복 URL 찾기, 빈 폴더 확인, 도메인 통계 및 그룹 제안"
+  },
+  "settingsMcpCapIcons": {
+    "message": "아이콘 생성 및 직접 저장"
+  },
+  "settingsMcpCapIconsDesc": {
+    "message": "미지원 북마크 스캔, 플랫 SVG 검증 및 설정 반영"
+  },
+  "settingsMcpCapPrefs": {
+    "message": "12가지 전체 외관 및 텍스트 설정"
+  },
+  "settingsMcpCapPrefsDesc": {
+    "message": "글꼴, 글자 크기, 자간, 독 투명도 등 모든 설정 제어"
+  },
+  "settingsMcpCapSnapshots": {
+    "message": "스냅샷 및 안전 복구"
+  },
+  "settingsMcpCapSnapshotsDesc": {
+    "message": "변경 전 자동 스냅샷 저장 및 선택 복구 지원"
   }
 }

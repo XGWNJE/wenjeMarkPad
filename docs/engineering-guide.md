@@ -11,7 +11,7 @@
 | `core/BookmarkStore.js` | Chrome 书签读写、树与子项查询、图标数据和缓存 |
 | `core/sync/*` | 双模式书签树、书签能力探测、防覆盖护盾、预设路径统一配置、WebDAV/Gist 远程同步与 `SyncManager` |
 | `native-host/*` | 零依赖 Node Native Messaging 宿主（`com.wenje.markpad`）与一次性注册脚本 |
-| `mcp/*` | 零依赖 MarkPad 图标 MCP 服务（扫描未覆盖书签、设计规范、SVG 校验与直写本机配置） |
+| `mcp/*` | 零依赖 MarkPad 全业务 MCP 服务（书签管理与体检、图标生成直写、全部偏好读写、快照恢复） |
 | `components/SyncUI.js` | 底栏同步状态按钮、快捷浮层、警示条与「数据与同步」设置页签 |
 | `core/QuickBookmark.js` / `background.js` | Chrome 工具栏点击收藏、按地址去重与标签页结果反馈 |
 | `core/Router.js` / `core/EventBus.js` | 文件夹导航与浏览器历史、组件间事件通信 |

@@ -272,432 +272,406 @@
               <span data-icon="x"></span>
             </button>
           </div>
-          <div
-            class="menu-tabs"
-            id="settings-tabs"
-            role="tablist"
-            aria-label="设置分类"
-            data-i18n-aria-label="settingsTabsLabel"
-          >
-            <button
-              type="button"
-              class="menu-tab"
-              role="tab"
-              id="settings-tab-appearance"
-              aria-selected="true"
-              aria-controls="settings-pane-appearance"
-              tabindex="0"
-              data-i18n="settingsTabAppearance"
-            >
-              外观
-            </button>
-            <button
-              type="button"
-              class="menu-tab"
-              role="tab"
-              id="settings-tab-text"
-              aria-selected="false"
-              aria-controls="settings-pane-text"
-              tabindex="-1"
-              data-i18n="settingsTabText"
-            >
-              文字
-            </button>
-            <button
-              type="button"
-              class="menu-tab"
-              role="tab"
-              id="settings-tab-behavior"
-              aria-selected="false"
-              aria-controls="settings-pane-behavior"
-              tabindex="-1"
-              data-i18n="settingsTabBehavior"
-            >
-              操作
-            </button>
-            <button
-              type="button"
-              class="menu-tab"
-              role="tab"
-              id="settings-tab-sync"
-              aria-selected="false"
-              aria-controls="settings-pane-sync"
-              tabindex="-1"
-              data-i18n="settingsTabSync"
-            >
-              数据与同步
-            </button>
-          </div>
-          <div class="menu-panel-content" id="settings-content">
+          <div class="settings-layout">
             <div
-              id="settings-pane-appearance"
-              class="menu-tab-panel"
-              role="tabpanel"
-              aria-labelledby="settings-tab-appearance"
+              class="menu-tabs"
+              id="settings-tabs"
+              role="tablist"
+              aria-orientation="vertical"
+              aria-label="设置分类"
+              data-i18n-aria-label="settingsTabsLabel"
             >
-              <div class="menu-section">
-                <div class="menu-section-label" data-i18n="settingsTheme">主题</div>
-                <div class="menu-toggle-group" id="theme-group">
-                  <button
-                    class="menu-toggle-btn"
-                    type="button"
-                    id="theme-light"
-                    data-value="light"
-                    data-i18n="settingsThemeLight"
-                  >
-                    浅色
-                  </button>
-                  <button
-                    class="menu-toggle-btn"
-                    type="button"
-                    id="theme-dark"
-                    data-value="dark"
-                    data-i18n="settingsThemeDark"
-                  >
-                    深色
-                  </button>
-                </div>
-              </div>
-              <div class="menu-section">
-                <div class="menu-section-label" data-i18n="settingsIcons">图标</div>
-                <div class="menu-toggle-group" id="builtin-icons-group">
-                  <button
-                    class="menu-toggle-btn"
-                    type="button"
-                    id="builtin-icons-on"
-                    data-value="on"
-                    data-i18n="settingsIconsBuiltin"
-                  >
-                    优先内置
-                  </button>
-                  <button
-                    class="menu-toggle-btn"
-                    type="button"
-                    id="builtin-icons-off"
-                    data-value="off"
-                    data-i18n="settingsIconsSiteOnly"
-                  >
-                    仅网站图标
-                  </button>
-                </div>
-              </div>
-              <div class="menu-section">
-                <div class="menu-section-label" data-i18n="settingsCardSurface">卡片底色</div>
-                <div class="menu-toggle-group" id="card-transparent-group">
-                  <button
-                    class="menu-toggle-btn"
-                    type="button"
-                    id="card-transparent-off"
-                    data-value="off"
-                    data-i18n="settingsCardSurfaceDefault"
-                  >
-                    默认底色
-                  </button>
-                  <button
-                    class="menu-toggle-btn"
-                    type="button"
-                    id="card-transparent-on"
-                    data-value="on"
-                    data-i18n="settingsCardSurfaceTransparent"
-                  >
-                    无底色透明
-                  </button>
-                </div>
-              </div>
-              <div class="menu-section">
-                <label class="menu-range-control">
-                  <span>
-                    <span data-i18n="settingsCardSize">卡片尺寸</span>
-                    <strong id="card-size-value">88px</strong>
-                  </span>
-                  <input
-                    type="range"
-                    id="card-size"
-                    min="80"
-                    max="200"
-                    step="1"
-                    value="88"
-                  />
-                </label>
-                <label class="menu-range-control">
-                  <span>
-                    <span data-i18n="settingsCardRadius">圆角</span>
-                    <strong id="card-radius-value">50%</strong>
-                  </span>
-                  <input
-                    type="range"
-                    id="card-radius"
-                    min="0"
-                    max="50"
-                    step="1"
-                    value="50"
-                  />
-                </label>
-                <label class="menu-range-control">
-                  <span>
-                    <span data-i18n="settingsCardGap">间距</span>
-                    <strong id="card-gap-value">28px</strong>
-                  </span>
-                  <input
-                    type="range"
-                    id="card-gap"
-                    min="8"
-                    max="64"
-                    step="4"
-                    value="28"
-                  />
-                </label>
-                <label class="menu-range-control">
-                  <span>
-                    <span data-i18n="settingsHeaderOpacity">底栏背景</span>
-                    <strong id="header-opacity-value">94%</strong>
-                  </span>
-                  <input
-                    type="range"
-                    id="header-opacity"
-                    min="55"
-                    max="100"
-                    step="1"
-                    value="94"
-                  />
-                </label>
-              </div>
+              <button
+                type="button"
+                class="menu-tab"
+                role="tab"
+                id="settings-tab-appearance"
+                aria-selected="true"
+                aria-controls="settings-pane-appearance"
+                tabindex="0"
+                data-i18n="settingsTabGeneral"
+              >
+                外观与操作
+              </button>
+              <button
+                type="button"
+                class="menu-tab"
+                role="tab"
+                id="settings-tab-sync"
+                aria-selected="false"
+                aria-controls="settings-pane-sync"
+                tabindex="-1"
+                data-i18n="settingsTabSync"
+              >
+                数据与同步
+              </button>
+              <button
+                type="button"
+                class="menu-tab"
+                role="tab"
+                id="settings-tab-mcp"
+                aria-selected="false"
+                aria-controls="settings-pane-mcp"
+                tabindex="-1"
+                data-i18n="settingsTabMcp"
+              >
+                AI 与 MCP
+              </button>
             </div>
-            <div
-              id="settings-pane-text"
-              class="menu-tab-panel"
-              role="tabpanel"
-              aria-labelledby="settings-tab-text"
-              hidden
-            >
-              <div class="menu-section">
-                <label class="menu-select-control">
-                  <span data-i18n="settingsFont">字体</span>
-                  <select id="card-font-family">
-                    <option value="system" data-i18n="settingsFontSystem">系统清晰</option>
-                    <option value="pingfang" data-i18n="settingsFontPingfang">苹方</option>
-                    <option value="yahei" data-i18n="settingsFontYahei">微软雅黑</option>
-                    <option value="noto" data-i18n="settingsFontNoto">思源黑体</option>
-                    <option value="serif" data-i18n="settingsFontSerif">思源宋体</option>
-                  </select>
-                </label>
-                <label class="menu-range-control">
-                  <span>
-                    <span data-i18n="settingsTitleSize">标题字号</span>
-                    <strong id="card-title-size-value">14px</strong>
-                  </span>
-                  <input
-                    type="range"
-                    id="card-title-size"
-                    min="14"
-                    max="20"
-                    step="1"
-                    value="14"
-                  />
-                </label>
-                <label class="menu-range-control">
-                  <span>
-                    <span data-i18n="settingsTitleTracking">标题字距</span>
-                    <strong id="card-title-tracking-value">0em</strong>
-                  </span>
-                  <input
-                    type="range"
-                    id="card-title-tracking"
-                    min="-2"
-                    max="8"
-                    step="1"
-                    value="0"
-                  />
-                </label>
-              </div>
-            </div>
-            <div
-              id="settings-pane-behavior"
-              class="menu-tab-panel"
-              role="tabpanel"
-              aria-labelledby="settings-tab-behavior"
-              hidden
-            >
-              <div class="menu-section">
-                <div class="menu-section-label" data-i18n="settingsOpenBookmark">打开书签</div>
-                <div class="menu-toggle-group" id="open-mode-group">
-                  <button
-                    class="menu-toggle-btn"
-                    type="button"
-                    id="open-mode-current"
-                    data-value="current"
-                    data-i18n="settingsOpenCurrent"
-                  >
-                    当前页
-                  </button>
-                  <button
-                    class="menu-toggle-btn"
-                    type="button"
-                    id="open-mode-new"
-                    data-value="new"
-                    data-i18n="settingsOpenNewTab"
-                  >
-                    后台新标签页
-                  </button>
-                </div>
-              </div>
-              <div class="menu-section">
-                <label class="menu-select-control">
-                  <span data-i18n="settingsLanguage">界面语言</span>
-                  <select id="language-select">
-                    <option value="auto" data-i18n="settingsLanguageAuto">跟随浏览器</option>
-                    <option value="en">English</option>
-                    <option value="zh_CN">简体中文</option>
-                    <option value="zh_TW">繁體中文</option>
-                    <option value="ja">日本語</option>
-                    <option value="ko">한국어</option>
-                    <option value="es">Español</option>
-                    <option value="fr">Français</option>
-                    <option value="de">Deutsch</option>
-                    <option value="pt_BR">Português (Brasil)</option>
-                    <option value="ru">Русский</option>
-                  </select>
-                </label>
-              </div>
-            </div>
-            <div
-              id="settings-pane-sync"
-              class="menu-tab-panel"
-              role="tabpanel"
-              aria-labelledby="settings-tab-sync"
-              hidden
-            >
-              <div class="sync-card" id="sync-card-mode">
-                <div class="sync-card-header">
-                  <span class="sync-card-title" data-i18n="syncModeCardTitle">书签保存方式</span>
-                  <span class="sync-pill" id="sync-mode-badge" data-i18n="syncModeIndependent">独立保存</span>
-                </div>
-                <div class="menu-toggle-group" id="sync-mode-group">
-                  <button class="menu-toggle-btn" type="button" id="sync-mode-independent" data-value="independent" data-i18n="syncModeIndependent">
-                    独立保存
-                  </button>
-                  <button class="menu-toggle-btn" type="button" id="sync-mode-chrome" data-value="chrome" data-i18n="syncModeChrome">
-                    跟 Chrome 同步
-                  </button>
-                </div>
-                <p class="sync-hint" id="sync-mode-hint" data-i18n="syncModeHintIndependent">书签保存在扩展内部，完全不受 Chrome 账号同步与跨浏览器环境干扰。</p>
-                <div class="sync-sub-block" id="sync-chrome-manual-actions" hidden>
-                  <div class="sync-sub-label" data-i18n="syncChromeManualLabel">与 Chrome 手动同步</div>
-                  <div class="sync-action-row">
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-pull-chrome">
-                      <span data-icon="download"></span>
-                      <span data-i18n="syncPullChrome">从 Chrome 复制进来</span>
-                    </button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-push-chrome">
-                      <span data-icon="upload"></span>
-                      <span data-i18n="syncPushChrome">覆盖到 Chrome</span>
-                    </button>
+            <div class="menu-panel-content" id="settings-content">
+              <div
+                id="settings-pane-appearance"
+                class="menu-tab-panel"
+                role="tabpanel"
+                aria-labelledby="settings-tab-appearance"
+              >
+                <div class="settings-grid-two-col">
+                  <div class="settings-col">
+                    <div class="menu-section">
+                      <div class="menu-section-label" data-i18n="settingsTheme">主题</div>
+                      <div class="menu-toggle-group" id="theme-group">
+                        <button
+                          class="menu-toggle-btn"
+                          type="button"
+                          id="theme-light"
+                          data-value="light"
+                          data-i18n="settingsThemeLight"
+                        >
+                          浅色
+                        </button>
+                        <button
+                          class="menu-toggle-btn"
+                          type="button"
+                          id="theme-dark"
+                          data-value="dark"
+                          data-i18n="settingsThemeDark"
+                        >
+                          深色
+                        </button>
+                      </div>
+                    </div>
+                    <div class="menu-section">
+                      <div class="menu-section-label" data-i18n="settingsIcons">图标</div>
+                      <div class="menu-toggle-group" id="builtin-icons-group">
+                        <button
+                          class="menu-toggle-btn"
+                          type="button"
+                          id="builtin-icons-on"
+                          data-value="on"
+                          data-i18n="settingsIconsBuiltin"
+                        >
+                          优先内置
+                        </button>
+                        <button
+                          class="menu-toggle-btn"
+                          type="button"
+                          id="builtin-icons-off"
+                          data-value="off"
+                          data-i18n="settingsIconsSiteOnly"
+                        >
+                          仅网站图标
+                        </button>
+                      </div>
+                    </div>
+                    <div class="menu-section">
+                      <div class="menu-section-label" data-i18n="settingsCardSurface">卡片底色</div>
+                      <div class="menu-toggle-group" id="card-transparent-group">
+                        <button
+                          class="menu-toggle-btn"
+                          type="button"
+                          id="card-transparent-off"
+                          data-value="off"
+                          data-i18n="settingsCardSurfaceDefault"
+                        >
+                          默认底色
+                        </button>
+                        <button
+                          class="menu-toggle-btn"
+                          type="button"
+                          id="card-transparent-on"
+                          data-value="on"
+                          data-i18n="settingsCardSurfaceTransparent"
+                        >
+                          无底色透明
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="settings-col">
+                    <div class="menu-section">
+                      <label class="menu-range-control">
+                        <span>
+                          <span data-i18n="settingsCardSize">卡片尺寸</span>
+                          <strong id="card-size-value">88px</strong>
+                        </span>
+                        <input
+                          type="range"
+                          id="card-size"
+                          min="80"
+                          max="200"
+                          step="1"
+                          value="88"
+                        />
+                      </label>
+                      <label class="menu-range-control">
+                        <span>
+                          <span data-i18n="settingsCardRadius">圆角</span>
+                          <strong id="card-radius-value">50%</strong>
+                        </span>
+                        <input
+                          type="range"
+                          id="card-radius"
+                          min="0"
+                          max="50"
+                          step="1"
+                          value="50"
+                        />
+                      </label>
+                      <label class="menu-range-control">
+                        <span>
+                          <span data-i18n="settingsCardGap">间距</span>
+                          <strong id="card-gap-value">28px</strong>
+                        </span>
+                        <input
+                          type="range"
+                          id="card-gap"
+                          min="8"
+                          max="64"
+                          step="4"
+                          value="28"
+                        />
+                      </label>
+                    </div>
+                    <div class="menu-section">
+                      <div class="menu-section-label" data-i18n="settingsOpenBookmark">打开书签</div>
+                      <div class="menu-toggle-group" id="open-mode-group">
+                        <button
+                          class="menu-toggle-btn"
+                          type="button"
+                          id="open-mode-current"
+                          data-value="current"
+                          data-i18n="settingsOpenCurrent"
+                        >
+                          当前页
+                        </button>
+                        <button
+                          class="menu-toggle-btn"
+                          type="button"
+                          id="open-mode-new"
+                          data-value="new"
+                          data-i18n="settingsOpenNewTab"
+                        >
+                          后台新标签页
+                        </button>
+                      </div>
+                    </div>
+                    <div class="menu-section">
+                      <label class="menu-select-control">
+                        <span data-i18n="settingsLanguage">界面语言</span>
+                        <select id="language-select">
+                          <option value="auto" data-i18n="settingsLanguageAuto">跟随浏览器</option>
+                          <option value="en">English</option>
+                          <option value="zh_CN">简体中文</option>
+                          <option value="zh_TW">繁體中文</option>
+                          <option value="ja">日本語</option>
+                          <option value="ko">한국어</option>
+                          <option value="es">Español</option>
+                          <option value="fr">Français</option>
+                          <option value="de">Deutsch</option>
+                          <option value="pt_BR">Português (Brasil)</option>
+                          <option value="ru">Русский</option>
+                        </select>
+                      </label>
+                    </div>
                   </div>
                 </div>
-                <div class="sync-feedback" id="sync-mode-feedback" role="status"></div>
+                <p class="settings-inline-hint" data-i18n="settingsAdvancedHint">字体、字号、字距与底栏透明度等精细参数可在「AI 与 MCP」中通过 Agent 直接调整。</p>
               </div>
+              <div
+                id="settings-pane-sync"
+                class="menu-tab-panel"
+                role="tabpanel"
+                aria-labelledby="settings-tab-sync"
+                hidden
+              >
+                <div class="settings-sync-grid">
+                  <div class="sync-card" id="sync-card-mode">
+                    <div class="sync-card-header">
+                      <span class="sync-card-title" data-i18n="syncModeCardTitle">书签保存方式</span>
+                      <span class="sync-pill" id="sync-mode-badge" data-i18n="syncModeIndependent">独立保存</span>
+                    </div>
+                    <div class="menu-toggle-group" id="sync-mode-group">
+                      <button class="menu-toggle-btn" type="button" id="sync-mode-independent" data-value="independent" data-i18n="syncModeIndependent">
+                        独立保存
+                      </button>
+                      <button class="menu-toggle-btn" type="button" id="sync-mode-chrome" data-value="chrome" data-i18n="syncModeChrome">
+                        跟 Chrome 同步
+                      </button>
+                    </div>
+                    <p class="sync-hint" id="sync-mode-hint" data-i18n="syncModeHintIndependent">书签保存在扩展内部，完全不受 Chrome 账号同步与跨浏览器环境干扰。</p>
+                    <div class="sync-sub-block" id="sync-chrome-manual-actions" hidden>
+                      <div class="sync-sub-label" data-i18n="syncChromeManualLabel">与 Chrome 手动同步</div>
+                      <div class="sync-action-row">
+                        <button type="button" class="btn btn-secondary btn-sm" id="sync-pull-chrome">
+                          <span data-icon="download"></span>
+                          <span data-i18n="syncPullChrome">从 Chrome 复制进来</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="sync-push-chrome">
+                          <span data-icon="upload"></span>
+                          <span data-i18n="syncPushChrome">覆盖到 Chrome</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="sync-feedback" id="sync-mode-feedback" role="status"></div>
+                  </div>
 
-              <div class="sync-card" id="sync-card-remote">
-                <div class="sync-card-header">
-                  <span class="sync-card-title" data-i18n="syncRemoteCardTitle">云端同步</span>
-                  <span class="sync-pill" id="sync-remote-badge" data-i18n="syncBadgeOff">未开启</span>
-                </div>
-                <div id="sync-remote-summary" hidden>
-                  <div class="sync-status-line" id="sync-remote-summary-text"></div>
-                  <div class="sync-action-row">
-                    <button type="button" class="btn btn-primary btn-sm" id="sync-remote-push" data-i18n="syncBtnPushNow">立即推送</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-check" data-i18n="syncBtnCheckUpdate">检查更新</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-pull" data-i18n="syncBtnPullUpdate">拉取更新</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-edit" data-i18n="syncBtnEditConfig">修改配置</button>
+                  <div class="sync-card" id="sync-card-local">
+                    <div class="sync-card-header">
+                      <span class="sync-card-title" data-i18n="syncSharedCardTitle">本机统一配置</span>
+                      <span class="sync-pill" id="sync-shared-badge" data-i18n="syncSharedBadgeLocalOnly">仅本机</span>
+                    </div>
+                    <div class="sync-status-line" id="sync-shared-status" data-i18n="syncSharedChecking">正在检测预设路径统一配置…</div>
+                    <div class="sync-status-line sync-shared-path" id="sync-shared-path" hidden></div>
+                    <div class="sync-action-row" id="sync-shared-actions">
+                      <button type="button" class="btn btn-primary btn-sm" id="sync-shared-pull" data-i18n="syncBtnUseShared" hidden>沿用统一配置</button>
+                      <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-push" data-i18n="syncSharedBtnSyncNow" hidden>立即同步</button>
+                      <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-check" data-i18n="syncBtnCheckUpdate" hidden>检查更新</button>
+                      <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-restore" data-i18n="syncSharedBtnRestore" hidden>恢复配置</button>
+                      <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-retry" data-i18n="syncSharedBtnRetry" hidden>重新检测</button>
+                    </div>
+                    <details class="sync-bridge-guide" id="sync-bridge-guide" hidden>
+                      <summary data-i18n="syncSharedGuideSummary">如何开启跨浏览器自动沿用</summary>
+                      <p class="sync-hint" data-i18n-html="syncSharedGuideBody">在仓库目录运行一次 <code>native-host/install.cmd</code>（Windows）或 <code>node native-host/install.mjs</code>，之后所有已安装 MarkPad 的浏览器将自动读写预设目录 <code>~/.markpad/</code> 中的统一配置，无需再手动选择文件夹。</p>
+                    </details>
+                    <div class="sync-sub-block">
+                      <div class="sync-sub-label" data-i18n="syncBackupSectionLabel">单次备份文件</div>
+                      <div class="sync-action-row">
+                        <button type="button" class="btn btn-secondary btn-sm" id="sync-export-json" data-i18n="syncExportJson">导出 JSON</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="sync-import-json" data-i18n="syncImportJson">导入 JSON</button>
+                        <input type="file" id="sync-import-file" accept=".json,application/json" hidden />
+                      </div>
+                    </div>
+                    <div class="sync-feedback" id="sync-local-feedback" role="status"></div>
                   </div>
                 </div>
-                <div id="sync-remote-form">
-                  <label class="menu-select-control">
-                    <span data-i18n="syncRemoteProviderLabel">同步服务</span>
-                    <select id="sync-remote-provider">
-                      <option value="none" data-i18n="syncRemoteProviderNone">不开启</option>
-                      <option value="webdav">WebDAV</option>
-                      <option value="gist" data-i18n="syncRemoteProviderGist">GitHub 私有 Gist</option>
-                    </select>
-                  </label>
-                  <div id="sync-webdav-fields" class="sync-remote-fields" hidden>
-                    <label class="sync-field">
-                      <span data-i18n="syncRemoteWebdavUrl">WebDAV 地址</span>
-                      <input type="url" id="sync-webdav-url" class="form-input" placeholder="https://dav.example.com/markpad/" autocomplete="off" />
-                    </label>
-                    <label class="sync-field">
-                      <span data-i18n="syncRemoteWebdavUser">用户名</span>
-                      <input type="text" id="sync-webdav-user" class="form-input" autocomplete="off" />
-                    </label>
-                    <label class="sync-field">
-                      <span data-i18n="syncRemoteWebdavPass">密码 / 应用授权码</span>
-                      <input type="password" id="sync-webdav-pass" class="form-input" placeholder="输入密码" data-i18n-placeholder="syncRemoteWebdavPassPlaceholder" autocomplete="off" />
-                    </label>
-                  </div>
-                  <div id="sync-gist-fields" class="sync-remote-fields" hidden>
-                    <label class="sync-field">
-                      <span data-i18n="syncRemoteGistToken">GitHub Token（需 gist 权限）</span>
-                      <input type="password" id="sync-gist-token" class="form-input" placeholder="ghp_..." autocomplete="off" />
-                    </label>
-                    <label class="sync-field">
-                      <span data-i18n="syncRemoteGistId">Gist ID（留空则自动创建私有 Gist）</span>
-                      <input type="text" id="sync-gist-id" class="form-input" placeholder="留空自动创建" data-i18n-placeholder="syncRemoteGistIdPlaceholder" autocomplete="off" />
-                    </label>
-                  </div>
-                  <div class="sync-action-row" id="sync-remote-form-actions" hidden>
-                    <button type="button" class="btn btn-primary btn-sm" id="sync-remote-save" data-i18n="syncRemoteSaveTest">保存并测试</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-disable" data-i18n="syncRemoteDisable" hidden>停用云端同步</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-cancel-edit" data-i18n="cancel" hidden>取消</button>
-                  </div>
-                </div>
-                <div class="sync-feedback" id="sync-remote-status" role="status"></div>
-              </div>
 
-              <div class="sync-card" id="sync-card-local">
-                <div class="sync-card-header">
-                  <span class="sync-card-title" data-i18n="syncSharedCardTitle">本机统一配置</span>
-                  <span class="sync-pill" id="sync-shared-badge" data-i18n="syncSharedBadgeLocalOnly">仅本机</span>
-                </div>
-                <div class="sync-status-line" id="sync-shared-status" data-i18n="syncSharedChecking">正在检测预设路径统一配置…</div>
-                <div class="sync-status-line sync-shared-path" id="sync-shared-path" hidden></div>
-                <div class="sync-action-row" id="sync-shared-actions">
-                  <button type="button" class="btn btn-primary btn-sm" id="sync-shared-pull" data-i18n="syncBtnUseShared" hidden>沿用统一配置</button>
-                  <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-push" data-i18n="syncSharedBtnSyncNow" hidden>立即同步</button>
-                  <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-check" data-i18n="syncBtnCheckUpdate" hidden>检查更新</button>
-                  <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-restore" data-i18n="syncSharedBtnRestore" hidden>恢复配置</button>
-                  <button type="button" class="btn btn-secondary btn-sm" id="sync-shared-retry" data-i18n="syncSharedBtnRetry" hidden>重新检测</button>
-                </div>
-                <details class="sync-bridge-guide" id="sync-bridge-guide" hidden>
-                  <summary data-i18n="syncSharedGuideSummary">如何开启跨浏览器自动沿用</summary>
-                  <p class="sync-hint" data-i18n-html="syncSharedGuideBody">在仓库目录运行一次 <code>native-host/install.cmd</code>（Windows）或 <code>node native-host/install.mjs</code>，之后所有已安装 MarkPad 的浏览器将自动读写预设目录 <code>~/.markpad/</code> 中的统一配置，无需再手动选择文件夹。</p>
+                <details class="sync-card sync-remote-details" id="sync-card-remote">
+                  <summary class="sync-remote-summary-toggle">
+                    <span class="sync-card-title" data-i18n="syncRemoteCardTitle">云端同步</span>
+                    <span class="sync-remote-summary-meta">
+                      <span class="sync-pill" id="sync-remote-badge" data-i18n="syncBadgeOff">未开启</span>
+                      <span data-icon="chevron-right"></span>
+                    </span>
+                  </summary>
+                  <div class="sync-remote-body">
+                    <div id="sync-remote-summary" hidden>
+                      <div class="sync-status-line" id="sync-remote-summary-text"></div>
+                      <div class="sync-action-row">
+                        <button type="button" class="btn btn-primary btn-sm" id="sync-remote-push" data-i18n="syncBtnPushNow">立即推送</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-check" data-i18n="syncBtnCheckUpdate">检查更新</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-pull" data-i18n="syncBtnPullUpdate">拉取更新</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-edit" data-i18n="syncBtnEditConfig">修改配置</button>
+                      </div>
+                    </div>
+                    <div id="sync-remote-form">
+                      <label class="menu-select-control">
+                        <span data-i18n="syncRemoteProviderLabel">同步服务</span>
+                        <select id="sync-remote-provider">
+                          <option value="none" data-i18n="syncRemoteProviderNone">不开启</option>
+                          <option value="webdav">WebDAV</option>
+                          <option value="gist" data-i18n="syncRemoteProviderGist">GitHub 私有 Gist</option>
+                        </select>
+                      </label>
+                      <div id="sync-webdav-fields" class="sync-remote-fields" hidden>
+                        <label class="sync-field">
+                          <span data-i18n="syncRemoteWebdavUrl">WebDAV 地址</span>
+                          <input type="url" id="sync-webdav-url" class="form-input" placeholder="https://dav.example.com/markpad/" autocomplete="off" />
+                        </label>
+                        <label class="sync-field">
+                          <span data-i18n="syncRemoteWebdavUser">用户名</span>
+                          <input type="text" id="sync-webdav-user" class="form-input" autocomplete="off" />
+                        </label>
+                        <label class="sync-field">
+                          <span data-i18n="syncRemoteWebdavPass">密码 / 应用授权码</span>
+                          <input type="password" id="sync-webdav-pass" class="form-input" placeholder="输入密码" data-i18n-placeholder="syncRemoteWebdavPassPlaceholder" autocomplete="off" />
+                        </label>
+                      </div>
+                      <div id="sync-gist-fields" class="sync-remote-fields" hidden>
+                        <label class="sync-field">
+                          <span data-i18n="syncRemoteGistToken">GitHub Token（需 gist 权限）</span>
+                          <input type="password" id="sync-gist-token" class="form-input" placeholder="ghp_..." autocomplete="off" />
+                        </label>
+                        <label class="sync-field">
+                          <span data-i18n="syncRemoteGistId">Gist ID（留空则自动创建私有 Gist）</span>
+                          <input type="text" id="sync-gist-id" class="form-input" placeholder="留空自动创建" data-i18n-placeholder="syncRemoteGistIdPlaceholder" autocomplete="off" />
+                        </label>
+                      </div>
+                      <div class="sync-action-row" id="sync-remote-form-actions" hidden>
+                        <button type="button" class="btn btn-primary btn-sm" id="sync-remote-save" data-i18n="syncRemoteSaveTest">保存并测试</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-disable" data-i18n="syncRemoteDisable" hidden>停用云端同步</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="sync-remote-cancel-edit" data-i18n="cancel" hidden>取消</button>
+                      </div>
+                    </div>
+                    <div class="sync-feedback" id="sync-remote-status" role="status"></div>
+                  </div>
                 </details>
-                <div class="sync-sub-block">
-                  <div class="sync-sub-label" data-i18n="syncBackupSectionLabel">单次备份文件</div>
-                  <div class="sync-action-row">
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-export-json" data-i18n="syncExportJson">导出 JSON</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-import-json" data-i18n="syncImportJson">导入 JSON</button>
-                    <input type="file" id="sync-import-file" accept=".json,application/json" hidden />
-                  </div>
-                </div>
-                <div class="sync-feedback" id="sync-local-feedback" role="status"></div>
-              </div>
 
-              <details class="sync-card sync-snapshots-details" id="sync-card-snapshots">
-                <summary class="sync-snapshots-summary">
-                  <span class="sync-card-title" data-i18n="syncSnapshotsCardTitle">历史快照</span>
-                  <span class="sync-snapshots-summary-meta">
-                    <span class="sync-pill" id="sync-snapshots-count">0</span>
-                    <span data-icon="chevron-right"></span>
-                  </span>
-                </summary>
-                <div class="sync-snapshots-body">
-                  <div class="sync-snapshots-toolbar">
-                    <span class="sync-hint" data-i18n="syncSnapshotsHint">切换模式或恢复前会自动存档</span>
-                    <button type="button" class="btn btn-secondary btn-sm" id="sync-create-snapshot" data-i18n="syncSnapshotsCreate">立即存一份快照</button>
+                <p class="settings-inline-hint" data-i18n="settingsSnapshotsMcpHint">历史快照与恢复由「AI 与 MCP」统一管理，每次 MCP 改动前也会自动留存快照。</p>
+              </div>
+              <div
+                id="settings-pane-mcp"
+                class="menu-tab-panel"
+                role="tabpanel"
+                aria-labelledby="settings-tab-mcp"
+                hidden
+              >
+                <div class="settings-mcp-card">
+                  <div class="settings-mcp-header">
+                    <div>
+                      <h4 class="settings-mcp-title" data-i18n="settingsMcpTitle">MarkPad 全业务 MCP 服务</h4>
+                      <p class="settings-mcp-desc" data-i18n="settingsMcpDesc">接入 AI Agent 后，可直接管理书签、查重归类、生成图标、微调字体与透明度，并管理快照回滚。</p>
+                    </div>
                   </div>
-                  <div id="sync-snapshots-list" class="sync-snapshots-list"></div>
+                  <div class="settings-mcp-actions">
+                    <a
+                      id="settings-mcp-guide-link"
+                      class="btn btn-primary btn-sm settings-mcp-link"
+                      href="https://github.com/XGWNJE/wenjeMarkPad/blob/master/docs/mcp-guide.md"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-i18n="settingsMcpGuide"
+                    >
+                      查看完整 MCP 指南
+                    </a>
+                    <button type="button" class="btn btn-secondary btn-sm" id="settings-copy-mcp-config" data-i18n="settingsMcpCopyConfig">复制 MCP 配置</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="settings-copy-mcp-prompt" data-i18n="settingsMcpCopyPrompt">复制常用指令</button>
+                  </div>
+                  <div class="sync-feedback" id="settings-mcp-status" role="status" aria-live="polite"></div>
                 </div>
-              </details>
+
+                <div class="settings-mcp-capabilities">
+                  <div class="settings-mcp-cap-item">
+                    <span class="settings-mcp-cap-title" data-i18n="settingsMcpCapBookmarks">书签与批量整理</span>
+                    <span class="settings-mcp-cap-desc" data-i18n="settingsMcpCapBookmarksDesc">增删改查、移动排序与一次性批量归类</span>
+                  </div>
+                  <div class="settings-mcp-cap-item">
+                    <span class="settings-mcp-cap-title" data-i18n="settingsMcpCapAudit">书签体检与归类建议</span>
+                    <span class="settings-mcp-cap-desc" data-i18n="settingsMcpCapAuditDesc">URL 查重、空文件夹清理、域名统计与分组建议</span>
+                  </div>
+                  <div class="settings-mcp-cap-item">
+                    <span class="settings-mcp-cap-title" data-i18n="settingsMcpCapIcons">图标生成与直写</span>
+                    <span class="settings-mcp-cap-desc" data-i18n="settingsMcpCapIconsDesc">扫描缺图标书签、校验扁平 SVG 并写回配置</span>
+                  </div>
+                  <div class="settings-mcp-cap-item">
+                    <span class="settings-mcp-cap-title" data-i18n="settingsMcpCapPrefs">全部外观与文字精调</span>
+                    <span class="settings-mcp-cap-desc" data-i18n="settingsMcpCapPrefsDesc">读写字体、字号、字距、底栏透明度等全部 12 项参数</span>
+                  </div>
+                  <div class="settings-mcp-cap-item">
+                    <span class="settings-mcp-cap-title" data-i18n="settingsMcpCapSnapshots">快照与安全回滚</span>
+                    <span class="settings-mcp-cap-desc" data-i18n="settingsMcpCapSnapshotsDesc">改动前自动留存磁盘快照，支持随时按模块恢复</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

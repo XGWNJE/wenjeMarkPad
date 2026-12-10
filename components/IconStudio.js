@@ -110,7 +110,7 @@ class IconStudio {
                   <div class="icon-mcp-desc" data-i18n="iconStudioMcpDesc">${t('iconStudioMcpDesc')}</div>
                 </div>
                 <div class="icon-mcp-actions">
-                  <a class="btn btn-secondary btn-sm icon-mcp-link" href="https://github.com/XGWNJE/wenjeMarkPad/blob/master/docs/mcp-icon-guide.md" target="_blank" rel="noopener noreferrer" data-i18n="iconStudioMcpGuide">${t('iconStudioMcpGuide')}</a>
+                  <a class="btn btn-secondary btn-sm icon-mcp-link" href="https://github.com/XGWNJE/wenjeMarkPad/blob/master/docs/mcp-guide.md" target="_blank" rel="noopener noreferrer" data-i18n="iconStudioMcpGuide">${t('iconStudioMcpGuide')}</a>
                   <button type="button" class="btn btn-secondary btn-sm" data-action="copy-mcp-config" data-i18n="iconStudioMcpCopyConfig">${t('iconStudioMcpCopyConfig')}</button>
                 </div>
               </div>
@@ -403,7 +403,7 @@ class IconStudio {
   buildMcpConfigSnippet() {
     return JSON.stringify({
       mcpServers: {
-        'markpad-icons': {
+        markpad: {
           command: 'node',
           args: ['/path/to/wenjeMarkPad/mcp/server.mjs']
         }

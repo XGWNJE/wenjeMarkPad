@@ -136,14 +136,16 @@ for (const [name, legacy] of legacyCases) {
 
 test('existing appearance controls keep working without reading or rewriting legacy effect values', async () => {
   const legacy = { backgroundEffect: 'on', backgroundEffectStrength: '85' };
-  const h = await setupSettings(legacy);
-  h.input('header-opacity', '90');
+  const h = await setupSettings({
+    ...legacy,
+    headerOpacity: '90',
+    cardTitleSize: '18',
+    cardTitleTracking: '2',
+    cardFontFamily: 'serif'
+  });
   h.input('card-size', '180');
   h.input('card-radius', '24');
   h.input('card-gap', '36');
-  h.input('card-title-size', '18');
-  h.input('card-title-tracking', '2');
-  h.input('card-font-family', 'serif', 'change');
   assert.equal(h.root.style.getPropertyValue('--toolbar-alpha'), '0.90');
   assert.equal(h.root.style.getPropertyValue('--card-size'), '180px');
   assert.equal(h.root.style.getPropertyValue('--card-radius'), '24%');

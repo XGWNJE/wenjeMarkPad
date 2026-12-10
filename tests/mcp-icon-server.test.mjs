@@ -11,6 +11,22 @@ import {
   listUncoveredBookmarks,
   validateSvgIcon
 } from '../mcp/icon-mcp-core.mjs';
+import {
+  auditBookmarks,
+  batchOrganizeBookmarks,
+  createBookmark,
+  createFolder,
+  createSnapshot,
+  deleteBookmark,
+  getPreferences,
+  listBookmarks,
+  listSnapshots,
+  moveBookmark,
+  restoreSnapshot,
+  searchBookmarks,
+  updateBookmark,
+  updatePreferences
+} from '../mcp/markpad-mcp-core.mjs';
 
 async function setupTempConfig() {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'markpad-mcp-test-'));
@@ -130,14 +146,90 @@ test('mcp/server.mjs responds to stdio JSON-RPC initialize, tools/list, and tool
       await new Promise(r => setTimeout(r, 30));
     }
     assert.equal(responses.length, 3);
-    assert.equal(responses[0].result.serverInfo.name, 'markpad-icons');
+    assert.equal(responses[0].result.serverInfo.name, 'markpad');
     assert.equal(responses[1].result.tools.some(t => t.name === 'apply_bookmark_icon'), true);
+    assert.equal(responses[1].result.tools.some(t => t.name === 'audit_bookmarks'), true);
+    assert.equal(responses[1].result.tools.some(t => t.name === 'update_preferences'), true);
+    assert.equal(responses[1].result.tools.some(t => t.name === 'restore_snapshot'), true);
     const toolPayload = JSON.parse(responses[2].result.content[0].text);
     assert.equal(toolPayload.uncoveredCount, 1);
     assert.equal(toolPayload.uncovered[0].id, 'b-site');
     assert.ok(configPath);
   } finally {
     child.kill();
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('full MCP core handles bookmark CRUD, batch organize, audit, 12 preferences, and snapshots', async () => {
+  const { dir, configPath, snapshotsDir } = await setupTempConfig();
+  try {
+    // 1. Bookmark CRUD & batch organize
+    const createdBm = await createBookmark({ configPath, snapshotsDir, title: 'GitHub Docs', url: 'https://docs.github.com/' });
+    assert.equal(createdBm.ok, true);
+    const createdDup = await createBookmark({ configPath, snapshotsDir, title: 'GitHub Dup', url: 'https://github.com/#top' });
+    assert.equal(createdDup.ok, true);
+    const emptyDir = await createFolder({ configPath, snapshotsDir, title: 'Empty Folder' });
+    assert.equal(emptyDir.ok, true);
+
+    const search = searchBookmarks({ configPath, query: 'github' });
+    assert.equal(search.ok, true);
+    assert.ok(search.count >= 3);
+
+    const updated = await updateBookmark({ configPath, snapshotsDir, id: createdBm.node.id, title: 'GH Docs' });
+    assert.equal(updated.node.title, 'GH Docs');
+
+    const audit = auditBookmarks({ configPath });
+    assert.equal(audit.ok, true);
+    assert.equal(audit.duplicates.length, 1);
+    assert.equal(audit.emptyFolders.length, 1);
+    assert.ok(audit.suggestedGroups.length >= 1);
+
+    const batch = await batchOrganizeBookmarks({
+      configPath,
+      snapshotsDir,
+      operations: [
+        { type: 'createFolder', title: 'Dev', tempId: '$dev' },
+        { type: 'move', id: createdBm.node.id, parentId: '$dev' },
+        { type: 'delete', id: emptyDir.node.id }
+      ]
+    });
+    assert.equal(batch.ok, true);
+    assert.equal(batch.appliedCount, 3);
+
+    const listed = listBookmarks({ configPath });
+    assert.equal(listed.ok, true);
+    assert.ok(listed.tree.children.some(c => c.title === 'Dev'));
+
+    // 2. All 12 preferences
+    const prefsBefore = getPreferences({ configPath });
+    assert.equal(prefsBefore.preferences.cardTitleSize, '14');
+    const prefsAfter = await updatePreferences({
+      configPath,
+      snapshotsDir,
+      preferences: { cardTitleSize: 18, cardTitleTracking: 3, headerOpacity: 80, cardFontFamily: 'noto' }
+    });
+    assert.equal(prefsAfter.ok, true);
+    assert.equal(prefsAfter.preferences.cardTitleSize, '18');
+    assert.equal(prefsAfter.preferences.headerOpacity, '80');
+    assert.equal(prefsAfter.preferences.cardFontFamily, 'noto');
+
+    const badPref = await updatePreferences({ configPath, snapshotsDir, preferences: { unknownKey: 'x' } });
+    assert.equal(badPref.ok, false);
+
+    // 3. Snapshots & restore
+    const snap = await createSnapshot({ configPath, snapshotsDir });
+    assert.equal(snap.ok, true);
+    const snaps = listSnapshots({ snapshotsDir });
+    assert.equal(snaps.ok, true);
+    assert.ok(snaps.count >= 1);
+
+    await deleteBookmark({ configPath, snapshotsDir, id: createdDup.node.id });
+    const restored = await restoreSnapshot({ configPath, snapshotsDir, filename: snap.filename });
+    assert.equal(restored.ok, true);
+    const searchAfterRestore = searchBookmarks({ configPath, query: 'GitHub Dup' });
+    assert.equal(searchAfterRestore.count, 1);
+  } finally {
     await fs.rm(dir, { recursive: true, force: true });
   }
 });
