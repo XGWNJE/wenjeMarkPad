@@ -858,6 +858,11 @@ class BookmarkCard {
     // 图标工坊保存的是 { kind, data, background } 记录，不是可直接赋给
     // <img src> 的渲染模型。先走解析器，避免浏览器把对象字符串化成
     // "[object Object]"，导致关闭弹窗后出现破图、刷新才恢复。
+    if (iconData && typeof iconData === 'object' && !iconData.type && iconData.kind === 'site') {
+      this.updateIcon(null);
+      return;
+    }
+
     if (iconData && typeof iconData === 'object' && !iconData.type && (iconData.data || iconData.kind === 'builtin')) {
       this.updateIcon(resolveBookmarkIcon(this.data, { storage: BookmarkStore }));
       return;

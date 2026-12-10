@@ -356,3 +356,53 @@ test('BookmarkStore emits siteIcon:updated on clearSiteIcon and resolveSiteIcon,
     offSite?.();
   }
 });
+
+test('explicitly applying site icon on a builtin-matched bookmark overrides auto-matching and persists across reopen/restore', async () => {
+  makeCardDomEnv();
+  const gh = { id: 'gh-1', title: 'GitHub', url: 'https://github.com/' };
+  const siteModel = { type: 'image', value: 'data:image/png;base64,GHSITE', source: 'site' };
+
+  BookmarkStore.customIcons = new Map();
+  BookmarkStore.customIconFingerprints = new Map();
+  BookmarkStore.siteIcons = new Map([['https://github.com/', { model: siteModel, checkedAt: Date.now() }]]);
+  BookmarkStore.siteIconBackgrounds = new Map();
+
+  // Default: resolves to builtin github icon
+  const initialModel = resolveBookmarkIcon(gh, { storage: BookmarkStore });
+  assert.equal(initialModel?.iconId, 'github');
+
+  // Via IconStudio: switch to site tab and apply
+  let customRecord = null;
+  const { instance, writes, events } = await setupDialog('IconStudio', {
+    getCustomIcon: () => customRecord,
+    setCustomIcon: (_id, rec) => { customRecord = rec; writes.push(['custom', _id, rec]); },
+    removeCustomIcon: (_id) => { customRecord = null; writes.push(['removeCustom', _id]); },
+    getSiteIcon: () => siteModel
+  });
+  instance.show(gh);
+  assert.equal(instance.activeTab, 'builtin');
+  instance.setActiveTab('site');
+  instance.applySelectedIcon();
+
+  assert.equal(customRecord?.kind, 'site');
+  assert.equal(events.some(([ev, p]) => ev === 'siteIcon:backgroundApplied' && p.id === 'gh-1'), true);
+
+  // Re-opening studio detects 'site' tab and shows restore button
+  instance.show(gh);
+  assert.equal(instance.activeTab, 'site');
+  assert.equal(instance.hasCustomSettings(), true);
+
+  // Card rendering resolves to null (so it uses siteIcon) when kind === 'site'
+  BookmarkStore.setCustomIcon('gh-1', { version: 4, kind: 'site' }, gh);
+  assert.equal(resolveBookmarkIcon(gh, { storage: BookmarkStore }), null);
+
+  const card = new BookmarkCard(gh, null);
+  attachCardElements(card);
+  card.updateIcon(null);
+  assert.equal(card.siteIconModel, siteModel);
+
+  // Restoring default removes kind === 'site' and restores builtin icon
+  card.removeCustomIcon();
+  assert.equal(resolveBookmarkIcon(gh, { storage: BookmarkStore })?.iconId, 'github');
+  assert.equal(card.siteIconModel, null);
+});

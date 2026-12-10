@@ -233,7 +233,11 @@ class IconStudio {
     const existing = BookmarkStore.getCustomIcon(bookmark.id);
     let detectedTab = 'builtin';
 
-    if (existing?.kind === 'builtin') {
+    if (existing?.kind === 'site') {
+      const siteBg = BookmarkStore.getSiteIconBackground?.(bookmark.id);
+      this.applyBackgroundState(siteBg, getIconScale(siteBg));
+      detectedTab = 'site';
+    } else if (existing?.kind === 'builtin') {
       this.selectedIcon = getLibraryIconById(existing.iconId);
       this.applyBackgroundState(existing.background, existing.scale);
       detectedTab = 'builtin';
@@ -755,11 +759,14 @@ class IconStudio {
         : cloneIconBackground(this.background);
 
       if (this.activeTab === 'site') {
-        if (BookmarkStore.getCustomIcon(this.bookmark.id)) {
+        BookmarkStore.setSiteIconBackground(this.bookmark.id, { ...background, scale: this.iconScale }, this.bookmark);
+        const matchesBuiltin = Boolean(resolveBookmarkIcon(this.bookmark, { storage: { getCustomIcon: () => null } }));
+        if (matchesBuiltin) {
+          BookmarkStore.setCustomIcon(this.bookmark.id, { version: 4, kind: 'site' }, this.bookmark);
+        } else if (BookmarkStore.getCustomIcon(this.bookmark.id)) {
           BookmarkStore.removeCustomIcon?.(this.bookmark.id, this.bookmark);
           EventBus.emit('icon:applied', { id: this.bookmark.id, iconData: null });
         }
-        BookmarkStore.setSiteIconBackground(this.bookmark.id, { ...background, scale: this.iconScale }, this.bookmark);
         EventBus.emit('siteIcon:backgroundApplied', { id: this.bookmark.id });
         this.hide({ skipPreviewReset: true });
         return;

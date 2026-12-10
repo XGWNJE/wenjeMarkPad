@@ -47,6 +47,9 @@ export function resolveBookmarkIcon(bookmark, options = {}) {
 
   if (bookmarkId && storage?.getCustomIcon) {
     const record = storage.getCustomIcon(bookmarkId, bookmark);
+    if (record?.kind === 'site') {
+      return null;
+    }
     if (record?.kind === 'builtin') {
       const selected = getLibraryIconById(record.iconId, options);
       if (selected) {
