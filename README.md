@@ -4,7 +4,7 @@
 
 # MarkPad
 
-把 Chrome 书签栏变成顺手的方形卡片面板，鼠标和触控都能直接打开与整理。
+把 Chrome 新标签页变成顺手、克制的书签卡片面板——专注展示，支持 AI MCP 管理、图标深度定制与数据自助备份。
 
 [![版本：0.21.2](https://img.shields.io/badge/version-0.21.2-2da44e?style=flat-square)](manifest.json)
 [![协议：MIT](https://img.shields.io/badge/license-MIT-2da44e?style=flat-square)](LICENSE)
@@ -13,60 +13,77 @@
 [![CI](https://github.com/XGWNJE/wenjeMarkPad/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![English](https://img.shields.io/badge/lang-English-2563eb?style=flat-square)](README.en.md)
 
-[为什么做它](#为什么做它) · [核心体验](#核心体验) · [快速开始](#快速开始) · [快捷键](#快捷键) · [了解更多](#了解更多)
+[核心能力](#核心能力) · [MCP 管理](#4-mcp-接口管理书签) · [数据备份](#5-数据自助选择备份与同步) · [快速开始](#快速开始) · [快捷键](#快捷键)
 
 </div>
 
-![MarkPad 动态主图：高频书签卡片、悬停微倾、拖拽排序与居中毛玻璃文件夹浮层](assets/readme/markpad-hero.gif)
+![MarkPad 动态主图：深浅主题切换、50% 连续圆角卡片墙、常显短标题与居中毛玻璃 Dock 栏](assets/readme/markpad-hero.gif)
 
-> 深色模式 · 彩色扁平图标（默认 50% 连续圆角、常显标题与底部居中毛玻璃 Dock 栏）。按当前界面 1:1 制作，演示悬停微倾、拖拽让位排序与居中毛玻璃文件夹浮层；浅深主题、卡片透明底色与图标匹配策略可分别切换。
+> 平时攒了一堆常用网站，Chrome 顶部书签栏一长就折叠，层层点菜单又打断节奏；而每次新建标签页，往往只看到一片空白或无关推荐。MarkPad 直接接管新标签页，把你的常用入口铺成一眼可见的方形卡片面板，鼠标和触控都能直接打开与整理。
 
-<details>
-<summary>查看浅色界面、图标工坊与设置面板预览</summary>
+## 核心能力
 
-![MarkPad 浅色界面：50% 连续圆角、2×2 文件夹缩略图与居中毛玻璃 Dock](assets/readme/markpad-light-preview.png)
+### 1. 专注书签展示
 
-![图标工坊：编辑图标、预览背景融合与缩放效果](assets/readme/markpad-icon-studio.png)
+- **开页即达的秩序感**：卡片下方始终显示短标题，无需悬停盲猜；点击或轻触一次即可在当前页或后台新标签页打开。
+- **连续圆角与浅深双主题**：遵循 Lumen Index 视觉语言，提供中性深灰与温白浅色两套主题、50% 原生 `squircle` 连续圆角与底部居中毛玻璃 Dock 栏。
+- **精细排版随手可调**：支持切换「柔灰底板 / 无底色透明」卡片风格，无级调节卡片尺寸、连续圆角比例、间距、字体字号与底栏透明度，在窄窗与触屏下自适应排布。
 
-![外观设置：浅深主题、图标策略、卡片底色、尺寸与连续圆角调节](assets/readme/markpad-settings-panel.png)
+### 2. 细腻优雅的交互
 
-![数据与同步设置：独立保存 / Chrome 同步切换、云端同步与本机统一配置](assets/readme/markpad-sync-panel.png)
+![细腻优雅的交互：悬停 3D 微倾、弹簧阻尼拖拽让位、停留 180ms 合并建夹、居中毛玻璃浮层与左右边缘操作区](assets/readme/markpad-interaction.gif)
 
-</details>
+- **物理手感与合并建夹**：悬停时卡片轻倾并带柔和磁吸反馈；拖动卡片时邻卡按物理弹簧阻尼自然让位，停在另一张书签中央 180ms 即可合并创建带 2×2 缩略图的文件夹（停在文件夹中央 180ms 即可吸入移入，移空或删空后自动清理空夹）。
+- **居中毛玻璃文件夹浮层**：点击文件夹后主桌面柔焦微缩退后，悬浮面板居中展开，支持多级面包屑返回、点击标题内联重命名以及将卡片拖出面板落回桌面。
+- **边缘投放与批量整理**：拖动卡片至左右边缘自动呼出目录移动面板与确认删除区；底部 Dock 栏也支持一键进入整理模式，进行多选移动、同目录排序与确认删除。
 
-## 为什么做它
+### 3. 图标深度定制
 
-平时攒了一堆常用网站，Chrome 顶部书签栏一长就折叠，层层点菜单又打断节奏；而每次新建标签页，往往只看到一片空白或无关推荐。
+![图标深度定制：内置 99 枚彩色扁平 SVG 图标切换，以及图标工坊自定义上传、背景融合与无级缩放](assets/readme/markpad-icon-studio.gif)
 
-MarkPad 直接接管新标签页，把你的书签铺成大卡片。支持**跟 Chrome 同步**（带外部同步覆盖防护与历史快照）和**独立书签模式**（遇到无法调用或对齐原生书签的浏览器会自动关闭同步并改用独立配置）；同时支持通过本机配置桥接自动管理预设路径 `~/.markpad/` 中的统一配置文件，让多个浏览器无需手动选文件夹即可自动沿用同一份配置，并支持 WebDAV / GitHub 私有 Gist 远程同步。
+- **内置 99 枚彩色扁平矢量图标**：覆盖 94 类高频网站与 5 类常用文件夹，支持在设置中一键切换「优先内置」或「仅网站图标」（关闭自动匹配时依然保留已手动挑选的图标）；未命中网站会在后台按需抓取图标并本地缓存字节。
+- **图标工坊全自由度微调**：支持上传 PNG / APNG / GIF / JPG / WebP / SVG（所有 SVG 均经安全清理剥离脚本与外链），自由切换原图、智能柔灰或定制纯色背景并无级调节缩放比例；图标绑定 URL 与路径双重指纹，同步不丢配置。
 
-## 核心体验
+### 4. MCP 接口管理书签
 
-- **双模式存储与自动统一配置**：默认采用「独立保存」模式，书签保存在扩展内部不受 Chrome 账号同步与跨浏览器环境干扰；切换为「跟 Chrome 同步」时，由护盾自动区分本地操作与 Chrome 外部同步变更，遇到批量改删或覆盖风险即冻结基线并弹窗提示还原（无法调用或对齐原生书签的浏览器会自动锁定「独立配置」）。通过一次性注册的本机配置桥接，多个浏览器会自动读写预设路径 `~/.markpad/markpad-config.json`（不创建多用户配置），新浏览器装上即自动沿用统一配置，并支持自动内部快照、JSON 导入导出及 WebDAV / GitHub 私有 Gist 远程同步。
-- **即点即开，鼠标触控都顺手**：普通模式点击或轻触一次直接打开（支持当前页或后台新标签页），整理模式切换选中；卡片下方始终显示短标题，无需悬停盲猜。
-- **拖拽与批量整理**：鼠标拖动时邻卡以物理弹簧阻尼自动让位，停在文件夹中央 180ms 即可松手吸入移入；将普通书签拖到另一张书签中央停留 180ms 可直接合并创建新文件夹并展示前 4 项 2×2 缩略图（移空或删空后自动清理空文件夹）；点击文件夹可在屏幕中央毛玻璃浮层中展开（支持多级返回、点标题重命名及将卡片拖出面板落回桌面）；拖向左右两侧边缘呼出移动面板和确认删除区。底部居中毛玻璃 Dock 栏也支持一键进入整理模式，进行多选移动、同目录排序与确认删除。
-- **工具栏一键收藏**：点击 Chrome 工具栏上的 MarkPad 图标，直接把当前网页或本地文件页添加到当前模式对应的书签栏；按完整 URL 查重，并用 `✓` / `=` / `!` / `?` 徽标给出即时反馈。
-- **内置扁平图标与图标工坊**：内置 88 类网站与 3 类文件夹彩色扁平 SVG 图标，支持在设置中切换「优先内置」或「仅网站图标」（关闭自动匹配时保留已手动挑选的图标）；未命中时后台按需抓取网站图标并把字节缓存在本地；也支持上传 PNG/APNG/GIF/JPG/WebP/SVG 或复制提示词生成后自定义背景与缩放，图标配置随 URL / 路径双重指纹保留。
-- **浅深主题与精细排版**：提供浅色／深色双主题与卡片「默认底色 / 无底色透明」切换，可无级调节卡片尺寸、连续圆角比例、间距、字体与底栏背景透明度，在窄窗和触屏下自动适应。
-- **10 种主流语言本地化**：自动跟随浏览器语言（回退英文），并可在「设置 → 操作」中随时手动切换简体中文、繁體中文、English、日本語、한국어、Español、Français、Deutsch、Português (Brasil) 与 Русский。
+![MCP 接口管理书签：AI Agent 调用内置 markpad MCP 工具体检查重、批量归类建夹、补齐扁平图标，互斥锁护航自动刷新](assets/readme/markpad-mcp.gif)
+
+- **仓库内置全业务 MCP 服务**：只需将 [`mcp/server.mjs`](mcp/server.mjs) 接入 Antigravity、Claude Desktop、Cursor 或 Codex，即可通过 **26 个工具**用自然语言直接管理整个书签库（接入步骤见 [MarkPad MCP 指南](docs/mcp-guide.md)）。
+- **体检、归类、生图与调参一气呵成**：支持全盘查重与空夹体检、单次原子批量建夹与移动、扫描无图标站点按规范生成合规扁平 SVG 并直写，以及读写全部 12 项外观与排版偏好。
+- **编辑互斥锁与自动快照**：MCP 写入期间自动加锁，浏览器面板浮现锁态提示胶囊防止双向冲突（正常点击打开书签和浏览文件夹不受影响）；写入前自动留存磁盘快照，解锁后标签页无感刷新。
+
+### 5. 数据自助选择备份与同步
+
+![数据自助选择备份与同步：独立保存与 Chrome 同步护盾切换、本机统一配置、WebDAV / GitHub 私有 Gist 云端同步与滚动快照按模块回滚](assets/readme/markpad-backup-sync.gif)
+
+- **双模式存储与同步护盾**：默认采用「独立保存」模式，将书签保存在扩展内部，彻底避开 Chrome 账号异常同步干扰；切回「跟 Chrome 同步」时，护盾自动区分本地操作与外部同步变更，遇到批量改删风险即冻结基线并弹窗提示一键还原（无法对齐原生书签的浏览器会自动锁定独立模式）。
+- **本机统一配置与自助云端同步**：注册一次轻量本机桥接后，同一台电脑上的多个浏览器自动读写 `~/.markpad/markpad-config.json` 共享同一份配置；跨设备支持 WebDAV、GitHub 私有 Gist 远程同步及纯 JSON 导入导出，且所有备份自动剔除认证密钥与 Token。
+- **自动滚动历史快照**：所有关键写入与恢复前均在 `~/.markpad/snapshots/` 自动留存快照（最多保留最近 10 份），支持按模块（书签 / 偏好 / 图标）精准回滚。
+
+## 更多贴心细节
+
+- **工具栏一键查重收藏**：点击 Chrome 工具栏上的 MarkPad 图标，直接把当前网页或本地文件页收入当前模式对应的书签栏，按完整 URL 查重并用 `✓` / `=` / `!` / `?` 徽标即时反馈。
+- **10 种主流语言本地化**：自动跟随浏览器语言（回退英文），也可在设置中随时切换简体中文、繁體中文、English、日本語、한국어、Español、Français、Deutsch、Português (Brasil) 与 Русский。
+- **全键盘快捷键支持**：从新建、重命名、返回上级到多选全选与缩放卡片，离开鼠标也能顺手操作。
+- **Manifest V3 原生零构建**：纯原生 JavaScript 模块与 CSS，无 Node.js 运行时依赖、无第三方追踪，所有图标缓存与本地快照默认留在你的设备上。
 
 ## 快速开始
 
 ### 安装扩展
 
-MarkPad 采用原生 JavaScript 模块与 CSS，**无需 Node.js、无需构建步骤、无需安装运行时依赖**，直接加载即可使用：
+MarkPad 无需构建步骤、无需安装运行时依赖，直接加载仓库即可使用：
 
 1. 下载并解压本仓库，或运行 `git clone https://github.com/XGWNJE/wenjeMarkPad.git`。
 2. 在桌面版 Chrome 地址栏打开 `chrome://extensions/`，开启右上角「开发者模式」。
 3. 点击「加载已解压的扩展程序」，选择包含 [manifest.json](manifest.json) 的仓库根目录。
-4. 打开新标签页即可使用；如需工具栏一键收藏，在扩展菜单（拼图图标）中将 MarkPad 固定。
-5. 如需让同一台电脑上的多个浏览器自动共用 `~/.markpad/markpad-config.json` 统一配置，运行一次 `native-host/install.cmd`（Windows）或 `node native-host/install.mjs`（macOS / Linux）即可，无需在扩展内手动选择文件夹。
+4. 打开新标签页即可使用；如需工具栏一键收藏，在扩展菜单（拼图图标）中固定 MarkPad。
+5. *（可选，多浏览器统一配置）* 运行一次 `native-host/install.cmd`（Windows）或 `node native-host/install.mjs`（macOS / Linux），即可自动共用 `~/.markpad/markpad-config.json`。
 
 > **浏览器兼容性**：主要面向最新桌面版 Chrome，已在 Ego Lite（Chromium 154）实测主要功能；Edge、Brave、Vivaldi 预计兼容，Opera、Firefox、Safari 当前不兼容。详情见[浏览器兼容性说明](docs/browser-compatibility.md)。
 
 ### 运行测试
 
-当前版本：`0.21.2`，以 [manifest.json](manifest.json) 为准。如需让 AI Agent 整理书签、查重体检、补充图标或微调精细外观，可参考 [MarkPad MCP 指南](docs/mcp-guide.md)。如需运行本地自动化行为测试（需 Node.js）：
+当前版本：`0.21.2`，以 [manifest.json](manifest.json) 为准。如需让 AI Agent 整理书签或生成图标，请参考 [MarkPad MCP 指南](docs/mcp-guide.md)。运行本地自动化测试（需 Node.js）：
 
 ```bash
 npm test
@@ -103,8 +120,8 @@ npm test
 
 ## 了解更多
 
-- **专题文档**：[触控与图标说明](docs/touch-icon-guide.md) · [品牌与视觉规范](docs/markpad-brand-visual-guide.md) · [工程指南](docs/engineering-guide.md) · [浏览器兼容性](docs/browser-compatibility.md)
-- **仓库结构**：页面入口 [index.html](index.html) / [main.js](main.js) · 后台入口 [background.js](background.js) · 核心逻辑 [core/](core/) · 界面组件 [components/](components/) · 测试套件 [tests/](tests/) · 协作规范 [AGENTS.md](AGENTS.md)
+- **专题文档**：[MarkPad MCP 指南](docs/mcp-guide.md) · [触控与图标说明](docs/touch-icon-guide.md) · [品牌与视觉规范](docs/markpad-brand-visual-guide.md) · [工程指南](docs/engineering-guide.md) · [浏览器兼容性](docs/browser-compatibility.md)
+- **仓库结构**：页面入口 [index.html](index.html) / [main.js](main.js) · 后台入口 [background.js](background.js) · MCP 服务 [mcp/](mcp/) · 核心逻辑 [core/](core/) · 界面组件 [components/](components/) · 测试套件 [tests/](tests/) · 协作规范 [AGENTS.md](AGENTS.md)
 
 ## 致谢与引用来源
 
