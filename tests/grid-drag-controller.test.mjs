@@ -619,3 +619,45 @@ test('floating card keeps fixed positioning and idle sibling controllers do not 
   assert.equal(h.document.body.classList.contains('is-card-dragging'), false);
   h.assertIdle();
 });
+
+test('pointer card:dragdrop on side zones defers cleanup or fades out when sideZoneHandled is set', async () => {
+  const h = await setup();
+  const movePanel = new DragElement(h.clock);
+  movePanel.id = 'drag-move-panel';
+  h.document.body.appendChild(movePanel);
+
+  // 未标记 sideZoneHandled 时不立即发射 drag:sessionEnd，等待异步收尾或 card:dragend
+  h.begin('A', { pointerDriven: true });
+  const unflaggedDrop = h.event('A', 0.5, { target: movePanel });
+  delete unflaggedDrop.dataTransfer;
+  h.EventBus.emit('card:dragdrop', unflaggedDrop);
+  assert.equal(h.controller.session?.id, 'A');
+  assert.equal(h.emitted.some(([name]) => name === 'drag:sessionEnd'), false);
+  await h.advance(200);
+  h.assertIdle();
+
+  // 标记 sideZoneHandled 时立即以 sideDropped = true 走 fadeOut 收尾
+  h.emitted.length = 0;
+  h.begin('A', { pointerDriven: true });
+  const ghost = h.controller.ghost;
+  const handledDrop = h.event('A', 0.5, { target: movePanel, sideZoneHandled: true });
+  delete handledDrop.dataTransfer;
+  h.EventBus.emit('card:dragdrop', handledDrop);
+  assert.equal(h.controller.session, null);
+  assert.equal(h.emitted.some(([name]) => name === 'drag:sessionEnd'), true);
+  assert.ok(ghost.element.animationCalls.some(anim => anim.options.duration === 150));
+  await h.advance(200);
+  h.assertIdle();
+});
+
+test('finish with emitSessionEnd false hands off without emitting drag:sessionEnd', async () => {
+  const h = await setup();
+  h.begin('A', { pointerDriven: true });
+  const ghost = h.controller.detachGhost();
+  h.controller.finish(true, { emitSessionEnd: false });
+  assert.equal(h.emitted.some(([name]) => name === 'drag:sessionEnd'), false);
+  assert.equal(h.controller.session, null);
+  assert.equal(h.document.body.classList.contains('is-card-dragging'), false);
+  ghost?.destroy?.();
+  h.assertCleared();
+});

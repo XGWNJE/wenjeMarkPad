@@ -581,10 +581,17 @@ export default class GridDragController {
 
   async handleDrop(event) {
     if (!this.session) return;
+    if (event?.sideZoneHandled) {
+      this.session.sideDropped = true;
+      this.cancel(false);
+      return;
+    }
     if (this.isSideTarget(event)) {
       const session = this.session;
       session.sideDropped = true;
-      if (this.session === session) this.cancel(true);
+      setTimeout(() => {
+        if (this.session === session) this.cancel(false);
+      }, 0);
       return;
     }
     const isExternal = Boolean(this.session.external);
@@ -595,7 +602,14 @@ export default class GridDragController {
       ? { ...hit, action: readyAction } : hit;
     const dropToCurrentRoot = isExternal && !candidate;
     if (!dropToCurrentRoot && (!candidate || (candidate.central && candidate.action !== 'into' && candidate.action !== 'createFolder'))) {
-      this.cancel();
+      if (this.session.pointerDriven) {
+        const session = this.session;
+        setTimeout(() => {
+          if (this.session === session) this.cancel(false);
+        }, 0);
+      } else {
+        this.cancel();
+      }
       return;
     }
     event.preventDefault?.();
@@ -686,7 +700,7 @@ export default class GridDragController {
     return this.handleDrop(event);
   }
 
-  finish(keepPreview = false, { immediate = false } = {}) {
+  finish(keepPreview = false, { immediate = false, emitSessionEnd = true } = {}) {
     if (!this.session) return;
     const session = this.session;
     this.session = null;
@@ -735,7 +749,7 @@ export default class GridDragController {
       }
     }
 
-    EventBus.emit('drag:sessionEnd');
+    if (emitSessionEnd) EventBus.emit('drag:sessionEnd');
     if (!keepPreview) {
       const previous = this.capturePositions();
       this.animateLayout(previous);

@@ -43,6 +43,9 @@ class App {
     // 在弹窗订阅前登记，打开模态界面时先释放非模态菜单。
     this.bindMenuLifecycle();
 
+    // 拖拽侧边区域（早于网格控制器注册，确保松手时侧栏优先消费）
+    this.bindDragZones();
+
     // 初始化组件
     this.grid = new BookmarkGrid();
     this.folderOverlay = new FolderOverlay(this.grid);
@@ -64,9 +67,6 @@ class App {
 
     // 菜单面板
     this.bindMenuPanel();
-
-    // 拖拽侧边区域
-    this.bindDragZones();
 
     // MCP 编辑互斥锁同步
     this.bindMcpLock();
@@ -564,6 +564,7 @@ class App {
       _stopAutoScroll();
       const id = e.id || activeDragId;
       if (id === activeDragId && acceptsDeleteDrop(e, 8)) {
+        if (e && typeof e === 'object') e.sideZoneHandled = true;
         requestDragDelete(id);
         return;
       }
@@ -571,7 +572,10 @@ class App {
       if (id === activeDragId && targetEl && acceptsDrop(movePanel, e)) {
         const targetFolderId = targetEl.dataset.id;
         if (targetFolderId && targetFolderId !== id) {
+          if (e && typeof e === 'object') e.sideZoneHandled = true;
+          this._hideDragZones(movePanel, deleteZone);
           EventBus.emit('card:drop', { draggedId: id, targetId: targetFolderId, action: 'into' });
+          return;
         }
       }
       this._hideDragZones(movePanel, deleteZone);

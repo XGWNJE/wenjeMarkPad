@@ -3,7 +3,10 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
 import { containsRoundedPoint } from '../core/DropTargetGeometry.js';
-import { Element } from './helpers/grid-harness.mjs';
+import { getCentralHoldOrder, getExternalPreviewOrder, getPreviewOrder, hitTestSlots } from '../core/DragOrder.js';
+import { DEFAULT_SPRING, stepSpring2D } from '../core/SpringPhysics.js';
+import DragFloatingCard from '../components/DragFloatingCard.js';
+import { Element, deferred } from './helpers/grid-harness.mjs';
 import { t } from '../core/i18n.js';
 
 
@@ -246,3 +249,259 @@ test('hidden, transparent, stale-source, and canceled panels cannot request dele
   h.remove.fire('drop', h.event(h.remove, 864, 436));
   assert.equal(h.emitted.some(([name]) => name === 'card:requestDelete'), false);
 });
+
+async function setupPointerIntegration({ controllerFirst = false } = {}) {
+  let now = 0;
+  let seq = 0;
+  const timers = new Map();
+  const setTimeout = (callback, delay = 0) => {
+    const id = ++seq;
+    timers.set(id, { callback, at: now + Math.max(0, delay) });
+    return id;
+  };
+  const clearTimeout = id => timers.delete(id);
+  const advance = async (amount) => {
+    const until = now + amount;
+    while (true) {
+      const next = [...timers].filter(([, t]) => t.at <= until).sort((a, b) => a[1].at - b[1].at || a[0] - b[0])[0];
+      if (!next) break;
+      timers.delete(next[0]);
+      now = next[1].at;
+      next[1].callback(now);
+    }
+    now = until;
+    for (let i = 0; i < 6; i++) await Promise.resolve();
+  };
+
+  class IntegrationElement extends PanelElement {
+    constructor(tag = 'div') {
+      super(tag);
+      this.animationCalls = [];
+    }
+    closest(selector) {
+      for (let node = this; node; node = node.parentElement) {
+        if (selector.split(',').some(sel => {
+          const s = sel.trim();
+          return s.startsWith('.') ? node.classList.contains(s.slice(1)) : s === `#${node.id}`;
+        })) return node;
+      }
+      return null;
+    }
+    animate(keyframes, options) {
+      const d = deferred();
+      const timer = setTimeout(() => d.resolve(), options.duration);
+      const anim = { keyframes, options, finished: d.promise, cancel: () => { clearTimeout(timer); d.reject(new Error('cancelled')); } };
+      this.animationCalls.push(anim);
+      return anim;
+    }
+    cloneNode(deep = false) {
+      const copy = new IntegrationElement(this.tagName);
+      copy.className = this.className;
+      copy.rect = this.rect ? { ...this.rect } : undefined;
+      if (deep) {
+        for (const child of this.children) copy.appendChild(child.cloneNode(true));
+      }
+      return copy;
+    }
+    replaceChildren(...nodes) {
+      this.children = [];
+      for (const node of nodes) this.appendChild(node);
+    }
+    removeAttribute(name) { if (name === 'id') this.id = ''; }
+    querySelector(selector) {
+      const match = selector.startsWith('.') ? el => el.classList.contains(selector.slice(1)) : el => `#${el.id}` === selector;
+      for (const child of this.children) {
+        if (match(child)) return child;
+        const nested = child.querySelector?.(selector);
+        if (nested) return nested;
+      }
+      return null;
+    }
+  }
+
+  const elements = new Map();
+  const make = id => { const el = new IntegrationElement(); el.id = id; elements.set(id, el); return el; };
+  const body = new IntegrationElement('body');
+  body.connected = true;
+  const grid = make('bookmark-grid');
+  grid.rect = { left: 280, top: 100, right: 720, bottom: 260, width: 440, height: 160 };
+  body.appendChild(grid);
+
+  const move = make('drag-move-panel');
+  move.rect = { left: 16, top: 88, right: 276, bottom: 784, width: 260, height: 696 };
+  const tree = make('drag-folder-tree');
+  tree.rect = { left: 17, top: 140, right: 275, bottom: 783, width: 258, height: 643 };
+  move.appendChild(tree);
+  const folderItem = new IntegrationElement();
+  folderItem.className = 'drag-folder-item';
+  folderItem.dataset.id = 'F';
+  tree.appendChild(folderItem);
+  body.appendChild(move);
+
+  const remove = make('drag-delete-zone');
+  remove.rect = { left: 744, top: 88, right: 984, bottom: 784, width: 240, height: 696 };
+  body.appendChild(remove);
+
+  const document = new IntegrationElement();
+  document.body = body;
+  document.hidden = false;
+  document.getElementById = id => elements.get(id);
+  document.createElement = tag => new IntegrationElement(tag);
+  document.querySelectorAll = () => [];
+
+  const windowListeners = new Map();
+  const window = {
+    innerWidth: 1000,
+    matchMedia: () => ({ matches: false }),
+    addEventListener(name, listener) {
+      if (!windowListeners.has(name)) windowListeners.set(name, []);
+      windowListeners.get(name).push(listener);
+    },
+    removeEventListener() {}
+  };
+
+  const handlers = new Map();
+  const emitted = [];
+  const EventBus = {
+    on(name, listener) {
+      if (!handlers.has(name)) handlers.set(name, []);
+      handlers.get(name).push(listener);
+      return () => {
+        const list = handlers.get(name);
+        if (list) handlers.set(name, list.filter(fn => fn !== listener));
+      };
+    },
+    emit(name, payload) {
+      emitted.push([name, payload]);
+      for (const listener of [...(handlers.get(name) || [])]) listener(payload);
+    }
+  };
+
+  const cards = new Map(['A', 'B'].map((id, index) => {
+    const el = new IntegrationElement();
+    el.rect = { left: 280 + index * 140, top: 100, right: 400 + index * 140, bottom: 220, width: 120, height: 120 };
+    el.dataset.id = id;
+    el.className = 'bookmark-card';
+    grid.appendChild(el);
+    return [id, { element: el, isFolder: false, setInteractionPaused(v) { this.paused = v; } }];
+  }));
+  const moves = [];
+  const owner = { grid, cards, isLoading: false, moveCard: payload => { moves.push(payload); return Promise.resolve(true); } };
+
+  const context = vm.createContext({
+    document, window, EventBus, containsRoundedPoint,
+    BookmarkStore: {
+      getTree: async () => [{ id: '0', children: [{ id: 'F', title: 'Folder F', children: [] }] }],
+      getRootFolderIds: async () => ({ bookmarkBar: '1', other: null })
+    },
+    getPreviewOrder, getExternalPreviewOrder, getCentralHoldOrder, hitTestSlots,
+    DEFAULT_SPRING, stepSpring2D, DragFloatingCard,
+    performance: { now: () => now },
+    getComputedStyle: element => ({
+      display: 'flex', visibility: 'visible', opacity: element.opacity ?? '1',
+      borderTopLeftRadius: '18px',
+      getPropertyValue: key => ({ '--card-motion-duration': '180ms', '--card-motion-ease': 'cubic-bezier(0.2, 0, 0, 1)' }[key] || '')
+    }),
+    setTimeout, clearTimeout,
+    requestAnimationFrame: callback => setTimeout(() => callback(now), 16),
+    cancelAnimationFrame: clearTimeout,
+    t, applyTranslations() {}, initI18n: async () => 'en'
+  });
+
+  const [mainSource, controllerSource] = await Promise.all([
+    readFile(new URL('../main.js', import.meta.url), 'utf8'),
+    readFile(new URL('../components/GridDragController.js', import.meta.url), 'utf8')
+  ]);
+  vm.runInContext(mainSource.replace(/^import .*;\r?\n/gm, '').replace(/new App\(\);\s*$/, 'globalThis.App = App;'), context);
+  vm.runInContext(
+    controllerSource.replace(/^import .*;\r?\n/gm, '').replace('export default class GridDragController', 'class GridDragController')
+      + '\nglobalThis.GridDragController = GridDragController;',
+    context
+  );
+
+  let controller;
+  const app = Object.create(context.App.prototype);
+  app.grid = owner;
+  if (controllerFirst) {
+    controller = new context.GridDragController(owner);
+    app.bindDragZones();
+  } else {
+    app.bindDragZones();
+    controller = new context.GridDragController(owner);
+  }
+
+  return { app, controller, move, tree, folderItem, remove, document, EventBus, emitted, moves, cards, advance };
+}
+
+test('pointer drag into left move panel and right delete zone emits sideZoneHandled and works', async () => {
+  const h = await setupPointerIntegration({ controllerFirst: false });
+  const srcEl = h.cards.get('A').element;
+
+  // 右侧删除区
+  h.EventBus.emit('card:dragstart', { id: 'A', isFolder: false, clientX: 340, clientY: 160, sourceElement: srcEl, pointerDriven: true });
+  h.EventBus.emit('card:dragmove', { id: 'A', clientX: 864, clientY: 436, target: h.remove });
+  const deleteDrop = { id: 'A', clientX: 864, clientY: 436, target: h.remove };
+  h.EventBus.emit('card:dragdrop', deleteDrop);
+  h.EventBus.emit('card:dragend', { id: 'A' });
+  await h.advance(200);
+  assert.equal(deleteDrop.sideZoneHandled, true);
+  assert.deepEqual(structuredClone(h.emitted.filter(([name]) => name === 'card:requestDelete')), [
+    ['card:requestDelete', { id: 'A', isFolder: false }]
+  ]);
+  assert.equal(h.moves.length, 0);
+  assert.equal(h.controller.session, null);
+
+  // 左侧移动面板
+  h.emitted.length = 0;
+  h.EventBus.emit('card:dragstart', { id: 'A', isFolder: false, clientX: 340, clientY: 160, sourceElement: srcEl, pointerDriven: true });
+  h.EventBus.emit('card:dragmove', { id: 'A', clientX: 100, clientY: 170, target: h.folderItem });
+  await h.advance(80);
+  assert.equal(h.move.classList.contains('visible'), true);
+  const moveDrop = { id: 'A', clientX: 100, clientY: 170, target: h.folderItem };
+  h.EventBus.emit('card:dragdrop', moveDrop);
+  h.EventBus.emit('card:dragend', { id: 'A' });
+  await h.advance(200);
+  assert.equal(moveDrop.sideZoneHandled, true);
+  assert.deepEqual(structuredClone(h.emitted.filter(([name]) => name === 'card:drop')), [
+    ['card:drop', { draggedId: 'A', targetId: 'F', action: 'into' }]
+  ]);
+  assert.equal(h.moves.length, 0);
+  assert.equal(h.controller.session, null);
+});
+
+for (const controllerFirst of [false, true]) {
+  test(`pointer drag integration (${controllerFirst ? 'controller-first' : 'zones-first'}) handles side move, delete, and lower-element drop`, async () => {
+    const h = await setupPointerIntegration({ controllerFirst });
+    const srcEl = h.cards.get('A').element;
+
+    // 1. 删除区内部但命中测试落到下层 document（模拟快速拖入或子元素边界）
+    h.EventBus.emit('card:dragstart', { id: 'A', isFolder: false, clientX: 340, clientY: 160, sourceElement: srcEl, pointerDriven: true });
+    h.EventBus.emit('card:dragmove', { id: 'A', clientX: 900, clientY: 436, target: h.remove });
+    const edgeDrop = { id: 'A', clientX: 745, clientY: 436, target: h.document };
+    h.EventBus.emit('card:dragdrop', edgeDrop);
+    h.EventBus.emit('card:dragend', { id: 'A' });
+    await h.advance(200);
+    assert.equal(edgeDrop.sideZoneHandled, true);
+    assert.deepEqual(structuredClone(h.emitted.filter(([name]) => name === 'card:requestDelete')), [
+      ['card:requestDelete', { id: 'A', isFolder: false }]
+    ]);
+    assert.equal(h.moves.length, 0);
+    assert.equal(h.controller.session, null);
+
+    // 2. 左侧移动面板
+    h.emitted.length = 0;
+    h.EventBus.emit('card:dragstart', { id: 'A', isFolder: false, clientX: 340, clientY: 160, sourceElement: srcEl, pointerDriven: true });
+    h.EventBus.emit('card:dragmove', { id: 'A', clientX: 100, clientY: 170, target: h.folderItem });
+    await h.advance(80);
+    const moveDrop = { id: 'A', clientX: 100, clientY: 170, target: h.folderItem };
+    h.EventBus.emit('card:dragdrop', moveDrop);
+    h.EventBus.emit('card:dragend', { id: 'A' });
+    await h.advance(200);
+    assert.equal(moveDrop.sideZoneHandled, true);
+    assert.deepEqual(structuredClone(h.emitted.filter(([name]) => name === 'card:drop')), [
+      ['card:drop', { draggedId: 'A', targetId: 'F', action: 'into' }]
+    ]);
+    assert.equal(h.moves.length, 0);
+    assert.equal(h.controller.session, null);
+  });
+}

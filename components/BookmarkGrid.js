@@ -169,7 +169,7 @@ class BookmarkGrid {
     });
 
     EventBus.on('card:drop', (operation) => {
-      if (!hasOverlay() || this.cards.has(operation.draggedId) || this.dragController.session?.external) {
+      if (!hasOverlay() || this.cards.has(operation.draggedId)) {
         this.moveCard(operation);
       }
     });
