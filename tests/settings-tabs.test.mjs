@@ -387,3 +387,18 @@ test('language selector defaults to auto and persists manual locale switches wit
   assert.equal(h.stored.get('themeMode'), 'dark');
   assert.equal(changed.at(-1), 'language');
 });
+
+test('settings shell locks stable height and preserves scrollable content flex chain', async () => {
+  const css = await read('css/modules/shortcuts.css');
+  const shell = css.match(/\.menu-panel-content-shell\s*\{([\s\S]*?)\}/)?.[1] || '';
+  const layout = css.match(/\.settings-layout\s*\{([\s\S]*?)\}/)?.[1] || '';
+  const content = css.match(/\.menu-panel-content\s*\{([\s\S]*?)\}/)?.[1] || '';
+
+  assert.match(shell, /(?:^|;|\s)height\s*:\s*min\(/);
+  assert.match(layout, /flex-wrap\s*:\s*nowrap/);
+  assert.match(layout, /min-height\s*:\s*0/);
+  assert.match(layout, /overflow\s*:\s*hidden/);
+  assert.match(content, /min-height\s*:\s*0/);
+  assert.match(content, /overflow-y\s*:\s*auto/);
+  assert.match(content, /scrollbar-gutter\s*:\s*stable/);
+});

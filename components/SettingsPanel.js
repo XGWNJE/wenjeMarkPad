@@ -212,6 +212,16 @@ class SettingsPanel {
     const panes = new Map(tabs.map(tab => [tab, document.getElementById(tab.getAttribute('aria-controls'))]));
     if (!tabs.length || [...panes.values()].some(pane => !pane)) return;
     const content = document.getElementById('settings-content');
+    if (content && typeof content.addEventListener === 'function') {
+      content.addEventListener('toggle', event => {
+        const target = event?.target;
+        if (!target?.open || typeof target.scrollIntoView !== 'function') return;
+        const reduced = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+          ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          : false;
+        target.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+      }, true);
+    }
     let activeTab = null;
     const activate = (tab, focus = false) => {
       if (tab !== activeTab && content) content.scrollTop = 0;

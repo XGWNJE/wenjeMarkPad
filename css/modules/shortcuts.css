@@ -1,17 +1,22 @@
 .menu-panel-content-shell {
   width: min(840px, calc(100vw - 32px));
-  max-height: min(620px, 86vh);
+  height: min(620px, 86vh, calc(100dvh - 32px));
+  max-height: min(620px, 86vh, calc(100dvh - 32px));
 }
 
 .settings-layout {
   display: flex;
-  flex-wrap: wrap;
-  flex: 1 1 auto;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  flex: 1 1 0;
   min-height: 0;
+  overflow: hidden;
 }
 
 .menu-tabs {
   flex: 0 0 184px;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -39,11 +44,13 @@
 }
 
 .menu-panel-content {
-  flex: 1 1 360px;
+  flex: 1 1 0;
   min-width: 0;
   min-height: 0;
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
+  scrollbar-gutter: stable;
   padding: 20px 24px 24px;
 }
 
@@ -186,10 +193,14 @@
 }
 
 @media (max-width: 640px) {
+  .settings-layout {
+    flex-direction: column;
+  }
   .menu-tabs {
-    flex: 1 1 100%;
+    flex: 0 0 auto;
     flex-direction: row;
     flex-wrap: wrap;
+    overflow-y: visible;
     padding: 0 20px 12px;
     border-right: none;
     border-bottom: 1px solid var(--color-border);
