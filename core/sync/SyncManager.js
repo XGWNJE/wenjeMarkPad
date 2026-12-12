@@ -124,7 +124,7 @@ export class SyncManager {
     this.chromeBookmarksUnsupportedReason = capability.available ? '' : (capability.reason || 'unsupported');
     if (!this.chromeBookmarksSupported && this.config.mode !== 'independent') {
       this.config.mode = 'independent';
-      this.guard.clearAlert();
+      await this.guard.clearAlert();
       await this._saveConfig();
     }
 
@@ -136,11 +136,15 @@ export class SyncManager {
       endLocalWrite: (meta) => {
         this.guard.endLocalWrite(meta);
         this.onLocalMutation('bookmark');
+        if (!this.isIndependentMode() && meta) {
+          this._syncChromeBaselineAfterLocalWrite().catch(() => {});
+        }
       },
       onChromeBookmarkEvent: (type) => this._onChromeBookmarkEvent(type)
     });
 
     if (this.isIndependentMode()) {
+      await this.guard.clearAlert();
       const tree = await this.independentStore.load();
       BookmarkStore.reconcileIconsWithTree(tree);
     } else if (globalThis.chrome?.bookmarks?.getTree) {
@@ -214,9 +218,31 @@ export class SyncManager {
     } catch {}
   }
 
+  async _syncChromeBaselineAfterLocalWrite() {
+    if (this.isIndependentMode() || !globalThis.chrome?.bookmarks?.getTree) return;
+    if (this._baselineSyncPromise) {
+      this._baselineSyncQueued = true;
+      return this._baselineSyncPromise;
+    }
+    this._baselineSyncPromise = (async () => {
+      do {
+        this._baselineSyncQueued = false;
+        if (this.isIndependentMode()) break;
+        try {
+          const chromeTree = await globalThis.chrome.bookmarks.getTree();
+          const portable = extractChromeBookmarkBarTree(chromeTree);
+          await this.guard.syncBaselineAfterLocalWrite(portable);
+        } catch {}
+      } while (this._baselineSyncQueued);
+    })().finally(() => {
+      this._baselineSyncPromise = null;
+    });
+    return this._baselineSyncPromise;
+  }
+
   async _onChromeBookmarkEvent() {
     if (this.isIndependentMode()) return;
-    if (this.guard.isLocalWriteActive()) return;
+    if (await this.guard.isAnyLocalWriteActive()) return;
     try {
       const chromeTree = await globalThis.chrome.bookmarks.getTree();
       const portable = extractChromeBookmarkBarTree(chromeTree);
@@ -331,12 +357,12 @@ export class SyncManager {
         await this.independentStore.replaceTree(chromeTree);
       }
       this.config.mode = 'independent';
-      this.guard.clearAlert();
+      await this.guard.clearAlert();
     } else {
       if (resolution === 'push-independent-to-chrome') {
         await this._writePortableTreeToChrome(indepTree);
       } else {
-        await this.guard.updateBaseline(chromeTree);
+        await this.guard.updateBaseline(chromeTree, Date.now(), { clearAlert: true });
       }
       this.config.mode = 'chrome';
     }
@@ -378,8 +404,7 @@ export class SyncManager {
       await applyTreeToChromeBookmarkBar(globalThis.chrome.bookmarks, portableTree);
       const fresh = extractChromeBookmarkBarTree(await globalThis.chrome.bookmarks.getTree());
       BookmarkStore.reconcileIconsWithTree(fresh);
-      await this.guard.updateBaseline(fresh);
-      this.guard.clearAlert();
+      await this.guard.updateBaseline(fresh, Date.now(), { clearAlert: true });
       BookmarkStore.invalidateCache();
     } finally {
       this.guard.endLocalWrite(null);
@@ -387,6 +412,11 @@ export class SyncManager {
   }
 
   async resolveChromeOverwrite(action) {
+    if (this.isIndependentMode()) {
+      await this.guard.clearAlert();
+      this._emitStatus();
+      return { ok: true, cleared: true };
+    }
     if (!this.chromeBookmarksSupported) return { ok: false };
     if (action === 'restore-local') {
       const baseline = this.guard.prepareRestoreBaseline();
@@ -910,7 +940,7 @@ export class SyncManager {
   }
 
   getStatus() {
-    const alert = this.chromeBookmarksSupported ? this.guard.state.activeAlert : null;
+    const alert = !this.isIndependentMode() ? this.guard.state.activeAlert : null;
     const mode = this.isIndependentMode() ? 'independent' : 'chrome';
     const hasAutoBackupTarget = this.config.provider !== 'none'
       || this.sharedConfigState === 'connected'

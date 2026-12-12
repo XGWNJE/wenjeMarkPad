@@ -369,3 +369,40 @@ test('SyncUI shows MCP Gist backup status and prefills gistId when browser remot
   assert.equal(ids.get('sync-gist-id').value, 'eac68e93efef1ca470eabf87a26b89fa');
   assert.match(ids.get('sync-remote-status').textContent, /eac68e9/);
 });
+
+test('SyncUI renders changed bookmark titles in chromeAlert banner and hides banner when cleared', async () => {
+  const { ids, ui } = await setupSyncUI({
+    mode: 'chrome',
+    chromeBookmarksSupported: true,
+    chromeAlert: {
+      kind: 'chrome-overwrite',
+      diff: {
+        added: [{ title: 'NewBookmark', url: 'https://new.example/' }],
+        removed: [{ title: 'OldBookmark', url: 'https://old.example/' }],
+        modified: [{ title: 'Renamed', oldTitle: 'Before', url: 'https://mod.example/' }],
+        moved: []
+      }
+    }
+  });
+
+  const banner = ids.get('sync-alert-banner');
+  assert.equal(banner.hidden, false);
+  const textEl = ids.get('sync-alert-text');
+  assert.equal(textEl.children.length, 1);
+  assert.match(textEl.children[0].textContent, /\+ NewBookmark/);
+  assert.match(textEl.children[0].textContent, /- OldBookmark/);
+  assert.match(textEl.children[0].textContent, /~ Before → Renamed/);
+
+  ui.render({
+    mode: 'independent',
+    chromeBookmarksSupported: true,
+    chromeAlert: null,
+    remoteState: 'idle',
+    sharedConfigSyncState: 'idle',
+    provider: 'none',
+    online: true,
+    health: 'ok',
+    config: { mode: 'independent', provider: 'none' }
+  });
+  assert.equal(banner.hidden, true);
+});

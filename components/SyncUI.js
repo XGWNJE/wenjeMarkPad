@@ -152,9 +152,18 @@ export default class SyncUI {
     const actionsEl = document.getElementById('sync-alert-actions');
     actionsEl.innerHTML = '';
 
-    const setBanner = (level, message, buttons) => {
+    const setBanner = (level, message, buttons, detail = null) => {
       this.alertBanner.dataset.level = level;
       textEl.textContent = message;
+      textEl.removeAttribute('title');
+      if (detail?.summary) {
+        const detailEl = document.createElement('span');
+        detailEl.className = 'sync-alert-detail';
+        detailEl.textContent = detail.summary;
+        detailEl.title = detail.full || detail.summary;
+        textEl.appendChild(detailEl);
+        textEl.title = detail.full || detail.summary;
+      }
       for (const btn of buttons) actionsEl.appendChild(btn);
       this.alertBanner.hidden = false;
     };
@@ -167,7 +176,8 @@ export default class SyncUI {
         [
           this._makeActionBtn(t('syncBtnRestoreLocal'), 'btn btn-primary btn-sm', null, () => SyncManager.resolveChromeOverwrite('restore-local')),
           this._makeActionBtn(t('syncBtnAcceptChrome'), 'btn btn-secondary btn-sm', null, () => SyncManager.resolveChromeOverwrite('accept-chrome'))
-        ]
+        ],
+        this._formatChromeAlertDetail(diff)
       );
       return;
     }
@@ -905,6 +915,25 @@ export default class SyncUI {
     btn.textContent = label;
     btn.addEventListener('click', () => this._runAction(btn, feedbackEl, null, fn, successText));
     return btn;
+  }
+
+  _formatChromeAlertDetail(diff) {
+    if (!diff || typeof diff !== 'object') return null;
+    const parts = [];
+    const labelOf = (item) => String(item?.title || item?.url || '未命名').trim() || '未命名';
+    for (const item of diff.added || []) parts.push(`+ ${labelOf(item)}`);
+    for (const item of diff.removed || []) parts.push(`- ${labelOf(item)}`);
+    for (const item of diff.modified || []) {
+      const oldName = String(item?.oldTitle || '').trim();
+      const newName = labelOf(item);
+      parts.push(oldName && oldName !== newName ? `~ ${oldName} → ${newName}` : `~ ${newName}`);
+    }
+    for (const item of diff.moved || []) parts.push(`↔ ${labelOf(item)}`);
+    if (!parts.length) return null;
+    const full = parts.join('、');
+    const preview = parts.slice(0, 3).join('、');
+    const summary = parts.length > 3 ? `${preview} +${parts.length - 3}` : preview;
+    return { summary, full };
   }
 
   _escape(str) {
